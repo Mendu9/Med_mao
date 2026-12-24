@@ -392,7 +392,7 @@ def test_the_note_is_one_line_after_the_opening_and_the_layout_is_compose(dosed)
     studies = [doses.hide_study(s) for s in (DOSED, UNLABELLED)]
     passages = [Passage(**p) for p in search["passages"]]
     assert text == display.compose(studies, search["pubmed"], passages, search["library"], doses_hidden=True,
-                                   treatment_first=True)
+                                   treatment_first=True, linked=True)
 
 
 def test_compose_without_the_flag_is_unchanged_for_earlier_runs() -> None:

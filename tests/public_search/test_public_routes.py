@@ -136,7 +136,7 @@ class TestNoModelOnThePublicDemo:
         # (the records whose title names the medicine asked about: owner ruling, fourth run, point 2)
         studies = [doses.hide_study(s) for s in ASPIRIN if medicines.concerns_study(s, medicines.named(QUERY))]
         assert studies and _text(route, response) == display.compose(studies, display.SHOWN, passages, display.SHOWN,
-                                                         doses_hidden=True, treatment_first=True)
+                                                         doses_hidden=True, treatment_first=True, linked=True)
 
     def test_the_stream_sends_the_text_whole_and_the_search_on_its_metadata_frame(self, site) -> None:
         client, _, _ = site
@@ -154,12 +154,13 @@ class TestNoModelOnThePublicDemo:
         assert used == {"cache": [], "persist": [], "trace": [], "graph": []}
 
     @pytest.mark.parametrize("route", ROUTES)
-    def test_chitchat_keeps_its_fixed_reply(self, site, route) -> None:
-        from mao.agents.chitchat_agent import is_canned_reply
+    def test_a_greeting_gets_its_fixed_reply(self, site, route) -> None:
+        """A33: what the demo does (rules.ABOUT_DEMO), with no model and nothing sent."""
+        from mao.public_search import rules
 
         client, network, _ = site
         gateway.set_provider(Refuses("chitchat"))
-        assert is_canned_reply(_text(route, client.post(route, json={"query": "hello"})))
+        assert _text(route, client.post(route, json={"query": "hello"})) == rules.ABOUT_DEMO
         assert network.hosts == []
 
 

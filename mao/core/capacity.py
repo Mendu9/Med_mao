@@ -44,8 +44,9 @@ UNREACHABLE_SECONDS = 60.0
 
 DAY_MESSAGE = ("Today's free limit is used up, so no new search can be run today. "
                "The saved searches below still work.")
-BUSY_MESSAGE = ("You already have searches running. Try again when they have finished. "
-                "The saved searches below still work.")
+#: The limit is per network address, so someone on a shared network may meet it without asking anything (A33).
+BUSY_MESSAGE = ("Two searches are already running from your network, perhaps by someone else on it. Try again when "
+                "they have finished. The saved searches below still work.")
 PAUSED_MESSAGE = "New searches are paused just now. The saved searches below still work."
 
 _MESSAGES = {"day": DAY_MESSAGE, "busy": BUSY_MESSAGE, "paused": PAUSED_MESSAGE}

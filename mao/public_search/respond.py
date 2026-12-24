@@ -69,17 +69,17 @@ def _fixed(agent: str, text: str) -> dict[str, Any]:
 
 def answer(query: str) -> dict[str, Any]:
     """The public demo's result for the de-identified *query*."""
-    from mao.agents.chitchat_agent import chitchat_node
     from mao.agents.router import is_chitchat
 
-    if is_chitchat(query):
-        reply = chitchat_node({"user_query": query})["response"]
-        return {"response": reply, "agent_used": "chitchat", "intent": "chitchat", "metadata": {}}
     # Owner rulings A14 and A15: by rule, before anything is searched (nothing leaves for these questions).
     if rules.personal_medicine(query):  # owner rulings on the sixth run, point 2
         return _fixed("dosing_refusal", rules.PERSONAL_REFUSAL)
     if rules.personal_dosing(query):
         return _fixed("dosing_refusal", rules.DOSING_REFUSAL)
+    # A33: the full app's greeting says "a clinical AI assistant", which the public demo is not. The dosing rules go
+    # first; the emergency check runs before this function is called.
+    if is_chitchat(query) or rules.about_demo(query):
+        return _fixed("about_demo", rules.ABOUT_DEMO)
     if not rules.in_scope(query):
         return _fixed("out_of_scope", rules.OUT_OF_SCOPE)
     studies, pubmed_state = _pubmed_section(query)
@@ -115,7 +115,7 @@ def answer(query: str) -> dict[str, Any]:
     pubmed_state = display.EMPTY if pubmed_state == display.SHOWN and not studies else pubmed_state
     return {
         "response": display.compose(studies, pubmed_state, passages, library_state, doses_hidden=True,
-                                    treatment_first=True),
+                                    treatment_first=True, linked=True),
         "agent_used": AGENT,
         "intent": AGENT,
         "metadata": {

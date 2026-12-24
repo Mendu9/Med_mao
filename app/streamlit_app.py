@@ -1,6 +1,7 @@
 """Med MAO — Streamlit web interface."""
 from __future__ import annotations
 
+import contextlib
 import logging
 import os
 import sys
@@ -16,7 +17,7 @@ if _PROJECT_ROOT not in sys.path:
 
 import requests
 import streamlit as st
-from app.dashboard.ui import render_evals
+from app.dashboard.ui import render_evals, render_public_evals
 from mao.api.client_address import FORWARDED_FOR_HEADER as _FORWARDED_FOR_HEADER
 from mao.api.client_address import forwarded_chain_within_bounds as _forwarded_chain_within_bounds
 from app.graph_explorer import render_graph_explorer
@@ -35,13 +36,29 @@ from mao.safety.public_notice import (
 #: The report tab's heading on the public demo, where it shows library quotes, not a summary (owner, 2026-12-13).
 PUBLIC_REPORT_HEADING = "Related research from the library (not about this patient)"
 
+def page_icon() -> str:
+    """The tab icon, drawn here: a white magnifier on a blue disc. An emoji icon made every visitor's browser fetch an
+    image from a third-party CDN (cdn.jsdelivr.net), which the privacy notice does not name (A33). Drawn in code, not
+    shipped as a file, because the Space repository takes no binary file (review R4). It is an SVG data URL, which
+    Streamlit passes to the page as it is: the browser draws it and fetches nothing, and no library is needed."""
+    import base64
+
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+           '<circle cx="32" cy="32" r="30" fill="#1f5e96"/>'
+           '<circle cx="27" cy="25" r="11" fill="none" stroke="#fff" stroke-width="5"/>'
+           '<line x1="36" y1="35" x2="50" y2="50" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>')
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("ascii")).decode("ascii")
+
+
+PAGE_ICON = page_icon()
+
 # ---------------------------------------------------------------------------
 # Page config — must be the very first Streamlit call
 # ---------------------------------------------------------------------------
 st.set_page_config(
     page_title="Med MAO",
     layout="wide",
-    page_icon="\U0001f9e0",
+    page_icon=PAGE_ICON,
     initial_sidebar_state="collapsed",
 )
 
@@ -176,12 +193,8 @@ def _stream_response(
             if resp.status_code == 429:
                 yield _rate_limit_message(resp)
                 return
-            if resp.status_code == 400:
-                try:
-                    detail = resp.json().get("detail", "This query is outside my clinical scope.")
-                except Exception:
-                    detail = "This query is outside my clinical scope."
-                yield detail
+            if resp.status_code in (400, 422):
+                yield _refusal_text(resp)
                 return
             resp.raise_for_status()
             for line in resp.iter_lines():
@@ -219,6 +232,44 @@ def _stream_response(
         yield f"\n\n_[{public_page.SERVICE_ERROR}]_"
 
 
+#: The input guard's prompt-injection refusal (mao/guardrails/input_guardrails.py).
+_INVALID_REQUEST = "Invalid request"
+
+
+def _detail(resp) -> Any:
+    try:
+        return (resp.json() or {}).get("detail")
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _too_long(detail: Any) -> bool:
+    """FastAPI's validation error for a question over ChatRequest.query's max_length."""
+    return isinstance(detail, list) and any(
+        isinstance(e, dict) and e.get("type") == "string_too_long" and list(e.get("loc") or [])[-1:] == ["query"]
+        for e in detail)
+
+
+def _refusal_text(resp) -> str:
+    """What a 400 or 422 from /chat shows (A33, review R2). It used to fall through to the service error, which reads as
+    a fault on our side. A 422 is told by its body: the length limit; an identifier the boundary could not remove; any
+    other refusal, whose own text the full app shows and the public page replaces with a general line. An emergency
+    notice the API put before a refusal (mao/api/emergency.py) is kept. On the public page the input guard's bare
+    "Invalid request" is said in plain words; every other 400 detail is already written for a reader."""
+    detail = _detail(resp)
+    if resp.status_code == 422:
+        if _too_long(detail):
+            return public_page.TOO_LONG
+        if isinstance(detail, dict) and detail.get("code") == "IDENTIFIER_AT_EGRESS":
+            return public_page.PERSONAL_DETAILS
+        if not on_public_space() and isinstance(detail, str) and detail:
+            return detail
+        notice = EMERGENCY_NOTICE if isinstance(detail, str) and detail.startswith(EMERGENCY_NOTICE) else ""
+        return f"{notice}\n\n{public_page.NOT_SEARCHED_GENERAL}" if notice else public_page.NOT_SEARCHED_GENERAL
+    detail = str(detail or "This query is outside my clinical scope.")
+    return public_page.NOT_SEARCHED if detail == _INVALID_REQUEST and on_public_space() else detail
+
+
 def _api_starting() -> bool:
     """Whether the Space's in-process API is still loading (deploy/huggingface/space_entrypoint.py). Off a Space, or
     when that module is not loaded, never."""
@@ -254,9 +305,8 @@ def _chat_fallback(
                              timeout=(10, 300))
         if resp.status_code == 429:
             return _rate_limit_message(resp), {}
-        if resp.status_code == 400:
-            detail = resp.json().get("detail", "This query is outside my clinical scope.")
-            return detail, {}
+        if resp.status_code in (400, 422):
+            return _refusal_text(resp), {}
         resp.raise_for_status()
         data = resp.json()
         return data.get("response", ""), data
@@ -409,7 +459,7 @@ def _render_response_meta(meta: dict[str, Any]) -> None:
             icon="⚠️",
         )
 
-    # Compact one-line summary: intent · agent · latency
+    # Compact one-line summary: intent · agent · latency. Internal names, no use to a visitor (A33).
     parts: list[str] = []
     intent = meta.get("intent", "")
     if intent:
@@ -420,7 +470,7 @@ def _render_response_meta(meta: dict[str, Any]) -> None:
     latency = meta.get("latency_ms")
     if latency is not None:
         parts.append(f"{latency:.0f} ms")
-    if parts:
+    if parts and not on_public_space():
         st.caption("  ·  ".join(parts))
 
     # Sources (collapsed to keep chat clean)
@@ -474,6 +524,16 @@ def _render_response_meta(meta: dict[str, Any]) -> None:
                 st.markdown(f"- _{str(item)[:80]}_")
 
 
+def _as_saved(response: str) -> str:
+    """A stored result as it is shown (A33): its PubMed heading said "Live", and an unknown kind was written out. The
+    store itself is the record of what the demo gave that day, and is not changed."""
+    from mao.public_search.display import PUBMED_HEADING
+    from mao.rag.source_labels import UNKNOWN_KIND
+
+    return (response.replace(f"**{PUBMED_HEADING}**", f"**{public_page.SAVED_PUBMED_HEADING}**")
+            .replace(f" · {UNKNOWN_KIND}", ""))
+
+
 def _render_saved_searches() -> None:
     """P11 M-5: the saved example searches, from the committed store only (no request), on the public Space."""
     from mao.public_search import saved
@@ -485,33 +545,78 @@ def _render_saved_searches() -> None:
     st.caption(saved.INTRO)
     for entry in store.searches:
         with st.expander(saved.heading(store, entry)):
-            st.markdown(entry["response"])
+            st.markdown(_as_saved(entry["response"]))
             _render_collapsed_abstracts(_collapsed_abstracts(entry), in_expander=True)
 
 
-def _render_chat_tab() -> None:
-    """Render the Chat tab with streaming responses and inline metadata."""
-    st.warning(EMERGENCY_NOTICE)
-    st.markdown("## Chat with Med MAO")
-    st.markdown(public_page.ASK if on_public_space() else
-                "_Ask about Alzheimer's disease, stroke, brain health, or request clinical summaries._")
-    if _api_starting():
-        st.info(public_page.STARTING)
+#: The API's limit on a question (mao/api/main.py, ChatRequest.query). The box stops there (A33).
+QUESTION_MAX_CHARS = 8000
 
-    # Render conversation history
-    for msg in st.session_state["messages"]:
+
+def _exchanges(messages: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    """The messages as exchanges: each question with what follows it."""
+    groups: list[list[dict[str, Any]]] = []
+    for msg in messages:
+        if msg["role"] == "user" or not groups:
+            groups.append([])
+        groups[-1].append(msg)
+    return groups
+
+
+def _render_chat_history(*, newest_first: bool = False) -> None:
+    """The conversation. The public page shows the newest exchange first, under the box (A33, R3); the full app keeps
+    the usual order, oldest first, above its box."""
+    messages = st.session_state["messages"]
+    if newest_first:
+        messages = [msg for group in reversed(_exchanges(messages)) for msg in group]
+    for msg in messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
             _render_collapsed_abstracts(msg.get("abstracts") or [])
             if msg.get("notice"):
                 st.info(msg["notice"])
 
-    # Chat input
+
+def _public_chat_top() -> tuple[str | None, Any]:
+    """The public chat, A33: the two warnings, then the box, so that it is on the first screen of a phone and is
+    never a long scroll down after an answer. Under the box: the slot where a new question and its answer are drawn,
+    then the earlier exchanges, newest first (R3); what the demo does comes below them."""
+    st.caption(f"**{NO_REAL_PATIENT_DATA}**")
+    user_input = st.chat_input("Type a research question", max_chars=QUESTION_MAX_CHARS)
+    st.caption(public_page.QUESTION_HINT)
+    if _api_starting():
+        st.info(public_page.STARTING)
+    slot = st.container()
+    _render_chat_history(newest_first=True)
+    if not st.session_state["messages"]:  # hidden once there is a conversation (design point A)
+        st.caption(public_page.EXAMPLES_LABEL)
+        for n, example in enumerate(public_page.EXAMPLES):
+            if st.button(example, key=f"example_{n}"):
+                user_input = example  # the same path as a typed question: route, limits and checks
+    st.markdown(public_page.ASK)
+    st.caption(_disclaimer())
+    return user_input, slot
+
+
+def _full_chat_top() -> tuple[str | None, Any]:
+    st.markdown("## Chat with Med MAO")
+    st.markdown("_Ask about Alzheimer's disease, stroke, brain health, or request clinical summaries._")
+    if _api_starting():
+        st.info(public_page.STARTING)
+    _render_chat_history()
     st.caption(f"**{NO_REAL_PATIENT_DATA}** {_disclaimer()}")
-    st.caption(EMERGENCY_NOTICE)
+    st.caption(EMERGENCY_NOTICE)  # the public page shows it once, at the top (A33)
+    return st.chat_input("Type a research question", max_chars=QUESTION_MAX_CHARS), None
+
+
+def _render_chat_tab() -> None:
+    """Render the Chat tab with streaming responses and inline metadata."""
     if on_public_space():
-        st.caption(public_page.QUESTION_HINT)
-    user_input = st.chat_input("Type a research question")
+        st.markdown(f"## {public_page.CHAT_HEADING}")  # one heading under the page title (A33, design point C)
+    st.warning(EMERGENCY_NOTICE)
+    user_input, slot = _public_chat_top() if on_public_space() else _full_chat_top()
+    if user_input is not None and not user_input.strip():
+        user_input = None  # a question of only spaces is not searched (A33)
 
     if user_input:
         st.session_state["request_count"] += 1
@@ -519,62 +624,64 @@ def _render_chat_tab() -> None:
         st.session_state["messages"].append(
             {"role": "user", "content": user_input}
         )
-        with st.chat_message("user"):
-            st.markdown(user_input)
+        # On the public page the new exchange is drawn in the slot under the box, where it stays after the rerun (R3).
+        with (slot if slot is not None else contextlib.nullcontext()):
+            with st.chat_message("user"):
+                st.markdown(user_input)
 
-        history = [
-            {"role": m["role"], "content": m["content"]}
-            for m in st.session_state["messages"][:-1]
-        ]
+            history = [
+                {"role": m["role"], "content": m["content"]}
+                for m in st.session_state["messages"][:-1]
+            ]
 
-        full_response = ""
-        resp_data: dict[str, Any] = {}
+            full_response = ""
+            resp_data: dict[str, Any] = {}
 
-        with st.chat_message("assistant"):
-            outcome = _emergency_check(user_input)
-            notice = outcome.notice
-            if not outcome.message and _without_stopped(history)[1]:
-                notice = _EMERGENCY.notice
-            early = st.empty()
-            if notice:
-                early.warning(notice)  # at once: the answer can take minutes
-            placeholder = st.empty()
-            if on_public_space():
-                from mao.public_search.display import SEARCHING
+            with st.chat_message("assistant"):
+                outcome = _emergency_check(user_input)
+                notice = outcome.notice
+                if not outcome.message and _without_stopped(history)[1]:
+                    notice = _EMERGENCY.notice
+                early = st.empty()
+                if notice:
+                    early.warning(notice)  # at once: the answer can take minutes
+                placeholder = st.empty()
+                if on_public_space():
+                    from mao.public_search.display import SEARCHING
 
-                placeholder.markdown(SEARCHING)  # the first frame of the answer replaces it
-            failed = False
+                    placeholder.markdown(SEARCHING)  # the first frame of the answer replaces it
+                failed = False
 
-            for token in _stream_response(
-                user_input, st.session_state["user_id"], history
-            ):
-                if not isinstance(token, str):
-                    # An error frame: what was shown is void, so the partial answer goes.
-                    failed = True
-                    continue
-                if token.startswith("__meta__:"):
-                    try:
-                        import json as _json
-                        meta_parsed = _json.loads(token[9:].strip())
-                        resp_data = meta_parsed
-                    except Exception:
-                        pass
-                    continue
-                full_response += token
-                placeholder.markdown(full_response + " ▌")
-            early.empty()  # only now: a retry can take minutes
-            if failed:
-                full_response = ANSWER_FAILED
-            # The API puts the notice above an answer. A refusal or an outage carries none, so it is added here.
-            if notice and notice not in full_response:
-                full_response = f"{notice}\n\n{full_response}"
-            placeholder.markdown(full_response)
-            abstracts = [] if failed else _collapsed_abstracts(resp_data)
-            _render_collapsed_abstracts(abstracts)
+                for token in _stream_response(
+                    user_input, st.session_state["user_id"], history
+                ):
+                    if not isinstance(token, str):
+                        # An error frame: what was shown is void, so the partial answer goes.
+                        failed = True
+                        continue
+                    if token.startswith("__meta__:"):
+                        try:
+                            import json as _json
+                            meta_parsed = _json.loads(token[9:].strip())
+                            resp_data = meta_parsed
+                        except Exception:
+                            pass
+                        continue
+                    full_response += token
+                    placeholder.markdown(full_response + " ▌")
+                early.empty()  # only now: a retry can take minutes
+                if failed:
+                    full_response = ANSWER_FAILED
+                # The API puts the notice above an answer. A refusal or an outage carries none, so it is added here.
+                if notice and notice not in full_response:
+                    full_response = f"{notice}\n\n{full_response}"
+                placeholder.markdown(full_response)
+                abstracts = [] if failed else _collapsed_abstracts(resp_data)
+                _render_collapsed_abstracts(abstracts)
 
-            # Render metadata inline below the response
-            if resp_data:
-                _render_response_meta(resp_data)
+                # Render metadata inline below the response
+                if resp_data:
+                    _render_response_meta(resp_data)
 
         st.session_state["messages"].append(
             # `notice` and `abstracts` are for display only: `history` above sends role and content.
@@ -1019,7 +1126,10 @@ def _render_eval_tab() -> None:
     _public_notices()
     st.markdown("## Test results" if on_public_space() else "## Evaluation & Observability")
     st.caption(public_page.EVALS_SCOPE)
-    render_evals()
+    if on_public_space():
+        render_public_evals()  # the release tests first, Phase 2 below and closed (A33)
+    else:
+        render_evals()
 
     if on_public_space() and not _legacy_diagnostics_unlocked():
         return  # nothing here for a visitor
@@ -1186,16 +1296,25 @@ def _render_clinical_app() -> None:
     st.caption(public_page.ABOUT if on_public_space() else
                "Multi-Agent Orchestrator — Biomedical AI for Alzheimer's & Stroke Research")
 
-    st.caption(public_page.PRIVACY_NOTICE if on_public_space() else public_page.LOCAL_PRIVACY_NOTICE)
-    st.caption(public_page.REPORT_PROBLEM)
+    if on_public_space():
+        # Folded, so that the question box is on a phone's first screen; the warnings that must be seen are above the
+        # box itself (A33).
+        with st.expander(public_page.ABOUT_THIS_DEMO):
+            st.caption(public_page.PRIVACY_NOTICE)
+            st.caption(public_page.REPORT_PROBLEM)
+    else:
+        st.caption(public_page.LOCAL_PRIVACY_NOTICE)
+        st.caption(public_page.REPORT_PROBLEM)
 
-    # P11: a public Space hides System Health (internals and usage figures) and says what the graph is.
     tabs = [("Chat", _render_chat_tab), ("Graph Explorer", _render_graph_tab),
             ("Patient Report", _render_report_tab), ("System Health", _render_health_tab),
             ("Eval Dashboard", _render_eval_tab)]
     if on_public_space():
-        shown_as = {"Graph Explorer": public_page.GRAPH_TAB_LABEL, "Eval Dashboard": public_page.RESULTS_TAB_LABEL}
-        tabs = [(shown_as.get(label, label), render) for label, render in tabs if label != "System Health"]
+        # A33: a visitor gets the chat and the test results. System Health shows internals and usage figures; graph
+        # search was rejected (its result is in Test results); the report tab waits for PDF uploads (one switch).
+        public = {"Chat", "Eval Dashboard"} | ({"Patient Report"} if public_page.REPORT_TAB_ON_PUBLIC_PAGE else set())
+        tabs = [(public_page.RESULTS_TAB_LABEL if label == "Eval Dashboard" else label, render)
+                for label, render in tabs if label in public]
     for tab, (_, render) in zip(st.tabs([label for label, _ in tabs]), tabs, strict=True):
         with tab:
             render()

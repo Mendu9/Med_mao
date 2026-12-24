@@ -195,5 +195,6 @@ def test_an_in_scope_question_is_still_searched(nothing_searched) -> None:
     assert nothing_searched == ["pubmed", "library"]
 
 
-def test_chitchat_keeps_its_reply() -> None:
-    assert respond.answer("hello")["agent_used"] == "chitchat"
+def test_a_greeting_gets_what_the_demo_does() -> None:
+    """A33: the full app's greeting calls it "a clinical AI assistant"; the public demo answers with what it does."""
+    assert respond.answer("hello")["response"] == rules.ABOUT_DEMO

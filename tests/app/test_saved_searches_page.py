@@ -50,8 +50,11 @@ def test_a_public_space_shows_every_saved_search_with_its_label_and_date(sent, m
     for entry in store.searches:
         assert saved.heading(store, entry) in labels
     shown = "\n".join(str(m.value) for m in at.markdown)
+    from app.streamlit_app import _as_saved
+
     for entry in store.searches:
-        assert entry["response"] in shown
+        # A33: shown with the saved heading in place of "Live from PubMed" and no unknown kind; the store is unchanged.
+        assert _as_saved(entry["response"]) in shown
     assert sent == [], sent
 
 

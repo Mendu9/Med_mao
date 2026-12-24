@@ -1,6 +1,6 @@
 """P11 2.3, 2.4 and the owner's additions of 2026-12-13: what the public Space shows and says.
 
-* System Health and the usage figures are hidden on a public Space; the graph tab says it is a rejected experiment.
+* System Health and the usage figures are hidden on a public Space, and so is the graph tab (A33, 2026-12-24).
 * A privacy notice says what leaves, what is kept and what to leave out; the README says the same.
 * "Report a problem" links to the GitHub issues page, with "do not include medical details".
 * The Evals tab names its bundle's date and scope.
@@ -41,14 +41,13 @@ def _all_text(at: AppTest) -> str:
     return "\n".join(parts)
 
 
-def test_a_public_space_hides_system_health_and_labels_the_graph_as_rejected(page, monkeypatch) -> None:
+def test_a_public_space_hides_system_health_and_the_graph(page, monkeypatch) -> None:
     assert "System Health" in _labels(page())
     monkeypatch.setenv("SPACE_ID", "owner/space")
     labels = _labels(page())
     assert "System Health" not in labels
-    assert public_page.GRAPH_TAB_LABEL in labels
-    # The 43% check judged another graph, so the label no longer gives it: tests/app/test_graph_tab_is_honest.py.
-    assert public_page.GRAPH_TAB_LABEL == "Rejected experiment: a map of links"
+    # A33, 2026-12-24: graph search was rejected; its result is in Test results, not drawn for a visitor.
+    assert not [label for label in labels if "graph" in label.lower() or "map of links" in label]
     assert "Groq API Usage" not in _all_text(page())
 
 

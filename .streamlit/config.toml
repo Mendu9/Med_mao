@@ -1,0 +1,3 @@
+# A33: the public page's menu offered Rerun and Record a screencast. "minimal" shows only what the app adds.
+[client]
+toolbarMode = "minimal"

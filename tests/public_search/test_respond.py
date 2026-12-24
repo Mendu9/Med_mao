@@ -125,11 +125,12 @@ class TestOnlyVerbatimSectionsAndLinks:
     def test_every_line_is_fixed_text_a_record_field_a_section_or_a_source_line(self, offline) -> None:
         out = respond.answer(f"aspirin stroke {MARKER}")
         allowed = {"", "---", display.OPENING, f"**{display.PUBMED_HEADING}**", f"**{display.LIBRARY_HEADING}**",
-                   display.CONCLUSIONS_HEADING, f"**IMPORTANT:** {SEARCH_DISCLAIMER}", doses.NOTE, display.TREATMENT}
+                   display.CONCLUSIONS_HEADING, f"**IMPORTANT:** {SEARCH_DISCLAIMER}", doses.NOTE, display.TREATMENT,
+                   display.FEW_STUDIES}
         # Verbatim except dose markers (owner ruling A14, layer 2); only the records that concern aspirin are shown.
         shown = {s["pmid"] for s in out["metadata"]["evidence_search"]["studies"]}
         for n, study in enumerate((doses.hide_study(s) for s in ASPIRIN if s.pmid in shown), 1):
-            allowed |= {display.study_title(n, study), display.study_line(study)}
+            allowed |= {display.study_title(n, study, linked=True), display.study_line(study, linked=True)}
             allowed |= {f"*{display.escape(label)}*" for label, _ in study.conclusions if label}
             allowed |= {display.quote(section) for _, section in study.conclusions}
         for passage in out["metadata"]["evidence_search"]["passages"]:
@@ -167,10 +168,11 @@ class TestTheLibrarySection:
         (passage,) = out["metadata"]["evidence_search"]["passages"]
         assert passage["text"] == NEAR
         assert f"{passage['source_line']}\n\n> {NEAR}" in out["response"]
-        # P11 M-2: the year and kind label; PMC1 is not in the library's labels, so its kind is unknown. The title's
+        # P11 M-2: the year and kind label; PMC1 is not in the library's labels, so its kind is unknown and left out
+        # (A33). The title's
         # figure was hidden under ruling A14, layer 2, while the passage named a medicine; owner rulings, fifth run,
         # point 6: the title is a field of its own and states no dose, so its figure is shown.
-        assert passage["source_line"].startswith("(2019 · kind unknown) Paper 1. Licence: ")
+        assert passage["source_line"].startswith("(2019) Paper 1. Licence: ")
 
     def test_the_floor_is_set_and_recorded(self) -> None:
         assert 0.0 < library.CLOSENESS_FLOOR < 1.0
@@ -188,11 +190,12 @@ class TestTheLibrarySection:
 
 class TestChitchat:
     @pytest.mark.parametrize("greeting", ["hi", "Hello!", "thanks"])
-    def test_chitchat_keeps_its_fixed_replies_and_searches_nothing(self, offline, greeting) -> None:
-        from mao.agents.chitchat_agent import is_canned_reply
+    def test_a_greeting_gets_what_the_demo_does_and_searches_nothing(self, offline, greeting) -> None:
+        """A33: the public demo answers a greeting with what it does (rules.ABOUT_DEMO), fixed text, no search."""
+        from mao.public_search import rules
 
         out = respond.answer(greeting)
-        assert is_canned_reply(out["response"]) and offline == []
+        assert out["response"] == rules.ABOUT_DEMO and offline == []
 
 
 class TestNoModelIsCalled:

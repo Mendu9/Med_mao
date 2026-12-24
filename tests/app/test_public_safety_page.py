@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from app import public_page
 from mao.safety.public_notice import EMERGENCY_NOTICE, NO_REAL_PATIENT_DATA, RESEARCH_DISCLAIMER
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,6 +43,9 @@ def _uploaders(at: AppTest) -> list:
 
 
 def test_a_space_hides_the_uploader_and_keeps_the_invented_report(page, monkeypatch) -> None:
+    # A33: the tab is hidden on the public page until PDF uploads return; its public form stays tested, so that
+    # REPORT_TAB_ON_PUBLIC_PAGE alone can bring it back.
+    monkeypatch.setattr(public_page, "REPORT_TAB_ON_PUBLIC_PAGE", True)
     assert len(_uploaders(page())) == 1
     monkeypatch.setenv("SPACE_ID", "owner/space")
     at = page()
@@ -174,6 +178,9 @@ def test_the_notice_survives_a_retried_answer(page, monkeypatch) -> None:
 @pytest.mark.parametrize("label", ["Chat", "Patient Report"])
 def test_a_space_shows_the_search_disclaimer_and_never_says_written_by_ai(page, monkeypatch, label) -> None:
     """Owner, 2026-12-13: on the public path no model writes, so "written by AI" would be false there."""
+    # A33: the tab is hidden on the public page until PDF uploads return; its public form stays tested, so that
+    # REPORT_TAB_ON_PUBLIC_PAGE alone can bring it back.
+    monkeypatch.setattr(public_page, "REPORT_TAB_ON_PUBLIC_PAGE", True)
     from mao.public_search.display import SEARCH_DISCLAIMER
 
     def shown(at: AppTest) -> list[str]:

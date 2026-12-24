@@ -21,7 +21,7 @@ class _Session(_Recorder):
         self.typed = typed
         self.session_state = {"messages": messages, "user_id": "u", "request_count": 0, "last_metadata": {}}
 
-    def chat_input(self, *args: Any) -> str | None:
+    def chat_input(self, *args: Any, **kwargs: Any) -> str | None:
         return self.typed
 
     def empty(self) -> Any:

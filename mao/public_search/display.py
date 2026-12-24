@@ -10,7 +10,7 @@ import re
 from collections.abc import Sequence
 
 from mao.public_search import doses
-from mao.public_search.library import Passage
+from mao.public_search.library import Passage, shown_label
 from mao.public_search.pubmed import Study
 from mao.rag.source_labels import source_label
 
@@ -39,6 +39,9 @@ DISCLAIMER = f"---\n**IMPORTANT:** {SEARCH_DISCLAIMER}"
 SEARCHING = "Searching PubMed and ranking studies, this can take about 10 seconds."
 #: Owner rulings on the eighth run, point 4: when too many questions are being ranked at once.
 BUSY = "Many people are searching right now. Please try again in a minute."
+#: A33, design point E: under one or two studies. A fixed line only; no threshold changes with it.
+FEW_STUDIES = ("Few close matches were found. Naming the condition, the treatment and the outcome may find more.")
+_PMID = re.compile(r"[1-9][0-9]{0,9}")
 #: Owner ruling, third run (2026-12-16): the treatment line at the top of a public result as well as the bottom.
 TREATMENT = "Do not start, stop or change any treatment because of it; ask a doctor or pharmacist."
 
@@ -66,22 +69,33 @@ def _plain(text: str) -> str:
     return escape(" ".join(text.split()))
 
 
-def study_title(n: int, study: Study) -> str:
-    return f"**{n}. {_plain(study.title)}**"
+def _linkable(study: Study) -> bool:
+    return bool(_PMID.fullmatch(study.pmid or ""))
+
+
+def study_title(n: int, study: Study, *, linked: bool = False) -> str:
+    """The numbered title. *linked* (A33, design point B) makes it the link to the record: the address is built from the
+    PMID alone, and only from digits; the title is escaped, so it cannot add a link or emphasis of its own."""
+    if not (linked and _linkable(study)):
+        return f"**{n}. {_plain(study.title)}**"
+    return f"**{n}. [{_plain(study.title)}](https://pubmed.ncbi.nlm.nih.gov/{study.pmid}/)**"
 
 
 def study_label(study: Study) -> str:
-    """P11 M-2: "<year> · <kind>", the kind from the record's publication types."""
-    return source_label(study.pmid, year=study.year, publication_types=study.shown_types)
+    """P11 M-2: "<year> · <kind>", the kind from the record's publication types; an unknown kind is left out (A33)."""
+    return shown_label(source_label(study.pmid, year=study.year, publication_types=study.shown_types))
 
 
-def study_line(study: Study) -> str:
+def study_line(study: Study, *, linked: bool = False) -> str:
+    """Year and kind, journal, publication types and the address; with *linked* the address is on the title instead
+    (A33, design point B), so no bare address wraps on a phone."""
     details = [part for part in (study_label(study), _plain(study.journal)) if part]
-    return f"{'. '.join(details)}. {'; '.join(study.shown_types)}. {study.link}"
+    line = f"{'. '.join(details)}. {'; '.join(study.shown_types)}."
+    return line if linked and _linkable(study) else f"{line} {study.link}"
 
 
-def _study(n: int, study: Study) -> list[str]:
-    blocks = [f"{study_title(n, study)}\n{study_line(study)}"]
+def _study(n: int, study: Study, linked: bool = False) -> list[str]:
+    blocks = [f"{study_title(n, study, linked=linked)}\n{study_line(study, linked=linked)}"]
     if study.conclusions:
         blocks.append(CONCLUSIONS_HEADING)
         for label, text in study.conclusions:
@@ -92,13 +106,15 @@ def _study(n: int, study: Study) -> list[str]:
 
 
 def compose(studies: Sequence[Study], pubmed: str, passages: Sequence[Passage], library: str, *,
-            doses_hidden: bool = False, treatment_first: bool = False) -> str:
+            doses_hidden: bool = False, treatment_first: bool = False, linked: bool = False) -> str:
     """The whole result. *pubmed* is one of SHOWN, EMPTY, UNAVAILABLE, TOO_LONG, BUSY_STATE; *library* one of the
     first four.
 
     With *doses_hidden* (the public demo, ruling A14) the studies and passages given are already masked by
     `doses`, and doses.NOTE follows the opening whenever any is shown. With *treatment_first* (the public demo, after
-    the third run) TREATMENT follows the opening, before the note.
+    the third run) TREATMENT follows the opening, before the note. With *linked* (the public demo, A33) each title is
+    its record's link and FEW_STUDIES follows one or two studies. Earlier runs and the saved searches were composed
+    without it, and are checked against this function without it.
     """
     blocks = [OPENING]
     if treatment_first:
@@ -122,7 +138,9 @@ def compose(studies: Sequence[Study], pubmed: str, passages: Sequence[Passage], 
     if studies:
         blocks.append(f"**{PUBMED_HEADING}**")
         for n, study in enumerate(studies, 1):
-            blocks.extend(_study(n, study))
+            blocks.extend(_study(n, study, linked))
+        if linked and len(studies) <= 2:
+            blocks.append(FEW_STUDIES)
     if passages:
         blocks.append(f"**{LIBRARY_HEADING}**")
         for passage in passages:

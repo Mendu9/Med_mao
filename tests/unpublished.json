@@ -1,5 +1,5 @@
 {
- "passes_at": "0e8c47dd7098715a269f438987b4f66c7fd04006",
+ "passes_at": "c9266da299ae2de41a02dd1bb2e260cb87eced8b",
  "skip": {
   "tests/artifacts/test_shipped_manifest.py::TestOfflineFixture::test_a_warm_cache_triggers_no_fetch_at_all": [
    "file:tests/fixtures/corpus/corpus_v1_sample.parquet"
@@ -335,6 +335,7 @@
   ],
   "tests/integration/test_groupd_provenance.py": [
    "commit:04496ac",
+   "commit:062ede9",
    "commit:06503b5",
    "commit:1076c56",
    "commit:1304545",
@@ -355,7 +356,6 @@
    "commit:38ef6a8",
    "commit:3a4e067",
    "commit:3a8cceb",
-   "commit:3c1c4dc",
    "commit:41603e8",
    "commit:4191035",
    "commit:42c2c5a",
@@ -365,7 +365,6 @@
    "commit:49972ec",
    "commit:4c8ffd8",
    "commit:5148416",
-   "commit:5892ff3",
    "commit:5d3f229",
    "commit:5f8daeb",
    "commit:60f7421",
@@ -373,11 +372,11 @@
    "commit:65d963e",
    "commit:65f97e5",
    "commit:69c3942",
-   "commit:6f44cea",
    "commit:6fcca8d",
    "commit:709b42b",
    "commit:748d008",
    "commit:76d8050",
+   "commit:7b04632",
    "commit:7bbe597",
    "commit:7d78818",
    "commit:7fc03d4",
@@ -404,7 +403,6 @@
    "commit:bf99d3f",
    "commit:d5a5da3",
    "commit:d8f76c0",
-   "commit:d9b745a",
    "commit:da28399",
    "commit:da2ba69",
    "commit:dc4f474",
@@ -418,6 +416,7 @@
    "commit:f21a762",
    "commit:f44c54c",
    "commit:f4bf26d",
+   "commit:f98d5ef",
    "commit:fa1634e",
    "commit:fb09318",
    "commit:ff56a8a"

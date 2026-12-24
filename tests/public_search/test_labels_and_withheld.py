@@ -66,7 +66,7 @@ def test_each_pubmed_study_carries_its_year_and_kind(shown) -> None:
         label = source_labels.source_label(study.pmid, year=study.year, publication_types=study.shown_types)
         assert record["label"] == label and "kind unknown" not in label
         assert display.study_line(study).startswith(f"{label}. ")
-        assert display.study_line(study) in out["response"]
+        assert display.study_line(study, linked=True) in out["response"]  # the address is on the title (A33)
 
 
 def test_a_guideline_is_labelled_a_guideline() -> None:

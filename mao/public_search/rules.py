@@ -21,8 +21,27 @@ DOSING_REFUSAL = "This demo cannot advise on doses for a person; ask a doctor or
 #: suggesting the question be asked in general terms.
 PERSONAL_REFUSAL = (f"{DOSING_REFUSAL} You can ask about the research in general terms instead, for example "
                     '"Do statins cause memory loss?"')
+#: A33, 2026-12-24: an emergency the check does not read (one written in Spanish or Portuguese, for example) lands
+#: here, so the emergency line is part of this reply; and a follow-up such as "What about in older people?" lands here
+#: too, because each question is searched on its own.
+EMERGENCY_LINE = ("If someone may be having a stroke or another emergency, call your local emergency number now (112, "
+                  "911 or 999).")
 OUT_OF_SCOPE = ("This demo searches published research on the brain, stroke, dementia, and the heart and blood "
-                "vessels. Your question looks outside that, so nothing was searched.")
+                "vessels. Your question looks outside that, so nothing was searched. If it follows an earlier "
+                "question, ask again and name the condition or medicine.\n\n" + EMERGENCY_LINE)
+#: A33: a greeting, or a question about the demo itself ("who are you?", "help"), gets what the demo does. Someone in
+#: trouble may type only "help", so the emergency line is part of it (review R1).
+ABOUT_DEMO = ("This demo searches published research on the brain, stroke, dementia, and the heart and blood vessels, "
+              "in PubMed and a small reviewed library. It shows what the studies' authors concluded, in their own "
+              "words. No AI writes the answer, and it is not medical advice. For example: Does regular aerobic "
+              "exercise lower blood pressure?\n\n" + EMERGENCY_LINE)
+_ABOUT_DEMO = re.compile(r"\s*(?:who are you|what are you|what can you do|what do you do|what is this|what's this|"
+                         r"how does this work|how do i use this|help|help me)\s*[!?.]*\s*", re.IGNORECASE)
+
+
+def about_demo(query: str) -> bool:
+    """Whether *query* is only a question about the demo itself (A33). Anything more is read as a question."""
+    return bool(_ABOUT_DEMO.fullmatch(query))
 #: The question limit of `respond` (a longer text is a pasted report, not a question).
 QUESTION_LIMIT = 300
 

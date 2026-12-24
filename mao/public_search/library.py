@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from mao.rag import withheld
-from mao.rag.source_labels import source_label
+from mao.rag.source_labels import UNKNOWN_KIND, source_label
 
 logger = logging.getLogger(__name__)
 _PMCID = re.compile(r"PMC(\d+)", re.IGNORECASE)
@@ -87,8 +87,13 @@ def _line(evidence: Any) -> str:
                                                            metadata.get("source")))
     article = next((f"PMC{m[1]}" for m in found if m), "")
     # P11 M-2: "<year> · <kind>" from the library's labels, the chunk's own year where the article is not listed.
-    label = f"({source_label(article, year=metadata.get('year'))})"
+    label = f"({shown_label(source_label(article, year=metadata.get('year')))})"
     return _source_line(label, evidence).strip()
+
+
+def shown_label(label: str) -> str:
+    """A "<year> · <kind>" label as a visitor reads it: a kind that is not known is left out (A33), the year stays."""
+    return label.removesuffix(f" · {UNKNOWN_KIND}")
 
 
 def _ids(chunk: Any) -> dict[str, Any]:

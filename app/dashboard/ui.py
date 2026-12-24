@@ -181,7 +181,7 @@ def in_plain_words(model: DashboardModel) -> str:
     return (f"**In plain words.** Phase 2 tested ways to search a fixed library of articles, and kept one. {tried} other "
             f"methods were considered, and none was adopted ({listed}). A study of which AI model to use for "
             f"which job (step W8) could not be reproduced, so its results are kept as history, not as evidence. For "
-            f"tests of the search in this demo, choose \"{RELEASE_VIEW}\".")
+            f"tests of the search in this demo, see \"{RELEASE_VIEW}\".")
 
 
 def overview(model: DashboardModel) -> None:
@@ -329,6 +329,45 @@ def render_view(model: DashboardModel, view: str) -> None:
         runs(model)
     elif view == "Reports by phase":
         reports(model)
+
+
+#: The public tab (OPEN_ISSUES A33): the release tests first, then each Phase-2 section in one plain sentence, closed.
+EARLIER_HEADING = "Earlier experiments (Phase 2)"
+EARLIER_INTRO = ("Before this demo, Phase 2 tried ways to search a fixed library of articles. These records tested "
+                 "earlier versions, not the search this demo runs today. Each is closed; choose one to open it.")
+EARLIER = {
+    "Overview": "What Phase 2 decided, quoted from its records, and the one library search it kept.",
+    "Retrieval and hybrid search": "Ways to match a question with articles, by words, by meaning or both, each "
+                                   "compared with the method already in use.",
+    "GraphRAG and entity linking": "Searching through links between medical terms, which was tried and rejected.",
+    "Embeddings, rerankers and models": "Other models for matching and ordering articles, and a study of which AI "
+                                        "model to use for which job, which could not be repeated.",
+    "Decisions and limitations": "Each method that was tried, what was decided about it, and why.",
+    "Run Explorer (sanitized)": "The list of experiment runs and how each one ended.",
+    "Reports by phase": "The project's closed reports from Phases 1 and 2.",
+}
+EARLIER_PICKER = "Open an earlier experiment"
+
+
+def render_public_evals() -> None:
+    """The public Test results tab: both release tests, open, then the Phase-2 sections, closed until chosen."""
+    st.caption(BANNER)
+    model = load_model()
+    if model is None:
+        return
+    st.header(RELEASE_VIEW)
+    release_tests(model)
+    st.divider()
+    st.header(EARLIER_HEADING)
+    st.markdown(EARLIER_INTRO)
+    earlier = [v for v in model.views() if v != RELEASE_VIEW]
+    st.markdown("\n".join(f"- **{v}:** {EARLIER[v]}" for v in earlier))
+    view = st.selectbox(EARLIER_PICKER, earlier, index=None, placeholder="Choose one", key="_evals_earlier")
+    if view is not None:
+        st.header(view)
+        render_view(model, view)
+    src = model.source
+    st.caption(f"Evidence file built from commit {src['commit'][:12]}, dated {md(src['date'])}.")
 
 
 def load_model() -> DashboardModel | None:

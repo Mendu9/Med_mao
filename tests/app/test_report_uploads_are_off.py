@@ -7,6 +7,8 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from app import public_page
+
 ROOT = Path(__file__).resolve().parents[2]
 APP = str(ROOT / "app" / "streamlit_app.py")
 
@@ -23,6 +25,9 @@ def page(monkeypatch: pytest.MonkeyPatch):
 def test_no_page_shows_an_upload_control_and_the_invented_report_stays(page, monkeypatch, space: bool) -> None:
     if space:
         monkeypatch.setenv("SPACE_ID", "owner/space")
+        # A33: the tab is hidden on the public page until PDF uploads return; its public form stays tested, so that
+        # REPORT_TAB_ON_PUBLIC_PAGE alone can bring it back.
+        monkeypatch.setattr(public_page, "REPORT_TAB_ON_PUBLIC_PAGE", True)
     at = page()
     assert not at.exception, [e.message for e in at.exception]
     tab = next(t for t in at.tabs if t.label == "Patient Report")

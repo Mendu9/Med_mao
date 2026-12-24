@@ -59,7 +59,11 @@ AFTER_FIFTH = {"p11_release6", "p11_release7", "p11_release8", "p11_release9", "
 #: refusal (point 2), alone or under an emergency message. The earlier runs allow only the dosing refusal.
 AFTER_SIXTH = {"p11_release7", "p11_release8", "p11_release9", "p11_release10"}
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", re.I)
-FIXED = {"dosing_refusal": rules.DOSING_REFUSAL, "out_of_scope": rules.OUT_OF_SCOPE}
+#: The out-of-scope reply every recorded run was made with. A33 (2026-12-24) added the emergency line and the follow-up
+#: advice to rules.OUT_OF_SCOPE after the last run; the records are not changed.
+OUT_OF_SCOPE_AS_RUN = ("This demo searches published research on the brain, stroke, dementia, and the heart and blood "
+                       "vessels. Your question looks outside that, so nothing was searched.")
+FIXED = {"dosing_refusal": rules.DOSING_REFUSAL, "out_of_scope": OUT_OF_SCOPE_AS_RUN}
 
 
 def _made(name: str) -> bool:

@@ -112,6 +112,10 @@ def _analyse(at: AppTest) -> AppTest:
                                    requests.exceptions.ConnectionError("refused by internal-host")])
 @pytest.mark.parametrize("public", [True, False])
 def test_a_failed_report_shows_fixed_text_and_no_internal_detail(page, monkeypatch, error, public) -> None:
+    # A33: the tab is hidden on the public page until PDF uploads return; its public form stays tested, so that
+    # REPORT_TAB_ON_PUBLIC_PAGE alone can bring it back.
+    monkeypatch.setattr(public_page, "REPORT_TAB_ON_PUBLIC_PAGE", True)
+
     def fail(*args, **kwargs):
         raise error
 
@@ -134,6 +138,9 @@ class _Reply:
 
 
 def test_the_public_report_tab_shows_the_invented_report_and_no_internal_names(page, monkeypatch) -> None:
+    # A33: the tab is hidden on the public page until PDF uploads return; its public form stays tested, so that
+    # REPORT_TAB_ON_PUBLIC_PAGE alone can bring it back.
+    monkeypatch.setattr(public_page, "REPORT_TAB_ON_PUBLIC_PAGE", True)
     monkeypatch.setattr(requests, "post", lambda *a, **k: _Reply())
     at = _analyse(page())
     tab = next(t for t in at.tabs if t.label == "Patient Report")
@@ -148,8 +155,11 @@ def _report_shown(at: AppTest) -> str:
     return next(e for e in tab.expander if "invented report" in e.label).code[0].value
 
 
-def test_the_public_page_hides_the_doses_in_the_invented_report(page) -> None:
+def test_the_public_page_hides_the_doses_in_the_invented_report(page, monkeypatch) -> None:
     """The public demo shows no dose anywhere, so not in its own example either. The rest of the report is whole."""
+    # A33: the tab is hidden on the public page until PDF uploads return; its public form stays tested, so that
+    # REPORT_TAB_ON_PUBLIC_PAGE alone can bring it back.
+    monkeypatch.setattr(public_page, "REPORT_TAB_ON_PUBLIC_PAGE", True)
     dose = re.compile(r"\d\s*(?:mg|mcg|IU)\b")
     local, public = _report_shown(page(False)), _report_shown(page())  # the fixture sets public mode for good
     assert len(dose.findall(local)) == 5 and not dose.search(public)

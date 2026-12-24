@@ -2,9 +2,9 @@
 
 **Who runs it:** Sai Arun Mendu, mendusaiarun9@gmail.com
 
-This notice covers the public Med MAO demo, which runs the code in this repository on Hugging Face Spaces and will open
-later. The repository itself collects nothing. The notice describes what the demo's code does with what you type.
-It is not a statement that the demo meets any law, and it is not legal advice.
+This notice covers the public Med MAO demo, which runs the code in this repository on Hugging Face Spaces, at
+[huggingface.co/spaces/ArunMendu/MED_MAO](https://huggingface.co/spaces/ArunMendu/MED_MAO). The repository itself collects nothing.
+The notice describes what the demo's code does with what you type. It is not a statement that the demo meets any law, and it is not legal advice.
 
 **Do not type personal or medical details.** That means anything about yourself or anyone else: names, dates of birth,
 record numbers, addresses, or your own symptoms or medicines. The demo tries to remove such details before your
@@ -30,8 +30,8 @@ question leaves it, but it uses fixed rules and it will miss some.
      States, and this notice cannot say where Hugging Face runs the demo.
 
    The ranking model, MedCPT, runs inside the demo. No AI service is called, and nothing is sent to an AI provider.
-4. **Text of more than 300 characters** is not sent to PubMed, only to the library. That includes the report tab: it
-   sends the built-in invented report, with any words you add to it, cleaned in the same way.
+4. **Text of more than 300 characters** is not sent to PubMed, only to the library. The question box takes at most
+   8,000 characters. The public demo has no report tab for now: it returns when PDF uploads do.
 
 ## What is kept, and for how long
 

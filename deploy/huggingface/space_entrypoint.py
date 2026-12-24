@@ -170,11 +170,26 @@ def start_background_services() -> bool:
     return True
 
 
+#: Imported whole on the page thread before the API thread starts (A33, must-fix 15). plotly reads pandas and numpy
+#: from sys.modules without the import lock (_plotly_utils get_module(..., should_load=False)), so while the API
+#: thread was importing pandas the first page after a restart got a half-loaded module and showed
+#: "partially initialized module 'pandas' has no attribute 'Series'". Streamlit's tables use pyarrow.
+PAGE_MODULES = ("numpy", "pandas", "pyarrow")
+
+
+def import_page_modules() -> None:
+    import importlib
+
+    for name in PAGE_MODULES:
+        importlib.import_module(name)
+
+
 def main() -> None:
     """Boot the Space: FastAPI in a background thread, then Streamlit in-process."""
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
     configure_environment()
+    import_page_modules()  # before the API thread exists, so no page can see one half-imported
     start_background_services()
     runpy.run_module("app.streamlit_app", run_name="__main__", alter_sys=True)
 

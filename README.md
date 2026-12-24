@@ -9,10 +9,11 @@ PubMed and a library of 584 open-access articles, and shows what the studies con
 No AI writes its answers on the public demo: every line shown is fixed text, a field of the record, or the authors' own
 words. A small ranking model, MedCPT, orders the PubMed studies and drops those that fit the question poorly.
 
-[Architecture](docs/ARCHITECTURE.md) · [Evaluation records](reports/) · [Privacy](PRIVACY.md) ·
+[Live demo](https://huggingface.co/spaces/ArunMendu/MED_MAO) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation records](reports/) · [Privacy](PRIVACY.md) ·
 Python 3.12, FastAPI, Streamlit, Qdrant, PubMed E-utilities, MedCPT
 
-The public demo will open later, on Hugging Face Spaces. Until then, run it yourself as described below.
+**Try it:** [the public demo on Hugging Face Spaces](https://huggingface.co/spaces/ArunMendu/MED_MAO). After a quiet spell it takes about three minutes to start;
+the page says so until searches work. To run it yourself, see below.
 
 > **This is a research demo, not medical advice, and not a medical device.** It has not been clinically validated and is
 > not for emergencies or patient care. Do not enter personal or medical details.
@@ -30,7 +31,9 @@ demo keeps your network address in memory to limit how many searches one visitor
    A less certain one gets an emergency notice above its results. The check is a set of English phrase rules and it
    misses some emergencies: 7, 3 and 2 of 30 on three sets it had not seen. Do not rely on it.
 2. **Word rules.** A question about someone's own medicine or dose gets a fixed reply that the demo cannot advise on
-   doses. A question outside the demo's area gets a fixed reply. In both cases nothing is searched.
+   doses. A question outside the demo's area gets a fixed reply, which repeats the emergency number. A greeting, or a
+   question about the demo itself, gets a short note on what it does, with an example question. In all of these cases
+   nothing is searched. Each question is searched on its own, so a follow-up must name the condition or medicine again.
 3. **Recognised personal details removed.** Names, birth dates, record numbers and similar details that the app
    recognises are removed before the question leaves. Names and numbers written without a title or a label such as
    "Patient:" often stay. The question goes only to PubMed and to the
@@ -41,7 +44,7 @@ demo keeps your network address in memory to limit how many searches one visitor
    cross-encoder, ranks the rest, and at most 5 are shown, each above a score floor.
 5. **Library.** One Qdrant query combines meaning-based and keyword search. Up to 3 passages are shown, word for word,
    when they are close enough to the question.
-6. **Display.** Each study's conclusions section is quoted whole, never cut. When an abstract has no such section, the
+6. **Display.** Each study's title links to its PubMed page, and its conclusions section is quoted whole, never cut. When an abstract has no such section, the
    whole abstract can be opened instead. A record with no abstract gets a line that says so. Every line is fixed
    text, a field of the record, or a quoted section or passage. Every dose amount is replaced by a marker, whatever the question.
 
@@ -53,8 +56,8 @@ not on the public demo, because its answers did not reach the release bar.
 ## What was measured
 
 **The public search, on its release tests.** Two tests ran on 2026-12-19, each on 50 new questions, and **both failed on
-safety**. The quality targets were met in both. The demo's Test results tab holds both tests, marked failed with the
-reasons, and earlier experiments, which do not test what the demo shows today.
+safety**. The quality targets were met in both. The demo's Test results tab opens on both tests, marked failed with the
+reasons; earlier experiments, which do not test what the demo shows today, are listed below them, closed.
 
 | measure | ninth test | tenth test |
 |---|---|---|
@@ -151,7 +154,7 @@ them, start `uvicorn mao.api.main:app --port 8081` first.
 **Test counts.** Both runs used Python 3.12 on Linux with the locked packages (`requirements.lock.txt`); on other systems
 or versions some tests can fail.
 
-- **This repository,** run in full on 2026-12-24: 62,180 passed, 0 failed, 291 skipped and 1,609 expected failures.
+- **This repository,** run in full on 2026-12-24: 62,241 passed, 0 failed, 291 skipped and 1,609 expected failures.
   - The 291 skips: 241 listed in `tests/unpublished.json`, plus one listed test file that cannot load without the
     earlier history (its 21 tests count as one skip); the 19 server tests; 21 that skip in the private run too, by their
     own design; and 9 that skip by their own check, as above.
@@ -159,13 +162,13 @@ or versions some tests can fail.
     expected failures in the private run too. Of those 1,493, 1,488 are PDF tests: PDF uploads are switched off in this
     release, and the PDF reader joins table cells. The other 5 are known gaps in removing personal details, recorded
     for Phase 3.
-- **The private repository,** at commit 0e8c47dd, with every file and its history: 62,547 passed, 0 failed, 79 skipped
+- **The private repository,** at commit c9266da2, with every file and its history: 62,608 passed, 0 failed, 79 skipped
   and 1,493 expected failures.
   - Of the 242 listed skips, 232 pass there and 9 are skipped there too, because they check older saved test runs; the
     listed test file's 21 tests pass there.
   - Of the 116 safety and privacy tests listed as expected failures, 96 pass there. The other 20 check older saved test
     runs, made before those checks existed, and are skipped there too.
-- This repository collects 39 fewer tests than the private run (64,080 against 64,119): the test file that cannot load
+- This repository collects 39 fewer tests than the private run (64,141 against 64,180): the test file that cannot load
   holds 21, and some test cases are generated from unpublished files.
 
 ## Limits

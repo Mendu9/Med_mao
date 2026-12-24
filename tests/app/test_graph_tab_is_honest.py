@@ -29,15 +29,14 @@ def graph():
     return module, g
 
 
-def _tab(monkeypatch, public: bool):
+def _tab(monkeypatch):
+    """The graph tab of the full app. The public page has none (A33: tests/app/test_public_page_cleanup.py)."""
     importlib.reload(importlib.import_module("app.graph_explorer"))
     for name in ("SPACE_ID", "SPACE_HOST", "SPACE_REPO_NAME", "MAO_HOSTED_SPACE", "MAO_OPERATOR_API_KEY"):
         monkeypatch.delenv(name, raising=False)
-    if public:
-        monkeypatch.setenv("SPACE_ID", "owner/space")
     at = AppTest.from_file(APP, default_timeout=60).run()
     assert not at.exception, [e.message for e in at.exception]
-    return at.tabs[1]
+    return next(t for t in at.tabs if t.label == "Graph Explorer")
 
 
 def test_the_judged_graph_is_not_the_graph_on_the_page() -> None:
@@ -47,10 +46,9 @@ def test_the_judged_graph_is_not_the_graph_on_the_page() -> None:
     assert {e["edge_type"] for e in shown["edges"]} == {"co-occurrence"}
 
 
-def test_the_tab_label_makes_no_claim_about_these_links() -> None:
-    assert public_page.GRAPH_TAB_LABEL.startswith("Rejected experiment")
-    assert "43%" not in public_page.GRAPH_TAB_LABEL
-    assert len(public_page.GRAPH_TAB_LABEL) <= 36, "a longer label hides the other tabs on a phone"
+def test_the_public_page_shows_no_graph_tab() -> None:
+    """A33, 2026-12-24: graph search was rejected, so a visitor is not shown the graph; its result is in Test results."""
+    assert not hasattr(public_page, "GRAPH_TAB_LABEL")
 
 
 def test_the_note_quotes_the_check_as_measured_and_as_another_graphs(graph) -> None:
@@ -64,11 +62,10 @@ def test_the_note_quotes_the_check_as_measured_and_as_another_graphs(graph) -> N
         assert phrase in note, phrase
 
 
-@pytest.mark.parametrize("public", [True, False])
-def test_the_tab_shows_the_note_and_no_control_that_does_nothing(monkeypatch, public) -> None:
+def test_the_tab_shows_the_note_and_no_control_that_does_nothing(monkeypatch) -> None:
     from app.graph_explorer import ABOUT_THE_LINKS
 
-    tab = _tab(monkeypatch, public)
+    tab = _tab(monkeypatch)
     assert ABOUT_THE_LINKS in [m.value for m in tab.markdown]
     assert not tab.checkbox, "the edge-label box changed nothing on the drawing"
 
@@ -83,7 +80,7 @@ def test_kinds_differ_by_shape_as_well_as_colour_and_are_named_in_a_legend(graph
 
 
 def test_the_drawing_has_a_table_of_the_same_names(monkeypatch) -> None:
-    tab = _tab(monkeypatch, True)
+    tab = _tab(monkeypatch)
     table = next(d.value for d in tab.dataframe if "name" in d.value.columns)
     assert list(table.columns) == ["name", "kind", "links shown"]
     shown = next(m for m in tab.metric if m.label == "Names shown")
