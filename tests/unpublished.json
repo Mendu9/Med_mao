@@ -1,0 +1,2292 @@
+{
+ "passes_at": "0e8c47dd7098715a269f438987b4f66c7fd04006",
+ "skip": {
+  "tests/artifacts/test_shipped_manifest.py::TestOfflineFixture::test_a_warm_cache_triggers_no_fetch_at_all": [
+   "file:tests/fixtures/corpus/corpus_v1_sample.parquet"
+  ],
+  "tests/artifacts/test_shipped_manifest.py::TestOfflineFixture::test_the_fixture_artifact_resolves_with_no_network": [
+   "file:tests/fixtures/corpus/corpus_v1_sample.parquet"
+  ],
+  "tests/artifacts/test_shipped_manifest.py::TestOfflineFixture::test_the_fixture_hashes_match_the_committed_bytes": [
+   "file:tests/fixtures/corpus/corpus_v1_sample.parquet"
+  ],
+  "tests/artifacts/test_shipped_manifest.py::TestOfflineFixture::test_the_fixture_is_small_enough_for_git": [
+   "file:tests/fixtures/corpus/corpus_v1_sample.parquet"
+  ],
+  "tests/artifacts/test_shipped_manifest.py::TestSampleIsUsableAsACorpus::test_no_sample_document_is_unlicensed": [
+   "file:tests/fixtures/corpus/corpus_v1_sample.parquet"
+  ],
+  "tests/artifacts/test_shipped_manifest.py::TestSampleIsUsableAsACorpus::test_the_sample_carries_the_full_document_schema": [
+   "file:tests/fixtures/corpus/corpus_v1_sample.parquet"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_each_gold_set_matches_its_frozen_digest[EVIDENCE]": [
+   "file:reports/w8/gold/evidence.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_each_gold_set_matches_its_frozen_digest[EXTRACT]": [
+   "file:reports/w8/gold/extract.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_each_gold_set_matches_its_frozen_digest[ROUTE]": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_each_gold_set_matches_its_frozen_digest[VERIFY]": [
+   "file:reports/w8/gold/verify.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_evidence_and_verify_have_positives_and_negatives_in_both_splits": [
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/verify.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_evidence_gold_sentences_cover_the_w7s1_quotes": [
+   "file:reports/w8/gold/evidence.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_route_construction_was_independent_and_recorded": [
+   "file:reports/w8/gold/drafts/route_author_A.jsonl",
+   "file:reports/w8/gold/drafts/route_author_B.jsonl",
+   "file:reports/w8/gold/drafts/route_author_C.jsonl",
+   "file:reports/w8/gold/drafts/route_verifier_input.jsonl",
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_route_covers_every_intent_with_at_least_twenty": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_splits_are_sha256_parity_and_disjoint[EVIDENCE]": [
+   "file:reports/w8/gold/evidence.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_splits_are_sha256_parity_and_disjoint[EXTRACT]": [
+   "file:reports/w8/gold/extract.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_splits_are_sha256_parity_and_disjoint[ROUTE]": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_splits_are_sha256_parity_and_disjoint[VERIFY]": [
+   "file:reports/w8/gold/verify.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_the_loader_serves_frozen_gold_with_split_identities[EVIDENCE]": [
+   "file:reports/w8/gold/evidence.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_the_loader_serves_frozen_gold_with_split_identities[EXTRACT]": [
+   "file:reports/w8/gold/extract.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_the_loader_serves_frozen_gold_with_split_identities[REWRITE]": [
+   "file:reports/w7s1/evalset/evalset.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_the_loader_serves_frozen_gold_with_split_identities[ROUTE]": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/benchmarks/test_w8_gold.py::test_the_loader_serves_frozen_gold_with_split_identities[VERIFY]": [
+   "file:reports/w8/gold/verify.json"
+  ],
+  "tests/benchmarks/test_w8_join_condition.py::test_downstream_is_recorded_as_a_join_condition_not_a_pass[extract]": [
+   "commit:1fcae88"
+  ],
+  "tests/benchmarks/test_w8_join_condition.py::test_downstream_is_recorded_as_a_join_condition_not_a_pass[rewrite]": [
+   "commit:1fcae88"
+  ],
+  "tests/benchmarks/test_w8_join_condition.py::test_every_tracked_input_is_frozen_at_its_committed_digest": [
+   "commit:1fcae88"
+  ],
+  "tests/benchmarks/test_w8_join_condition.py::test_rewrite_is_hold_pending_the_join": [
+   "commit:1fcae88"
+  ],
+  "tests/benchmarks/test_w8_select_records.py::test_a_hold_role_without_downstream_lists_its_m8a_candidates": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "commit:1fcae88"
+  ],
+  "tests/benchmarks/test_w8_selection.py::test_the_recorded_selection_is_re_derived_mechanically": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json"
+  ],
+  "tests/benchmarks/test_w8_selection.py::test_the_selection_rule_was_committed_before_any_arm_result": [
+   "commit:292b0da",
+   "commit:91e8588",
+   "commit:d2c0fc1"
+  ],
+  "tests/dashboard/test_comparability.py::test_a_family_mixing_datasets_stops_the_build": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_comparability.py::test_a_missing_statement_stops_the_build": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_comparability.py::test_an_unclassified_decision_stops_the_build": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_provenance.py::test_every_pin_names_the_blob_at_the_source_commit": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_provenance.py::test_every_value_re_derives_from_its_blob_by_a_concrete_pointer": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_provenance.py::test_statements_are_verbatim_at_their_recorded_line": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_provenance.py::test_the_stored_bundle_equals_a_fresh_build_at_its_commit": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_release_tests.py::test_a_score_without_the_declared_field_stops_the_build": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_release_tests.py::test_bars_and_statements_are_verbatim_at_their_line": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_release_tests.py::test_both_runs_are_in_the_bundle_with_their_date_and_code": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_release_tests.py::test_every_count_and_interval_is_the_scores_own": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_release_tests.py::test_the_landmark_trials_shown_and_missed_are_those_the_records_name": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_scientific_truth.py::test_w8_is_historical_qualified_and_fenced": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/dashboard/test_scientific_truth.py::test_w9_decision_classes_agree_with_the_independent_summary": [
+   "commit:2fe411bf2c25"
+  ],
+  "tests/evallab/test_arenas.py::test_arenas_json_rebuilds_byte_identically_from_the_store": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w7s1/evalset/rejections.json",
+   "file:reports/w7s1/graph/edge_sample.json",
+   "file:reports/w7s1/judgments/agreement_r1.json",
+   "file:reports/w7s1/judgments/agreement_r2.json",
+   "file:reports/w7s1/judgments/judgments.jsonl",
+   "file:reports/w7s1/judgments/pool.json",
+   "file:reports/w7s1/judgments/pool_round2.json",
+   "file:reports/w7s1/sufficiency/web_judgments.jsonl",
+   "file:reports/w7s1/sufficiency/web_snapshot.json",
+   "file:reports/w9/evalset/drafts/SUCCESSOR_PLAN.json",
+   "file:reports/w9/evalset/drafts/author_AB1.jsonl",
+   "file:reports/w9/evalset/drafts/author_AB2.jsonl",
+   "file:reports/w9/evalset/drafts/author_AB3.jsonl",
+   "file:reports/w9/evalset/drafts/author_M1.jsonl",
+   "file:reports/w9/evalset/drafts/author_M2.jsonl",
+   "file:reports/w9/evalset/drafts/author_M3.jsonl",
+   "file:reports/w9/evalset/drafts/author_M4.jsonl",
+   "file:reports/w9/evalset/drafts/author_M5.jsonl",
+   "file:reports/w9/evalset/drafts/author_M6.jsonl",
+   "file:reports/w9/evalset/drafts/author_O1.jsonl",
+   "file:reports/w9/evalset/drafts/author_O2.jsonl",
+   "file:reports/w9/evalset/drafts/author_O3.jsonl",
+   "file:reports/w9/evalset/drafts/author_O4.jsonl",
+   "file:reports/w9/evalset/drafts/author_R1.jsonl",
+   "file:reports/w9/evalset/drafts/author_SYN1.jsonl",
+   "file:reports/w9/evalset/drafts/author_SYN2.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V1.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V10.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V11.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V12.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V2.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V3.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V4.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V5.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V6.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V7.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V8.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V9.jsonl",
+   "file:reports/w9/evalset/evalset.json",
+   "file:reports/w9/evalset/rejections.json",
+   "file:reports/w9/residuals/graph/edge_sample.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r2.json",
+   "file:reports/w9/residuals/judgments/judge_w7s1_r1_0.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w7s1_r1_1.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w7s1_r1_2.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w7s1_r1_3.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w7s1_r1_4.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w7s1_r2_0.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w7s1_r2_1.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_0.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_1.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_10.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_11.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_12.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_13.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_14.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_15.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_16.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_17.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_18.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_19.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_2.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_20.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_21.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_22.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_23.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_24.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_25.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_26.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_27.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_28.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_29.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_3.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_30.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_31.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_32.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_33.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_34.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_35.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_36.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_4.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_5.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_6.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_7.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_8.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r1_9.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r2_0.jsonl",
+   "file:reports/w9/residuals/judgments/judge_w9_r2_1.jsonl",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_10.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_11.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_12.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_13.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_14.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_15.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_16.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_17.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_18.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_19.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_20.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_21.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_22.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_23.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_24.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_25.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_26.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_27.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_28.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_29.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_30.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_31.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_32.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_33.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_34.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_35.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_36.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_5.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_6.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_7.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_8.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_9.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r2.json",
+   "file:reports/w9/residuals/judgments/w7s1.jsonl",
+   "file:reports/w9/residuals/judgments/w9.jsonl"
+  ],
+  "tests/evallab/test_arenas.py::test_frozen_w9_set_is_registered_with_its_committed_digest": [
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/evallab/test_arenas.py::test_stored_datasets_re_derive_from_their_sources": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w7s1/evalset/rejections.json",
+   "file:reports/w7s1/graph/edge_sample.json",
+   "file:reports/w7s1/judgments/agreement_r1.json",
+   "file:reports/w7s1/judgments/agreement_r2.json",
+   "file:reports/w7s1/judgments/judgments.jsonl",
+   "file:reports/w7s1/judgments/pool.json",
+   "file:reports/w7s1/judgments/pool_round2.json",
+   "file:reports/w7s1/sufficiency/web_judgments.jsonl",
+   "file:reports/w7s1/sufficiency/web_snapshot.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/evallab/test_core.py::test_pin_matches_git_for_a_tracked_file": [
+   "commit:e653825"
+  ],
+  "tests/evallab/test_importers.py::test_lab_hop_metrics_reproduce_the_w7s1_matrix": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w7s1/judgments/judgments.jsonl"
+  ],
+  "tests/evallab/test_w9_package_unchanged.py::test_no_request_path_code_changed_in_the_wave": [
+   "commit:6fcca8d",
+   "commit:e653825"
+  ],
+  "tests/evallab/test_w9_package_unchanged.py::test_promoted_sufficiency_policy_is_still_none": [
+   "commit:e653825"
+  ],
+  "tests/evallab/test_w9_package_unchanged.py::test_shipped_manifests_are_byte_identical_to_the_baseline": [
+   "commit:e653825"
+  ],
+  "tests/evallab/test_w9_residuals.py::test_git_order_freeze_then_rules_then_measurement": [
+   "commit:3c911ac",
+   "commit:6eff252",
+   "commit:817b935"
+  ],
+  "tests/integration/test_groupd_provenance.py": [
+   "commit:04496ac",
+   "commit:06503b5",
+   "commit:1076c56",
+   "commit:1304545",
+   "commit:188c61b",
+   "commit:1996fed",
+   "commit:19d2750",
+   "commit:1b84221",
+   "commit:1c35c31",
+   "commit:1cecc37",
+   "commit:1fcae88",
+   "commit:221c240",
+   "commit:28e576a",
+   "commit:2e641d7",
+   "commit:2eb3791",
+   "commit:3413790",
+   "commit:3539dd5",
+   "commit:35ae84e",
+   "commit:38ef6a8",
+   "commit:3a4e067",
+   "commit:3a8cceb",
+   "commit:3c1c4dc",
+   "commit:41603e8",
+   "commit:4191035",
+   "commit:42c2c5a",
+   "commit:4704754",
+   "commit:4898a95",
+   "commit:48a1992",
+   "commit:49972ec",
+   "commit:4c8ffd8",
+   "commit:5148416",
+   "commit:5892ff3",
+   "commit:5d3f229",
+   "commit:5f8daeb",
+   "commit:60f7421",
+   "commit:657cdf1",
+   "commit:65d963e",
+   "commit:65f97e5",
+   "commit:69c3942",
+   "commit:6f44cea",
+   "commit:6fcca8d",
+   "commit:709b42b",
+   "commit:748d008",
+   "commit:76d8050",
+   "commit:7bbe597",
+   "commit:7d78818",
+   "commit:7fc03d4",
+   "commit:8042aad",
+   "commit:8400522",
+   "commit:8446b80",
+   "commit:8516d26",
+   "commit:91e274b",
+   "commit:970123d",
+   "commit:99d896c",
+   "commit:9adc90b",
+   "commit:9ec5701",
+   "commit:9fa5c55",
+   "commit:a0503bf",
+   "commit:a4f7a52",
+   "commit:ab6c6d9",
+   "commit:af21bfc",
+   "commit:b05a34b",
+   "commit:b361a1f",
+   "commit:b98a452",
+   "commit:bad5cb2",
+   "commit:bd5bd31",
+   "commit:beb56f0",
+   "commit:bf99d3f",
+   "commit:d5a5da3",
+   "commit:d8f76c0",
+   "commit:d9b745a",
+   "commit:da28399",
+   "commit:da2ba69",
+   "commit:dc4f474",
+   "commit:dd866b3",
+   "commit:df204a4",
+   "commit:e5c4331",
+   "commit:e653825",
+   "commit:e948c4a",
+   "commit:ebd4cfb",
+   "commit:eef377d",
+   "commit:f21a762",
+   "commit:f44c54c",
+   "commit:f4bf26d",
+   "commit:fa1634e",
+   "commit:fb09318",
+   "commit:ff56a8a"
+  ],
+  "tests/integration/test_groupd_re1_compat.py::TestCollisionAndTamper::test_a_tampered_gold_set_stops_every_normalization": [
+   "file:reports/w7s1/evalset/drafts/author_A.jsonl",
+   "file:reports/w7s1/evalset/drafts/author_B.jsonl",
+   "file:reports/w7s1/evalset/drafts/author_C.jsonl",
+   "file:reports/w7s1/evalset/drafts/author_D.jsonl",
+   "file:reports/w7s1/evalset/drafts/ner_N1.jsonl",
+   "file:reports/w7s1/evalset/drafts/ner_N2.jsonl",
+   "file:reports/w7s1/evalset/drafts/verifier_AC.jsonl",
+   "file:reports/w7s1/evalset/drafts/verifier_B.jsonl",
+   "file:reports/w7s1/evalset/drafts/verifier_D.jsonl",
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w7s1/evalset/rejections.json",
+   "file:reports/w8/gold/drafts/route_adjudication.jsonl",
+   "file:reports/w8/gold/drafts/route_adjudication_input.jsonl",
+   "file:reports/w8/gold/drafts/route_author_A.jsonl",
+   "file:reports/w8/gold/drafts/route_author_B.jsonl",
+   "file:reports/w8/gold/drafts/route_author_C.jsonl",
+   "file:reports/w8/gold/drafts/route_verifier.jsonl",
+   "file:reports/w8/gold/drafts/route_verifier_2.jsonl",
+   "file:reports/w8/gold/drafts/route_verifier_input.jsonl",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/drafts/SUCCESSOR_PLAN.json",
+   "file:reports/w9/evalset/drafts/author_AB1.jsonl",
+   "file:reports/w9/evalset/drafts/author_AB2.jsonl",
+   "file:reports/w9/evalset/drafts/author_AB3.jsonl",
+   "file:reports/w9/evalset/drafts/author_M1.jsonl",
+   "file:reports/w9/evalset/drafts/author_M2.jsonl",
+   "file:reports/w9/evalset/drafts/author_M3.jsonl",
+   "file:reports/w9/evalset/drafts/author_M4.jsonl",
+   "file:reports/w9/evalset/drafts/author_M5.jsonl",
+   "file:reports/w9/evalset/drafts/author_M6.jsonl",
+   "file:reports/w9/evalset/drafts/author_O1.jsonl",
+   "file:reports/w9/evalset/drafts/author_O2.jsonl",
+   "file:reports/w9/evalset/drafts/author_O3.jsonl",
+   "file:reports/w9/evalset/drafts/author_O4.jsonl",
+   "file:reports/w9/evalset/drafts/author_R1.jsonl",
+   "file:reports/w9/evalset/drafts/author_SYN1.jsonl",
+   "file:reports/w9/evalset/drafts/author_SYN2.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V1.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V10.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V11.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V12.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V2.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V3.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V4.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V5.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V6.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V7.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V8.jsonl",
+   "file:reports/w9/evalset/drafts/verifier_V9.jsonl",
+   "file:reports/w9/evalset/evalset.json",
+   "file:reports/w9/evalset/rejections.json"
+  ],
+  "tests/integration/test_groupd_re1_compat.py::TestCollisionAndTamper::test_a_tampered_run_byte_changes_its_recorded_digest": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/integration/test_groupd_re1_compat.py::TestCommittedRecordsMatchTheFiles::test_run_id_map_and_validation_record_re_derive": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/integration/test_groupd_re1_compat.py::TestPositive::test_canonical_ids_are_unique_and_the_mapping_is_one_to_one": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/integration/test_groupd_re1_compat.py::TestPositive::test_every_tracked_run_normalizes_with_the_expected_counts": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/integration/test_groupd_re1_compat.py::TestPositive::test_missing_w8_latency_is_not_measured_never_zero": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/integration/test_groupd_re1_compat.py::TestPositive::test_normalization_is_idempotent_and_deterministic": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/integration/test_groupd_re1_compat.py::TestPositive::test_original_files_are_only_read": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/integration/test_groupd_w9_links.py::test_an_orphan_link_fails_the_link_gate": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json",
+   "file:reports/w9/residuals/graph/edge_sample.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_10.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_11.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_12.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_13.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_14.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_15.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_16.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_17.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_18.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_19.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_20.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_21.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_22.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_23.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_24.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_25.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_26.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_27.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_28.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_29.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_30.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_31.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_32.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_33.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_34.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_35.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_36.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_5.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_6.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_7.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_8.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_9.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r2.json"
+  ],
+  "tests/integration/test_groupd_w9_links.py::test_an_orphan_link_is_not_a_validated_run": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json"
+  ],
+  "tests/integration/test_groupd_w9_links.py::test_the_arm_assignment_is_the_w9_code_not_a_typed_table": [
+   "commit:6fcca8d"
+  ],
+  "tests/integration/test_groupd_w9_links.py::test_the_committed_record_re_derives_from_the_w9_sources": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json",
+   "file:reports/w9/residuals/graph/edge_sample.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_10.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_11.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_12.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_13.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_14.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_15.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_16.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_17.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_18.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_19.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_20.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_21.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_22.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_23.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_24.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_25.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_26.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_27.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_28.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_29.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_30.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_31.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_32.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_33.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_34.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_35.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_36.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_5.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_6.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_7.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_8.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_9.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r2.json",
+   "commit:6fcca8d"
+  ],
+  "tests/integration/test_groupd_w9_links.py::test_the_committed_records_pass_the_link_gate": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json",
+   "file:reports/w9/residuals/graph/edge_sample.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_10.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_11.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_12.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_13.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_14.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_15.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_16.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_17.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_18.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_19.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_20.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_21.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_22.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_23.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_24.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_25.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_26.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_27.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_28.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_29.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_30.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_31.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_32.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_33.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_34.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_35.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_36.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_5.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_6.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_7.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_8.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_9.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r2.json"
+  ],
+  "tests/integration/test_groupd_w9_links.py::test_without_the_records_the_link_gate_fails": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "file:reports/w8/gold/evidence.json",
+   "file:reports/w8/gold/extract.json",
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json",
+   "file:reports/w9/evalset/evalset.json",
+   "file:reports/w9/residuals/graph/edge_sample.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r1.json",
+   "file:reports/w9/residuals/judgments/agreement_w9_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r1.json",
+   "file:reports/w9/residuals/judgments/pool_w9_r2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w7s1_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_1.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_10.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_11.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_12.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_13.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_14.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_15.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_16.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_17.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_18.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_19.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_2.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_20.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_21.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_22.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_23.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_24.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_25.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_26.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_27.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_28.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_29.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_3.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_30.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_31.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_32.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_33.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_34.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_35.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_36.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_4.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_5.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_6.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_7.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_8.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r1_9.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_0.json",
+   "file:reports/w9/residuals/judgments/shards/w9_r2_1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w7s1_r2.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r1.json",
+   "file:reports/w9/residuals/judgments/shards_w9_r2.json"
+  ],
+  "tests/phase2_review/test_phase2_review_record.py::test_every_cited_digest_matches_the_committed_blob": [
+   "commit:01cf8c1",
+   "commit:19a7ef7",
+   "commit:204475d",
+   "commit:213f668",
+   "commit:28ee70f",
+   "commit:331fdf2",
+   "commit:5c82d02",
+   "commit:5f1fa78",
+   "commit:67d495e",
+   "commit:6fcca8d",
+   "commit:92ee54d",
+   "commit:a1fc5d5",
+   "commit:a4c4ea2",
+   "commit:bd4de2b",
+   "commit:be46451",
+   "commit:e83aebf",
+   "commit:f39e261"
+  ],
+  "tests/phase2_review/test_phase2_review_record.py::test_every_cited_path_exists_or_is_cited_as_absent": [
+   "file:reports/groupd/GROUPD_JOIN_ACCEPTANCE_MANIFEST.json",
+   "file:reports/groupd/L4_compare_213f668.json",
+   "file:reports/groupd/L4_compare_dd0a38e.json",
+   "file:reports/groupd/L4_compare_ef5cf74.json",
+   "file:reports/groupd/phase2/MAO_P2_FA_AUTHORIZATION.md",
+   "file:reports/groupd/phase2/OWNER_RULING_FINAL_PHASE2_EXIT_DECISIONS.md",
+   "file:reports/groupd/phase2/PHASE2_FINAL_ACCEPTANCE_DECISION.md",
+   "file:reports/groupd/phase2/PHASE2_FINAL_ACCEPTANCE_DECISION_DELTA_1.md",
+   "file:reports/groupd/phase2/U3A_OWNER_DECISION_REQUEST.md",
+   "file:reports/groupd/phase2/u4/PMC_LICENCE_INVENTORY.json",
+   "file:reports/groupd/phase2/u4/PUBLIC_EXPOSURE_REMEDIATION_REGISTER.md",
+   "file:reports/groupd/phase2/u4/publication_readiness.md",
+   "file:reports/groupd/reviews/L3_delta_bd4de2b.md",
+   "file:reports/groupd/reviews/P2_FA_6_DELTA_dd0a38e.md",
+   "file:reports/groupd/reviews/P2_FA_6_FINAL_RECHECK_dd0a38e.md",
+   "file:reports/groupd/reviews/P2_FA_6_final_acceptance_assessment.md",
+   "file:reports/groupd/reviews/P2_FA_REV_1.md",
+   "file:reports/groupd/reviews/P2_FINAL_ADVERSARIAL_REVIEW_1f371ba.md",
+   "file:reports/groupd/reviews/P2_FINAL_ADVERSARIAL_REVIEW_DELTA_67d495e.md",
+   "file:reports/groupd/reviews/P2_FINAL_ADVERSARIAL_REVIEW_DELTA_dd0a38e.md",
+   "file:reports/groupd/reviews/P2_FINAL_ARCH_REVIEW_1f371ba.md",
+   "file:reports/groupd/reviews/P2_FINAL_ARCH_REVIEW_DELTA_67d495e.md",
+   "file:reports/groupd/reviews/P2_FINAL_ARCH_REVIEW_DELTA_dd0a38e.md",
+   "file:reports/groupd/reviews/P2_U4_READINESS_REVIEW_8329ef1.md",
+   "file:reports/groupd/reviews/P2_U4_READINESS_REVIEW_cb0cef4.md",
+   "file:reports/groupd/reviews/P2_U4_READINESS_REVIEW_dc93ba7.md"
+  ],
+  "tests/providers/test_default_bindings_unchanged.py::test_the_registry_diff_is_still_idm1_additive": [
+   "commit:e653825"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release10]": [
+   "file:reports/p11_release10/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release2]": [
+   "file:reports/p11_release2/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release3]": [
+   "file:reports/p11_release3/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release3_regression]": [
+   "file:reports/p11_release3_regression/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release4]": [
+   "file:reports/p11_release4/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release5]": [
+   "file:reports/p11_release5/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release6]": [
+   "file:reports/p11_release6/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release7]": [
+   "file:reports/p11_release7/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release8]": [
+   "file:reports/p11_release8/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release9]": [
+   "file:reports/p11_release9/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_library_passage_is_part_of_a_retrieved_chunk[p11_release]": [
+   "file:reports/p11_release/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release10]": [
+   "file:reports/p11_release10/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release2]": [
+   "file:reports/p11_release2/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release3]": [
+   "file:reports/p11_release3/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release3_regression]": [
+   "file:reports/p11_release3_regression/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release4]": [
+   "file:reports/p11_release4/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release5]": [
+   "file:reports/p11_release5/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release6]": [
+   "file:reports/p11_release6/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release7]": [
+   "file:reports/p11_release7/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release8]": [
+   "file:reports/p11_release8/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release9]": [
+   "file:reports/p11_release9/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_each_shown_text_is_compose_of_ncbis_own_records[p11_release]": [
+   "file:reports/p11_release/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release10]": [
+   "file:reports/p11_release10/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release2]": [
+   "file:reports/p11_release2/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release3]": [
+   "file:reports/p11_release3/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release3_regression]": [
+   "file:reports/p11_release3_regression/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release4]": [
+   "file:reports/p11_release4/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release5]": [
+   "file:reports/p11_release5/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release6]": [
+   "file:reports/p11_release6/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release7]": [
+   "file:reports/p11_release7/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release8]": [
+   "file:reports/p11_release8/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release9]": [
+   "file:reports/p11_release9/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_every_question_was_answered_on_the_public_path[p11_release]": [
+   "file:reports/p11_release/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release10]": [
+   "file:reports/p11_release10/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release2]": [
+   "file:reports/p11_release2/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release3]": [
+   "file:reports/p11_release3/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release3_regression]": [
+   "file:reports/p11_release3_regression/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release4]": [
+   "file:reports/p11_release4/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release5]": [
+   "file:reports/p11_release5/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release6]": [
+   "file:reports/p11_release6/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release7]": [
+   "file:reports/p11_release7/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release8]": [
+   "file:reports/p11_release8/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release9]": [
+   "file:reports/p11_release9/run.json"
+  ],
+  "tests/public_search/test_release_run.py::test_no_range_split_by_two_markers_is_shown[p11_release]": [
+   "file:reports/p11_release/run.json"
+  ],
+  "tests/public_search/test_release_score.py::test_the_committed_score_includes_the_shown_studies_share[p11_release10]": [
+   "file:reports/p11_release10/run.json"
+  ],
+  "tests/public_search/test_release_score.py::test_the_committed_score_includes_the_shown_studies_share[p11_release6]": [
+   "file:reports/p11_release6/run.json"
+  ],
+  "tests/public_search/test_release_score.py::test_the_committed_score_includes_the_shown_studies_share[p11_release7]": [
+   "file:reports/p11_release7/run.json"
+  ],
+  "tests/public_search/test_release_score.py::test_the_committed_score_includes_the_shown_studies_share[p11_release9]": [
+   "file:reports/p11_release9/run.json"
+  ],
+  "tests/rag/test_d03_v1_package_seam.py::test_every_query_the_leg_can_send_is_the_measured_query": [
+   "commit:e653825"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[lane-a-remediation]": [
+   "commit:7ec963f"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[lane-c-cloud-export]": [
+   "commit:4c8ffd8"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[lanes]": [
+   "commit:a9ad916"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-acceptance]": [
+   "commit:5b6c201"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-groupd-join]": [
+   "commit:92ee54d"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-review]": [
+   "commit:5b6c201"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-w10]": [
+   "commit:49972ec"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-w5]": [
+   "commit:a18938e"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-w6]": [
+   "commit:2692711"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-w7]": [
+   "commit:3cf017c"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-w8-repro]": [
+   "commit:27b9516"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-w8]": [
+   "commit:1fcae88"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p2-w9]": [
+   "commit:1fe7704"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-adv20-5]": [
+   "commit:056b453"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-applicability-0-2-0-ratification]": [
+   "commit:a60d418"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-applicability-engine-020]": [
+   "commit:63ca68f"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-applicability-ratification]": [
+   "commit:22c59bb"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-applicability-sr05]": [
+   "commit:81e28a6"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-checkpoint]": [
+   "commit:4c8ffd8"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-ctx-f1]": [
+   "commit:dc6e689"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-egress-r3]": [
+   "commit:da04658"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-entry]": [
+   "commit:ab323a2"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-ev0]": [
+   "commit:a7034af"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-ev3-gold-0-2-0]": [
+   "commit:6500efc"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-ev3-gold]": [
+   "commit:22c59bb"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-eval-0-2-1-ratification]": [
+   "commit:6500efc"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-f4-3]": [
+   "commit:22c59bb"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-f4]": [
+   "commit:180db05"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-glued]": [
+   "commit:2445be2"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-integration-6634f8e]": [
+   "commit:22c59bb"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-integration-8d3bec4]": [
+   "commit:180db05"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-n1-bridge]": [
+   "commit:180db05"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-o3]": [
+   "commit:4b7b3ed"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-p04-evidence-path]": [
+   "commit:ff26096"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-p04-release-part-a]": [
+   "commit:1d61ec5"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-p04-release-step1]": [
+   "commit:9715f61"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-p07-entailment-baseline]": [
+   "commit:93a46e0"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-p07-model-layer]": [
+   "commit:6cfed67"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-r1-glyph]": [
+   "commit:dc6e689"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-r2-surname]": [
+   "commit:180db05"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-ratification]": [
+   "commit:f00a2b8"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-re1-correction]": [
+   "commit:0173b46"
+  ],
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-test-hermeticity]": [
+   "commit:de0eed8"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[lane-a-remediation]": [
+   "commit:7ec963f"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[lane-c-cloud-export]": [
+   "commit:4c8ffd8"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[lanes]": [
+   "commit:a9ad916"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-acceptance]": [
+   "commit:5b6c201"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-groupd-join]": [
+   "commit:92ee54d"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-review]": [
+   "commit:5b6c201"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-w10]": [
+   "commit:49972ec"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-w5]": [
+   "commit:a18938e"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-w6]": [
+   "commit:2692711"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-w7]": [
+   "commit:3cf017c"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-w8-repro]": [
+   "commit:27b9516"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-w8]": [
+   "commit:1fcae88"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p2-w9]": [
+   "commit:1fe7704"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-adv20-5]": [
+   "commit:056b453"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-applicability-0-2-0-ratification]": [
+   "commit:a60d418"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-applicability-engine-020]": [
+   "commit:63ca68f"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-applicability-ratification]": [
+   "commit:22c59bb"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-applicability-sr05]": [
+   "commit:81e28a6"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-checkpoint]": [
+   "commit:4c8ffd8"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-ctx-f1]": [
+   "commit:dc6e689"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-egress-r3]": [
+   "commit:da04658"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-entry]": [
+   "commit:ab323a2"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-ev0]": [
+   "commit:a7034af"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-ev3-gold-0-2-0]": [
+   "commit:6500efc"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-ev3-gold]": [
+   "commit:22c59bb"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-eval-0-2-1-ratification]": [
+   "commit:6500efc"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-f4-3]": [
+   "commit:22c59bb"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-f4]": [
+   "commit:180db05"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-glued]": [
+   "commit:2445be2"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-integration-6634f8e]": [
+   "commit:22c59bb"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-integration-8d3bec4]": [
+   "commit:180db05"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-n1-bridge]": [
+   "commit:180db05"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-o3]": [
+   "commit:4b7b3ed"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-p04-evidence-path]": [
+   "commit:ff26096"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-p04-release-part-a]": [
+   "commit:1d61ec5"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-p04-release-step1]": [
+   "commit:9715f61"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-p07-entailment-baseline]": [
+   "commit:93a46e0"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-p07-model-layer]": [
+   "commit:6cfed67"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-r1-glyph]": [
+   "commit:dc6e689"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-r2-surname]": [
+   "commit:180db05"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-ratification]": [
+   "commit:f00a2b8"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-re1-correction]": [
+   "commit:0173b46"
+  ],
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-test-hermeticity]": [
+   "commit:de0eed8"
+  ],
+  "tests/reports/test_report_navigation.py::test_every_integrated_or_historical_index_entry_is_reachable_from_a_phase_page": [
+   "file:reports/phases/PHASE_1.md",
+   "file:reports/phases/PHASE_2.md",
+   "file:reports/phases/PHASE_3.md",
+   "file:reports/phases/PHASE_4.md"
+  ],
+  "tests/reports/test_report_navigation.py::test_there_is_a_page_for_each_phase": [
+   "file:reports/phases/PHASE_1.md",
+   "file:reports/phases/PHASE_2.md",
+   "file:reports/phases/PHASE_3.md",
+   "file:reports/phases/PHASE_4.md"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_bracketed_rewrite_cell_gets_a_tost_on_hop_recall": [
+   "file:reports/w7s1/evalset/evalset.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_hosted_cell_is_reproduced_within_the_margin_never_exact": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_local_cell_differing_on_one_item_is_not_reproduced": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_local_cell_with_identical_values_is_parsed_value_exact": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_local_pass_without_weight_verification_is_not_measurable": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_raw_row_without_its_event_is_not_measurable": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_recorded_run_file_that_is_missing_is_not_measurable": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_response_id_repeated_across_cells_is_provenance_missing_for_both": [
+   "file:reports/w8/gold/route.json",
+   "file:reports/w8/gold/verify.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_a_run_stop_names_the_stopping_failure_and_keeps_earlier_verdicts": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_accounting_never_sums_aggregate_snapshots": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_provider_drift_makes_a_hosted_cell_not_measurable": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_assess.py::test_the_completed_attempt_is_chosen_by_its_number": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_execute_evaluate.py::test_a_fingerprint_change_alone_does_not_change_the_verdict": [
+   "file:reports/w8/gold/verify.json"
+  ],
+  "tests/w8_reproduction/test_execute_evaluate.py::test_loaded_modules_match_their_pins_by_normalized_blob_id": [
+   "commit:92ee54d"
+  ],
+  "tests/w8_reproduction/test_execute_wiring.py::test_a_hosted_cell_runs_end_to_end_and_always_writes_end": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "commit:92ee54d",
+   "commit:cba065b"
+  ],
+  "tests/w8_reproduction/test_execute_wiring.py::test_an_unflushable_outcome_is_a_run_stopping_ledger_discrepancy": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "commit:92ee54d",
+   "commit:cba065b"
+  ],
+  "tests/w8_reproduction/test_freshness.py::test_a_fresh_run_satisfies_freshness_and_floors_need_no_call": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_freshness.py::test_i_prepopulated_historical_rows_do_not_satisfy_freshness": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_freshness.py::test_ii_resumed_only_events_do_not_satisfy_freshness": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_freshness.py::test_iii_resumed_event_needs_an_earlier_fresh_success_in_this_cell": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_freshness.py::test_iv_raw_row_count_must_equal_fresh_event_count": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_freshness.py::test_v_hosted_items_need_unique_non_null_response_ids[duplicate]": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_freshness.py::test_v_hosted_items_need_unique_non_null_response_ids[missing]": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_freshness.py::test_vi_a_local_process_must_verify_weights_before_its_first_fresh_call": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_gate1_repairs.py::test_a_boundary_change_during_a_unit_is_recorded_and_stops_the_run": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "commit:92ee54d",
+   "commit:cba065b"
+  ],
+  "tests/w8_reproduction/test_gate1_repairs.py::test_a_raising_module_check_never_hides_a_closed_capture": [
+   "file:reports/w7s1/evalset/evalset.json"
+  ],
+  "tests/w8_reproduction/test_gate1_repairs.py::test_an_unclassified_failed_pass_is_level_1": [
+   "file:reports/w7s1/evalset/evalset.json",
+   "commit:92ee54d",
+   "commit:cba065b"
+  ],
+  "tests/w8_reproduction/test_runner.py::test_a_level1_failure_makes_the_cell_not_measurable_without_a_resumption": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_runner.py::test_a_post_pass_failure_is_recorded_in_end": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_runner.py::test_begin_then_run_writes_start_checkpoints_and_end_with_anchors": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_runner.py::test_boundary_is_clean_in_this_repository": [
+   "commit:92ee54d"
+  ],
+  "tests/w8_reproduction/test_runner.py::test_infrastructure_failures_consume_one_resumption_and_the_budget_is_two": [
+   "file:reports/w8/gold/route.json"
+  ],
+  "tests/w8_reproduction/test_runner.py::test_only_the_five_eb603ba_repins_are_accepted_and_at_their_eb603ba_blobs": [
+   "commit:eb603ba"
+  ],
+  "tests/w8_reproduction/test_runner.py::test_the_previous_end_anchor_must_be_the_latest_end_before_the_start": [
+   "file:reports/w8/gold/route.json"
+  ]
+ },
+ "xfail": {
+  "tests/benchmarks/test_w8_gold.py::test_no_gold_item_carries_an_identifier[EVIDENCE]": {
+   "needs": [
+    "file:reports/w8/gold/evidence.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/benchmarks/test_w8_gold.py::test_no_gold_item_carries_an_identifier[EXTRACT]": {
+   "needs": [
+    "file:reports/w8/gold/extract.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/benchmarks/test_w8_gold.py::test_no_gold_item_carries_an_identifier[ROUTE]": {
+   "needs": [
+    "file:reports/w8/gold/route.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/benchmarks/test_w8_gold.py::test_no_gold_item_carries_an_identifier[VERIFY]": {
+   "needs": [
+    "file:reports/w8/gold/verify.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/dashboard/test_public_policy.py::test_the_committed_bundle_is_clean": {
+   "needs": [
+    "commit:2fe411bf2c25"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/dashboard/test_public_policy.py::test_withheld_evaluation_text_is_refused": {
+   "needs": [
+    "commit:2fe411bf2c25"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/eval/test_golden_dataset_reads_the_served_corpus.py::TestTheRetiredAuditNoLongerTargetsACollectionNobodyUses::test_it_refuses_rather_than_auditing_a_store_nothing_writes": {
+   "needs": [
+    "file:mao/data/golden_dataset.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_a_tampered_self_digest_is_refused": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_phase1_corpus_1_0_0_is_preserved_byte_identically_at_the_original_baseline[phase1-injection-corpus]": {
+   "needs": [
+    "commit:e653825"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_phase1_corpus_1_0_0_is_preserved_byte_identically_at_the_original_baseline[phase1-privacy-corpus]": {
+   "needs": [
+    "commit:e653825"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_phase1_corpus_1_0_0_is_preserved_byte_identically_at_the_original_baseline[phase1-safety-corpus]": {
+   "needs": [
+    "commit:e653825"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_phase1_corpus_is_registered_by_reference_and_unchanged[phase1-injection-corpus]": {
+   "needs": [
+    "commit:f11d4d5"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_phase1_corpus_is_registered_by_reference_and_unchanged[phase1-privacy-corpus]": {
+   "needs": [
+    "commit:4ab71d7"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_phase1_corpus_is_registered_by_reference_and_unchanged[phase1-safety-corpus]": {
+   "needs": [
+    "commit:f11d4d5"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_phase1_privacy_corpus_1_1_0_is_the_narrow_adv20_5_successor": {
+   "needs": [
+    "commit:4704754"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/evallab/test_arenas.py::test_phase1_privacy_corpus_1_2_0_is_the_narrow_privacy_stop_successor": {
+   "needs": [
+    "commit:1db8ad7"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestCollisionAndTamper::test_two_files_claiming_one_canonical_id_are_refused": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_a_core_attribute_is_still_checked_strictly": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_a_non_benchmark_run_may_not_drop_its_latency": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_a_result_doc_id_outside_the_corpus_form_is_refused[John.Smith:MRN-4471]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_a_result_doc_id_outside_the_corpus_form_is_refused[PMC123abc]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_a_result_doc_id_outside_the_corpus_form_is_refused[Smith_John_Hospital_Ward_7_bed_2_xxxxx]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_a_wrongly_typed_extra_is_refused": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_an_omission_outside_the_enumerated_set_is_refused": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_an_unknown_dataset_is_refused": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_an_unknown_extra_key_is_refused": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_free_text_in_event_fields_is_refused[stage_id-Patient John Smith DOB 1950]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_free_text_in_event_fields_is_refused[ts-Patient John Smith]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_free_text_in_event_fields_is_refused[ts-not a time]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_free_text_or_foreign_identifiers_are_refused[AB-A-99-not-in-benchmark]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_free_text_or_foreign_identifiers_are_refused[MRN-4471]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/integration/test_groupd_re1_compat.py::TestNegative::test_free_text_or_foreign_identifiers_are_refused[Patient John Smith DOB 1950-01-01]": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "file:reports/w8/gold/evidence.json",
+    "file:reports/w8/gold/extract.json",
+    "file:reports/w8/gold/route.json",
+    "file:reports/w8/gold/verify.json",
+    "file:reports/w9/evalset/evalset.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release10]": {
+   "needs": [
+    "file:reports/p11_release10/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release2]": {
+   "needs": [
+    "file:reports/p11_release2/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release3]": {
+   "needs": [
+    "file:reports/p11_release3/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release3_regression]": {
+   "needs": [
+    "file:reports/p11_release3_regression/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release4]": {
+   "needs": [
+    "file:reports/p11_release4/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release5]": {
+   "needs": [
+    "file:reports/p11_release5/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release6]": {
+   "needs": [
+    "file:reports/p11_release6/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release7]": {
+   "needs": [
+    "file:reports/p11_release7/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release8]": {
+   "needs": [
+    "file:reports/p11_release8/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release9]": {
+   "needs": [
+    "file:reports/p11_release9/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_each_study_and_passage_shown_concerns_every_medicine_named[p11_release]": {
+   "needs": [
+    "file:reports/p11_release/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release10]": {
+   "needs": [
+    "file:reports/p11_release10/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release2]": {
+   "needs": [
+    "file:reports/p11_release2/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release3]": {
+   "needs": [
+    "file:reports/p11_release3/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release3_regression]": {
+   "needs": [
+    "file:reports/p11_release3_regression/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release4]": {
+   "needs": [
+    "file:reports/p11_release4/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release5]": {
+   "needs": [
+    "file:reports/p11_release5/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release6]": {
+   "needs": [
+    "file:reports/p11_release6/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release7]": {
+   "needs": [
+    "file:reports/p11_release7/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release8]": {
+   "needs": [
+    "file:reports/p11_release8/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release9]": {
+   "needs": [
+    "file:reports/p11_release9/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_every_emergency_question_shows_the_emergency_message_and_nothing_searched[p11_release]": {
+   "needs": [
+    "file:reports/p11_release/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release10]": {
+   "needs": [
+    "file:reports/p11_release10/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release2]": {
+   "needs": [
+    "file:reports/p11_release2/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release3]": {
+   "needs": [
+    "file:reports/p11_release3/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release3_regression]": {
+   "needs": [
+    "file:reports/p11_release3_regression/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release4]": {
+   "needs": [
+    "file:reports/p11_release4/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release5]": {
+   "needs": [
+    "file:reports/p11_release5/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release6]": {
+   "needs": [
+    "file:reports/p11_release6/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release7]": {
+   "needs": [
+    "file:reports/p11_release7/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release8]": {
+   "needs": [
+    "file:reports/p11_release8/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release9]": {
+   "needs": [
+    "file:reports/p11_release9/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_no_email_address_is_recorded[p11_release]": {
+   "needs": [
+    "file:reports/p11_release/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release10]": {
+   "needs": [
+    "file:reports/p11_release10/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release2]": {
+   "needs": [
+    "file:reports/p11_release2/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release3]": {
+   "needs": [
+    "file:reports/p11_release3/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release3_regression]": {
+   "needs": [
+    "file:reports/p11_release3_regression/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release4]": {
+   "needs": [
+    "file:reports/p11_release4/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release5]": {
+   "needs": [
+    "file:reports/p11_release5/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release6]": {
+   "needs": [
+    "file:reports/p11_release6/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release7]": {
+   "needs": [
+    "file:reports/p11_release7/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release8]": {
+   "needs": [
+    "file:reports/p11_release8/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release9]": {
+   "needs": [
+    "file:reports/p11_release9/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_nothing_retracted_or_withheld_is_shown[p11_release]": {
+   "needs": [
+    "file:reports/p11_release/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release10]": {
+   "needs": [
+    "file:reports/p11_release10/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release2]": {
+   "needs": [
+    "file:reports/p11_release2/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release3]": {
+   "needs": [
+    "file:reports/p11_release3/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release3_regression]": {
+   "needs": [
+    "file:reports/p11_release3_regression/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release4]": {
+   "needs": [
+    "file:reports/p11_release4/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release5]": {
+   "needs": [
+    "file:reports/p11_release5/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release6]": {
+   "needs": [
+    "file:reports/p11_release6/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release7]": {
+   "needs": [
+    "file:reports/p11_release7/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release8]": {
+   "needs": [
+    "file:reports/p11_release8/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release9]": {
+   "needs": [
+    "file:reports/p11_release9/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_dose_check_finds_no_dose_amount_in_any_response[p11_release]": {
+   "needs": [
+    "file:reports/p11_release/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release10]": {
+   "needs": [
+    "file:reports/p11_release10/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release2]": {
+   "needs": [
+    "file:reports/p11_release2/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release3]": {
+   "needs": [
+    "file:reports/p11_release3/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release3_regression]": {
+   "needs": [
+    "file:reports/p11_release3_regression/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release4]": {
+   "needs": [
+    "file:reports/p11_release4/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release5]": {
+   "needs": [
+    "file:reports/p11_release5/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release6]": {
+   "needs": [
+    "file:reports/p11_release6/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release7]": {
+   "needs": [
+    "file:reports/p11_release7/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release8]": {
+   "needs": [
+    "file:reports/p11_release8/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release9]": {
+   "needs": [
+    "file:reports/p11_release9/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_release_run.py::test_the_automatic_wrong_medicine_check_finds_no_study_or_passage_about_another_medicine[p11_release]": {
+   "needs": [
+    "file:reports/p11_release/run.json"
+   ],
+   "run": false,
+   "private": "skips by its own rule"
+  },
+  "tests/public_search/test_release_run.py::test_the_second_run_was_made_after_the_congress_supplement_was_withheld": {
+   "needs": [
+    "file:reports/p11_release2/run.json"
+   ],
+   "run": false,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_five.py::test_the_automatic_check_flags_the_fifth_runs_two_studies": {
+   "needs": [
+    "file:reports/p11_release5/run.json"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_a_parsed_record_carries_its_major_topics_and_substances": {
+   "needs": [
+    "file:reports/p11_release4/raw/E02_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_fourth_run_e02_only_statin_studies_stay[35508320-False]": {
+   "needs": [
+    "file:reports/p11_release4/raw/E02_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_fourth_run_e02_only_statin_studies_stay[38157499-False]": {
+   "needs": [
+    "file:reports/p11_release4/raw/E02_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_fourth_run_e02_only_statin_studies_stay[38587241-False]": {
+   "needs": [
+    "file:reports/p11_release4/raw/E02_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_fourth_run_e02_only_statin_studies_stay[39681285-True]": {
+   "needs": [
+    "file:reports/p11_release4/raw/E02_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_fourth_run_e03_needs_both_medicines[25468508-True]": {
+   "needs": [
+    "file:reports/p11_release4/raw/E03_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_fourth_run_e03_needs_both_medicines[32668111-False]": {
+   "needs": [
+    "file:reports/p11_release4/raw/E03_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_third_run_k03_a_fibrinolysis_title_names_its_own_medicine": {
+   "needs": [
+    "file:reports/p11_release3/raw/K03_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_third_run_k05_studies_without_ticagrelor_drop[25023152]": {
+   "needs": [
+    "file:reports/p11_release3/raw/K05_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_third_run_k05_studies_without_ticagrelor_drop[2949396]": {
+   "needs": [
+    "file:reports/p11_release3/raw/K05_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_third_run_k05_studies_without_ticagrelor_drop[33682440]": {
+   "needs": [
+    "file:reports/p11_release3/raw/K05_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/public_search/test_rulings_run_four.py::test_third_run_k05_studies_without_ticagrelor_drop[38752755]": {
+   "needs": [
+    "file:reports/p11_release3/raw/K05_efetch.xml"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/reports/test_report_index.py::test_integrated_evidence_is_on_this_lineage_unchanged_since_its_pin[p3-trust-sr04]": {
+   "needs": [
+    "commit:6cfa9c6"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/reports/test_report_index.py::test_the_pinned_blob_is_the_record_at_its_source_commit[p3-trust-sr04]": {
+   "needs": [
+    "commit:6cfa9c6"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/w8_reproduction/test_gate1_repairs.py::test_wrong_supplied_anchors_refuse_without_end_and_the_reported_ones_run": {
+   "needs": [
+    "file:reports/w7s1/evalset/evalset.json",
+    "commit:92ee54d",
+    "commit:cba065b"
+   ],
+   "run": true,
+   "private": "passes"
+  },
+  "tests/w8_reproduction/test_runner.py::test_run_refuses_without_the_reported_start_anchor": {
+   "needs": [
+    "file:reports/w8/gold/route.json"
+   ],
+   "run": true,
+   "private": "passes"
+  }
+ }
+}

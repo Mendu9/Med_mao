@@ -1,0 +1,57 @@
+# MAO — opt-in extras. NOT installed by any deployment target by default.
+#
+# Install with:  pip install -r requirements.txt -r requirements-optional.txt
+#
+# Everything here is behind a lazy, try/except-guarded import: the app starts,
+# serves and degrades with a clear message when these are absent. They are kept
+# out of requirements.txt because each one costs far more install time, image
+# size or RAM than the feature it unlocks is worth on a free-tier host.
+
+# --- MRI prediction: RETIRED (control decision M-3) ------------------------
+# tensorflow, tf-keras and opencv-python-headless were declared here, ~2 GB of
+# wheels, for `mao/models/mri_predictor.py` alone. That module is deleted and
+# nothing in the repo imports tensorflow, keras or cv2 any more, so the extras
+# are removed with it.
+#
+# huggingface_hub is NOT removed and is not listed here: it is a hard
+# dependency in requirements.txt and `mao/rag/retriever.py` calls
+# hf_hub_download to fetch the BM25 index. It was shared, not MRI-only.
+
+# --- Audio transcription (mao/agents/multimodal_agent.py) ------------------
+# Also needs the ffmpeg system package (see packages.txt / the Dockerfile).
+openai-whisper>=20231117
+
+# --- Local ChromaDB vector backend -----------------------------------------
+# Only needed when VECTOR_BACKEND=chromadb; the deployed default is qdrant.
+# Also required by the corpus ingestion scripts under mao/data/.
+chromadb>=0.5,<2.0
+
+# --- Corpus ingestion / dataset building (mao/data/*, mao/corpus/*) --------
+# Batch tooling, never touched on the serving path.
+datasets>=2.20.0
+biopython>=1.83
+lxml>=5.0
+# JATS parsing for corpus provenance (mao/corpus/provenance.py). Hardened
+# against the XML entity-expansion attacks the stdlib parser is exposed to.
+defusedxml>=0.7
+# Parquet writer for the corpus artifact (scripts/build_corpus_v1.py).
+pyarrow>=14.0
+
+# --- Serial baseline measurement (scripts/run_baseline_benchmark.py) -------
+# torch is ALREADY installed in every deployment: sentence-transformers and
+# FlagEmbedding, both hard dependencies in requirements.txt, require it. It has
+# never been declared by name because nothing named it by name — the retrieval
+# path reaches it only through those two.
+#
+# The baseline harness names it directly, and must: audit rule S1 requires the
+# thread count to be PINNED AND RECORDED, and the only honest way to record it
+# is `torch.get_num_threads()` read back from the library after the pin, rather
+# than echoing the number that was requested. `tests/deploy` is right to refuse
+# an import that no manifest declares, so it is declared here.
+#
+# Listed here and not in requirements.txt deliberately: this file is installed
+# by no deployment target by default, so the line changes no image. Pinning
+# torch on the serving surface would let pip resolve it directly and could
+# select a different (e.g. CUDA) wheel than the transitive CPU one the image
+# builds today — a deployment change, which measuring the incumbent must not make.
+torch>=2.0

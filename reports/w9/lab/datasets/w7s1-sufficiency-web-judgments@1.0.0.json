@@ -1,0 +1,33 @@
+{
+ "arenas": [
+  "sufficiency"
+ ],
+ "categories": {},
+ "dataset_id": "w7s1-sufficiency-web-judgments",
+ "digest_rule": "pins-v1: sha256 over the canonical JSON of the source pins sorted by path",
+ "identity": "dataset:w7s1-sufficiency-web-judgments@1.0.0#e2ef06e8534031fe76e85cda58bbe3548a7cb92aad1289721c6c28e5956ac1eb",
+ "kind": "judgments",
+ "licence": "project-internal annotation (W7-S1); passage text is not stored in the Lab",
+ "limitations": [
+  "live web snapshot not reproducible"
+ ],
+ "provenance": "W7-S1 S1S judgments of the literature-fallback results",
+ "schema": "mao.evallab.dataset/1.0.0",
+ "sha256": "e2ef06e8534031fe76e85cda58bbe3548a7cb92aad1289721c6c28e5956ac1eb",
+ "sources": [
+  {
+   "git_blob": "36a72985bd85be94ea22a7060a44b929b33291dc",
+   "path": "reports/w7s1/sufficiency/web_judgments.jsonl",
+   "sha256": "5d36421e8894bd618850f475297da3a803bc1b3e8ee3d8e4c6bf404c66f4d90d",
+   "size": 39506
+  },
+  {
+   "git_blob": "67be76e1c966932c4c4a59b1243004a1aa7ffe94",
+   "path": "reports/w7s1/sufficiency/web_snapshot.json",
+   "sha256": "ca0f254016bfafc8507939957b3a12f5ae1aa6a49335d707c16a74d2754c12b8",
+   "size": 114118
+  }
+ ],
+ "splits": {},
+ "version": "1.0.0"
+}

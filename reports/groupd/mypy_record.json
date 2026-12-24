@@ -1,0 +1,13 @@
+{
+ "baseline_distinct_messages": 50,
+ "baseline_error_count": 60,
+ "criterion": "L0 mypy zero-new vs e653825",
+ "distinct_messages": 50,
+ "error_count": 60,
+ "gone": [],
+ "head": "a707dc04d9b7b7752363fcb13576d1b45926e8b6",
+ "new": [],
+ "ok": true,
+ "schema": "mao.groupd.mypy_record/1.0.0",
+ "summary_line": "Found 60 errors in 26 files (checked 254 source files)"
+}

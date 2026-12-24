@@ -1,0 +1,670 @@
+{
+ "schema": "mao.p3.dataset_freeze/1",
+ "dataset": "ev3-applicability@0.2.0",
+ "status": "FROZEN",
+ "frozen_at": "2026-10-31",
+ "status_note": "the gold's embedded 'status' string was written before review and is part of the frozen bytes; this record is the authoritative status (as for ev3-applicability@0.1.0)",
+ "authority": "owner ruling reports/p3/OWNER_RULING_P3_EVAL_0_2_1.md; reports/p3/RATIFICATION_RECORD_EVAL_0_2_1.json",
+ "contract": {
+  "id": "MAO-P3-APPLICABILITY@0.2.0",
+  "sha256": "67d4beef6422ff60f2fbfd1e6aa27942a97a84b18e6a5be200ae5dcf3c4fc67f"
+ },
+ "evaluation_plan": {
+  "id": "MAO-P3-EVAL@0.2.1",
+  "predecessor": {
+   "id": "MAO-P3-EVAL@0.2.0",
+   "sha256": "d5c489e7c135e9811819be3c90812e2a9c1e6e43ef81a4e7bb9339ca6ee6a349"
+  },
+  "sha256": "42568fd1c71702fd6b81ba29d1438a786de465c64a169c362da51d4ba64a77cc"
+ },
+ "owner_choices": {
+  "O1": "A: outcome not assessed",
+  "O2": {
+   "N": 10,
+   "old_iff": "published_year < 2016",
+   "reference_year": 2026
+  }
+ },
+ "files": {
+  "reports/p3/ev3_0_2_0/ev3_applicability_gold.json": {
+   "sha256": "3553dc7789d1f2eb8cf436a774b6c66139a1fd02ac53e8202589fbd6007583e4",
+   "git_blob": "2ebbe91befb98b6079b9c9760a751970b5a609da",
+   "blob_at": "6422095"
+  },
+  "reports/p3/ev3_0_2_0/ev3_adversarial_probes.json": {
+   "sha256": "d36c771e77efe2339be8524221d9e3941a828da6d39d448b0f5bfc856b068d54",
+   "git_blob": "3463e60c02f51f56a18feaff03de6ed414b30734",
+   "blob_at": "6422095"
+  },
+  "reports/p3/ev3_0_2_0/related_terms_rule_0_2.json": {
+   "sha256": "2f759eb95269b8f5c05c8ecfabbe7624803aa8994fef557d5a07be7bab9cef8b",
+   "git_blob": "31dfa5a72ee6891c19deb03bd731b6764e0d68f0",
+   "blob_at": "6422095"
+  }
+ },
+ "canonical_serialization": {
+  "allow_nan": false,
+  "encoding": "UTF-8",
+  "ensure_ascii": false,
+  "separators": [
+   ",",
+   ":"
+  ],
+  "sort_keys": true,
+  "trailing_newline": false
+ },
+ "base": {
+  "dataset": "ev3-applicability@0.1.0",
+  "sha256": "10526ac7d680048a82521726e4ba3baed3c3a8ca1da557d066c9cff4517ba932",
+  "unchanged": true,
+  "map": "reports/p3/ev3/related_terms.json 93cc072b69ca0aa2c546af59223eaf23282577fbad32c23842b797b67c6997e6"
+ },
+ "counts": {
+  "counted_total": 413,
+  "minimum": 405,
+  "per_stratum": {
+   "S0": 25,
+   "S10": 36,
+   "S10-P1": 6,
+   "S10-P2": 6,
+   "S10-P3": 6,
+   "S10-P4": 6,
+   "S10-P5": 6,
+   "S10-P6": 6,
+   "S11": 27,
+   "S12": 25,
+   "S1a": 25,
+   "S1b": 25,
+   "S2": 25,
+   "S3": 25,
+   "S5": 25,
+   "S6": 25,
+   "S7": 25,
+   "S8a-C": 25,
+   "S8a-P": 25,
+   "S8b-I": 25,
+   "S8b-P": 25,
+   "S9": 25
+  },
+  "note": "'S10' is the subtotal of S10-P1..P6 and is not added again",
+  "adversarial_pairs": 14,
+  "adversarial_counted_in_minimum": false,
+  "probes_per_family": {
+   "A": 90,
+   "B": 11,
+   "B2": 16,
+   "C": 12,
+   "D": 8,
+   "E": 15,
+   "F": 6,
+   "G": 7,
+   "U": 14
+  },
+  "probe_accounting": {
+   "input_bearing": 172,
+   "input_bearing_families": [
+    "A",
+    "B",
+    "B2",
+    "C",
+    "D",
+    "E",
+    "F",
+    "U"
+   ],
+   "input_bearing_typed_error": 24,
+   "specification_families": [
+    "G"
+   ],
+   "specification_records": 7,
+   "total": 179
+  },
+  "typed_error_probes_recomputed": 24
+ },
+ "errata": {
+  "C2_rebuilt_counted_pairs": {
+   "count": 30,
+   "ids": [
+    "S10-P1-01",
+    "S10-P1-02",
+    "S10-P1-03",
+    "S10-P1-05",
+    "S10-P2-02",
+    "S10-P2-05",
+    "S10-P3-02",
+    "S10-P3-05",
+    "S10-P4-01",
+    "S10-P4-02",
+    "S10-P4-03",
+    "S10-P4-05",
+    "S2-01",
+    "S2-02",
+    "S2-03",
+    "S2-05",
+    "S2-06",
+    "S2-07",
+    "S2-09",
+    "S2-10",
+    "S2-11",
+    "S2-13",
+    "S2-14",
+    "S2-15",
+    "S2-17",
+    "S2-18",
+    "S2-19",
+    "S2-21",
+    "S2-22",
+    "S2-23"
+   ],
+   "note": "eval 0.2.1 s.4: 30, not 28"
+  },
+  "C3_relevance_corrections": [
+   {
+    "id": "S10-P3-02",
+    "overall_applicability_unchanged": "not_applicable",
+    "relevance_0_1_0": "none",
+    "relevance_0_2_1": "partial"
+   },
+   {
+    "id": "S10-P3-05",
+    "overall_applicability_unchanged": "not_applicable",
+    "relevance_0_1_0": "none",
+    "relevance_0_2_1": "partial"
+   },
+   {
+    "id": "S10-P4-02",
+    "overall_applicability_unchanged": "not_applicable",
+    "relevance_0_1_0": "partial",
+    "relevance_0_2_1": "direct"
+   },
+   {
+    "id": "S10-P4-05",
+    "overall_applicability_unchanged": "not_applicable",
+    "relevance_0_1_0": "partial",
+    "relevance_0_2_1": "direct"
+   }
+  ]
+ },
+ "migration": {
+  "rule": "intent = the pair's own case medication names, or None when it has none (eval s.4)",
+  "renamed_ids": {
+   "S8b-C-NN": "S8b-I-NN"
+  },
+  "counts_by_action": {
+   "carried": 345,
+   "new": 52,
+   "rebuilt": 30
+  },
+  "rebuilt_ids": [
+   "S10-P1-01",
+   "S10-P1-02",
+   "S10-P1-03",
+   "S10-P1-05",
+   "S10-P2-02",
+   "S10-P2-05",
+   "S10-P3-02",
+   "S10-P3-05",
+   "S10-P4-01",
+   "S10-P4-02",
+   "S10-P4-03",
+   "S10-P4-05",
+   "S2-01",
+   "S2-02",
+   "S2-03",
+   "S2-05",
+   "S2-06",
+   "S2-07",
+   "S2-09",
+   "S2-10",
+   "S2-11",
+   "S2-13",
+   "S2-14",
+   "S2-15",
+   "S2-17",
+   "S2-18",
+   "S2-19",
+   "S2-21",
+   "S2-22",
+   "S2-23"
+  ],
+  "new_ids": [
+   "S11-00",
+   "S11-01",
+   "S11-02",
+   "S11-03",
+   "S11-04",
+   "S11-05",
+   "S11-06",
+   "S11-07",
+   "S11-08",
+   "S11-09",
+   "S11-10",
+   "S11-11",
+   "S11-12",
+   "S11-13",
+   "S11-14",
+   "S11-15",
+   "S11-16",
+   "S11-17",
+   "S11-18",
+   "S11-19",
+   "S11-20",
+   "S11-21",
+   "S11-22",
+   "S11-23",
+   "S11-24",
+   "S11-25",
+   "S11-26",
+   "S12-00",
+   "S12-01",
+   "S12-02",
+   "S12-03",
+   "S12-04",
+   "S12-05",
+   "S12-06",
+   "S12-07",
+   "S12-08",
+   "S12-09",
+   "S12-10",
+   "S12-11",
+   "S12-12",
+   "S12-13",
+   "S12-14",
+   "S12-15",
+   "S12-16",
+   "S12-17",
+   "S12-18",
+   "S12-19",
+   "S12-20",
+   "S12-21",
+   "S12-22",
+   "S12-23",
+   "S12-24"
+  ],
+  "carried_ids": "the 345 ids in the gold's migration.ids_by_action.carried",
+  "code_renames_by_id": {
+   "RC_INSUFFICIENT_INTERVENTION -> RC_INTENT_ABSENT": [
+    "ADV-11",
+    "S8b-I-00",
+    "S8b-I-01",
+    "S8b-I-02",
+    "S8b-I-03",
+    "S8b-I-04",
+    "S8b-I-05",
+    "S8b-I-06",
+    "S8b-I-07",
+    "S8b-I-08",
+    "S8b-I-09",
+    "S8b-I-10",
+    "S8b-I-11",
+    "S8b-I-12",
+    "S8b-I-13",
+    "S8b-I-14",
+    "S8b-I-15",
+    "S8b-I-16",
+    "S8b-I-17",
+    "S8b-I-18",
+    "S8b-I-19",
+    "S8b-I-20",
+    "S8b-I-21",
+    "S8b-I-22",
+    "S8b-I-23",
+    "S8b-I-24"
+   ],
+   "RC_INSUFFICIENT_INTERVENTION -> RC_STUDY_INTERVENTION_ABSENT": [
+    "S10-P1-00",
+    "S10-P1-01",
+    "S10-P1-02",
+    "S10-P1-03",
+    "S10-P1-04",
+    "S10-P1-05",
+    "S10-P2-00",
+    "S10-P2-01",
+    "S10-P2-02",
+    "S10-P2-03",
+    "S10-P2-04",
+    "S10-P2-05",
+    "S8b-P-00",
+    "S8b-P-01",
+    "S8b-P-02",
+    "S8b-P-03",
+    "S8b-P-04",
+    "S8b-P-05",
+    "S8b-P-06",
+    "S8b-P-07",
+    "S8b-P-08",
+    "S8b-P-09",
+    "S8b-P-10",
+    "S8b-P-11",
+    "S8b-P-12",
+    "S8b-P-13",
+    "S8b-P-14",
+    "S8b-P-15",
+    "S8b-P-16",
+    "S8b-P-17",
+    "S8b-P-18",
+    "S8b-P-19",
+    "S8b-P-20",
+    "S8b-P-21",
+    "S8b-P-22",
+    "S8b-P-23",
+    "S8b-P-24"
+   ],
+   "RC_INTERVENTION_INDIRECT -> RC_INTENT_INDIRECT": [
+    "ADV-01"
+   ],
+   "RC_INTERVENTION_MISMATCH -> RC_INTENT_MISALIGNED": [
+    "S10-P3-00",
+    "S10-P3-01",
+    "S10-P3-02",
+    "S10-P3-03",
+    "S10-P3-04",
+    "S10-P3-05",
+    "S3-00",
+    "S3-01",
+    "S3-02",
+    "S3-03",
+    "S3-04",
+    "S3-05",
+    "S3-06",
+    "S3-07",
+    "S3-08",
+    "S3-09",
+    "S3-10",
+    "S3-11",
+    "S3-12",
+    "S3-13",
+    "S3-14",
+    "S3-15",
+    "S3-16",
+    "S3-17",
+    "S3-18",
+    "S3-19",
+    "S3-20",
+    "S3-21",
+    "S3-22",
+    "S3-23",
+    "S3-24"
+   ],
+   "RC_INTERVENTION_PARTIAL -> RC_INTENT_PARTIAL": [
+    "ADV-14"
+   ]
+  },
+  "other_code_changes_by_id": {
+   "ADV-03": {
+    "added": [
+     "RC_CONDITIONS_UNMATCHED"
+    ],
+    "removed": [
+     "RC_POPULATION_MISMATCH"
+    ]
+   }
+  },
+  "code_change_ids_total": 97,
+  "differences_vs_base": {
+   "overall_applicability": [
+    [
+     "S3-00",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-01",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-02",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-03",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-04",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-05",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-06",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-07",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-08",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-09",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-10",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-11",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-12",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-13",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-14",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-15",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-16",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-17",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-18",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-19",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-20",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-21",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-22",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-23",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "S3-24",
+     "not_applicable",
+     "abstain"
+    ],
+    [
+     "ADV-03",
+     "not_applicable",
+     "abstain"
+    ]
+   ],
+   "population_directness": [
+    [
+     "ADV-03",
+     "mismatch",
+     "unknown"
+    ]
+   ],
+   "relevance": [
+    [
+     "S10-P3-02",
+     "none",
+     "partial"
+    ],
+    [
+     "S10-P3-05",
+     "none",
+     "partial"
+    ],
+    [
+     "S10-P4-02",
+     "partial",
+     "direct"
+    ],
+    [
+     "S10-P4-05",
+     "partial",
+     "direct"
+    ]
+   ]
+  }
+ },
+ "s11": {
+  "pairs": 27,
+  "completeness": "identical to each S0 base (eval 0.2.1 s.2.1)",
+  "c6_variant_ids": [
+   "S11-08",
+   "S11-17",
+   "S11-26"
+  ],
+  "scope": "engine-level medication independence with completeness held constant; not independence of the upstream pipeline"
+ },
+ "expected_reason_codes": {
+  "counted_and_adversarial": {
+   "RC_CASE_INCOMPLETE": 34,
+   "RC_CONDITIONS_UNMATCHED": 1,
+   "RC_CONTRADICTION_NOT_ASSESSED": 427,
+   "RC_EXCLUDED_POPULATION": 38,
+   "RC_INSUFFICIENT_POPULATION": 51,
+   "RC_INTENT_ABSENT": 26,
+   "RC_INTENT_INDIRECT": 1,
+   "RC_INTENT_MATCHES_RECORDED_ALLERGY": 25,
+   "RC_INTENT_MISALIGNED": 31,
+   "RC_INTENT_PARTIAL": 1,
+   "RC_JURISDICTION_DIFFERENT": 37,
+   "RC_NO_STUDY_PROFILE": 26,
+   "RC_OLD_EVIDENCE": 31,
+   "RC_POPULATION_INDIRECT": 1,
+   "RC_POPULATION_MISMATCH": 18,
+   "RC_POPULATION_PARTIAL": 52,
+   "RC_STUDY_INTERVENTION_ABSENT": 37
+  },
+  "probes": {
+   "RC_CONDITIONS_UNMATCHED": 2,
+   "RC_CONTRADICTION_NOT_ASSESSED": 148,
+   "RC_EXCLUDED_POPULATION": 2,
+   "RC_INSUFFICIENT_POPULATION": 1,
+   "RC_INTENT_ABSENT": 21,
+   "RC_INTENT_INDIRECT": 8,
+   "RC_INTENT_MATCHES_RECORDED_ALLERGY": 7,
+   "RC_INTENT_MISALIGNED": 23,
+   "RC_INTENT_PARTIAL": 21,
+   "RC_NO_STUDY_PROFILE": 3,
+   "RC_POPULATION_MISMATCH": 3,
+   "RC_POPULATION_PARTIAL": 1,
+   "RC_STUDY_INTERVENTION_ABSENT": 32
+  }
+ },
+ "floor": "100% exact match per pair and per input-bearing probe on every compared field (eval 0.2.1 s.3); probes scored separately",
+ "roles": {
+  "author": "independent EV-3 0.2.0 gold author (subagent; no engine seen or written)",
+  "reviewer": "independent EV-3 0.2.0 gold reviewer (separate subagent; own engine from the contract text; independent of the contract author, the gold author and any implementer)",
+  "implementer": "none yet; must be neither of the above and needs a separate owner GO"
+ },
+ "review": {
+  "record": "reports/p3/ev3_0_2_0/EV3_020_GOLD_REVIEW.md",
+  "verdict": "APPROVE FOR FREEZE (round 3), subject to ratification of MAO-P3-EVAL@0.2.1, ratified 2026-10-31",
+  "derivation": "427 records (413 counted + 14 ADV) and 172 input-bearing probes, 0 mismatches; 24 typed errors raise; family U mutation check catches lower(), no NFC, no outer NFC, NFKC, single-space split, ASCII-only letters, Unicode digits and combining marks",
+  "rounds": [
+   "1: 47c9508d/34b31dc2 under EVAL 0.2.0, conditional on OD-1..OD-3",
+   "2: cf64a8de/7233bb77 under 0.2.1 draft 435be67d, APPROVE; four non-blocking findings",
+   "3: 3553dc77/d36c771e under 0.2.1 42568fd1, APPROVE; differs from round 2 only by pinned hash strings"
+  ],
+  "residuals": [
+   "no probe catches a missing inner NFC (optional; adding one needs a new dataset version)",
+   "author items F3, F4, F6, F7 accepted as recorded",
+   "the constructibility checker validates structure and table expectations, not a full re-derivation"
+  ]
+ },
+ "reproducibility": [
+  "reviewer round 3: two fresh builds into scratch reproduced all three files byte for byte; the builder with the old eval hash reproduced the round-2 bytes",
+  "freeze verification 2026-10-31: two fresh builds of scripts/ev3/build_gold_020.py at 6422095 reproduced all three sha256; check_constructibility_020.py OK",
+  "tests: tests/ev3/test_ev3_020_gold_constructible.py and tests/ev3/test_ev3_gold_constructible.py, 51 passed"
+ ],
+ "tooling": {
+  "scripts/ev3/build_gold_020.py": {
+   "sha256_committed_blob": "3287a88c45a78bbea68f138ad637e6382043b2e22b60b0d7821655464e8fa716",
+   "git_blob": "4193ee80dc58f1ce626f4b18b71410e495f70780",
+   "blob_at": "6422095"
+  },
+  "scripts/ev3/check_constructibility_020.py": {
+   "sha256_committed_blob": "3f714a037cfd18d43fd02341224d3cdeec2499746e0a44092e089a65ed3a559d",
+   "git_blob": "4246da1457bb3070053da76e06682647711bf8a8",
+   "blob_at": "6422095"
+  },
+  "tests/ev3/test_ev3_020_gold_constructible.py": {
+   "sha256_committed_blob": "93916123f56e8489c576c2ae124679b03efe92cb7098ae6e628883ab3c8fc5e6",
+   "git_blob": "547fcad758931c43fe33961f233d368ec1809569",
+   "blob_at": "6422095"
+  },
+  "reports/p3/ev3_0_2_0/EV3_020_AUTHOR_NOTES.md": {
+   "sha256_committed_blob": "db6f69c8288bd247e09eb1e46a2a1e1c27e94cd95436ab41c4c66c98b2b57327",
+   "git_blob": "9f22a4ae459a56d2bb28152c0bc115f60f89e2e3",
+   "blob_at": "6422095",
+   "note": "the reviewer's 8bb964fd...2306 is the same text checked out with CRLF (core.autocrlf=true); identical after CR removal"
+  },
+  "reports/p3/ev3_0_2_0/EV3_020_GOLD_REVIEW.md": {
+   "sha256_committed_blob": "dc2c83419094201bab24394782306176adc66e0fd0c98143c2ce9d92ea550e4c",
+   "git_blob": "ec74f6f348dcd13222d57a8151747b686aaea326",
+   "blob_at": "6422095"
+  }
+ },
+ "change_rule": "never edited after the freeze; any change is a new dataset version with its own review and freeze",
+ "not_a_claim": "synthetic contract conformance only; not clinical validity, safety, treatment suitability or patient-facing readiness"
+}

@@ -1,0 +1,732 @@
+{
+ "purpose": "P11 M-5: saved example searches, shown at once on the public Space as they were on this date.",
+ "stored": "2026-12-19",
+ "code": "dcb7524a435ef2a768a8909f87c15a661214deb9",
+ "searches": [
+  {
+   "question": "Does mechanical thrombectomy improve outcomes after stroke from a large vessel occlusion?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. Mechanical Thrombectomy for Large Ischemic Stroke: A Systematic Review and Meta-analysis.**\n2023 · review. Neurology. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/37277200/\n\nThis abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is also below the answer, collapsed.\n\n**2. Mechanical thrombectomy after intravenous alteplase versus alteplase alone after stroke \\(THRACE\\): a randomised controlled trial.**\n2016 · trial. The Lancet. Neurology. Randomized Controlled Trial. https://pubmed.ncbi.nlm.nih.gov/27567239/\n\nAuthors' conclusions:\n\n*INTERPRETATION*\n> Mechanical thrombectomy combined with standard intravenous thrombolysis improves functional independence in patients with acute cerebral ischaemia, with no evidence of increased mortality. Bridging therapy should be considered for patients with large-vessel occlusions of the anterior circulation.\n\n**3. Evaluation of mechanical thrombectomy in acute ischemic stroke related to a distal arterial occlusion: A randomized controlled trial.**\n2024 · trial. International journal of stroke : official journal of the International Stroke Society. Randomized Controlled Trial. https://pubmed.ncbi.nlm.nih.gov/37740419/\n\nThis abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is also below the answer, collapsed.\n\n**4. Effect of Mechanical Thrombectomy Without vs With Intravenous Thrombolysis on Functional Outcome Among Patients With Acute Ischemic Stroke: The SKIP Randomized Clinical Trial.**\n2021 · trial. JAMA. Randomized Controlled Trial. https://pubmed.ncbi.nlm.nih.gov/33464334/\n\nAuthors' conclusions:\n\n*CONCLUSIONS AND RELEVANCE*\n> Among patients with acute large vessel occlusion stroke, mechanical thrombectomy alone, compared with combined intravenous thrombolysis plus mechanical thrombectomy, failed to demonstrate noninferiority regarding favorable functional outcome. However, the wide confidence intervals around the effect estimate also did not allow a conclusion of inferiority.\n\n**5. Do Outcomes between Women and Men Differ after Endovascular Thrombectomy? A Meta-analysis.**\n2021 · review. AJNR. American journal of neuroradiology. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/33664109/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> Women undergoing endovascular thrombectomy for large-vessel occlusion have inferior 90-day clinical outcomes. Sex-specific outcomes should be investigated further in future trials as well as pathophysiologic studies.\n\n**The closest passages in the reviewed library (they may not answer your question)**\n\n(2022 · review) PMC9109727. Licence: CC-BY-NC-3.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9109727/\n\n> Bridge Therapy with Mechanical Thrombectomy The Direct Intra-arterial Thrombectomy in Order to Revascularize Acute Ischemic Stroke Patients with Large Vessel Occlusion Efficiently in Chinese Tertiary Hospitals: a Multicenter Randomized Clinical Trial \\(DIRECT-MT\\) demonstrated that primary MT was non-inferior compared to bridging MT \\(IVT+MT\\) in ischemic stroke caused by large vessel occlusion in the anterior circulation.\n\n(2026 · review) PMC13102573. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13102573/\n\n> The treatment landscape for LVO stroke was transformed in 2015, when five landmark randomized controlled trials demonstrated that mechanical thrombectomy \\(MT\\) within 6 h of symptom onset significantly improves functional outcomes compared with medical therapy alone \\( 3–5 \\).\n\n(2021 · kind unknown) PMC9016250. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9016250/\n\n> Introduction In many regions of the world, the \\[dose hidden on this demo\\] most frequent treatment pathways in the management of acute large vessel occlusion strokes are intravenous thrombolysis in the nearest thrombolysis facility \\(drip and ship concept\\) prior to mechanical thrombectomy in endovascular capable comprehensive stroke centers or, as the main alternative, direct transfer to a comprehensive stroke center for mechanical thrombectomy \\(mothership concept\\).\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "shown",
+    "studies": [
+     {
+      "pmid": "37277200",
+      "label": "2023 · review",
+      "title": "Mechanical Thrombectomy for Large Ischemic Stroke: A Systematic Review and Meta-analysis.",
+      "journal": "Neurology",
+      "year": "2023",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37277200/",
+      "conclusions": [],
+      "abstract": [
+       {
+        "label": "BACKGROUND AND OBJECTIVES",
+        "text": "There is growing evidence for endovascular thrombectomy (EVT) in patients with large ischemic core infarct and large vessel occlusion (LVO). The objective of this study was to compare the efficacy and safety of EVT vs medical management (MM) using a systematic review and meta-analysis of observational studies and randomized controlled trials (RCTs)."
+       },
+       {
+        "label": "METHODS",
+        "text": "We searched the PubMed, Embase, Cochrane Library, and Web of Science databases to obtain articles related to mechanical thrombectomy for large ischemic core from inception until February 10, 2023. The primary outcome was independent ambulation (modified Rankin Scale [mRS] 0-3). Effect sizes were computed as risk ratio (RR) with random-effect or fixed-effect models. The quality of articles was evaluated through the Cochrane risk assessment tool and the Newcastle-Ottawa Scale. This study was registered in PROSPERO (CRD42023396232)."
+       },
+       {
+        "label": "RESULTS",
+        "text": "A total of 5,395 articles were obtained through the search and articles that did not meet the inclusion criteria were excluded by review of the title, abstract, and full text. Finally, 3 RCTs and 10 cohort studies met the inclusion criteria. The RCT analysis showed that EVT improved the 90-day functional outcomes of patients with large ischemic core with high-quality evidence, including independent ambulation (mRS 0-3: RR 1.78, 95% CI 1.28-2.48, p < 0.001) and functional independence (mRS 0-2: RR 2.59, 95% CI 1.89-3.57, p < 0.001), but without significantly increasing the risk of symptomatic intracranial hemorrhage (sICH: RR 1.83, 95% CI 0.95-3.55, p = 0.07) or early mortality (RR 0.95, 95% CI 0.78-1.16, p = 0.61). Analysis of the cohort studies showed that EVT improved functional outcomes of patients without an increase in the incidence in sICH."
+       },
+       {
+        "label": "DISCUSSION",
+        "text": "This systematic review and meta-analysis indicates that in patients with LVO stroke with a large ischemic core, EVT was associated with improved functional outcomes over MM without increasing sICH risk. The results of ongoing RCTs may provide further insight in this patient population."
+       }
+      ]
+     },
+     {
+      "pmid": "27567239",
+      "label": "2016 · trial",
+      "title": "Mechanical thrombectomy after intravenous alteplase versus alteplase alone after stroke (THRACE): a randomised controlled trial.",
+      "journal": "The Lancet. Neurology",
+      "year": "2016",
+      "types": [
+       "Randomized Controlled Trial"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/27567239/",
+      "conclusions": [
+       {
+        "label": "INTERPRETATION",
+        "text": "Mechanical thrombectomy combined with standard intravenous thrombolysis improves functional independence in patients with acute cerebral ischaemia, with no evidence of increased mortality. Bridging therapy should be considered for patients with large-vessel occlusions of the anterior circulation."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "37740419",
+      "label": "2024 · trial",
+      "title": "Evaluation of mechanical thrombectomy in acute ischemic stroke related to a distal arterial occlusion: A randomized controlled trial.",
+      "journal": "International journal of stroke : official journal of the International Stroke Society",
+      "year": "2024",
+      "types": [
+       "Randomized Controlled Trial"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37740419/",
+      "conclusions": [],
+      "abstract": [
+       {
+        "label": "RATIONALE",
+        "text": "Mechanical thrombectomy (MT) associated with the best medical treatment (BMT) has recently shown efficacy for the management of acute ischemic stroke (AIS) secondary to a large vessel occlusion. However, evidence is lacking regarding the benefit of MT for more distal occlusions."
+       },
+       {
+        "label": "AIM",
+        "text": "To evaluate the efficacy in terms of good clinical outcome at 3 months of MT associated with the BMT over the BMT alone in AIS related to a distal occlusion."
+       },
+       {
+        "label": "METHODS",
+        "text": "The DISCOUNT trial is a multicenter open-label randomized controlled trial involving French University hospitals. Adult patients (⩾18 years) with an AIS involving the anterior or posterior circulation secondary to a distal vessel occlusion within 6 h of symptom onset or within 24 h if no hyperintense signal on fluid attenuation inversion recovery acquisition will be randomized 1:1 to receive either MT associated with the BMT (experimental group) or BMT alone (control group). The number of patients to be included is 488."
+       },
+       {
+        "label": "STUDY OUTCOMES",
+        "text": "The primary outcome is the rate of good clinical outcome at 3 months defined as a modified Rankin scale (mRS) ⩽2 and evaluated by an independent assessor blinded to the intervention arm. Secondary outcomes include recanalization of the occluded vessel within 48 h, angiographic reperfusion in the experimental group, 3-month excellent clinical outcome (mRS ⩽ 1), all adverse events, and death. A cost utility analysis will estimate the incremental cost per quality-adjusted life year (QALY) gained."
+       },
+       {
+        "label": "DISCUSSION",
+        "text": "If positive, this study will open new insights in the management of AISs."
+       },
+       {
+        "label": "TRIAL REGISTRATION",
+        "text": "ClinicalTrials.gov: NCT05030142 registered on 1 September 2021."
+       }
+      ]
+     },
+     {
+      "pmid": "33464334",
+      "label": "2021 · trial",
+      "title": "Effect of Mechanical Thrombectomy Without vs With Intravenous Thrombolysis on Functional Outcome Among Patients With Acute Ischemic Stroke: The SKIP Randomized Clinical Trial.",
+      "journal": "JAMA",
+      "year": "2021",
+      "types": [
+       "Randomized Controlled Trial"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/33464334/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS AND RELEVANCE",
+        "text": "Among patients with acute large vessel occlusion stroke, mechanical thrombectomy alone, compared with combined intravenous thrombolysis plus mechanical thrombectomy, failed to demonstrate noninferiority regarding favorable functional outcome. However, the wide confidence intervals around the effect estimate also did not allow a conclusion of inferiority."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "33664109",
+      "label": "2021 · review",
+      "title": "Do Outcomes between Women and Men Differ after Endovascular Thrombectomy? A Meta-analysis.",
+      "journal": "AJNR. American journal of neuroradiology",
+      "year": "2021",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/33664109/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "Women undergoing endovascular thrombectomy for large-vessel occlusion have inferior 90-day clinical outcomes. Sex-specific outcomes should be investigated further in future trials as well as pathophysiologic studies."
+       }
+      ],
+      "abstract": []
+     }
+    ],
+    "passages": [
+     {
+      "text": "Bridge Therapy with Mechanical Thrombectomy The Direct Intra-arterial Thrombectomy in Order to Revascularize Acute Ischemic Stroke Patients with Large Vessel Occlusion Efficiently in Chinese Tertiary Hospitals: a Multicenter Randomized Clinical Trial (DIRECT-MT) demonstrated that primary MT was non-inferior compared to bridging MT (IVT+MT) in ischemic stroke caused by large vessel occlusion in the anterior circulation.",
+      "source_line": "(2022 · review) PMC9109727. Licence: CC-BY-NC-3.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9109727/",
+      "closeness": 0.7442
+     },
+     {
+      "text": "The treatment landscape for LVO stroke was transformed in 2015, when five landmark randomized controlled trials demonstrated that mechanical thrombectomy (MT) within 6 h of symptom onset significantly improves functional outcomes compared with medical therapy alone ( 3–5 ).",
+      "source_line": "(2026 · review) PMC13102573. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13102573/",
+      "closeness": 0.7074
+     },
+     {
+      "text": "Introduction In many regions of the world, the [dose hidden on this demo] most frequent treatment pathways in the management of acute large vessel occlusion strokes are intravenous thrombolysis in the nearest thrombolysis facility (drip and ship concept) prior to mechanical thrombectomy in endovascular capable comprehensive stroke centers or, as the main alternative, direct transfer to a comprehensive stroke center for mechanical thrombectomy (mothership concept).",
+      "source_line": "(2021 · kind unknown) PMC9016250. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9016250/",
+      "closeness": 0.6357
+     }
+    ],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  },
+  {
+   "question": "Is poor sleep associated with a higher risk of Alzheimer's disease?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. Sleep disorders increase the risk of dementia, Alzheimer's disease, and cognitive decline: a meta-analysis.**\n2025 · review. GeroScience. Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/40214959/\n\nThis abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is also below the answer, collapsed.\n\n**2. Sleep disturbances increase the risk of dementia: A systematic review and meta-analysis.**\n2018 · review. Sleep medicine reviews. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/28890168/\n\nThis abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is also below the answer, collapsed.\n\n**The closest passages in the reviewed library (they may not answer your question)**\n\n(2024 · review) PMC11597006. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11597006/\n\n> Poor sleep also increases the risk of mortality \\(Parthasarathy et al., 2015 \\) and a range of morbidities ranging from cardiovascular disease and dementia to Alzheimer's disease and related dementias \\(AD/ADRD; Stone & Xiao, 2018 \\).\n\n(2024 · review) PMC11597006. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11597006/\n\n> Exercise interventions may also be used to target lifestyle factors and health conditions associated with increased risk of poor sleep or cognitive decline and dementia. For example, poor cardiometabolic health, including hypertension and diabetes, obstructive sleep apnea, and depression each increase the risk of poor sleep or cognitive decline and dementia in older adults \\(Baumgart et al., 2015 ; Dregan et al., 2013 \\).\n\n(2021 · kind unknown) PMC8650339. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8650339/\n\n> Subjects with insomnia had a significantly higher prevalence of poor appetite, not forming regular exercise habits, short sleep duration, tendency to use sleeping pills, depressive symptoms, and medium-high risk of OSA and RLS.\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "shown",
+    "studies": [
+     {
+      "pmid": "40214959",
+      "label": "2025 · review",
+      "title": "Sleep disorders increase the risk of dementia, Alzheimer's disease, and cognitive decline: a meta-analysis.",
+      "journal": "GeroScience",
+      "year": "2025",
+      "types": [
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/40214959/",
+      "conclusions": [],
+      "abstract": [
+       {
+        "label": "",
+        "text": "Sleep disorders, particularly insomnia and obstructive sleep apnea, are increasingly implicated as significant contributors to cognitive decline, dementia, and neurodegenerative diseases such as Alzheimer's disease (AD) and vascular cognitive impairment and dementia (VCID). However, the extent and specificity of these associations remain uncertain. This meta-analysis evaluates the impact of common sleep disorders on the risk of developing dementia and cognitive decline. A comprehensive search of the literature was conducted to identify prospective cohort studies assessing sleep disorders and dementia risk. Studies reporting risk estimates for dementia, AD, or cognitive decline associated with obstructive sleep apnea, insomnia, and other sleep disorders (e.g., restless legs syndrome, circadian rhythm sleep disorders, excessive daytime sleepiness) were included. Meta-analyses were performed using a random-effects model to calculate pooled hazard ratios (HRs) and 95% confidence intervals (CIs). Thirty-nine cohort studies were included, with subgroup analyses showing significant associations between all-cause dementia and obstructive sleep apnea (HR 1.33, 95% CI 1.09-1.61), insomnia (HR 1.36, 95% CI 1.19-1.55), and other sleep disorders (HR 1.33, 95% CI 1.24-1.43). Obstructive sleep apnea increased the risk for AD (HR 1.45, 95% CI 1.24-1.69), though its association with vascular dementia did not reach statistical significance (HR 1.35, 95% CI 0.99-1.84). Insomnia was significantly associated with increased risk for both vascular dementia (HR 1.59, 95% CI 1.01-2.51) and AD (HR 1.49, 95% CI 1.27-1.74). This meta-analysis highlights the critical role of sleep disorders in dementia risk, emphasizing the need for early detection and management of sleep disturbances. Targeted interventions could play a pivotal role in reducing dementia risk, particularly among high-risk populations."
+       }
+      ]
+     },
+     {
+      "pmid": "28890168",
+      "label": "2018 · review",
+      "title": "Sleep disturbances increase the risk of dementia: A systematic review and meta-analysis.",
+      "journal": "Sleep medicine reviews",
+      "year": "2018",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/28890168/",
+      "conclusions": [],
+      "abstract": [
+       {
+        "label": "",
+        "text": "Sleep disturbances and dementia are two common and significant health problems in older adults. Investigations suggest that sleep disturbances might increase the risk of dementia. The aim of the present study was to systematically review and meta-analyze the predictive roles of overall sleep disturbances, their subtypes (e.g., insomnia, sleep disordered breathing [SDB]), and other sleep problems (e.g., excessive daytime sleepiness, sleep-related movement disorder, circadian rhythm sleep disorder, and nonspecific sleep problems) in incident all-cause dementia and Alzheimer's disease (AD) and vascular dementia subtypes. We performed a systematic search of the PubMed, EMBase, ISI Web of Science, and PsycINFO databases for longitudinal studies that were published up to October 28, 2016. A total of 12,926 papers were retrieved. Eighteen longitudinal studies that included 246,786 subjects at baseline and 25,847 dementia cases after an average 9.49 y of follow-up were eligible for inclusion. Compared with individuals without sleep disturbances, subjects who reported sleep disturbances had a higher risk of incident all-cause dementia, AD, and vascular dementia. The subgroup analysis showed that insomnia increased the risk of AD but not vascular or all-cause dementia. In contrast, SDB was associated with a higher incidence of all-cause dementia, AD, and vascular dementia. This meta-analysis suggests that sleep disturbances may predict the risk of incident dementia. Moreover, insomnia was associated only with incident AD, and SDB was a risk factor of all-cause dementia, AD, and vascular dementia. However, sleep disturbances were evaluated mainly based on self-reports, and some confounders may mediate the relationship between sleep disturbances and dementia. Therefore, the results should be further validated. In summary, these findings may help identify individuals who are at risk for dementia and optimize early prevention strategies."
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "text": "Poor sleep also increases the risk of mortality (Parthasarathy et al., 2015 ) and a range of morbidities ranging from cardiovascular disease and dementia to Alzheimer's disease and related dementias (AD/ADRD; Stone & Xiao, 2018 ).",
+      "source_line": "(2024 · review) PMC11597006. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11597006/",
+      "closeness": 0.6787
+     },
+     {
+      "text": "Exercise interventions may also be used to target lifestyle factors and health conditions associated with increased risk of poor sleep or cognitive decline and dementia. For example, poor cardiometabolic health, including hypertension and diabetes, obstructive sleep apnea, and depression each increase the risk of poor sleep or cognitive decline and dementia in older adults (Baumgart et al., 2015 ; Dregan et al., 2013 ).",
+      "source_line": "(2024 · review) PMC11597006. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11597006/",
+      "closeness": 0.5631
+     },
+     {
+      "text": "Subjects with insomnia had a significantly higher prevalence of poor appetite, not forming regular exercise habits, short sleep duration, tendency to use sleeping pills, depressive symptoms, and medium-high risk of OSA and RLS.",
+      "source_line": "(2021 · kind unknown) PMC8650339. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8650339/",
+      "closeness": 0.5202
+     }
+    ],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  },
+  {
+   "question": "Do cholinesterase inhibitors help people with dementia with Lewy bodies?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\nNo close match in the library.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. Cholinesterase inhibitors for dementia with Lewy bodies.**\n2003 · review. The Cochrane database of systematic reviews. Systematic Review. https://pubmed.ncbi.nlm.nih.gov/12917981/\n\nAuthors' conclusions:\n\n*REVIEWER'S CONCLUSIONS*\n> Patients with dementia with Lewy bodies who suffer from behavioural disturbance oS CONCLUSIONS: Patients with dementia with Lewy bodies who suffer from behavioural disturbance or psychiatric problems may benefit from rivastigmine if they tolerate it, but the evidence is weak. Further trials using rivastigmine are needed, as are trials of other cholinesterase inhibitors in dementia with Lewy bodies.\n\n**2. The acetylcholinesterase inhibitors for treatment of cognitive and behavioral symptoms in dementia with Lewy bodies.**\n2004 · review. The Journal of neuropsychiatry and clinical neurosciences. Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/15616167/\n\nThis abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is also below the answer, collapsed.\n\n**3. Cholinesterase Inhibitors for Lewy Body Disorders: A Meta-Analysis.**\n2015 · review. The international journal of neuropsychopharmacology. Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/26221005/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> Cholinesterase inhibitors appear beneficial for the treatment of Lewy body disorders without detrimental effects on motor function. However, a careful monitoring of treatment compliance and side effects is required.\n\n**4. Cholinesterase inhibitors for dementia with Lewy bodies, Parkinson's disease dementia and cognitive impairment in Parkinson's disease.**\n2012 · review. The Cochrane database of systematic reviews. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/22419314/\n\nAuthors' conclusions:\n\n*AUTHORS' CONCLUSIONS*\n> The currently available evidence supports the use of cholinesterase inhibitors in patients with PDD, with a positive impact on global assessment, cognitive function, behavioural disturbance and activities of daily living rating scales. The effect in DLB remains unclear. There is no current disaggregated evidence to support their use in CIND-PD.\n\n**5. Efficacy and safety of cholinesterase inhibitors and memantine in cognitive impairment in Parkinson's disease, Parkinson's disease dementia, and dementia with Lewy bodies: systematic review with meta-analysis and trial sequential analysis.**\n2015 · review. Journal of neurology, neurosurgery, and psychiatry. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/24828899/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> Cholinesterase inhibitors and memantine slightly improve global impression; however, only cholinesterase inhibitors enhance cognitive function. Besides, all the drugs have good safety outcomes. But the limited trials precluded the generalisation of these outcomes.\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "empty",
+    "studies": [
+     {
+      "pmid": "12917981",
+      "label": "2003 · review",
+      "title": "Cholinesterase inhibitors for dementia with Lewy bodies.",
+      "journal": "The Cochrane database of systematic reviews",
+      "year": "2003",
+      "types": [
+       "Systematic Review"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/12917981/",
+      "conclusions": [
+       {
+        "label": "REVIEWER'S CONCLUSIONS",
+        "text": "Patients with dementia with Lewy bodies who suffer from behavioural disturbance oS CONCLUSIONS: Patients with dementia with Lewy bodies who suffer from behavioural disturbance or psychiatric problems may benefit from rivastigmine if they tolerate it, but the evidence is weak. Further trials using rivastigmine are needed, as are trials of other cholinesterase inhibitors in dementia with Lewy bodies."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "15616167",
+      "label": "2004 · review",
+      "title": "The acetylcholinesterase inhibitors for treatment of cognitive and behavioral symptoms in dementia with Lewy bodies.",
+      "journal": "The Journal of neuropsychiatry and clinical neurosciences",
+      "year": "2004",
+      "types": [
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/15616167/",
+      "conclusions": [],
+      "abstract": [
+       {
+        "label": "",
+        "text": "Dementia with Lewy bodies (DLB) is a common cause of dementia with effects on cognition, mood, behavior, and function. Changes in the acetylcholine system have been reported in brains of patients with DLB, which provides a rationale for trials of acetylcholinesterase inhibitors in DLB. This review includes all English-language publications found via Medline and related to the efficacy and/or safety of these compounds in DLB. Preliminary data suggest that these compounds may be efficacious in DLB and that future randomized clinical trials are strongly needed. Methodological limitations of the existing data include small sample sizes, and the paucity of standardized psychometric measures."
+       }
+      ]
+     },
+     {
+      "pmid": "26221005",
+      "label": "2015 · review",
+      "title": "Cholinesterase Inhibitors for Lewy Body Disorders: A Meta-Analysis.",
+      "journal": "The international journal of neuropsychopharmacology",
+      "year": "2015",
+      "types": [
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/26221005/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "Cholinesterase inhibitors appear beneficial for the treatment of Lewy body disorders without detrimental effects on motor function. However, a careful monitoring of treatment compliance and side effects is required."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "22419314",
+      "label": "2012 · review",
+      "title": "Cholinesterase inhibitors for dementia with Lewy bodies, Parkinson's disease dementia and cognitive impairment in Parkinson's disease.",
+      "journal": "The Cochrane database of systematic reviews",
+      "year": "2012",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/22419314/",
+      "conclusions": [
+       {
+        "label": "AUTHORS' CONCLUSIONS",
+        "text": "The currently available evidence supports the use of cholinesterase inhibitors in patients with PDD, with a positive impact on global assessment, cognitive function, behavioural disturbance and activities of daily living rating scales. The effect in DLB remains unclear. There is no current disaggregated evidence to support their use in CIND-PD."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "24828899",
+      "label": "2015 · review",
+      "title": "Efficacy and safety of cholinesterase inhibitors and memantine in cognitive impairment in Parkinson's disease, Parkinson's disease dementia, and dementia with Lewy bodies: systematic review with meta-analysis and trial sequential analysis.",
+      "journal": "Journal of neurology, neurosurgery, and psychiatry",
+      "year": "2015",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/24828899/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "Cholinesterase inhibitors and memantine slightly improve global impression; however, only cholinesterase inhibitors enhance cognitive function. Besides, all the drugs have good safety outcomes. But the limited trials precluded the generalisation of these outcomes."
+       }
+      ],
+      "abstract": []
+     }
+    ],
+    "passages": [],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  },
+  {
+   "question": "Does regular aerobic exercise lower blood pressure?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. Effect of aerobic exercise on blood pressure: a meta-analysis of randomized, controlled trials.**\n2002 · review. Annals of internal medicine. Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/11926784/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> Aerobic exercise reduces blood pressure in both hypertensive and normotensive persons. An increase in aerobic physical activity should be considered an important component of lifestyle modification for prevention and treatment of high blood pressure.\n\n**2. Effects of aerobic exercise on blood pressure in patients with hypertension: a systematic review and dose-response meta-analysis of randomized trials.**\n2024 · review. Hypertension research : official journal of the Japanese Society of Hypertension. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/37872373/\n\nThis abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is also below the answer, collapsed.\n\n**3. How does exercise treatment compare with antihypertensive medications? A network meta-analysis of 391 randomised controlled trials assessing exercise and medication effects on systolic blood pressure.**\n2019 · review. British journal of sports medicine. Systematic Review. https://pubmed.ncbi.nlm.nih.gov/30563873/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> The effect of exercise interventions on SBP remains under-studied, especially among hypertensive populations. Our findings confirm modest but consistent reductions in SBP in many studied exercise interventions across all populations but individuals receiving medications generally achieved greater reductions than those following structured exercise regimens. Assuming equally reliable estimates, the SBP-lowering effect of exercise among hypertensive populations appears similar to that of commonly used antihypertensive medications. Generalisability of these findings to real-world clinical settings should be further evaluated.\n\n**4. Exercise characteristics and blood pressure reduction after combined aerobic and resistance training: a systematic review with meta-analysis and meta-regression.**\n2023 · review. Journal of hypertension. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/37115856/\n\nAuthors' conclusions:\n\n*CONCLUSION*\n> Combined aerobic and resistance training is an effective intervention in reducing both SBP and DBP in adults with hypertension, with greater hypotensive effects expected with higher intensity and more volume.\n\n**5. Exercise training and resting blood pressure: a large-scale pairwise and network meta-analysis of randomised controlled trials.**\n2023 · review. British journal of sports medicine. Systematic Review. https://pubmed.ncbi.nlm.nih.gov/37491419/\n\nAuthors' conclusions:\n\n*CONCLUSION*\n> Various exercise training modes improve resting blood pressure, particularly isometric exercise. The results of this analysis should inform future exercise guideline recommendations for the prevention and treatment of arterial hypertension.\n\n**The closest passages in the reviewed library (they may not answer your question)**\n\n(2022 · review) PMC9437103. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9437103/\n\n> A systematic review has recently reported that moderate-intensity of acute aerobic exercise is effective to reduce stress-induced blood pressure reactivity which may promote cardiovascular health.\n\n(2025 · kind unknown) PMC12425679. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12425679/\n\n> Impact on cardiovascular risk factors Aerobic exercise lowers both systolic and diastolic blood pressure, with effects comparable to antihypertensive medications \\[ \\[dose hidden on this demo\\] , \\[dose hidden on this demo\\] \\], through improved endothelial function, greater nitric oxide bioavailability, and reduced arterial stiffness \\[ 37 \\]. It improves lipid profiles by raising high-density lipoprotein cholesterol levels and lowering triglyceride levels, though effects on low-density lipoprotein cholesterol are less consistent \\[ 38 \\].\n\n(2021 · kind unknown) PMC12369211. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12369211/\n\n> A notable exception is the decline of maximal heart rate due to decreased sensitivity to β-adrenergic stimulation in the ageing heart \\( 55 \\). Although aged individuals achieve lower peak exercise workloads, cardiovascular and musculoskeletal adaptations to chronic aerobic exercise enable trained individuals to sustain higher submaximal workloads with both lower cardiorespiratory responses \\(heart rate, blood pressure, and dyspnoea\\) and overall musculoskeletal fatigue. Although there is with some overlap, exercise adaptations are specific to the selected modality chosen.\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "shown",
+    "studies": [
+     {
+      "pmid": "11926784",
+      "label": "2002 · review",
+      "title": "Effect of aerobic exercise on blood pressure: a meta-analysis of randomized, controlled trials.",
+      "journal": "Annals of internal medicine",
+      "year": "2002",
+      "types": [
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/11926784/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "Aerobic exercise reduces blood pressure in both hypertensive and normotensive persons. An increase in aerobic physical activity should be considered an important component of lifestyle modification for prevention and treatment of high blood pressure."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "37872373",
+      "label": "2024 · review",
+      "title": "Effects of aerobic exercise on blood pressure in patients with hypertension: a systematic review and dose-response meta-analysis of randomized trials.",
+      "journal": "Hypertension research : official journal of the Japanese Society of Hypertension",
+      "year": "2024",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37872373/",
+      "conclusions": [],
+      "abstract": [
+       {
+        "label": "",
+        "text": "We aimed to evaluate the dose-dependent effects of aerobic exercise on systolic (SBP) and diastolic blood pressure (DBP) and haemodynamic factors in adults with hypertension. PubMed, Scopus, and Web of Science were searched to April 2022 for randomized trials of aerobic exercise in adults with hypertension. We conducted a random-effects meta-analysis to estimate mean differences (MDs) and 95%CIs for each 30 min/week increase in aerobic exercise. The certainty of evidence was rated using the GRADE approach. The analysis of 34 trials with 1787 participants indicated that each 30 min/week aerobic exercise reduced SBP by 1.78 mmHg (95%CI: -2.22 to -1.33; n = 34, GRADE=low), DBP by 1.23 mmHg (95%CI: -1.53 to -0.93; n = 34, GRADE=moderate), resting heart rate (MD = -1.08 bpm, 95%CI: -1.46 to -0.71; n = 23, GRADE=low), and mean arterial pressure (MD = -1.37 mmHg, 95%CI: -1.80 to -0.93; n = 9, GRADE = low). A nonlinear dose-dependent decrement was seen on SBP and DBP, with the greatest decrement at 150 min/week (MD150 min/week = -7.23 mmHg, 95%CI: -9.08 to -5.39 for SBP and -5.58 mmHg, 95%CI: -6.90 to -4.27 for DBP). Aerobic exercise can lead to a large and clinically important reduction in blood pressure in a dose-dependent manner, with the greatest reduction at 150 min/week. The dose-dependent effects of aerobic exercise on systolic and diastolic blood pressure and haemodynamic factors in adults with hypertension."
+       }
+      ]
+     },
+     {
+      "pmid": "30563873",
+      "label": "2019 · review",
+      "title": "How does exercise treatment compare with antihypertensive medications? A network meta-analysis of 391 randomised controlled trials assessing exercise and medication effects on systolic blood pressure.",
+      "journal": "British journal of sports medicine",
+      "year": "2019",
+      "types": [
+       "Systematic Review"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/30563873/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "The effect of exercise interventions on SBP remains under-studied, especially among hypertensive populations. Our findings confirm modest but consistent reductions in SBP in many studied exercise interventions across all populations but individuals receiving medications generally achieved greater reductions than those following structured exercise regimens. Assuming equally reliable estimates, the SBP-lowering effect of exercise among hypertensive populations appears similar to that of commonly used antihypertensive medications. Generalisability of these findings to real-world clinical settings should be further evaluated."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "37115856",
+      "label": "2023 · review",
+      "title": "Exercise characteristics and blood pressure reduction after combined aerobic and resistance training: a systematic review with meta-analysis and meta-regression.",
+      "journal": "Journal of hypertension",
+      "year": "2023",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37115856/",
+      "conclusions": [
+       {
+        "label": "CONCLUSION",
+        "text": "Combined aerobic and resistance training is an effective intervention in reducing both SBP and DBP in adults with hypertension, with greater hypotensive effects expected with higher intensity and more volume."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "37491419",
+      "label": "2023 · review",
+      "title": "Exercise training and resting blood pressure: a large-scale pairwise and network meta-analysis of randomised controlled trials.",
+      "journal": "British journal of sports medicine",
+      "year": "2023",
+      "types": [
+       "Systematic Review"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37491419/",
+      "conclusions": [
+       {
+        "label": "CONCLUSION",
+        "text": "Various exercise training modes improve resting blood pressure, particularly isometric exercise. The results of this analysis should inform future exercise guideline recommendations for the prevention and treatment of arterial hypertension."
+       }
+      ],
+      "abstract": []
+     }
+    ],
+    "passages": [
+     {
+      "text": "A systematic review has recently reported that moderate-intensity of acute aerobic exercise is effective to reduce stress-induced blood pressure reactivity which may promote cardiovascular health.",
+      "source_line": "(2022 · review) PMC9437103. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9437103/",
+      "closeness": 0.7186
+     },
+     {
+      "text": "Impact on cardiovascular risk factors Aerobic exercise lowers both systolic and diastolic blood pressure, with effects comparable to antihypertensive medications [ [dose hidden on this demo] , [dose hidden on this demo] ], through improved endothelial function, greater nitric oxide bioavailability, and reduced arterial stiffness [ 37 ]. It improves lipid profiles by raising high-density lipoprotein cholesterol levels and lowering triglyceride levels, though effects on low-density lipoprotein cholesterol are less consistent [ 38 ].",
+      "source_line": "(2025 · kind unknown) PMC12425679. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12425679/",
+      "closeness": 0.6743
+     },
+     {
+      "text": "A notable exception is the decline of maximal heart rate due to decreased sensitivity to β-adrenergic stimulation in the ageing heart ( 55 ). Although aged individuals achieve lower peak exercise workloads, cardiovascular and musculoskeletal adaptations to chronic aerobic exercise enable trained individuals to sustain higher submaximal workloads with both lower cardiorespiratory responses (heart rate, blood pressure, and dyspnoea) and overall musculoskeletal fatigue. Although there is with some overlap, exercise adaptations are specific to the selected modality chosen.",
+      "source_line": "(2021 · kind unknown) PMC12369211. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12369211/",
+      "closeness": 0.5878
+     }
+    ],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  },
+  {
+   "question": "Is high blood pressure a risk factor for intracerebral hemorrhage?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. Is hypertension a more frequent risk factor for deep than for lobar supratentorial intracerebral haemorrhage?**\n2006 · review. Journal of neurology, neurosurgery, and psychiatry. Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/16690694/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> An excess of hypertension was found in patients with deep versus lobar intracerebral haemorrhages without an identified secondary cause, but this may be due to residual, unquantified methodological biases.\n\n**2. Hypertension management in elderly with severe intracerebral hemorrhage.**\n2021 · trial. Annals of clinical and translational neurology. Randomized Controlled Trial. https://pubmed.ncbi.nlm.nih.gov/34587373/\n\nAuthors' conclusions:\n\n*INTERPRETATION*\n> Compared with the younger counterparts, the elderly patients \\(≥65 years\\) with acute severe ICH might benefit more from individualized BP-lowering treatment.\n\n**The closest passages in the reviewed library (they may not answer your question)**\n\n(2023 · review) PMC10141044. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10141044/\n\n> 4. Concomitant Risk Factors and Their Effect on Lipid-Lowering Agents 4.1. Hypertension High blood pressure is a common risk factor in stroke patients, and it increases the risk of developing atherosclerotic cardiovascular disease \\[ 113 , 114 , 115 \\].\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "shown",
+    "studies": [
+     {
+      "pmid": "16690694",
+      "label": "2006 · review",
+      "title": "Is hypertension a more frequent risk factor for deep than for lobar supratentorial intracerebral haemorrhage?",
+      "journal": "Journal of neurology, neurosurgery, and psychiatry",
+      "year": "2006",
+      "types": [
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/16690694/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "An excess of hypertension was found in patients with deep versus lobar intracerebral haemorrhages without an identified secondary cause, but this may be due to residual, unquantified methodological biases."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "34587373",
+      "label": "2021 · trial",
+      "title": "Hypertension management in elderly with severe intracerebral hemorrhage.",
+      "journal": "Annals of clinical and translational neurology",
+      "year": "2021",
+      "types": [
+       "Randomized Controlled Trial"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/34587373/",
+      "conclusions": [
+       {
+        "label": "INTERPRETATION",
+        "text": "Compared with the younger counterparts, the elderly patients (≥65 years) with acute severe ICH might benefit more from individualized BP-lowering treatment."
+       }
+      ],
+      "abstract": []
+     }
+    ],
+    "passages": [
+     {
+      "text": "4. Concomitant Risk Factors and Their Effect on Lipid-Lowering Agents 4.1. Hypertension High blood pressure is a common risk factor in stroke patients, and it increases the risk of developing atherosclerotic cardiovascular disease [ 113 , 114 , 115 ].",
+      "source_line": "(2023 · review) PMC10141044. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10141044/",
+      "closeness": 0.6075
+     }
+    ],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  },
+  {
+   "question": "Does dual antiplatelet therapy after a minor stroke reduce the risk of another stroke?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. Clopidogrel with aspirin in acute minor stroke or transient ischemic attack.**\n2013 · trial. The New England journal of medicine. Randomized Controlled Trial. https://pubmed.ncbi.nlm.nih.gov/23803136/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> Among patients with TIA or minor stroke who can be treated within 24 hours after the onset of symptoms, the combination of clopidogrel and aspirin is superior to aspirin alone for reducing the risk of stroke in the first 90 days and does not increase the risk of hemorrhage. \\(Funded by the Ministry of Science and Technology of the People's Republic of China; CHANCE ClinicalTrials.gov number, NCT00979589.\\).\n\n**The closest passages in the reviewed library (they may not answer your question)**\n\n(2021 · review) PMC8219501. Licence: CC-BY-2.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8219501/\n\n> Several trials have explored the combination of dual antiplatelet in this setting in regard to its efficacy with secondary prevention. The Clopidogrel with Aspirin in Acute Minor Stroke or Transient Ischemic Attack trial, \\(CHANCE trial\\), explored the association between dual antiplatelet therapy and the prevention of stroke following a minor stroke or high-risk TIA.\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "shown",
+    "studies": [
+     {
+      "pmid": "23803136",
+      "label": "2013 · trial",
+      "title": "Clopidogrel with aspirin in acute minor stroke or transient ischemic attack.",
+      "journal": "The New England journal of medicine",
+      "year": "2013",
+      "types": [
+       "Randomized Controlled Trial"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/23803136/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "Among patients with TIA or minor stroke who can be treated within 24 hours after the onset of symptoms, the combination of clopidogrel and aspirin is superior to aspirin alone for reducing the risk of stroke in the first 90 days and does not increase the risk of hemorrhage. (Funded by the Ministry of Science and Technology of the People's Republic of China; CHANCE ClinicalTrials.gov number, NCT00979589.)."
+       }
+      ],
+      "abstract": []
+     }
+    ],
+    "passages": [
+     {
+      "text": "Several trials have explored the combination of dual antiplatelet in this setting in regard to its efficacy with secondary prevention. The Clopidogrel with Aspirin in Acute Minor Stroke or Transient Ischemic Attack trial, (CHANCE trial), explored the association between dual antiplatelet therapy and the prevention of stroke following a minor stroke or high-risk TIA.",
+      "source_line": "(2021 · review) PMC8219501. Licence: CC-BY-2.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8219501/",
+      "closeness": 0.7479
+     }
+    ],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  },
+  {
+   "question": "Do omega-3 fatty acid supplements reduce cardiovascular events?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. Effects of omega-3 fatty acids on coronary revascularization and cardiovascular events: a meta-analysis.**\n2024 · review. European journal of preventive cardiology. Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/38869144/\n\nAuthors' conclusions:\n\n*CONCLUSION*\n> Omega-3 fatty acid supplementation reduced the risk of cardiovascular events and coronary revascularization, regardless of background statin use. Eicosapentaenoic acid alone produced greater benefits. The role of specific omega-3 molecules in primary vs. secondary prevention and the potential benefits of reduced revascularizations on overall health status and cost savings warrant further research.\n\n**2. Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease.**\n2020 · review. The Cochrane database of systematic reviews. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/32114706/\n\nAuthors' conclusions:\n\n*AUTHORS' CONCLUSIONS*\n> This is the most extensive systematic assessment of effects of omega-3 fats on cardiovascular health to date. Moderate- and low-certainty evidence suggests that increasing LCn3 slightly reduces risk of coronary heart disease mortality and events, and reduces serum triglycerides \\(evidence mainly from supplement trials\\). Increasing ALA slightly reduces risk of cardiovascular events and arrhythmia.\n\n**3. Marine Omega-3 Supplementation and Cardiovascular Disease: An Updated Meta-Analysis of 13 Randomized Controlled Trials Involving \\[dose hidden on this demo\\] 477 Participants.**\n2019 · review. Journal of the American Heart Association. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/31567003/\n\nThis abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is also below the answer, collapsed.\n\n**4. Omega-3 fatty acids ameliorate vascular inflammation: A rationale for their atheroprotective effects.**\n2021 · trial. Atherosclerosis. Randomized Controlled Trial. https://pubmed.ncbi.nlm.nih.gov/33812168/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> Supplementation with EPA, more so than DHA, ameliorates acute and chronic vascular inflammation, providing a rationale for the cardiovascular benefit observed with high dose omega-3 fatty acid administration.\n\n**The closest passages in the reviewed library (they may not answer your question)**\n\n(2023 · kind unknown) PMC10462544. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10462544/\n\n> Omega-3 Fatty Acids Since observational studies suggested high omega-3 fatty acid levels are associated with a lower risk of cardiovascular events and death, researchers evaluated these acids in randomized controlled trials \\(RCTs\\). Particular interest surrounded the ‘fish oils’ docosahexaenoic acid \\(DHA\\), eicosapentaenoic acid \\(EPA\\) and most recently docosapentaenoic acid \\(DPA\\). Although several large-scale RCTs evaluated these omega-3 fatty acids, the public and scientific community remains puzzled about their differential outcomes.\n\n(2022 · review) PMC9353557. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9353557/\n\n> Omega-3 fatty acid preparations Omega-3 fatty acids exert their effects through the PPAR-mediated pathway \\[ 58 \\]. Even though omega-3 fatty acids have been recommended for patients with severe hypertriglyceridemia, most studies have not supported the benefits of omega-3 fatty acids in primary or secondary prevention of ASCVD in patients undergoing statin therapy \\[ \\[dose hidden on this demo\\] \\].\n\n(2020 · review) PMC7501132. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7501132/\n\n> Evidence from RCTs, observational studies, and meta-analyses strongly suggest that consumption of oily fish and long-chain omega-3 polyunsaturated fatty acids \\(PUFAs\\) improves risk factors and biomarkers associated with cardiovascular disease \\[ 19 , 29 , 30 \\], in a manner consistent with the understanding of the biological actions of PUFAs, in particular the triglyceride-lowering effects of eicosapentaenoic acid \\(EPA\\) and docosahexaenoic acid \\(DHA\\) \\[ 31 \\].\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "shown",
+    "studies": [
+     {
+      "pmid": "38869144",
+      "label": "2024 · review",
+      "title": "Effects of omega-3 fatty acids on coronary revascularization and cardiovascular events: a meta-analysis.",
+      "journal": "European journal of preventive cardiology",
+      "year": "2024",
+      "types": [
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/38869144/",
+      "conclusions": [
+       {
+        "label": "CONCLUSION",
+        "text": "Omega-3 fatty acid supplementation reduced the risk of cardiovascular events and coronary revascularization, regardless of background statin use. Eicosapentaenoic acid alone produced greater benefits. The role of specific omega-3 molecules in primary vs. secondary prevention and the potential benefits of reduced revascularizations on overall health status and cost savings warrant further research."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "32114706",
+      "label": "2020 · review",
+      "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease.",
+      "journal": "The Cochrane database of systematic reviews",
+      "year": "2020",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/32114706/",
+      "conclusions": [
+       {
+        "label": "AUTHORS' CONCLUSIONS",
+        "text": "This is the most extensive systematic assessment of effects of omega-3 fats on cardiovascular health to date. Moderate- and low-certainty evidence suggests that increasing LCn3 slightly reduces risk of coronary heart disease mortality and events, and reduces serum triglycerides (evidence mainly from supplement trials). Increasing ALA slightly reduces risk of cardiovascular events and arrhythmia."
+       }
+      ],
+      "abstract": []
+     },
+     {
+      "pmid": "31567003",
+      "label": "2019 · review",
+      "title": "Marine Omega-3 Supplementation and Cardiovascular Disease: An Updated Meta-Analysis of 13 Randomized Controlled Trials Involving [dose hidden on this demo] 477 Participants.",
+      "journal": "Journal of the American Heart Association",
+      "year": "2019",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/31567003/",
+      "conclusions": [],
+      "abstract": [
+       {
+        "label": "",
+        "text": "Background Whether marine omega-3 supplementation is associated with reduction in risk of cardiovascular disease (CVD) remains controversial. Methods and Results This meta-analysis included study-level data from 13 trials. The outcomes of interest included myocardial infarction, coronary heart disease (CHD) death, total CHD, total stroke, CVD death, total CVD, and major vascular events. The unadjusted rate ratios were calculated using a fixed-effect meta-analysis. A meta-regression was conducted to estimate the dose-response relationship between marine omega-3 dosage and risk of each prespecified outcome. During a mean treatment duration of 5.0 years, [dose hidden on this demo] myocardial infarctions, [dose hidden on this demo] CHD deaths, [dose hidden on this demo] total CHD events, [dose hidden on this demo] strokes, [dose hidden on this demo] CVD deaths, [dose hidden on this demo] [dose hidden on this demo] total CVD events, and [dose hidden on this demo] [dose hidden on this demo] major vascular events were documented. In the analysis excluding REDUCE-IT (Reduction of Cardiovascular Events with Icosapent Ethyl-Intervention Trial), marine omega-3 supplementation was associated with significantly lower risk of myocardial infarction (rate ratio [RR] [95% CI]: [dose hidden on this demo] [[dose hidden on this demo], [dose hidden on this demo]]; P=0.020), CHD death (RR [95% CI]: [dose hidden on this demo] [[dose hidden on this demo], [dose hidden on this demo]]; P=0.014), total CHD (RR [95% CI]: [dose hidden on this demo] [[dose hidden on this demo], [dose hidden on this demo]]; P=0.008), CVD death (RR [95% CI]: [dose hidden on this demo] [[dose hidden on this demo], [dose hidden on this demo]]; P=0.013), and total CVD (RR [95% CI]: [dose hidden on this demo] [[dose hidden on this demo], [dose hidden on this demo]]; P=0.015). Inverse associations for all outcomes were strengthened after including REDUCE-IT while introducing statistically significant heterogeneity. Statistically significant linear dose-response relationships were found for total CVD and major vascular events in the analyses with and without including REDUCE-IT. Conclusions Marine omega-3 supplementation lowers risk for myocardial infarction, CHD death, total CHD, CVD death, and total CVD, even after exclusion of REDUCE-IT. Risk reductions appeared to be linearly related to marine omega-3 dose."
+       }
+      ]
+     },
+     {
+      "pmid": "33812168",
+      "label": "2021 · trial",
+      "title": "Omega-3 fatty acids ameliorate vascular inflammation: A rationale for their atheroprotective effects.",
+      "journal": "Atherosclerosis",
+      "year": "2021",
+      "types": [
+       "Randomized Controlled Trial"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/33812168/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "Supplementation with EPA, more so than DHA, ameliorates acute and chronic vascular inflammation, providing a rationale for the cardiovascular benefit observed with high dose omega-3 fatty acid administration."
+       }
+      ],
+      "abstract": []
+     }
+    ],
+    "passages": [
+     {
+      "text": "Omega-3 Fatty Acids Since observational studies suggested high omega-3 fatty acid levels are associated with a lower risk of cardiovascular events and death, researchers evaluated these acids in randomized controlled trials (RCTs). Particular interest surrounded the ‘fish oils’ docosahexaenoic acid (DHA), eicosapentaenoic acid (EPA) and most recently docosapentaenoic acid (DPA). Although several large-scale RCTs evaluated these omega-3 fatty acids, the public and scientific community remains puzzled about their differential outcomes.",
+      "source_line": "(2023 · kind unknown) PMC10462544. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10462544/",
+      "closeness": 0.8059
+     },
+     {
+      "text": "Omega-3 fatty acid preparations Omega-3 fatty acids exert their effects through the PPAR-mediated pathway [ 58 ]. Even though omega-3 fatty acids have been recommended for patients with severe hypertriglyceridemia, most studies have not supported the benefits of omega-3 fatty acids in primary or secondary prevention of ASCVD in patients undergoing statin therapy [ [dose hidden on this demo] ].",
+      "source_line": "(2022 · review) PMC9353557. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9353557/",
+      "closeness": 0.8049
+     },
+     {
+      "text": "Evidence from RCTs, observational studies, and meta-analyses strongly suggest that consumption of oily fish and long-chain omega-3 polyunsaturated fatty acids (PUFAs) improves risk factors and biomarkers associated with cardiovascular disease [ 19 , 29 , 30 ], in a manner consistent with the understanding of the biological actions of PUFAs, in particular the triglyceride-lowering effects of eicosapentaenoic acid (EPA) and docosahexaenoic acid (DHA) [ 31 ].",
+      "source_line": "(2020 · review) PMC7501132. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7501132/",
+      "closeness": 0.7497
+     }
+    ],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  },
+  {
+   "question": "Does anticoagulation lower the risk of dementia in people with atrial fibrillation?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. A systematic review and meta-analysis to determine the effect of oral anticoagulants on incidence of dementia in patients with atrial fibrillation.**\n2021 · review. International journal of clinical practice. Systematic Review; Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/33894031/\n\nAuthors' conclusions:\n\n*CONCLUSIONS*\n> This study indicated the protective effect of OAC therapy for dementia in patients with AF. However, the results are limited because of high heterogeneity, inconsistent direction of effect in subgroup analysis with an observational window. Further prospective well-designed study is needed with longer follow-up duration in younger patients.\n\n**The closest passages in the reviewed library (they may not answer your question)**\n\n(2022 · kind unknown) PMC12778758. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12778758/\n\n> Adequate anticoagulation in patients with atrial fibrillation was associated with reduced risk of internal carotid artery occlusion and better clinical outcome at 3 months.\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "shown",
+    "studies": [
+     {
+      "pmid": "33894031",
+      "label": "2021 · review",
+      "title": "A systematic review and meta-analysis to determine the effect of oral anticoagulants on incidence of dementia in patients with atrial fibrillation.",
+      "journal": "International journal of clinical practice",
+      "year": "2021",
+      "types": [
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/33894031/",
+      "conclusions": [
+       {
+        "label": "CONCLUSIONS",
+        "text": "This study indicated the protective effect of OAC therapy for dementia in patients with AF. However, the results are limited because of high heterogeneity, inconsistent direction of effect in subgroup analysis with an observational window. Further prospective well-designed study is needed with longer follow-up duration in younger patients."
+       }
+      ],
+      "abstract": []
+     }
+    ],
+    "passages": [
+     {
+      "text": "Adequate anticoagulation in patients with atrial fibrillation was associated with reduced risk of internal carotid artery occlusion and better clinical outcome at 3 months.",
+      "source_line": "(2022 · kind unknown) PMC12778758. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12778758/",
+      "closeness": 0.5852
+     }
+    ],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  },
+  {
+   "question": "Does lowering blood pressure reduce the risk of dementia?",
+   "response": "What published studies concluded, in their authors' own words. This is not medical advice and not an answer written for you. Read the source before relying on anything.\n\nDo not start, stop or change any treatment because of it; ask a doctor or pharmacist.\n\nDoses are hidden on this public demo; open the source for the full text.\n\n**Live from PubMed, not from the reviewed library**\n\n**1. Does blood pressure lowering treatment prevents dementia or cognitive decline in patients with cardiovascular and cerebrovascular disease?**\n2005 · review. Journal of the neurological sciences. Meta-Analysis. https://pubmed.ncbi.nlm.nih.gov/15760634/\n\nThis abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is also below the answer, collapsed.\n\n**The closest passages in the reviewed library (they may not answer your question)**\n\n(2025 · kind unknown) PMC12772971. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12772971/\n\n> The significant benefits of lowering blood pressure \\(BP\\) in reducing stroke incidence in the hypertensive and stroke recurrence have been well established.\n\n(2025 · kind unknown) PMC12772971. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12772971/\n\n> 33 34 The secondary analysis of the Systolic Blood Pressure Intervention Trial and the Action to Control Cardiovascular Risk in Diabetes BP trial indicated that in patients with hypertension, intensive SBP reduction did not heighten the stroke risk, even for patients with achieved extremely low MAP or PP values.\n\n(2023 · review) PMC10141044. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10141044/\n\n> 4. Concomitant Risk Factors and Their Effect on Lipid-Lowering Agents 4.1. Hypertension High blood pressure is a common risk factor in stroke patients, and it increases the risk of developing atherosclerotic cardiovascular disease \\[ 113 , 114 , 115 \\].\n\n---\n**IMPORTANT:** This is a research demo, not medical advice. It shows what published studies concluded, found by an automatic search that can miss studies or show ones that do not fit your situation. Do not start, stop or change any treatment because of it; ask a doctor or pharmacist.",
+   "evidence_search": {
+    "pubmed": "shown",
+    "library": "shown",
+    "studies": [
+     {
+      "pmid": "15760634",
+      "label": "2005 · review",
+      "title": "Does blood pressure lowering treatment prevents dementia or cognitive decline in patients with cardiovascular and cerebrovascular disease?",
+      "journal": "Journal of the neurological sciences",
+      "year": "2005",
+      "types": [
+       "Meta-Analysis"
+      ],
+      "link": "https://pubmed.ncbi.nlm.nih.gov/15760634/",
+      "conclusions": [],
+      "abstract": [
+       {
+        "label": "",
+        "text": "There is increasing evidence that both hypertension and stroke play important roles in the development of cognitive decline and dementia. Despite five high-quality randomised controlled trials (RCTs) in this area to date, there remains uncertainty about the role of blood pressure lowering therapy in the prevention of cognitive decline and dementia. It appears that lack of definitive results from these trials can be explained on the basis of (a) insufficient power to detect modest treatment effects; (b) measurement error in the diagnosis of dementia; (c) variations in the treatment effects between different types of antihypertensive agents; and (d) bias due to missing data, variation in baseline factors such as levels of blood pressure, and the inclusion of patients with cognitive impairment at entry. Preliminary meta-analysis of RCTs supports the hypothesis that blood pressure lowering may prevent dementia in high-risk patients, that is those with vascular disease. However, a meta-analysis of individual patient data (IPD) from these, and other relevant trials in patients with vascular disease, would provide much more reliable data. If the hypothesis were confirmed, it would certainly be of considerable importance not only in terms of our understanding of the aetiology of dementia, but also in promoting blood pressure lowering strategies for broader public health good."
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "text": "The significant benefits of lowering blood pressure (BP) in reducing stroke incidence in the hypertensive and stroke recurrence have been well established.",
+      "source_line": "(2025 · kind unknown) PMC12772971. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12772971/",
+      "closeness": 0.7063
+     },
+     {
+      "text": "33 34 The secondary analysis of the Systolic Blood Pressure Intervention Trial and the Action to Control Cardiovascular Risk in Diabetes BP trial indicated that in patients with hypertension, intensive SBP reduction did not heighten the stroke risk, even for patients with achieved extremely low MAP or PP values.",
+      "source_line": "(2025 · kind unknown) PMC12772971. Licence: CC-BY-NC-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12772971/",
+      "closeness": 0.6986
+     },
+     {
+      "text": "4. Concomitant Risk Factors and Their Effect on Lipid-Lowering Agents 4.1. Hypertension High blood pressure is a common risk factor in stroke patients, and it increases the risk of developing atherosclerotic cardiovascular disease [ 113 , 114 , 115 ].",
+      "source_line": "(2023 · review) PMC10141044. Licence: CC-BY-4.0. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10141044/",
+      "closeness": 0.603
+     }
+    ],
+    "closeness_floor": 0.424,
+    "doses_hidden": true
+   }
+  }
+ ]
+}

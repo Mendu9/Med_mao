@@ -4,9 +4,15 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 from pathlib import Path
 from typing import Any
+
+from mao.core.retry import with_groq_retry
+from mao.eval.benchmark_contract import MissingGroundTruthError
+from mao.providers import gateway
+from mao.trust.classes import TrustClass
+from mao.trust.egress.policy import EgressPurpose
+from mao.providers.registry import ModelRole
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +122,6 @@ def _is_specific_question(question: str, chunk_text: str) -> bool:
     This filter sits on top of _question_uses_chunk_vocabulary and raises the bar
     from "3 shared words" to "2 shared domain words (>4 chars, not stopwords)".
     """
-    q_lower = question.lower()
     # Extract substantive words: length > 4 and not a stopword
     chunk_words = {
         w.lower()
@@ -167,15 +172,34 @@ def compute_retrieval_metrics(
 
     Args:
         retrieved_ids: Ordered list of chunk IDs returned by the retriever (length >= k).
-        relevant_ids:  Set of chunk IDs that are ground-truth relevant.
+        relevant_ids:  Set of chunk IDs that are ground-truth relevant. Must not be
+                       empty — see below.
         k:             Cutoff rank.
 
     Returns:
         {"precision_at_k": float, "recall_at_k": float, "f1_at_k": float,
          "reciprocal_rank": float}
+
+    Raises:
+        MissingGroundTruthError: when ``relevant_ids`` is empty.
+
+    W3.3/B3: this used to return 0.0 for every metric on empty ``relevant_ids``.
+    That made an *unjudged* query indistinguishable from a query every
+    configuration failed, so a bake-off would rank every configuration
+    identically at zero and report it as a result. A zero is a measurement;
+    "there is no ground truth here" is not, and the two must not share a
+    representation. The caller's options are to judge the query or to exclude it
+    — never to score it.
     """
     if not relevant_ids:
-        return {"precision_at_k": 0.0, "recall_at_k": 0.0, "f1_at_k": 0.0, "reciprocal_rank": 0.0}
+        raise MissingGroundTruthError(
+            "compute_retrieval_metrics was called with no relevant_ids. Returning "
+            "zeros here is audit blocker B3: an unjudged query would score exactly "
+            "like a query every configuration failed, so every configuration ranks "
+            "identically at zero and the tie reads as a result. Supply judgments "
+            "(mao.eval.benchmark_contract / benchmark_v1.json) or drop the query "
+            "from the run."
+        )
 
     top_k = retrieved_ids[:k]
     relevant_set = set(relevant_ids)
@@ -219,54 +243,49 @@ def aggregate_retrieval_metrics(per_query: list[dict[str, float]]) -> dict[str, 
 
 def generate_golden_dataset(n_samples: int = 50) -> list[dict[str, Any]]:
     """
-    Sample n_samples chunks from ChromaDB, generate a question for each via Groq,
-    save to golden_dataset.json, and return the list.
+    Sample n_samples chunks from the CONFIGURED vector backend, generate a
+    question for each via Groq, save to golden_dataset.json, and return the list.
 
     Each entry: {"question": str, "relevant_chunk_ids": [str], "chunk_text": str}
+
+    W3.4/C2: this opened its own ChromaDB client and named `cfg.chroma_collection`
+    directly. `cfg.vector_backend` defaults to Qdrant, so the golden dataset was
+    sampled from a different database than retrieval reads — every retrieval
+    benchmark built on it measured a corpus the product does not serve, which is
+    B4 on the measurement path. It now goes through `mao.rag.vector_store`, the
+    single store, so "the corpus" means one thing.
     """
+    from mao.rag.vector_store import VectorStoreError, corpus_size, sample_corpus
+
     try:
-        import chromadb
-        from mao.core.config import cfg
-        from mao.core import llm as groq_llm
-    except ImportError as exc:
-        logger.error("Missing dependency for golden dataset generation: %s", exc)
+        total = corpus_size()
+    except VectorStoreError as exc:
+        logger.error("Cannot reach the configured vector backend: %s", exc)
+        return []
+    except Exception as exc:  # noqa: BLE001 - offline generation must not crash a run
+        logger.error("Vector backend unavailable for golden dataset generation: %s", exc)
         return []
 
-    from chromadb.config import Settings
-    client = chromadb.HttpClient(
-        host=cfg.chroma_host,
-        port=cfg.chroma_port,
-        settings=Settings(anonymized_telemetry=False),
-    )
-    col = client.get_or_create_collection(cfg.chroma_collection)
-    total = col.count()
     if total == 0:
-        logger.warning("ChromaDB collection empty — cannot generate golden dataset")
+        logger.warning("Vector collection empty — cannot generate golden dataset")
         return []
 
     # Oversample 15× — tighter overlap + specificity filters need more candidates
     oversample = min(total, n_samples * 15)
-    step = max(1, total // oversample)
-    all_ids_result = col.get(limit=total, include=[])
-    all_ids: list[str] = all_ids_result["ids"]
-    # Shuffle with a fixed seed for reproducibility but spread across the corpus
+    # Scan a window, then shuffle it with a fixed seed: reproducible, and it never
+    # pulls the whole corpus (or any vectors) into memory the way the old
+    # `col.get(limit=total)` did.
+    sampled = sample_corpus(min(total, max(oversample * 2, oversample)))
     import random
     rng = random.Random(42)
-    shuffled_ids = all_ids[:]
-    rng.shuffle(shuffled_ids)
-    candidate_ids = shuffled_ids[:oversample]
+    rng.shuffle(sampled)
 
-    # Fetch in batches of 500 to avoid ChromaDB memory limits
-    all_docs: list[tuple[str, str, dict]] = []
-    batch_size = 500
-    for batch_start in range(0, len(candidate_ids), batch_size):
-        batch_ids = candidate_ids[batch_start:batch_start + batch_size]
-        r = col.get(ids=batch_ids, include=["documents", "metadatas"])
-        for nid, doc, meta in zip(r["ids"], r["documents"], r["metadatas"]):
-            all_docs.append((nid, doc or "", meta or {}))
+    all_docs: list[tuple[str, str, dict]] = [
+        (chunk["chunk_id"], chunk["text"] or "", chunk["metadata"])
+        for chunk in sampled[:oversample]
+    ]
 
     dataset: list[dict[str, Any]] = []
-    import time
 
     logger.info("Filtering %d candidate chunks for clinical content...", len(all_docs))
     for native_id, doc_text, meta in all_docs:
@@ -276,28 +295,39 @@ def generate_golden_dataset(n_samples: int = 50) -> list[dict[str, Any]]:
             continue
         # Use metadata chunk_id — same value as native_id for our ingestion pipeline
         chunk_id = meta.get("chunk_id", native_id)
-        retries = 3
         question = None
-        for attempt in range(retries):
-            try:
-                question = groq_llm.chat(
-                    messages=[
-                        {"role": "system", "content": _QUESTION_GEN_SYSTEM},
-                        {"role": "user", "content": doc_text[:1200]},
-                    ],
-                    temperature=0.3,
-                    max_tokens=120,
-                ).strip()
-                break
-            except Exception as exc:
-                err_str = str(exc)
-                if "429" in err_str or "rate_limit" in err_str.lower() or "Too Many Requests" in err_str:
-                    wait = 2 ** attempt * 3  # 3s, 6s, 12s
-                    logger.info("Groq rate-limited — waiting %ds (attempt %d/%d)", wait, attempt + 1, retries)
-                    time.sleep(wait)
-                else:
-                    logger.debug("Question generation failed for %s: %s", chunk_id, exc)
-                    break
+        # Through the gateway, like every other model call in the system.
+        #
+        # This was the fourth non-agent gateway bypass, and the only one three
+        # previous reviews all missed: `from mao.core import llm as groq_llm`
+        # skipped role resolution — so a retired model id could reach the
+        # provider with nothing to catch it — and carried its own hand-rolled
+        # 429 backoff duplicating `mao/core/retry.py`, which is now the single
+        # rate-limit policy.
+        #
+        # Offline dataset generation, not the request path, which is why it was
+        # NON_BLOCKING. Closing it is what lets Phase 1 scope item 3 ("model
+        # gateway") be reported DONE rather than PARTIAL.
+        # Bound explicitly rather than closed over: the lambda is called within
+        # this iteration, but a closure over the loop variable is one refactor
+        # away from generating every question from the last chunk's text.
+        def _ask(text: str = doc_text[:1200]) -> str:
+            return gateway.complete(
+                role=ModelRole.EXTRACTION_FAST,
+                messages=[
+                    {"role": "system", "content": _QUESTION_GEN_SYSTEM},
+                    {"role": "user", "content": text},
+                ],
+                purpose=EgressPurpose.EXTRACTION,
+                trust_class=TrustClass.SAFE_DERIVED_TEXT,
+                temperature=0.3,
+                max_tokens=120,
+            ).text.strip()
+
+        try:
+            question = with_groq_retry(_ask)
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("Question generation failed for %s: %s", chunk_id, exc)
 
         if not question or "?" not in question:
             continue
@@ -315,15 +345,16 @@ def generate_golden_dataset(n_samples: int = 50) -> list[dict[str, Any]]:
         # useful for eval — they measure generation quality, not retrieval quality.
         _validated = False
         try:
-            import chromadb as _chromadb
-            from mao.rag.embedder import embed_query as _embed
+            # W3.4/C2: this opened a raw ChromaDB client and queried it directly,
+            # so under VECTOR_BACKEND=qdrant it validated retrievability against a
+            # database the retriever never reads — a question could be kept or
+            # dropped on evidence from the wrong corpus. It now asks the DECLARED
+            # dense read path, which is also the thing whose retrievability the
+            # check is about.
             from mao.rag.retriever import _bm25_search as _bm25
+            from mao.rag.retriever import _vector_search as _vector
 
-            _chroma_val = _chromadb.HttpClient(host=cfg.chroma_host, port=cfg.chroma_port)
-            _col_val = _chroma_val.get_collection(cfg.chroma_collection)
-            _emb = _embed(question)
-            _vres = _col_val.query(query_embeddings=[_emb], n_results=20, include=[])
-            _vids = _vres.get("ids", [[]])[0]
+            _vids = [r.get("chunk_id") for r in _vector(question, 20)]
             if chunk_id in _vids:
                 _validated = True
             else:
@@ -367,6 +398,24 @@ def load_golden_dataset() -> list[dict[str, Any]]:
 # Evaluation runner
 # ---------------------------------------------------------------------------
 
+def unjudged_entries(dataset: list[dict[str, Any]]) -> list[int]:
+    """Indices of golden entries carrying no relevance judgments at all.
+
+    The legacy golden set is the reason this exists: audit §3.10 marks
+    ``tests/eval/golden/dataset.json`` RETIRE precisely because its 20 items have
+    no judgments, and a generated ``golden_dataset.json`` can lose them too (an
+    entry whose question was kept but whose source chunk was not resolvable).
+    Checking up front rather than on the 40th query means the caller learns the
+    run is unscoreable before it spends the retrieval budget, and it means the
+    answer does not depend on how far the loop got.
+    """
+    return [
+        index
+        for index, entry in enumerate(dataset)
+        if not entry.get("relevant_chunk_ids")
+    ]
+
+
 def _available_ram_mb() -> int:
     """Return available RAM in MB, or 99999 if psutil is unavailable."""
     try:
@@ -392,6 +441,12 @@ def run_retrieval_eval(
 
     Returns a summary dict with aggregate metrics + per-query breakdown.
     Also stores aggregated results in Postgres `retrieval_eval_results` table.
+
+    Raises:
+        MissingGroundTruthError: when any entry to be evaluated carries no
+            relevance judgments. W3.3/B3 — see :func:`compute_retrieval_metrics`.
+            The route that exposes this turns it into a 422 naming the entries,
+            not a 500 with a stack trace.
     """
     import gc
 
@@ -403,8 +458,22 @@ def run_retrieval_eval(
     if limit is not None:
         dataset = dataset[:limit]
 
+    unjudged = unjudged_entries(dataset)
+    if unjudged:
+        raise MissingGroundTruthError(
+            f"{len(unjudged)} of {len(dataset)} golden entries have no "
+            f"relevant_chunk_ids (first at index {unjudged[0]}). Scoring them would "
+            "report zeros for queries that were never judged, which is how a "
+            "bake-off ranks every configuration identically and calls it a result "
+            f"(audit B3). Regenerate {_GOLDEN_DATASET_PATH.name}, or evaluate the "
+            "graded C5 benchmark instead (mao/data/benchmark_v1.json)."
+        )
+
     try:
+        from mao.rag.retrieval.hybrid import PackageUnavailable
+        from mao.rag.retrieval.serving import TIER_REPLICA, RetrievalFault
         from mao.rag.retriever import retrieve
+        from mao.trust.egress.gateway import EgressRefused
     except ImportError as exc:
         logger.error("Cannot import retriever: %s", exc)
         return {"error": str(exc), "samples": 0}
@@ -427,7 +496,13 @@ def run_retrieval_eval(
         relevant_chunk_text: str = entry.get("relevant_chunk_text", "")
         try:
             results = retrieve(question, top_k=k)
+            if getattr(results, "tier", "") == TIER_REPLICA:
+                # This metric describes the promoted package on the cluster, never the replica.
+                raise PackageUnavailable("the cluster is unavailable; the replica is not measured",
+                                         classification=results.reason)
             retrieved_ids = [r.metadata.get("chunk_id", "") for r in results]
+        except (PackageUnavailable, EgressRefused, RetrievalFault):
+            raise  # D-03 HA: not a score of zero. The run ends and nothing is stored.
         except Exception as exc:
             logger.debug("Retrieval failed for '%s': %s", question[:50], exc)
             results = []
@@ -437,7 +512,7 @@ def run_retrieval_eval(
         # golden relevant chunk's text, treat it as a hit even if the IDs differ.
         # This handles chunk-boundary drift without inflating the relevant set.
         if relevant_chunk_text:
-            for result, rid in zip(results, retrieved_ids):
+            for result, rid in zip(results, retrieved_ids, strict=False):
                 if rid not in relevant_ids:
                     chunk_dict = {"text": result.text if hasattr(result, "text") else result.metadata.get("text", "")}
                     if _soft_match_hit(chunk_dict, relevant_chunk_text):
@@ -465,7 +540,8 @@ def run_retrieval_eval(
         _cur_ram = _available_ram_mb()
         if _cur_ram < 1500:
             logger.warning("RAM low (%dMB free) after query %d — forcing full GC", _cur_ram, _i)
-            gc.collect(0); gc.collect(1); gc.collect(2)  # all three generations
+            for _gen in (0, 1, 2):  # all three generations
+                gc.collect(_gen)
 
         # Running progress + partial MRR every 5 queries
         if _i % 5 == 0 or _i == n_total:

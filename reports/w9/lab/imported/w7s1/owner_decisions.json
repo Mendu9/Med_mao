@@ -1,0 +1,44 @@
+[
+ {
+  "identity": "decision:w7s1/S1-E1",
+  "kind": "owner_decision",
+  "pointer": "/owner_decisions/S1-E1",
+  "record_id": "w7s1/S1-E1",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "884e448ad57ac79f67eee0a2472844ec0c9854dc",
+   "path": "reports/w7/promotion/retrieval_decision_matrix.json",
+   "sha256": "0768f501cbd6a3450ce59ff17dce2f364ffe10df4d72dc30d13221e8d2068a81",
+   "size": 31432
+  },
+  "text": "do not promote the calibrated sufficiency threshold; PROMOTED_POLICY = None"
+ },
+ {
+  "identity": "decision:w7s1/S1-E2",
+  "kind": "owner_decision",
+  "pointer": "/owner_decisions/S1-E2",
+  "record_id": "w7s1/S1-E2",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "884e448ad57ac79f67eee0a2472844ec0c9854dc",
+   "path": "reports/w7/promotion/retrieval_decision_matrix.json",
+   "sha256": "0768f501cbd6a3450ce59ff17dce2f364ffe10df4d72dc30d13221e8d2068a81",
+   "size": 31432
+  },
+  "text": "hold arm C off the request path; P2-14 candidate"
+ },
+ {
+  "identity": "decision:w7s1/reranker",
+  "kind": "owner_decision",
+  "pointer": "/owner_decisions/reranker",
+  "record_id": "w7s1/reranker",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "884e448ad57ac79f67eee0a2472844ec0c9854dc",
+   "path": "reports/w7/promotion/retrieval_decision_matrix.json",
+   "sha256": "0768f501cbd6a3450ce59ff17dce2f364ffe10df4d72dc30d13221e8d2068a81",
+   "size": 31432
+  },
+  "text": "preserve the passage-aware result; licensed candidate at acceptable cost to P2-14"
+ }
+]

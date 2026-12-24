@@ -7,7 +7,27 @@ from typing import Any
 
 import streamlit as st
 
+from mao.domains import (
+    ALZHEIMERS,
+    GENERAL_HEALTH,
+    ORDERED_LABELS,
+    STROKE,
+    UNSCOPED,
+    is_domain,
+)
+
 logger = logging.getLogger(__name__)
+
+#: What a visitor reads above the drawing. The check's figures are reports/w9/residuals/graph/edge_precision.json
+#: ("overall"); it judged the W9 graph, not the one drawn here (tests/app/test_graph_tab_is_honest.py).
+ABOUT_THE_LINKS = (
+    "Each dot is a disease or a chemical named in a research article, picked out by a program that makes mistakes. A "
+    "line joins two names that were named in the same sentence. **A line does not mean that one thing causes, prevents "
+    "or treats the other.**\n\n"
+    "**Nobody has checked the links on this page.** For a different, newer graph, "
+    "an AI judge accepted only 75 of 173 sampled links: 43% (95% interval 36% to 51%). Searching with graphs was "
+    "rejected after that, and the search in this app does not use one."
+)
 
 # ---------------------------------------------------------------------------
 # Color palette — kept identical to the original file so streamlit_app.py
@@ -27,13 +47,21 @@ _NODE_TYPE_PALETTE: dict[str, str] = {
     "anatomy":            "#8e44ad",  # violet
     "entity":             "#7ec8a4",  # mint (extracted, untyped)
     "ENTITY":             "#7ec8a4",
-    # Legacy domain fallback
-    "alzheimer":          "#e07b54",
-    "stroke":             "#5b9bd5",
-    "general":            "#7ec8a4",
+    # Domain fallback, keyed by the DECLARED labels (R5). These were
+    # "alzheimer"/"stroke"/"general" — a sixth spelling of the retrieval domain
+    # vocabulary, reading the same stored `domain` attribute the ingesters
+    # write. `_node_color` looks the key up as `domain.lower()`, so a key that
+    # is not a declared label silently falls through to grey.
+    ALZHEIMERS:           "#e07b54",
+    STROKE:               "#5b9bd5",
+    GENERAL_HEALTH:       "#7ec8a4",
 }
 
 _DEFAULT_COLOR = "#95a5a6"  # grey for unknown types
+
+#: The "no filter" option. Deliberately not a domain label, and asserted by
+#: `tests/app/test_graph_explorer.py` to be distinct from every declared one.
+_ALL_DOMAINS = "All"
 
 # Node types produced by generic spaCy en_core_web_sm that are NOT biomedical.
 # Nodes carrying any of these types are stripped from the display graph.
@@ -45,8 +73,11 @@ _NON_BIOMEDICAL_TYPES: frozenset[str] = frozenset({
 })
 
 # Domain keyword sets for domain-filter fallback (when node_type not set)
+# Keyed by DECLARED domain labels, not by display names. The keys are compared
+# against, and returned as, the same vocabulary the retriever matches on; how
+# they are SHOWN is `_display_name`'s problem and nothing else's.
 _DOMAIN_NODE_KEYWORDS: dict[str, list[str]] = {
-    "Alzheimer": [
+    ALZHEIMERS: [
         "apoe", "app", "psen", "trem2", "abca7", "mapt",
         "amyloid", "tau", "lewy", "necroptosis", "microglia",
         "cholinergic", "nmda", "presenilin", "secretase",
@@ -62,7 +93,7 @@ _DOMAIN_NODE_KEYWORDS: dict[str, list[str]] = {
         "hippocampus", "entorhinal", "prefrontal",
         "neuritic", "tangle", "plaque", "synapt",
     ],
-    "Stroke": [
+    STROKE: [
         "stroke", "ischemi", "hemorrhag", "subarachnoid", "lacunar",
         "emboli", "tia", "infarct",
         "cerebrovascular", "cerebral", "wernicke", "broca",
@@ -84,7 +115,7 @@ _EDGE_COLORS: dict[str, str] = {
     "curated":       "#9b59b6",
     "co-occurrence": "rgba(85,85,119,0.6)",
 }
-_DEFAULT_EDGE_COLOR = "rgba(150,150,150,0.3)"
+_DEFAULT_EDGE_COLOR = "#3d4757"  # opaque: 3-D lines ignore a see-through colour and drew white over the dots
 
 
 # ---------------------------------------------------------------------------
@@ -103,18 +134,36 @@ def _get_node_color(node_id: str, attrs: dict[str, Any]) -> str:
     return _DEFAULT_COLOR
 
 
+def _display_name(label: str) -> str:
+    """How a declared domain label is SHOWN. Derived, so it cannot drift.
+
+    A display string is not a vocabulary: it is a pure function of the label,
+    so there is nothing here for a future edit to get out of step with.
+    """
+    return label.replace("_", " ").title()
+
+
 def _classify_node_domain(node_id: str, attrs: dict[str, Any]) -> str:
-    """Return 'Alzheimer' | 'Stroke' | 'general' for a given node."""
-    stored = attrs.get("domain", "")
-    if stored in ("Alzheimer", "alzheimer"):
-        return "Alzheimer"
-    if stored in ("Stroke", "stroke"):
-        return "Stroke"
+    """The declared domain of a graph node, or `UNSCOPED` if nothing says.
+
+    R5 — this read the same stored `domain` attribute the ingesters write and
+    compared it against `("Alzheimer", "alzheimer")` / `("Stroke", "stroke")`,
+    a sixth spelling of the one vocabulary. Once ingestion started writing
+    `alzheimers`, the stored-tag branch could never match it and the filter
+    fell through to keyword guessing on every Alzheimer's node — the same
+    silent-inertness R5 is about, one layer up in the UI.
+
+    The stored tag is now trusted whenever it IS a declared label, and the
+    keyword scan is the fallback for nodes that carry no usable tag.
+    """
+    stored = str(attrs.get("domain", ""))
+    if is_domain(stored):
+        return stored
     label = str(node_id).lower()
     for domain, keywords in _DOMAIN_NODE_KEYWORDS.items():
         if any(kw in label for kw in keywords):
             return domain
-    return "general"
+    return UNSCOPED
 
 
 def _node_size(degree: int, min_size: float = 4.0, max_size: float = 15.0) -> float:
@@ -181,17 +230,43 @@ def _compute_layout(
     return {n: (float(xy[0]), float(xy[1]), 0.0) for n, xy in pos2d_spring.items()}
 
 
+#: Node shapes: the kind is never shown by colour alone.
+_KIND_SYMBOLS = {"disease": "circle", "chemical": "diamond"}
+
+
+def _kind(attrs: dict[str, Any]) -> str:
+    return str(attrs.get("node_type") or "entity").lower()
+
+
+def _hover_text(g: Any, n: Any, degree: int) -> str:
+    """A node's name, kind, number of links and up to five of the names it is linked with."""
+    attrs = dict(g.nodes[n])
+    try:
+        nbrs = list(dict.fromkeys(list(g.successors(n))[:3] + list(g.predecessors(n))[:2]))[:5]
+    except Exception:
+        nbrs = []
+    lines = [
+        f"<b>{n}</b>",
+        f"kind: {_kind(attrs)}",
+        f"links shown: {degree}",
+        f"named with: {', '.join(str(nb) for nb in nbrs) if nbrs else 'none'}",
+    ]
+    if attrs.get("ontology_id"):
+        lines.append(f"id: {attrs['ontology_id']}")
+    if attrs.get("source"):
+        lines.append(f"source: {attrs['source']}")
+    return "<br>".join(lines)
+
+
 def _build_plotly_figure(
     g: Any,
     pos: dict[Any, tuple[float, float, float]],
-    show_edge_labels: bool,
 ) -> Any:
     """Build and return a Plotly Figure with Scatter3d edge and node traces.
 
     Args:
-        g:                NetworkX graph (already sliced to display subset).
-        pos:              Node-id -> (x, y, z) position mapping.
-        show_edge_labels: If True, relation label appears in edge hover text.
+        g:   NetworkX graph (already sliced to display subset).
+        pos: Node-id -> (x, y, z) position mapping.
 
     Returns:
         plotly.graph_objects.Figure
@@ -224,60 +299,37 @@ def _build_plotly_figure(
         name="edges",
     )
 
-    # --- Node trace ---------------------------------------------------------
-    node_x = [pos.get(n, (0.0, 0.0, 0.0))[0] for n in nodes]
-    node_y = [pos.get(n, (0.0, 0.0, 0.0))[1] for n in nodes]
-    node_z = [pos.get(n, (0.0, 0.0, 0.0))[2] for n in nodes]
-    node_colors = [_get_node_color(str(n), dict(g.nodes[n])) for n in nodes]
-    node_sizes  = [_node_size(degrees.get(n, 0)) for n in nodes]
-
-    hover_texts: list[str] = []
+    # --- Node traces: one per kind, so that each has a legend entry, a colour and a shape of its own ---------
+    by_look: dict[tuple[str, str], list[Any]] = {}
     for n in nodes:
         attrs = dict(g.nodes[n])
-        node_type = attrs.get("node_type", "entity")
-        source = attrs.get("source", "")
-        ontology_id = attrs.get("ontology_id", "")
-        deg = degrees.get(n, 0)
-        try:
-            # Show first 5 connected nodes (mix of in/out for directed graphs)
-            nbrs_out = list(g.successors(n))[:3]
-            nbrs_in  = list(g.predecessors(n))[:2]
-            nbrs = list(dict.fromkeys(nbrs_out + nbrs_in))[:5]
-        except Exception:
-            nbrs = []
-        nbr_str = ", ".join(str(nb) for nb in nbrs) if nbrs else "none"
-        lines = [
-            f"<b>{n}</b>",
-            f"type: {node_type}",
-            f"degree: {deg}",
-            f"connected: {nbr_str}",
-        ]
-        if ontology_id:
-            lines.append(f"id: {ontology_id}")
-        if source:
-            lines.append(f"source: {source}")
-        hover_texts.append("<br>".join(lines))
+        look = (_kind(attrs), _get_node_color(str(n), attrs))
+        by_look.setdefault(look, []).append(n)
 
-    node_trace = go.Scatter3d(
-        x=node_x,
-        y=node_y,
-        z=node_z,
-        mode="markers",
-        marker={
-            "size":    node_sizes,
-            "color":   node_colors,
-            "opacity": 0.85,
-            "line":    {"width": 0.5, "color": "rgba(255,255,255,0.2)"},
-        },
-        text=[str(n) for n in nodes],
-        hovertext=hover_texts,
-        hoverinfo="text",
-        showlegend=False,
-        name="nodes",
-    )
+    node_traces = [
+        go.Scatter3d(
+            x=[pos.get(n, (0.0, 0.0, 0.0))[0] for n in members],
+            y=[pos.get(n, (0.0, 0.0, 0.0))[1] for n in members],
+            z=[pos.get(n, (0.0, 0.0, 0.0))[2] for n in members],
+            mode="markers",
+            marker={
+                "size":    [_node_size(degrees.get(n, 0)) for n in members],
+                "color":   colour,
+                "symbol":  _KIND_SYMBOLS.get(kind, "square"),
+                "opacity": 0.9,
+                "line":    {"width": 0.5, "color": "rgba(255,255,255,0.2)"},
+            },
+            text=[str(n) for n in members],
+            hovertext=[_hover_text(g, n, degrees.get(n, 0)) for n in members],
+            hoverinfo="text",
+            showlegend=True,
+            name=kind,
+        )
+        for (kind, colour), members in sorted(by_look.items())
+    ]
 
     # --- Figure layout ------------------------------------------------------
-    fig = go.Figure(data=[edge_trace, node_trace])
+    fig = go.Figure(data=[edge_trace, *node_traces])
     fig.update_layout(
         paper_bgcolor="#0e1117",
         plot_bgcolor="#0e1117",
@@ -301,7 +353,8 @@ def _build_plotly_figure(
             },
         },
         margin={"l": 0, "r": 0, "t": 0, "b": 0},
-        height=620,
+        height=560,
+        legend={"font": {"color": "#e0e0e0", "size": 14}, "x": 0.01, "y": 0.99, "itemsizing": "constant"},
         hoverlabel={"bgcolor": "#1e1e2e", "font_color": "#e0e0e0"},
     )
     return fig
@@ -319,7 +372,8 @@ def render_graph_explorer() -> None:
 
     Does NOT call st.set_page_config() and does NOT import gradio.
     """
-    st.markdown("### Knowledge Graph Explorer")
+    st.markdown("## Links between medical names")
+    st.markdown(ABOUT_THE_LINKS)
 
     # Guard: MAO_DISABLE_GRAPH=1 disables graph loading (HF Spaces CPU constraint)
     if os.getenv("MAO_DISABLE_GRAPH", "0") == "1":
@@ -335,9 +389,16 @@ def render_graph_explorer() -> None:
 
     with ctrl_col1:
         domain_filter: str = st.selectbox(
-            "Domain",
-            options=["All", "Alzheimer", "Stroke"],
+            "Subject",
+            # Derived from the declaration, so the option list and the values
+            # `_classify_node_domain` returns cannot disagree. `general_health`
+            # is offered now: it is a real corpus category with its own
+            # documents, and there was never a reason it could not be filtered.
+            options=[_ALL_DOMAINS, *ORDERED_LABELS],
             index=0,
+            format_func=lambda option: (
+                option if option == _ALL_DOMAINS else _display_name(option)
+            ),
             key="ge_domain",
         )  # type: ignore[assignment]
 
@@ -351,20 +412,14 @@ def render_graph_explorer() -> None:
 
     with ctrl_col3:
         max_nodes: int = st.slider(
-            "Max nodes",
+            "Most names to show",
             min_value=50,
             max_value=500,
             value=200,
             step=50,
             key="ge_max_nodes",
-            help="Cap to top-N by degree for performance.",
+            help="The names with the most links are shown first.",
         )
-
-    show_edge_labels: bool = st.checkbox(
-        "Show edge labels in hover",
-        value=False,
-        key="ge_edge_labels",
-    )
 
     # --- Load graph ---------------------------------------------------------
     with st.spinner("Loading knowledge graph..."):
@@ -390,7 +445,7 @@ def render_graph_explorer() -> None:
     full_edge_count = g.number_of_edges()
 
     # --- Domain filter ------------------------------------------------------
-    if domain_filter != "All":
+    if domain_filter != _ALL_DOMAINS:
         matched: set = {
             n for n in g.nodes()
             if _classify_node_domain(str(n), dict(g.nodes[n])) == domain_filter
@@ -407,8 +462,8 @@ def render_graph_explorer() -> None:
             g = g.subgraph(keep).copy()
         else:
             st.warning(
-                f"No nodes found for domain '{domain_filter}'. "
-                "Try 'All' or a different domain."
+                f"No names found for '{_display_name(domain_filter)}'. "
+                f"Try '{_ALL_DOMAINS}' or a different subject."
             )
             return
 
@@ -419,10 +474,10 @@ def render_graph_explorer() -> None:
 
     # --- Stats row ----------------------------------------------------------
     s1, s2, s3, s4 = st.columns(4)
-    s1.metric("Displayed nodes", g.number_of_nodes())
-    s2.metric("Displayed edges", g.number_of_edges())
-    s3.metric("Full graph nodes", f"{full_node_count:,}")
-    s4.metric("Full graph edges", f"{full_edge_count:,}")
+    s1.metric("Names shown", f"{g.number_of_nodes():,}")
+    s2.metric("Links shown", f"{g.number_of_edges():,}")
+    s3.metric("Names in the whole graph", f"{full_node_count:,}")
+    s4.metric("Links in the whole graph", f"{full_edge_count:,}")
 
     # --- Layout + render ----------------------------------------------------
     with st.spinner(f"Computing {layout_choice} layout for {g.number_of_nodes()} nodes..."):
@@ -431,30 +486,15 @@ def render_graph_explorer() -> None:
     try:
         import plotly.graph_objects as go
 
-        fig = _build_plotly_figure(g, pos, show_edge_labels=show_edge_labels)
+        fig = _build_plotly_figure(g, pos)
         st.plotly_chart(fig, use_container_width=True)
 
-        # --- Graph Statistics expander --------------------------------------
-        with st.expander("Graph Statistics", expanded=False):
-            total_nodes = g.number_of_nodes()
-            total_edges = g.number_of_edges()
-
-            # Count by node type
-            stat_type_counts: dict[str, int] = {}
-            for _n, _attrs in g.nodes(data=True):
-                nt = _attrs.get("node_type", "unknown")
-                stat_type_counts[nt] = stat_type_counts.get(nt, 0) + 1
-
-            stat_col1, stat_col2 = st.columns(2)
-            with stat_col1:
-                st.metric("Total Nodes", total_nodes)
-                st.metric("Total Edges", total_edges)
-            with stat_col2:
-                st.write("**Node Types:**")
-                for nt, count in sorted(
-                    stat_type_counts.items(), key=lambda x: -x[1]
-                )[:10]:
-                    st.write(f"- {nt}: {count}")
+        with st.expander("The names shown, as a table"):
+            st.dataframe(
+                [{"name": str(n), "kind": _kind(dict(g.nodes[n])), "links shown": degree}
+                 for n, degree in sorted(g.degree(), key=lambda x: (-x[1], str(x[0])))],
+                hide_index=True, use_container_width=True,
+            )
 
     except ImportError:
         st.error(
@@ -468,4 +508,3 @@ def render_graph_explorer() -> None:
 
 def build_graph_explorer_tab(*args, **kwargs):
     """Compatibility stub for legacy frontend.py import — does nothing."""
-    pass

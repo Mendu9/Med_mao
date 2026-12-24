@@ -1,0 +1,184 @@
+{
+ "arm_assignment": {
+  "A": "exp:retrieval/w9.control-lists@1",
+  "C": "exp:ontology/w9.r-armc@1",
+  "served": "exp:sufficiency/w9.r-suff@1"
+ },
+ "control_experiments": [
+  {
+   "evidence": [
+    {
+     "source": {
+      "git_blob": "17ddec0f4033a5527b3f4f42d62c74c02cbfcbeb",
+      "path": "reports/w9/residuals/control/reproduction.json",
+      "sha256": "b5415d0b9d8d5f1e90e0ca97d850645d5978d2d9554e748a350776ddf6adffff",
+      "size": 655
+     },
+     "what": "control replica reproduces the W7-S1 cluster lists"
+    }
+   ],
+   "experiment_id": "exp:retrieval/w9.control-lists@1",
+   "kind": "CONTROL_DIAGNOSTIC",
+   "provenance": "JOIN_PROVENANCE_REPAIR (owner ruling GD-R2); not W9-authored evidence",
+   "run_refs": [
+    "run:run_e5ae16b30f5240dd9989f392079ea0d3",
+    "run:run_e2e1db876486421286ee4a65fc537d1f"
+   ],
+   "runs": [
+    {
+     "arm": "A",
+     "evidence": [
+      {
+       "source": {
+        "commit": "6fcca8d9ffc55dcc524981a086939967b76f416b",
+        "path": "scripts/w9_lists.py"
+       },
+       "what": "W9 code assigns this arm's runs to the experiment"
+      },
+      {
+       "source": {
+        "git_blob": "efc411a3c6181105d49bd9426e91708faf86e4d1",
+        "path": "reports/w9/residuals/lists/w9.json",
+        "sha256": "881f6371a4ed6f830fb1067f9284642f44eb46162d0cad1967c042ddbf79402b",
+        "size": 2686922
+       },
+       "what": "the W9 list file maps (w9, A) to this run"
+      }
+     ],
+     "experiment": "exp:retrieval/w9.control-lists@1",
+     "original_run_id": "e5ae16b30f5240dd9989f392079ea0d3",
+     "provenance": "JOIN_PROVENANCE_REPAIR (owner ruling GD-R2); not W9-authored evidence",
+     "run": "run_e5ae16b30f5240dd9989f392079ea0d3",
+     "run_file": "reports/w9/runs/w9__A__e5ae16b30f5240dd9989f392079ea0d3.jsonl",
+     "run_sha256": "ecb0b49fc8edb79dec800a203f2722d42575eb98ad6589ad5a01040fc626c307",
+     "set": "w9"
+    },
+    {
+     "arm": "A",
+     "evidence": [
+      {
+       "source": {
+        "commit": "6fcca8d9ffc55dcc524981a086939967b76f416b",
+        "path": "scripts/w9_lists.py"
+       },
+       "what": "W9 code assigns this arm's runs to the experiment"
+      },
+      {
+       "source": {
+        "git_blob": "2e0f1692d019a55f618f721d3ec45220e1940f86",
+        "path": "reports/w9/residuals/lists/w7s1.json",
+        "sha256": "78b381beac39873e93121b8c5de2f8b8afdc68b5918574746f2fb9f4cb570532",
+        "size": 850898
+       },
+       "what": "the W9 list file maps (w7s1, A) to this run"
+      }
+     ],
+     "experiment": "exp:retrieval/w9.control-lists@1",
+     "original_run_id": "e2e1db876486421286ee4a65fc537d1f",
+     "provenance": "JOIN_PROVENANCE_REPAIR (owner ruling GD-R2); not W9-authored evidence",
+     "run": "run_e2e1db876486421286ee4a65fc537d1f",
+     "run_file": "reports/w9/runs/w7s1__A__e2e1db876486421286ee4a65fc537d1f.jsonl",
+     "run_sha256": "5b731fd34faa164dd8b6335659cce3a2ae13a6f194300e201e5d174d0f6a0a45",
+     "set": "w7s1"
+    }
+   ],
+   "what": "the frozen control (arm A = mao-retrieval@1.0.0, in-process replica) ranked lists that every W9 residual experiment compares against; registered so its runs resolve - it holds NO metric, comparison, decision or promotion"
+  }
+ ],
+ "links": [
+  {
+   "arm": "C",
+   "evidence": [
+    {
+     "source": {
+      "commit": "6fcca8d9ffc55dcc524981a086939967b76f416b",
+      "path": "scripts/w9_lists.py"
+     },
+     "what": "W9 code assigns this arm's runs to the experiment"
+    },
+    {
+     "source": {
+      "git_blob": "2e0f1692d019a55f618f721d3ec45220e1940f86",
+      "path": "reports/w9/residuals/lists/w7s1.json",
+      "sha256": "78b381beac39873e93121b8c5de2f8b8afdc68b5918574746f2fb9f4cb570532",
+      "size": 850898
+     },
+     "what": "the W9 list file maps (w7s1, C) to this run"
+    },
+    {
+     "source": {
+      "git_blob": "16d10990454fcc2ada8b47b69de2a4f386b798bf",
+      "path": "reports/w9/residuals/r-armc/experiment.json",
+      "sha256": "1145ddfc92190d89bb140012a44e6aaf6908066b5928972344671056628f0701",
+      "size": 11867
+     },
+     "what": "the EXP-1 record carries the W7-S1 confirmation at rule_inputs/w7s1"
+    },
+    {
+     "source": {
+      "commit": "6fcca8d9ffc55dcc524981a086939967b76f416b",
+      "path": "scripts/w9_score.py"
+     },
+     "what": "the scoring code that reads lists/w7s1.json"
+    }
+   ],
+   "experiment": "exp:ontology/w9.r-armc@1",
+   "original_run_id": "b6e85c98d6ec439395d34872e754591d",
+   "provenance": "JOIN_PROVENANCE_REPAIR (owner ruling GD-R2); not W9-authored evidence",
+   "relation": "W7-S1 confirmation input: the record's W7-S1 replication was scored from these rankings (scripts/w9_score.py reads lists/w7s1.json)",
+   "run": "run_b6e85c98d6ec439395d34872e754591d",
+   "run_file": "reports/w9/runs/w7s1__C__b6e85c98d6ec439395d34872e754591d.jsonl",
+   "run_sha256": "cbf0f9004c50196af2c555d0df5f9fcc66862b628b6fc1182ab463db75ddb72b",
+   "set": "w7s1"
+  },
+  {
+   "arm": "served",
+   "evidence": [
+    {
+     "source": {
+      "commit": "6fcca8d9ffc55dcc524981a086939967b76f416b",
+      "path": "scripts/w9_lists.py"
+     },
+     "what": "W9 code assigns this arm's runs to the experiment"
+    },
+    {
+     "source": {
+      "git_blob": "2e0f1692d019a55f618f721d3ec45220e1940f86",
+      "path": "reports/w9/residuals/lists/w7s1.json",
+      "sha256": "78b381beac39873e93121b8c5de2f8b8afdc68b5918574746f2fb9f4cb570532",
+      "size": 850898
+     },
+     "what": "the W9 list file maps (w7s1, served) to this run"
+    },
+    {
+     "source": {
+      "git_blob": "f7171208cc6b822c079478c281f3e16b344b4dee",
+      "path": "reports/w9/residuals/r-suff/experiment.json",
+      "sha256": "39cab80098062f45f5da7805f69f96c47dfe828a7efe764a6184768c6fd2e31e",
+      "size": 6110
+     },
+     "what": "the EXP-1 record carries the W7-S1 confirmation at rule_outcome/checks/replicates_w7s1_fs_le_0.05"
+    },
+    {
+     "source": {
+      "commit": "6fcca8d9ffc55dcc524981a086939967b76f416b",
+      "path": "scripts/w9_score.py"
+     },
+     "what": "the scoring code that reads lists/w7s1.json"
+    }
+   ],
+   "experiment": "exp:sufficiency/w9.r-suff@1",
+   "original_run_id": "61d836ea3f8b48d99295ac8a0d600f62",
+   "provenance": "JOIN_PROVENANCE_REPAIR (owner ruling GD-R2); not W9-authored evidence",
+   "relation": "W7-S1 confirmation input: the record's W7-S1 replication was scored from these rankings (scripts/w9_score.py reads lists/w7s1.json)",
+   "run": "run_61d836ea3f8b48d99295ac8a0d600f62",
+   "run_file": "reports/w9/runs/w7s1__served__61d836ea3f8b48d99295ac8a0d600f62.jsonl",
+   "run_sha256": "4f84c2d5562c90e664ef36f89c78755f6aa8809173fe60944cdcbb6382f8e43d",
+   "set": "w7s1"
+  }
+ ],
+ "ruling": "GD-R2",
+ "schema": "mao.groupd.run_link_successors/1.0.0",
+ "unresolved": [],
+ "w9_code_commit": "6fcca8d9ffc55dcc524981a086939967b76f416b"
+}

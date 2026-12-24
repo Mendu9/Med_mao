@@ -1,0 +1,238 @@
+{
+ "baseline_sha": "e653825035e5190fff950d3f82e276ac207753d5",
+ "branch": "p2/w8-models",
+ "budgets": {
+  "blind_retries": 0,
+  "infrastructure_reruns": "1 of 2 (hosted quota)",
+  "material_replans": 0,
+  "ordinary_local_repair": "2/2 EXHAUSTED (M80 F1 local_hf generate kwargs; 624c3e0 resume must not reuse cached provider failures)",
+  "owner_authorised_successor_repairs": "2 (E-W8-3 05c0093 code; E-W8-5 test-only)"
+ },
+ "contract": "MAO-P2-W8D2@1.0.0 (sha256 68ed1042ccc2f6384551f201f96e8c42f0d59752729580cbc3595d14536f19cf)",
+ "escalations": [
+  {
+   "id": "MC-W8-1",
+   "resolution": "restored access 2026-09-27; re-probed 2026-10-01T16:33:56Z",
+   "what": "Groq 403 at materialization"
+  },
+  {
+   "id": "F4-quota-2026-10-01",
+   "resolution": "infrastructure re-run #1 2026-10-02T18:10Z completed all with 0 provider failures; re-run #2 not needed (1 of 2 used)",
+   "what": "Groq on_demand TPD 200k/model exhausted; gpt-oss-20b EXTRACT/EVIDENCE/VERIFY and gpt-oss-120b VERIFY aborted (3 consecutive 429s)"
+  },
+  {
+   "id": "E-W8-2",
+   "resolution": "OWNER RULING: Group-D Join condition; no bypass; REWRITE HOLD",
+   "what": "served-store downstream scoring impossible from a linked worktree (R-52)"
+  },
+  {
+   "id": "E-W8-3",
+   "resolution": "OWNER RULING: one successor repair (original budget stays 2/2) -> 05c0093",
+   "verification": {
+    "L0": "ruff clean on the repair",
+    "join_condition": "verify failed only on scripts/w8_select.py -> E-W8-4",
+    "regression_test": "tests/benchmarks/test_w8_select_records.py (fails on pre-repair HEAD with the original ConformanceError; passes after)",
+    "selection_identity": "static_baseline.json decision object before (sha256 0ae18bfed3b91075b0d756fcef6d0fa6b7178d659f96cc189a2d90922839ca89) and after is identical, incl. every bootstrap comparison and all five outcomes"
+   },
+   "what": "w8_select write_experiments built empty EXP-1 candidates for REWRITE (no downstream arms)"
+  },
+  {
+   "id": "E-W8-4",
+   "resolution": "OWNER RULING Option 1: amendment E-W8-4/A1 (only that digest: 788a57b2... -> bd64a356...; 54 tracked + 15 external inputs verified identical); verify passes",
+   "what": "w8_select.py is a frozen E-W8-2 input; the authorised repair changed its digest"
+  },
+  {
+   "id": "E-W8-5",
+   "resolution": "OWNER RULING: one owner-authorised successor repair, TEST ONLY -> e647b25; coverage now checked against the authoritative on-disk arm/status records; w8_select, selection output, rules, thresholds, data, measurements, frozen Join inputs and all outcomes unchanged",
+   "verification": {
+    "L0": "ruff clean",
+    "corrected": "5 passed",
+    "old_assertion": "2 failed / 3 passed (REWRITE, EVIDENCE) when run from the HEAD version"
+   },
+   "what": "L2 @204475d: 2 failures in tests/benchmarks/test_w8_selection.py::test_every_declared_arm_has_a_result_or_a_recorded_status (REWRITE, EVIDENCE) - test expected NOT_APPLICABLE CLF in static_baseline arm_status; L3 review @204475d: VERDICT BLOCKER on it"
+  },
+  {
+   "id": "E-W8-6 (L3 HIGH)",
+   "resolution": "OWNER RULING Option B: E-W8-2 NOT amended; exact digests and fail-closed verify preserved; recorded as a Group-D Join condition (join_conditions.JC-3)",
+   "what": "frozen E-W8-2 inputs include other waves' files: mao/rag/retrieval/hybrid.py (changed on p2/w10-runs), mao/rag/graph_w7s1/{lexicon,extract}.py (W9-owned)"
+  }
+ ],
+ "join_condition_verify_at_freeze": "ok (python -m scripts.w8_join_condition verify, 2026-10-03)",
+ "join_conditions": [
+  {
+   "id": "JC-1",
+   "source": "E-W8-2 (+E-W8-4/A1)",
+   "what": "M8D downstream scoring from the primary checkout: w8_join_condition verify -> w8_downstream score -> w8_select; REWRITE HOLD until then; never retune or add a candidate; on failure keep HOLD and escalate"
+  },
+  {
+   "id": "JC-2",
+   "source": "declared selection rule",
+   "what": "EVIDENCE cost+tier tie SLM_HOSTED_QWEN vs ESCALATE_HOSTED -> p50 latency in the serial measurement window; NOTE (L3): ESCALATE_HOSTED escalated 0/132, the two are behaviourally identical, so the tie-break separates them only by noise"
+  },
+  {
+   "files": [
+    "mao/rag/retrieval/hybrid.py (W10 delta)",
+    "mao/rag/graph_w7s1/lexicon.py (possible W9 delta)",
+    "mao/rag/graph_w7s1/extract.py (possible W9 delta)"
+   ],
+   "id": "JC-3",
+   "procedure": [
+    "identify the original W8-frozen digest (JOIN_CONDITION.json)",
+    "identify the accepted wave commit(s) responsible for the changed file",
+    "prove the merged file differs only through authorized accepted-wave changes",
+    "verify package identity, combined manifest checksum, alias target and other package pins",
+    "rerun the W8 Join-condition scorer/selector procedure against the joined candidate",
+    "if a mismatch cannot be fully attributed to accepted wave changes: keep the affected role HOLD and escalate"
+   ],
+   "rule": "do not bless arbitrary drift because package pins match",
+   "source": "E-W8-6 owner ruling (Option B)"
+  }
+ ],
+ "join_owned": [
+  "M8D downstream scoring from the primary checkout: w8_join_condition verify -> w8_downstream score -> w8_select",
+  "latency/TTFT/cost-per-time in the serial measurement window (incl. the EVIDENCE tie-break)",
+  "any production binding change via a P2-14 promotion record (EXTRACT RULE and VERIFY RULE are proposals; ROUTE retained)",
+  "W10 validator / W9 importer acceptance of W8 RE-1/EXP-1 files"
+ ],
+ "observations": [
+  "Qwen3-0.6B EVIDENCE validity 0.000: wraps quotes in literal '<verbatim>' tags copied from the declared output contract (model behaviour; declared prompt not changed post-measurement)",
+  "ROUTE ESCALATE_HOSTED: 8.9% escalation, all unnecessary (declared clinical-lexicon trigger)",
+  "VERIFY negatives are easy for overlap features (RULE 0.968)",
+  "local weights cached on D: (MAO_ARTIFACT_CACHE), not ~/.cache/mao/artifacts/w8 named in MAO-P2-GD"
+ ],
+ "parent": "MAO-P2-GD@1.0.0",
+ "pending": [],
+ "residuals": [
+  {
+   "destination": "Group-D Join / W9 importer mapping (EXP-1 consumer)",
+   "sev": "MEDIUM",
+   "what": "EXP-1 candidates[0] is the CONST control for roles without an incumbent ('incumbent first')"
+  },
+  {
+   "destination": "P2-14 promotion record at the Join (map arm id -> identity from the arm result file)",
+   "sev": "MEDIUM",
+   "what": "EXP-1 'selected' is an arm id (RULE), not an IDENT-1 identity"
+  },
+  {
+   "destination": "Join measurement window (JC-2)",
+   "sev": "MEDIUM",
+   "what": "EVIDENCE tie between behaviourally identical policies"
+  },
+  {
+   "destination": "P2-14 promotion review (proposal only)",
+   "sev": "LOW",
+   "what": "VERIFY RULE false-support point estimate 0.021 (1/48) meets the 0.05 floor; Wilson upper 0.109"
+  },
+  {
+   "destination": "P2-14 promotion review / Phase 5 incumbent challenge",
+   "sev": "LOW",
+   "what": "EXTRACT RULE selected on an INCONCLUSIVE comparison, n=31"
+  },
+  {
+   "destination": "W10 Run Explorer integration at the Join",
+   "sev": "LOW",
+   "what": "non-REWRITE ESCALATE arms have no own run_ref (traceable via component runs)"
+  },
+  {
+   "destination": "Join control reconciliation",
+   "sev": "LOW",
+   "what": "reports/w8/DECISIONS.md absent (decisions in static_baseline.json + EXP-1)"
+  },
+  {
+   "destination": "P2-14 / next registry change",
+   "sev": "LOW",
+   "what": "registry.production_records() duplicates default()'s tuple (drift risk; off request path)"
+  },
+  {
+   "destination": "Join operator note (run via the CLI)",
+   "sev": "LOW",
+   "what": "scripts/w8_join_condition.py _cache_files() relies on .env loaded via scripts.w8_downstream import order"
+  },
+  {
+   "destination": "AR17-5 inventory at the Join",
+   "sev": "INFO",
+   "what": "scripts/w8_reachability.py builds a Groq SDK client directly (models.list probe only, no model call)"
+  }
+ ],
+ "resolution": "W8_RESOLVED_EXECUTION sha256 f98f008f33f38241077e59da9073faa0f3a949065a6c8a2b541073cf652a158f",
+ "schema": "mao.w8.acceptance/1.0.0",
+ "status": "FROZEN W8 CANDIDATE (2026-10-03) - accepted for the Group-D Join subject to join_conditions JC-1..JC-3; not merged, not pushed; control-plane ratification pending",
+ "tasks": {
+  "M80": {
+   "commits": [
+    "b4e304c",
+    "292b0da",
+    "64b648f"
+   ],
+   "criteria": {
+    "m80_candidates_pinned": "PASS",
+    "m80_harness_emits_conformant_records": "PASS",
+    "m80_reachability_recorded": "PASS",
+    "m80_suites_green": "PASS (providers+trust+benchmarks 14459 passed / 1 skipped / 3 xfailed; ruff clean; mypy 25 = baseline 25)"
+   },
+   "selection_rule_declared_at": "292b0da (spec.py introduced)"
+  },
+  "M8A": {
+   "commits": [
+    "758b1ad",
+    "d2c0fc1",
+    "e717934",
+    "f9b701d",
+    "3378baa",
+    "a268de0",
+    "b5c8559"
+   ],
+   "criteria": {
+    "m8a_all_declared_arms_or_recorded_not_measurable": "PASS (every M8A (role, arm) MEASURED or NOT_APPLICABLE; all hosted arms completed after the F4 quota re-run; REWRITE ESCALATE_* are composed downstream and recorded NOT_MEASURABLE in downstream/rewrite.json under E-W8-2)",
+    "m8a_metrics_per_P2_13_minimum": "PASS",
+    "m8a_rules_applied_as_declared": "PASS (tuning-only fitting, tested)",
+    "m8a_structured_output_reliability": "PASS (validity + failure taxonomy per arm)"
+   }
+  },
+  "M8D": {
+   "commits": [
+    "14f7e34",
+    "a57c347",
+    "1dda59b",
+    "6f51b21"
+   ],
+   "criteria": {
+    "m8d_downstream_measured_on_W7S1_evalset": "NOT PASSED IN W8 - Group-D Join condition (E-W8-2)",
+    "m8d_package_unchanged": "PASS in W8 (read-only: package digest, combined checksum bc697902..., alias target, PROMOTED_POLICY None); re-verified by the Join"
+   },
+   "join_condition": "reports/w8/downstream/JOIN_CONDITION.json (original 6f51b21; amendment E-W8-4/A1)",
+   "status": "NOT_MEASURABLE_IN_W8_WORKTREE / JOIN_CONDITION"
+  },
+  "M8G": {
+   "criteria": {
+    "m8g_frozen_before_scoring": "PASS (91e8588 precedes d2c0fc1, the first arm result)",
+    "m8g_independent_construction": "PASS (3 authors, 2 blind verifiers incl. a different model family, 1 adjudicator; serial; no access to arms/prompts/outputs)",
+    "m8g_no_patient_content": "PASS (de-identifier scan; hits excluded and counted)",
+    "m8g_roles_covered": "PASS with recorded shortfall (VERIFY 45 positives: single-quote rule)",
+    "m8g_splits_fixed": "PASS"
+   },
+   "digests": "reports/w8/gold/DIGESTS.json",
+   "freeze_commit": "91e8588",
+   "record": "reports/w8/gold/CONSTRUCTION.md"
+  },
+  "M8S": {
+   "criteria": {
+    "m8s_AR17_5a_closed": "PASS (tests/providers/test_w8_unowned_clients.py)",
+    "m8s_independent_review_no_blocker": "PASS: L3 full review @204475d BLOCKER (E-W8-5 only; E-W8-3/E-W8-4 delta SOUND) -> E-W8-5 resolved; L3 fresh delta review 204475d..ac2dc28 VERDICT NO_BLOCKER (2 LOW wording items corrected in this freeze commit)",
+    "m8s_integration_suites_green": "PASS @e647b25: tests/providers tests/trust tests/agents tests/benchmarks 14822 passed / 0 failed / 1 skipped / 3 xfailed (slow offline-inference test passed separately at M80); @204475d before E-W8-5: 14820 passed / 2 failed",
+    "m8s_selection_as_declared": "PASS (re-derived mechanically; selection tests green @e647b25)",
+    "m8s_trust_floors_deterministic": "PASS (tested; no drift since e653825)"
+   },
+   "experiments": "reports/w8/experiments/w8-*.json",
+   "l3_review_204475d": "BLOCKER (E-W8-5 only); delta E-W8-3/E-W8-4 SOUND; full text in local control docs W8_L3_REVIEW_204475d.md",
+   "outcomes": {
+    "EVIDENCE": "HOLD (cost+tier tie SLM_HOSTED_QWEN vs ESCALATE_HOSTED -> Join latency window)",
+    "EXTRACT": "SELECTED RULE (EXP-1 PROMOTE proposal only)",
+    "REWRITE": "HOLD / JOIN_CONDITION (E-W8-2)",
+    "ROUTE": "RETAINED SLM_HOSTED_QWEN (incumbent)",
+    "VERIFY": "SELECTED RULE (EXP-1 PROMOTE proposal only)"
+   },
+   "selection": "reports/w8/static_baseline.json"
+  }
+ }
+}

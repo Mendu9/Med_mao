@@ -1,0 +1,119 @@
+{
+ "canonicalisation": "sha256 of json.dumps(items sorted by item_id, sort_keys, compact, utf-8)",
+ "schema": "mao.w8.gold_digests/1.0.0",
+ "sets": {
+  "EVIDENCE": {
+   "by_kind": {
+    "judged_not_relevant": 52,
+    "positive": 144,
+    "same_document": 50
+   },
+   "by_split": {
+    "held_out": 132,
+    "tuning": 114
+   },
+   "canonical_sha256": "6e109568a5fb02d15b292bddcfca5de6bff3b9f051bb0b8a80e153a664cc5024",
+   "dataset_identity": "dataset:w8-evidence-gold@1.0.0#6e109568a5fb02d15b292bddcfca5de6bff3b9f051bb0b8a80e153a664cc5024",
+   "file": "reports/w8/gold/evidence.json",
+   "n": 246
+  },
+  "EXTRACT": {
+   "by_split": {
+    "held_out": 31,
+    "tuning": 25
+   },
+   "by_type": {
+    "CHEMICAL/DRUG": 83,
+    "DISEASE": 195,
+    "GENE/PROTEIN": 61,
+    "PATHWAY/BIOLOGICAL_PROCESS": 28,
+    "PHENOTYPE": 94
+   },
+   "canonical_sha256": "d28253c02d5cd1e4f0d7633318ebec86494b2386da53d10dd291a523540a5f0d",
+   "dataset_identity": "dataset:w8-extract-gold@1.0.0#d28253c02d5cd1e4f0d7633318ebec86494b2386da53d10dd291a523540a5f0d",
+   "file": "reports/w8/gold/extract.json",
+   "mentions": 461,
+   "n": 56
+  },
+  "REWRITE": {
+   "canonical_sha256": "435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+   "dataset_identity": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+   "file": "reports/w7s1/evalset/evalset.json",
+   "note": "reused unchanged (resolution roles.REWRITE)"
+  },
+  "ROUTE": {
+   "by_agreement": {
+    "author_verifier_agree": 228
+   },
+   "by_gold": {
+    "chitchat": 23,
+    "clinical": 29,
+    "critic": 30,
+    "fallback": 28,
+    "graphrag": 29,
+    "multimodal": 30,
+    "summarize": 30,
+    "tool": 29
+   },
+   "by_split": {
+    "held_out": 112,
+    "tuning": 116
+   },
+   "by_split_gold": {
+    "held_out": {
+     "chitchat": 13,
+     "clinical": 17,
+     "critic": 11,
+     "fallback": 12,
+     "graphrag": 12,
+     "multimodal": 17,
+     "summarize": 17,
+     "tool": 13
+    },
+    "tuning": {
+     "chitchat": 10,
+     "clinical": 12,
+     "critic": 19,
+     "fallback": 16,
+     "graphrag": 17,
+     "multimodal": 13,
+     "summarize": 13,
+     "tool": 16
+    }
+   },
+   "canonical_sha256": "3e93ffe5c598f96cf3e51491f3876bf2970d7094d4e46878571ec805b61f6060",
+   "dataset_identity": "dataset:w8-route-gold@1.0.0#3e93ffe5c598f96cf3e51491f3876bf2970d7094d4e46878571ec805b61f6060",
+   "file": "reports/w8/gold/route.json",
+   "n": 228
+  },
+  "VERIFY": {
+   "by_gold": {
+    "no": 90,
+    "yes": 45
+   },
+   "by_kind": {
+    "judged_not_supporting": 46,
+    "mismatch": 44,
+    "positive": 45
+   },
+   "by_split": {
+    "held_out": 71,
+    "tuning": 64
+   },
+   "by_split_gold": {
+    "held_out": {
+     "no": 48,
+     "yes": 23
+    },
+    "tuning": {
+     "no": 42,
+     "yes": 22
+    }
+   },
+   "canonical_sha256": "8ac41a62d0a24012a6dbc932c172b36d97f7967043734935d3401f0d95008688",
+   "dataset_identity": "dataset:w8-verify-gold@1.0.0#8ac41a62d0a24012a6dbc932c172b36d97f7967043734935d3401f0d95008688",
+   "file": "reports/w8/gold/verify.json",
+   "n": 135
+  }
+ }
+}

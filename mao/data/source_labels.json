@@ -1,0 +1,2926 @@
+{
+ "articles": {
+  "PMC10019202": {
+   "pmid": "36930134",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10085008": {
+   "pmid": "37036841",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10086455": {
+   "pmid": "35396333",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC10096668": {
+   "pmid": "37049508",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10141044": {
+   "pmid": "37109734",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10169898": {
+   "pmid": "36884080",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10177869": {
+   "pmid": "37174955",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10188812": {
+   "pmid": "37171711",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10200204": {
+   "pmid": "37092228",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10219214": {
+   "pmid": "37240480",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10253618": {
+   "pmid": "37297949",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10255126": {
+   "pmid": "37299488",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10287862": {
+   "pmid": "36650300",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10302234": {
+   "pmid": "37420812",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10314000": {
+   "pmid": "37012068",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10338577": {
+   "pmid": "37351771",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10359798": {
+   "pmid": "36572506",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC10385596": {
+   "pmid": "37513597",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10406207": {
+   "pmid": "37555137",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC10462544": {
+   "pmid": "37486464",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10467242": {
+   "pmid": "37621140",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10477107": {
+   "pmid": "37460666",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10478618": {
+   "pmid": "37467115",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10491895": {
+   "pmid": "37693754",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10517431": {
+   "pmid": "37746491",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10522706": {
+   "pmid": "37752162",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10542215": {
+   "pmid": "37791142",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10556397": {
+   "pmid": "35362370",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC10570612": {
+   "pmid": "37840922",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10576366": {
+   "pmid": "37838690",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10598661": {
+   "pmid": "37885475",
+   "type": "systematic-review",
+   "year": "2023"
+  },
+  "PMC10603411": {
+   "pmid": "37880167",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10608307": {
+   "pmid": "37893600",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10623928": {
+   "pmid": "32666818",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC10635373": {
+   "pmid": "37961532",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10645397": {
+   "pmid": "38022292",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10658507": {
+   "pmid": "36580965",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC10661298": {
+   "pmid": "37987344",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10683285": {
+   "pmid": "38017549",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10698076": {
+   "pmid": "38052882",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10711106": {
+   "pmid": "38090264",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10713587": {
+   "pmid": "38081878",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10721705": {
+   "pmid": "38060094",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC10741365": {
+   "pmid": "35404281",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC10743068": {
+   "pmid": "38132189",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10743383": {
+   "pmid": "38132640",
+   "type": "editorial",
+   "year": "2023"
+  },
+  "PMC10745766": {
+   "pmid": "38140304",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10793934": {
+   "pmid": "38232100",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10801487": {
+   "pmid": "38249078",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10830981": {
+   "pmid": "38296864",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10849022": {
+   "pmid": "38164539",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10851840": {
+   "pmid": "37889226",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10855149": {
+   "pmid": "38337861",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10860582": {
+   "pmid": "38352187",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10870102": {
+   "pmid": "38370986",
+   "type": "case-report",
+   "year": "2024"
+  },
+  "PMC10870422": {
+   "pmid": "38371398",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10873914": {
+   "pmid": "38370530",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10907092": {
+   "pmid": "37804318",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10907225": {
+   "pmid": "38433977",
+   "type": "other",
+   "year": "2024"
+  },
+  "PMC10909827": {
+   "pmid": "37818560",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC10916991": {
+   "pmid": "37555516",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC10926590": {
+   "pmid": "38468358",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10949809": {
+   "pmid": "38504336",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10961344": {
+   "pmid": "38528871",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10967772": {
+   "pmid": "38540193",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10974142": {
+   "pmid": "38542712",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC10985353": {
+   "pmid": "38566856",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC10997568": {
+   "pmid": "38578524",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11007047": {
+   "pmid": "38606275",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11035722": {
+   "pmid": "38654932",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11045917": {
+   "pmid": "38664882",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11048389": {
+   "pmid": "38672031",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11055154": {
+   "pmid": "38674805",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11068759": {
+   "pmid": "38702377",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11084676": {
+   "pmid": "38731955",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11095428": {
+   "pmid": "38482967",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11099238": {
+   "pmid": "38765270",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11133400": {
+   "pmid": "38806473",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11135285": {
+   "pmid": "38813529",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11136939": {
+   "pmid": "38720013",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11141274": {
+   "pmid": "38826743",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11150288": {
+   "pmid": "38776004",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11153588": {
+   "pmid": "38839800",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11164582": {
+   "pmid": "38836277",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11165418": {
+   "pmid": "38857029",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11175158": {
+   "pmid": "38892662",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11184752": {
+   "pmid": "38886720",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11212702": {
+   "pmid": "38946873",
+   "type": "editorial",
+   "year": "2024"
+  },
+  "PMC11213156": {
+   "pmid": "38947922",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11227714": {
+   "pmid": "38972997",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11242044": {
+   "pmid": "38999273",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11244239": {
+   "pmid": "39001013",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11259966": {
+   "pmid": "39036638",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11266078": {
+   "pmid": "39050128",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11285553": {
+   "pmid": "39081608",
+   "type": "systematic-review",
+   "year": "2024"
+  },
+  "PMC11298121": {
+   "pmid": "39096172",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11347714": {
+   "pmid": "38412839",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11350060": {
+   "pmid": "38988055",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11372213": {
+   "pmid": "39227330",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11372214": {
+   "pmid": "39227329",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11377597": {
+   "pmid": "39037476",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11380907": {
+   "pmid": "39246785",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11408727": {
+   "pmid": "39297151",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11410376": {
+   "pmid": "39293804",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11424964": {
+   "pmid": "39299003",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11442547": {
+   "pmid": "39002099",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11448210": {
+   "pmid": "39358798",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11465008": {
+   "pmid": "39382818",
+   "type": "brief-report",
+   "year": "2024"
+  },
+  "PMC11470552": {
+   "pmid": "39396028",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11473384": {
+   "pmid": "39401906",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11481111": {
+   "pmid": "39414309",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11487811": {
+   "pmid": "39419626",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11492070": {
+   "pmid": "39213072",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11492883": {
+   "pmid": "39439465",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11497662": {
+   "pmid": "39115942",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11497682": {
+   "pmid": "38958575",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11500276": {
+   "pmid": "39146974",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11506540": {
+   "pmid": "39456173",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11556275": {
+   "pmid": "39526458",
+   "type": "discussion",
+   "year": "2024"
+  },
+  "PMC11561434": {
+   "pmid": "39475855",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11562446": {
+   "pmid": "39554974",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11570611": {
+   "pmid": "39551858",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11570902": {
+   "pmid": "39424228",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11572034": {
+   "pmid": "38902207",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11572736": {
+   "pmid": "39375881",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11596759": {
+   "pmid": "39809155",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11597006": {
+   "pmid": "38462491",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11624448": {
+   "pmid": "39576972",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11629700": {
+   "pmid": "38940331",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11643756": {
+   "pmid": "39683450",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11695507": {
+   "pmid": "39747722",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11701481": {
+   "pmid": "39764178",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11726315": {
+   "pmid": "39807355",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11739249": {
+   "pmid": "39542994",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11750534": {
+   "pmid": "39844981",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11759957": {
+   "pmid": "39867185",
+   "type": "systematic-review",
+   "year": "2025"
+  },
+  "PMC11766030": {
+   "pmid": "39852295",
+   "type": "methods-article",
+   "year": "2025"
+  },
+  "PMC11767241": {
+   "pmid": "39852768",
+   "type": "case-report",
+   "year": "2024"
+  },
+  "PMC11787811": {
+   "pmid": "39800865",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11790748": {
+   "pmid": "39349794",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11816531": {
+   "pmid": "39939901",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11826913": {
+   "pmid": "38778593",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11837816": {
+   "pmid": "42032872",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11841692": {
+   "pmid": "39981456",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC11857685": {
+   "pmid": "40005307",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11869510": {
+   "pmid": "39106352",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11873776": {
+   "pmid": "40041731",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC11874481": {
+   "pmid": "39375904",
+   "type": "review-article",
+   "year": "2024"
+  },
+  "PMC11878146": {
+   "pmid": "40017276",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11887584": {
+   "pmid": "40019778",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11892136": {
+   "pmid": "40065263",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11892953": {
+   "pmid": "39956813",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11899653": {
+   "pmid": "40075859",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC11925714": {
+   "pmid": "40124408",
+   "type": "systematic-review",
+   "year": "2025"
+  },
+  "PMC11944137": {
+   "pmid": "40142324",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11945403": {
+   "pmid": "40137577",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11948287": {
+   "pmid": "37122153",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC11949752": {
+   "pmid": "40160302",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC11972971": {
+   "pmid": "40189778",
+   "type": "brief-report",
+   "year": "2025"
+  },
+  "PMC11995804": {
+   "pmid": "40153923",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12004409": {
+   "pmid": "40247870",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12014785": {
+   "pmid": "39849149",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12018464": {
+   "pmid": "40276595",
+   "type": "systematic-review",
+   "year": "2025"
+  },
+  "PMC12030603": {
+   "pmid": "40284198",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12040878": {
+   "pmid": "40296694",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12066393": {
+   "pmid": "40357140",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12067829": {
+   "pmid": "40341158",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12073032": {
+   "pmid": "40364022",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12073738": {
+   "pmid": "40362877",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12074947": {
+   "pmid": "40371075",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12101688": {
+   "pmid": "40408321",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12104060": {
+   "pmid": "40421363",
+   "type": "methods-article",
+   "year": "2025"
+  },
+  "PMC12114198": {
+   "pmid": "40431425",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12115380": {
+   "pmid": "40423256",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12129746": {
+   "pmid": "39657969",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC12143855": {
+   "pmid": "40319882",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12151630": {
+   "pmid": "40494564",
+   "type": "systematic-review",
+   "year": "2025"
+  },
+  "PMC12157204": {
+   "pmid": "40507071",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12171368": {
+   "pmid": "40529431",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12173189": {
+   "pmid": "40526619",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12183975": {
+   "pmid": "39920001",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12196460": {
+   "pmid": "40573102",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12231129": {
+   "pmid": "40052330",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12231827": {
+   "pmid": "40091588",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12231879": {
+   "pmid": "40340729",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12237882": {
+   "pmid": "40636898",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12246737": {
+   "pmid": "39757633",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC12254714": {
+   "pmid": "40656273",
+   "type": "case-report",
+   "year": "2025"
+  },
+  "PMC12256780": {
+   "pmid": "40661694",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12265436": {
+   "pmid": "40678096",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12278475": {
+   "pmid": "40679473",
+   "type": "methods-article",
+   "year": "2025"
+  },
+  "PMC12284318": {
+   "pmid": "40696832",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12305457": {
+   "pmid": "40728069",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12306239": {
+   "pmid": "40701593",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12335313": {
+   "pmid": "40674655",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12348160": {
+   "pmid": "40805988",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12352849": {
+   "pmid": "40811730",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12357125": {
+   "pmid": "40750095",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12369211": {
+   "pmid": "34409961",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC12376013": {
+   "pmid": "40641247",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12382098": {
+   "pmid": "40866935",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12384389": {
+   "pmid": "40867111",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12386012": {
+   "pmid": "40870912",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12395107": {
+   "pmid": "40811792",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12395342": {
+   "pmid": "40895100",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12411439": {
+   "pmid": "40918735",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12417436": {
+   "pmid": "40933191",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12425679": {
+   "pmid": "40916337",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12429239": {
+   "pmid": "41058864",
+   "type": "research-article",
+   "year": "2024"
+  },
+  "PMC12433213": {
+   "pmid": "40950777",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12471958": {
+   "pmid": "41011091",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12478919": {
+   "pmid": "41021656",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12496006": {
+   "pmid": "40650354",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12506154": {
+   "pmid": "41070271",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12513943": {
+   "pmid": "40781184",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12525443": {
+   "pmid": "41097065",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12564373": {
+   "pmid": "41154134",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12565474": {
+   "pmid": "41149825",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12572085": {
+   "pmid": "41015981",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12582757": {
+   "pmid": "41261698",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12591609": {
+   "pmid": "41197638",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12593746": {
+   "pmid": "41201148",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12607318": {
+   "pmid": "41226373",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12614909": {
+   "pmid": "41099201",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12616740": {
+   "pmid": "41245865",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12627892": {
+   "pmid": "41145344",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12645120": {
+   "pmid": "40108925",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12657886": {
+   "pmid": "41298840",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12670855": {
+   "pmid": "41327069",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12686972": {
+   "pmid": "41363055",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12687536": {
+   "pmid": "41315974",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12697606": {
+   "pmid": "41608718",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12702696": {
+   "pmid": "41404512",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12715249": {
+   "pmid": "41274951",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12723199": {
+   "pmid": "41431290",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12730394": {
+   "pmid": "41440067",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12732132": {
+   "pmid": "41464118",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12736090": {
+   "pmid": "41470771",
+   "type": "review-article",
+   "year": "2025"
+  },
+  "PMC12753257": {
+   "pmid": "41476457",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12772969": {
+   "pmid": "40246318",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12772971": {
+   "pmid": "40268338",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12778454": {
+   "pmid": "41586051",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC12778463": {
+   "pmid": "41586043",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC12778758": {
+   "pmid": "41586270",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC12778790": {
+   "pmid": "41584765",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC12794165": {
+   "pmid": "39778970",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12802613": {
+   "pmid": "41541850",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12802801": {
+   "pmid": "41541118",
+   "type": "case-report",
+   "year": "2023"
+  },
+  "PMC12810829": {
+   "pmid": "41544026",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12827907": {
+   "pmid": "41564252",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12838734": {
+   "pmid": "41594772",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12845566": {
+   "pmid": "41591137",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12847036": {
+   "pmid": "41613258",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12853454": {
+   "pmid": "41577353",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12869048": {
+   "pmid": "41494889",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12872468": {
+   "pmid": "41407852",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC12882484": {
+   "pmid": "41508135",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12893938": {
+   "pmid": "41695627",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12928870": {
+   "pmid": "41731797",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12930083": {
+   "pmid": "41743421",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12937852": {
+   "pmid": "41749673",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12947251": {
+   "pmid": "41768592",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC12971116": {
+   "pmid": "41628971",
+   "type": "case-report",
+   "year": "2026"
+  },
+  "PMC12988895": {
+   "pmid": "41366616",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC13005058": {
+   "pmid": "41791118",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13013197": {
+   "pmid": "41874731",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13021771": {
+   "pmid": "41908049",
+   "type": "brief-report",
+   "year": "2026"
+  },
+  "PMC13028156": {
+   "pmid": "41893005",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13029041": {
+   "pmid": "41901058",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13035695": {
+   "pmid": "40924167",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC13036058": {
+   "pmid": "41912970",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13049103": {
+   "pmid": "41933279",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13050390": {
+   "pmid": "41588628",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13054424": {
+   "pmid": "41905188",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13055335": {
+   "pmid": "41942158",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13060756": {
+   "pmid": "41949995",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13066236": {
+   "pmid": "41971262",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13070810": {
+   "pmid": "41982417",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13071172": {
+   "pmid": "41982483",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13075065": {
+   "pmid": "41978149",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13075468": {
+   "pmid": "41973627",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13086324": {
+   "pmid": "41990035",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13093554": {
+   "pmid": "41816965",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13096038": {
+   "pmid": "42022818",
+   "type": "systematic-review",
+   "year": "2026"
+  },
+  "PMC13097485": {
+   "pmid": "42022683",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13099388": {
+   "pmid": "41429986",
+   "type": "research-article",
+   "year": "2025"
+  },
+  "PMC13102573": {
+   "pmid": "42037723",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13104328": {
+   "pmid": "41840588",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13106316": {
+   "pmid": "42040120",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13107480": {
+   "pmid": "42037991",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13108110": {
+   "pmid": "42037857",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13109219": {
+   "pmid": "42029761",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13110961": {
+   "pmid": "42051348",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13111546": {
+   "pmid": "42052027",
+   "type": "methods-article",
+   "year": "2026"
+  },
+  "PMC13111897": {
+   "pmid": "",
+   "type": "abstract",
+   "year": "2026"
+  },
+  "PMC13114639": {
+   "pmid": "42041540",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13115300": {
+   "pmid": "42072772",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13116150": {
+   "pmid": "42074401",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13117220": {
+   "pmid": "42043831",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13119281": {
+   "pmid": "42075022",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13121204": {
+   "pmid": "41765956",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13122538": {
+   "pmid": "42058547",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13124448": {
+   "pmid": "42049695",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13130587": {
+   "pmid": "42057221",
+   "type": "review-article",
+   "year": "2026"
+  },
+  "PMC13130646": {
+   "pmid": "41923625",
+   "type": "brief-report",
+   "year": "2026"
+  },
+  "PMC13131231": {
+   "pmid": "42024492",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13137405": {
+   "pmid": "41988825",
+   "type": "other",
+   "year": "2026"
+  },
+  "PMC13141217": {
+   "pmid": "42094640",
+   "type": "research-article",
+   "year": "2026"
+  },
+  "PMC13145179": {
+   "pmid": "",
+   "type": "abstract",
+   "year": "2026"
+  },
+  "PMC13145890": {
+   "pmid": "",
+   "type": "abstract",
+   "year": "2026"
+  },
+  "PMC13145913": {
+   "pmid": "",
+   "type": "abstract",
+   "year": "2026"
+  },
+  "PMC13146768": {
+   "pmid": "",
+   "type": "abstract",
+   "year": "2026"
+  },
+  "PMC13147000": {
+   "pmid": "",
+   "type": "abstract",
+   "year": "2026"
+  },
+  "PMC4732987": {
+   "pmid": "26824672",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC4748242": {
+   "pmid": "26860196",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC4859361": {
+   "pmid": "26764411",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC4922566": {
+   "pmid": "27347877",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC4939982": {
+   "pmid": "27462146",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC4956692": {
+   "pmid": "26472654",
+   "type": "research-article",
+   "year": "2015"
+  },
+  "PMC4980050": {
+   "pmid": "27509046",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC5065893": {
+   "pmid": "27372450",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC5067377": {
+   "pmid": "27803665",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC5070224": {
+   "pmid": "27756346",
+   "type": "research-article",
+   "year": "2016"
+  },
+  "PMC5288688": {
+   "pmid": "28210220",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5324634": {
+   "pmid": "27933676",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5353863": {
+   "pmid": "28298185",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5355020": {
+   "pmid": "28326120",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5376452": {
+   "pmid": "28409050",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5430644": {
+   "pmid": "28455519",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5444782": {
+   "pmid": "28542472",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5513364": {
+   "pmid": "28709448",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5532266": {
+   "pmid": "28751692",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5533537": {
+   "pmid": "28782028",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5579706": {
+   "pmid": "28829397",
+   "type": "review-article",
+   "year": "2017"
+  },
+  "PMC5584360": {
+   "pmid": "28890899",
+   "type": "review-article",
+   "year": "2017"
+  },
+  "PMC5611894": {
+   "pmid": "28731438",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5634868": {
+   "pmid": "29017593",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5676849": {
+   "pmid": "28968236",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5681936": {
+   "pmid": "29163351",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5701435": {
+   "pmid": "29204273",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5708772": {
+   "pmid": "29190675",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5738974": {
+   "pmid": "29302609",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC5808281": {
+   "pmid": "29467716",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC5869446": {
+   "pmid": "29248892",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC5962731": {
+   "pmid": "29867736",
+   "type": "review-article",
+   "year": "2018"
+  },
+  "PMC6010277": {
+   "pmid": "29924837",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6060146": {
+   "pmid": "30046117",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6077582": {
+   "pmid": "30112416",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6150521": {
+   "pmid": "30240425",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6163866": {
+   "pmid": "30200572",
+   "type": "review-article",
+   "year": "2018"
+  },
+  "PMC6218126": {
+   "pmid": "30149454",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6231297": {
+   "pmid": "30455622",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6236657": {
+   "pmid": "30515287",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6310279": {
+   "pmid": "30592757",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6318975": {
+   "pmid": "30606218",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6334406": {
+   "pmid": "30646955",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6374492": {
+   "pmid": "30758694",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6425908": {
+   "pmid": "30918829",
+   "type": "review-article",
+   "year": "2019"
+  },
+  "PMC6429843": {
+   "pmid": "30850416",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6431677": {
+   "pmid": "30905965",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6447958": {
+   "pmid": "30983989",
+   "type": "review-article",
+   "year": "2019"
+  },
+  "PMC6459930": {
+   "pmid": "31024418",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6500202": {
+   "pmid": "30992291",
+   "type": "systematic-review",
+   "year": "2019"
+  },
+  "PMC6512274": {
+   "pmid": "31074810",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6513486": {
+   "pmid": "31050637",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6517561": {
+   "pmid": "30120563",
+   "type": "review-article",
+   "year": "2018"
+  },
+  "PMC6534556": {
+   "pmid": "31127079",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6543836": {
+   "pmid": "31178813",
+   "type": "discussion",
+   "year": "2019"
+  },
+  "PMC6549419": {
+   "pmid": "31146803",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6626624": {
+   "pmid": "31301741",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6627690": {
+   "pmid": "31181836",
+   "type": "review-article",
+   "year": "2019"
+  },
+  "PMC6631877": {
+   "pmid": "31307434",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6650391": {
+   "pmid": "31337864",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6669933": {
+   "pmid": "31289148",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6671981": {
+   "pmid": "31371787",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6675320": {
+   "pmid": "31369629",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6683281": {
+   "pmid": "31340445",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6689274": {
+   "pmid": "30076459",
+   "type": "research-article",
+   "year": "2018"
+  },
+  "PMC6698344": {
+   "pmid": "31421683",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6703034": {
+   "pmid": "31497103",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6712948": {
+   "pmid": "29205466",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC6776361": {
+   "pmid": "31581245",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6779866": {
+   "pmid": "31632348",
+   "type": "review-article",
+   "year": "2019"
+  },
+  "PMC6819495": {
+   "pmid": "31708861",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6819643": {
+   "pmid": "31660890",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6822887": {
+   "pmid": "31700728",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6832024": {
+   "pmid": "31736798",
+   "type": "systematic-review",
+   "year": "2019"
+  },
+  "PMC6873582": {
+   "pmid": "31752774",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC6893436": {
+   "pmid": "31683759",
+   "type": "review-article",
+   "year": "2019"
+  },
+  "PMC7044529": {
+   "pmid": "32106025",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7066467": {
+   "pmid": "32215213",
+   "type": "editorial",
+   "year": "2020"
+  },
+  "PMC7085913": {
+   "pmid": "32198917",
+   "type": "case-report",
+   "year": "2020"
+  },
+  "PMC7152976": {
+   "pmid": "32308975",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7174913": {
+   "pmid": "32352016",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7197113": {
+   "pmid": "32391158",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7201678": {
+   "pmid": "32375792",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7215792": {
+   "pmid": "32331366",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7220980": {
+   "pmid": "32065354",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7242844": {
+   "pmid": "32116253",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7294667": {
+   "pmid": "32539711",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7301443": {
+   "pmid": "32566428",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7307610": {
+   "pmid": "32596138",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7312738": {
+   "pmid": "32532144",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7313699": {
+   "pmid": "32517304",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7320948": {
+   "pmid": "32206898",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7330956": {
+   "pmid": "32615939",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7339163": {
+   "pmid": "32431079",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7341008": {
+   "pmid": "32635686",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7355454": {
+   "pmid": "32599812",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7393343": {
+   "pmid": "32736623",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7400622": {
+   "pmid": "32708831",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7429887": {
+   "pmid": "32799929",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7468898": {
+   "pmid": "32722112",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7487621": {
+   "pmid": "32907545",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7501132": {
+   "pmid": "32945980",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7503574": {
+   "pmid": "32825394",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7508358": {
+   "pmid": "32960912",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7512219": {
+   "pmid": "32972381",
+   "type": "case-report",
+   "year": "2020"
+  },
+  "PMC7525145": {
+   "pmid": "33041995",
+   "type": "methods-article",
+   "year": "2020"
+  },
+  "PMC7553223": {
+   "pmid": "33034556",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7564478": {
+   "pmid": "32947869",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7567681": {
+   "pmid": "32291510",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7568425": {
+   "pmid": "33094146",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7574434": {
+   "pmid": "33076977",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7646387": {
+   "pmid": "33210048",
+   "type": "case-report",
+   "year": "2020"
+  },
+  "PMC7650084": {
+   "pmid": "33324889",
+   "type": "review-article",
+   "year": "2019"
+  },
+  "PMC7654933": {
+   "pmid": "32072178",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7663329": {
+   "pmid": "33142938",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7696477": {
+   "pmid": "33561055",
+   "type": "methods-article",
+   "year": "2020"
+  },
+  "PMC7726193": {
+   "pmid": "33324597",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7734750": {
+   "pmid": "33317604",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7766370": {
+   "pmid": "33348925",
+   "type": "review-article",
+   "year": "2020"
+  },
+  "PMC7815586": {
+   "pmid": "33488506",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC7836051": {
+   "pmid": "30530971",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC7874100": {
+   "pmid": "33584495",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC7880970": {
+   "pmid": "32813027",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC7890632": {
+   "pmid": "33602266",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC7911942": {
+   "pmid": "33573211",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC7920633": {
+   "pmid": "33648607",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC7952372": {
+   "pmid": "33630269",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8055567": {
+   "pmid": "33409732",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8073969": {
+   "pmid": "33902457",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8075399": {
+   "pmid": "33523010",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8075862": {
+   "pmid": "30894695",
+   "type": "review-article",
+   "year": "2019"
+  },
+  "PMC8110812": {
+   "pmid": "33972513",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8116515": {
+   "pmid": "33996729",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8137898": {
+   "pmid": "34025571",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8139848": {
+   "pmid": "34040418",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8149323": {
+   "pmid": "34054297",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8156164": {
+   "pmid": "34063372",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8175833": {
+   "pmid": "34122624",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8188651": {
+   "pmid": "34107911",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8219164": {
+   "pmid": "34101730",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8219501": {
+   "pmid": "34221544",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8222495": {
+   "pmid": "34164743",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8240013": {
+   "pmid": "34180956",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8258043": {
+   "pmid": "33727409",
+   "type": "other",
+   "year": "2021"
+  },
+  "PMC8268766": {
+   "pmid": "34202289",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8289031": {
+   "pmid": "34692095",
+   "type": "research-article",
+   "year": "2019"
+  },
+  "PMC8294116": {
+   "pmid": "34295950",
+   "type": "research-article",
+   "year": "2017"
+  },
+  "PMC8326913": {
+   "pmid": "32394770",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC8329530": {
+   "pmid": "34354669",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8354282": {
+   "pmid": "34373287",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8354623": {
+   "pmid": "34405072",
+   "type": "case-report",
+   "year": "2021"
+  },
+  "PMC8361801": {
+   "pmid": "34384484",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8384416": {
+   "pmid": "34427182",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8386683": {
+   "pmid": "34456703",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8422748": {
+   "pmid": "34488882",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8424095": {
+   "pmid": "34512306",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8430489": {
+   "pmid": "34501750",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8433940": {
+   "pmid": "34448716",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8452987": {
+   "pmid": "34557152",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8458833": {
+   "pmid": "34566877",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8463515": {
+   "pmid": "32939563",
+   "type": "research-article",
+   "year": "2020"
+  },
+  "PMC8466415": {
+   "pmid": "34573963",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8470343": {
+   "pmid": "34564432",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8500899": {
+   "pmid": "33646514",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8535876": {
+   "pmid": "34682969",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8564906": {
+   "pmid": "34737688",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8591257": {
+   "pmid": "34790159",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8613266": {
+   "pmid": "34819574",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8616301": {
+   "pmid": "34831148",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8628803": {
+   "pmid": "34842636",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8630949": {
+   "pmid": "34866695",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8633547": {
+   "pmid": "34866906",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8637731": {
+   "pmid": "34868662",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8650339": {
+   "pmid": "34876057",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8683798": {
+   "pmid": "34956965",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8684653": {
+   "pmid": "34922553",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8707615": {
+   "pmid": "34959838",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8717796": {
+   "pmid": "34285134",
+   "type": "review-article",
+   "year": "2021"
+  },
+  "PMC8758637": {
+   "pmid": "34480216",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8775372": {
+   "pmid": "35055695",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC8779079": {
+   "pmid": "35055430",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC8785045": {
+   "pmid": "33762405",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8794133": {
+   "pmid": "35085323",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC8803724": {
+   "pmid": "34328531",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8838212": {
+   "pmid": "35276919",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC8839926": {
+   "pmid": "35161486",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC8861908": {
+   "pmid": "34161148",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC8873150": {
+   "pmid": "35222239",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC8914376": {
+   "pmid": "35280203",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC8918183": {
+   "pmid": "34669084",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC8959629": {
+   "pmid": "35355966",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC8990047": {
+   "pmid": "35401893",
+   "type": "case-report",
+   "year": "2022"
+  },
+  "PMC9016250": {
+   "pmid": "33986107",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC9022811": {
+   "pmid": "35446890",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9036288": {
+   "pmid": "35466210",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9063166": {
+   "pmid": "35516812",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9096635": {
+   "pmid": "35475733",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9102954": {
+   "pmid": "35565841",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9109727": {
+   "pmid": "35586365",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9110193": {
+   "pmid": "35615731",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9118782": {
+   "pmid": "35590386",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9132915": {
+   "pmid": "35614162",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9156593": {
+   "pmid": "35211838",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9174533": {
+   "pmid": "35613815",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9175420": {
+   "pmid": "35693665",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9194547": {
+   "pmid": "35677976",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9208916": {
+   "pmid": "35733580",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9209452": {
+   "pmid": "35725739",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9225458": {
+   "pmid": "35743454",
+   "type": "case-report",
+   "year": "2022"
+  },
+  "PMC9239676": {
+   "pmid": "35762572",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9258052": {
+   "pmid": "35794541",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9273104": {
+   "pmid": "35821792",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9279191": {
+   "pmid": "35244761",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9292245": {
+   "pmid": "34338426",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC9305175": {
+   "pmid": "35873778",
+   "type": "systematic-review",
+   "year": "2022"
+  },
+  "PMC9314685": {
+   "pmid": "35315169",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9319273": {
+   "pmid": "35886719",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9322418": {
+   "pmid": "35362092",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9331690": {
+   "pmid": "35892499",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9338124": {
+   "pmid": "35819632",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9345340": {
+   "pmid": "35917382",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9353557": {
+   "pmid": "35929170",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9360489": {
+   "pmid": "35958990",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9360537": {
+   "pmid": "35958831",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9381208": {
+   "pmid": "35983528",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9381605": {
+   "pmid": "35357536",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9392984": {
+   "pmid": "35276057",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9403315": {
+   "pmid": "36033623",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9437103": {
+   "pmid": "36050310",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9465850": {
+   "pmid": "36096822",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9480786": {
+   "pmid": "36119293",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9484087": {
+   "pmid": "35786650",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9484983": {
+   "pmid": "36160290",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9513124": {
+   "pmid": "36176551",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9524018": {
+   "pmid": "36176003",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9527748": {
+   "pmid": "36121408",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9531087": {
+   "pmid": "36190710",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9535580": {
+   "pmid": "35912743",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9535895": {
+   "pmid": "33844495",
+   "type": "research-article",
+   "year": "2021"
+  },
+  "PMC9541977": {
+   "pmid": "36205665",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9562775": {
+   "pmid": "36382159",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9588132": {
+   "pmid": "36201112",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9601142": {
+   "pmid": "36291979",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9607788": {
+   "pmid": "36320613",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9624045": {
+   "pmid": "36316660",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9636674": {
+   "pmid": "36333663",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9659900": {
+   "pmid": "36387871",
+   "type": "systematic-review",
+   "year": "2022"
+  },
+  "PMC9668188": {
+   "pmid": "36383528",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9672821": {
+   "pmid": "36408399",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9678444": {
+   "pmid": "36420096",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9688896": {
+   "pmid": "36358379",
+   "type": "other",
+   "year": "2022"
+  },
+  "PMC9690330": {
+   "pmid": "36429423",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9694195": {
+   "pmid": "36430982",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9723089": {
+   "pmid": "36471022",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9729660": {
+   "pmid": "36506684",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9777468": {
+   "pmid": "36553021",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9789480": {
+   "pmid": "36373320",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9803624": {
+   "pmid": "36619188",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC9811791": {
+   "pmid": "36600259",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC9818307": {
+   "pmid": "36611444",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC9824801": {
+   "pmid": "36615705",
+   "type": "review-article",
+   "year": "2022"
+  },
+  "PMC9828734": {
+   "pmid": "36197009",
+   "type": "brief-report",
+   "year": "2022"
+  },
+  "PMC9853405": {
+   "pmid": "35878565",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9856940": {
+   "pmid": "36672136",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC9890469": {
+   "pmid": "35301516",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9900409": {
+   "pmid": "36747449",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC9914845": {
+   "pmid": "36766552",
+   "type": "review-article",
+   "year": "2023"
+  },
+  "PMC9939153": {
+   "pmid": "36029153",
+   "type": "research-article",
+   "year": "2022"
+  },
+  "PMC9947562": {
+   "pmid": "36846146",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC9953966": {
+   "pmid": "36831910",
+   "type": "research-article",
+   "year": "2023"
+  },
+  "PMC9970083": {
+   "pmid": "36848392",
+   "type": "research-article",
+   "year": "2023"
+  }
+ },
+ "schema": "mao.rag.source_labels/1.0.0",
+ "source": "the corpus artifact's NCBI provenance.json, less exclusions.json (scripts/write_source_labels.py)"
+}

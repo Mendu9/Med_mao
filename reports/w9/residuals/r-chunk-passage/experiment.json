@@ -1,0 +1,641 @@
+{
+ "arena": "chunking",
+ "candidate_by_rule": false,
+ "candidates": [
+  "component:package/mao-retrieval@1.0.0#b00a8ef71ab0",
+  "component:chunker/section-aware@1.0.0#e831652b5f5d"
+ ],
+ "code_sha": "f31d20ef7d2a96781cc5b0dc95b00897119e4f89",
+ "dataset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d/held_out",
+ "decision": "REJECT",
+ "environment": {
+  "device": "cpu",
+  "host_class": "win-cpu-12c",
+  "omp_num_threads": "unset",
+  "platform": "win32",
+  "python": "3.10.10",
+  "torch_num_threads": 6
+ },
+ "experiment_id": "exp:chunking/w9.r-chunk-passage@1",
+ "latency_resources_cost": {
+  "destination": "Group-D Join serial measurement window (S1)",
+  "reason": "latency/resource/cost numbers only from the Join serial window (S1)",
+  "status": "NOT_MEASURED"
+ },
+ "limitations": [
+  "authors wrote questions from gold passages (favours entity/lexical matching) - the W7-S1 S1-E2 caveat persists",
+  "relevance = gold + blind pooled judgments of the top-10 of A and the SELECTED arms; unpooled documents count as not relevant",
+  "AI annotators and judges, not clinicians",
+  "in-process local mode, not the served cluster",
+  "passage-level metrics are reported for P only (A has no passages)"
+ ],
+ "manifests": {
+  "evalset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d",
+  "package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0"
+ },
+ "metrics": {
+  "A": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.8649,
+      0.9662
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9189,
+     "n": 74
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.8176,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8784,
+     "n": 74
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.7857,
+      0.9078
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8522,
+     "n": 74
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.7838,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8649,
+     "n": 74
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.7027,
+      0.8784
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7973,
+     "n": 74
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.7485,
+      0.8557
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8044,
+     "n": 74
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.8076,
+      0.9212
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8666,
+     "n": 74
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9426,
+      0.9932
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9699,
+     "n": 74
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.6923,
+      0.8718
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7821,
+     "n": 52
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.5705,
+      0.7788
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6763,
+     "n": 52
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.5743,
+      0.7792
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6789,
+     "n": 52
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.5,
+      0.7692
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6346,
+     "n": 52
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.3846,
+      0.6538
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5192,
+     "n": 52
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.4974,
+      0.6702
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5834,
+     "n": 52
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.6044,
+      0.7781
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6926,
+     "n": 52
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.946,
+      0.9909
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9709,
+     "n": 52
+    }
+   }
+  },
+  "P": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.8581,
+      0.9662
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9122,
+     "n": 74
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.7973,
+      0.9189
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8649,
+     "n": 74
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.7736,
+      0.9054
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8412,
+     "n": 74
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.7838,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8649,
+     "n": 74
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.6757,
+      0.8649
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7703,
+     "n": 74
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.727,
+      0.8458
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7872,
+     "n": 74
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.8142,
+      0.9252
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8734,
+     "n": 74
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9291,
+      0.9932
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9662,
+     "n": 74
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.7885,
+      0.9327
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8654,
+     "n": 52
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.7404,
+      0.8942
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8173,
+     "n": 52
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.8037,
+      0.9471
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.879,
+     "n": 52
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.6346,
+      0.8654
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.75,
+     "n": 52
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.5577,
+      0.7885
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6731,
+     "n": 52
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.6647,
+      0.8014
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7364,
+     "n": 52
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.7305,
+      0.8756
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8064,
+     "n": 52
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9407,
+      0.9945
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9713,
+     "n": 52
+    }
+   }
+  },
+  "delta_vs_incumbent": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      -0.0608,
+      0.0473
+     ],
+     "delta": -0.0068,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      -0.0743,
+      0.0473
+     ],
+     "delta": -0.0135,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "mrr_at_10": {
+     "ci95": [
+      -0.083,
+      0.0656
+     ],
+     "delta": -0.0109,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      -0.0811,
+      0.0811
+     ],
+     "delta": 0.0,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      -0.1216,
+      0.0676
+     ],
+     "delta": -0.027,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      -0.072,
+      0.0327
+     ],
+     "delta": -0.0171,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "recall_at_10": {
+     "ci95": [
+      -0.0518,
+      0.0653
+     ],
+     "delta": 0.0068,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "recall_at_50": {
+     "ci95": [
+      -0.0473,
+      0.0357
+     ],
+     "delta": -0.0037,
+     "n": 74,
+     "verdict": "inconclusive"
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.016,
+      0.1538
+     ],
+     "delta": 0.0833,
+     "n": 52,
+     "verdict": "better"
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.0449,
+      0.2308
+     ],
+     "delta": 0.141,
+     "n": 52,
+     "verdict": "better"
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.1137,
+      0.2883
+     ],
+     "delta": 0.2001,
+     "n": 52,
+     "verdict": "better"
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      -0.0192,
+      0.25
+     ],
+     "delta": 0.1154,
+     "n": 52,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.0385,
+      0.2692
+     ],
+     "delta": 0.1538,
+     "n": 52,
+     "verdict": "better"
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.0873,
+      0.2247
+     ],
+     "delta": 0.153,
+     "n": 52,
+     "verdict": "better"
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.0413,
+      0.1865
+     ],
+     "delta": 0.1138,
+     "n": 52,
+     "verdict": "better"
+    },
+    "recall_at_50": {
+     "ci95": [
+      -0.0269,
+      0.0239
+     ],
+     "delta": 0.0004,
+     "n": 52,
+     "verdict": "inconclusive"
+    }
+   }
+  }
+ },
+ "origin": "native",
+ "passage_level": {
+  "held_out_passage_hit_at_10": {
+   "ci95": [
+    0.6479,
+    0.8402
+   ],
+   "interval": "wilson95",
+   "k": 56,
+   "n": 74,
+   "rate": 0.7568
+  },
+  "rule": "a gold or judge-marked supporting passage among the top-10 passages of arm P"
+ },
+ "question": "Does section-aware passage-level retrieval (dense+sparse DBSF, max passage per document) beat whole-document A at document level on held-out W9, replicated on W7-S1?",
+ "rationale": "no held-out BETTER on a deciding metric",
+ "residual": "R_CHUNK/W7-R1",
+ "residual_destination": "mao-retrieval@1.0.0 keeps whole-document chunking",
+ "rule_inputs": {
+  "held_out": {
+   "hop_recall_at_10": {
+    "base": 0.9189,
+    "candidate": 0.9122,
+    "ci95": [
+     -0.0608,
+     0.0473
+    ],
+    "delta": -0.0068,
+    "improved": 5,
+    "metric": "hop_recall_at_10",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 5
+   },
+   "hop_recall_at_5": {
+    "base": 0.8784,
+    "candidate": 0.8649,
+    "ci95": [
+     -0.0743,
+     0.0473
+    ],
+    "delta": -0.0135,
+    "improved": 6,
+    "metric": "hop_recall_at_5",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 7
+   },
+   "multihop_success_at_10": {
+    "base": 0.8649,
+    "candidate": 0.8649,
+    "ci95": [
+     -0.0811,
+     0.0811
+    ],
+    "delta": 0.0,
+    "improved": 5,
+    "metric": "multihop_success_at_10",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 5
+   },
+   "ndcg_at_10": {
+    "base": 0.8044,
+    "candidate": 0.7872,
+    "ci95": [
+     -0.072,
+     0.0327
+    ],
+    "delta": -0.0171,
+    "improved": 18,
+    "metric": "ndcg_at_10",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 24
+   }
+  },
+  "rule": "chunk_decision",
+  "w7s1": {
+   "hop_recall_at_10": {
+    "base": 0.7821,
+    "candidate": 0.8654,
+    "ci95": [
+     0.016,
+     0.1538
+    ],
+    "delta": 0.0833,
+    "improved": 11,
+    "metric": "hop_recall_at_10",
+    "n": 52,
+    "verdict": "better",
+    "worse": 3
+   },
+   "hop_recall_at_5": {
+    "base": 0.6763,
+    "candidate": 0.8173,
+    "ci95": [
+     0.0449,
+     0.2308
+    ],
+    "delta": 0.141,
+    "improved": 13,
+    "metric": "hop_recall_at_5",
+    "n": 52,
+    "verdict": "better",
+    "worse": 3
+   },
+   "multihop_success_at_10": {
+    "base": 0.6346,
+    "candidate": 0.75,
+    "ci95": [
+     -0.0192,
+     0.25
+    ],
+    "delta": 0.1154,
+    "improved": 9,
+    "metric": "multihop_success_at_10",
+    "n": 52,
+    "verdict": "inconclusive",
+    "worse": 3
+   },
+   "ndcg_at_10": {
+    "base": 0.5834,
+    "candidate": 0.7364,
+    "ci95": [
+     0.0873,
+     0.2247
+    ],
+    "delta": 0.153,
+    "improved": 31,
+    "metric": "ndcg_at_10",
+    "n": 52,
+    "verdict": "better",
+    "worse": 10
+   }
+  }
+ },
+ "rule_outcome": {
+  "candidate": false,
+  "decision": "REJECT",
+  "gate": {
+   "better_on": [],
+   "passes": false,
+   "worse_on": []
+  },
+  "reason": "no held-out BETTER on a deciding metric",
+  "replicated": false
+ },
+ "run_refs": [
+  "run:9c1ea669daaf4f90a3c01d9f67f70613"
+ ],
+ "schema": "mao.evallab.experiment/1.0.0",
+ "selection_rule_declared_at": "6eff252371ef20a67b8e6c720f6e7a1e5561ff74"
+}

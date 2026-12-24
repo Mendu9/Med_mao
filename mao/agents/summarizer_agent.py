@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
 
-from mao.core import llm as groq_llm
 
-from mao.core.config import cfg
+from mao.agents.evidence_refusal import refusal_state
 from mao.core.state import MAOState
-from mao.memory.mem0_handler import build_system_prompt, save_memory, search_memories
+from mao.domains import UNSCOPED
+from mao.memory.mem0_handler import build_system_prompt
+from mao.prompts import get_prompt
+from mao.providers import gateway
+from mao.trust.classes import TrustClass
+from mao.trust.egress.policy import EgressPurpose
+from mao.providers.registry import ModelRole
+from mao.rag.retrieval.hybrid import PackageUnavailable
+from mao.rag.retrieval.serving import note_tier
+from mao.rag.evidence_bundle import build_bundle, render_bundle
 from mao.rag.retriever import retrieve
 
 logger = logging.getLogger(__name__)
@@ -18,28 +25,10 @@ logger = logging.getLogger(__name__)
 _CHUNK_SIZE   = 3000
 _CHUNK_OVERLAP = 200
 
-_SUMMARIZE_SYSTEM = """\
-You are an expert summarizer. Produce a clear, concise summary.
-
-Guidelines:
-  - Lead with a 1-sentence TL;DR
-  - Follow with 3-7 bullet points covering key facts/arguments
-  - Preserve important numbers, names, and dates
-  - Do NOT add information not present in the source
-  - Use plain language; avoid jargon unless the source uses it
-"""
-
-_MAP_SYSTEM = """\
-Summarize the following passage in 2-4 bullet points. Be concise.
-"""
-
-_REDUCE_SYSTEM = """\
-You are given several partial summaries of sections of a longer document.
-Combine them into a single coherent summary:
-  - 1-sentence TL;DR at the top
-  - 5-10 bullet points covering the most important points across all sections
-  - Remove redundancy; keep the most specific facts
-"""
+# The map and reduce staging prompts live in the registry too
+# ("summarizer.map", "summarizer.reduce"). They are internal scaffolding rather
+# than the production summarisation contract, but they still reach a model, and
+# prompt text that reaches a model is prompt text the registry should version.
 
 
 def summarizer_node(state: MAOState) -> MAOState:
@@ -47,12 +36,7 @@ def summarizer_node(state: MAOState) -> MAOState:
     LangGraph node: summarize inline text or retrieved knowledge-base content.
     """
     user_query: str = state["user_query"]
-    user_id: str    = state["user_id"]
     memory_context: str = state.get("memory_context", "")
-
-    if not memory_context:
-        memory_context = search_memories(user_query, user_id)
-        state["memory_context"] = memory_context
 
     # --- Detect inline text vs. KB-retrieval mode ---
     inline_text = _extract_inline_text(user_query)
@@ -61,31 +45,38 @@ def summarizer_node(state: MAOState) -> MAOState:
         source_text = inline_text
         mode = "inline"
     else:
-        # Fall back to GraphRAG retrieval
+        # Fall back to GraphRAG retrieval, scoped to the classifier's domain.
         try:
-            chunks = retrieve(user_query, top_k=5)
-            source_text = "\n\n".join(c.text for c in chunks)
-            mode = "kb_retrieval"
-        except Exception as exc:  # noqa: BLE001
-            logger.error("KB retrieval for summarizer failed: %s", exc)
-            source_text = ""
-            mode = "error"
+            chunks = retrieve(user_query, top_k=5, domain=state.get("domain") or UNSCOPED)
+        except PackageUnavailable as exc:  # D-03 v1 (SR-01): a refusal, not "nothing to summarise"
+            return refusal_state(state, agent="summarizer", mode="kb_retrieval", classification=exc.classification)
+        note_tier(state, chunks)
+        # Whole papers come back. The request's one evidence bundle is picked from them, and the
+        # checkers read the same passages this summary is written from.
+        bundle = build_bundle(user_query, chunks)
+        source_text = render_bundle(bundle)
+        state["retrieved_docs"] = bundle
+        mode = "kb_retrieval"
 
     if not source_text:
         response = "I couldn't find any text to summarize. Please provide text directly or ask a more specific question."
-        save_memory(user_query, response, user_id)
         state.update({"response": response, "agent_used": "summarizer", "metadata": {"mode": mode}})
         return state
 
     # --- Map-reduce for long texts ---
-    system_prompt = build_system_prompt(_SUMMARIZE_SYSTEM, memory_context)
+    system_prompt = build_system_prompt(
+        get_prompt("summarizer.synthesis").template, memory_context
+    )
 
-    if len(source_text) > _CHUNK_SIZE * 2:
+    if mode == "kb_retrieval":
+        # Already bounded, and cut nowhere: the checkers read all of it.
+        response = _call_llm(system_prompt, f"Summarize the following text:\n\n{source_text}\n\n"
+                                            f"Original request: {user_query}")
+    elif len(source_text) > _CHUNK_SIZE * 2:
         response = _map_reduce_summarize(source_text, system_prompt)
     else:
         response = _single_pass_summarize(source_text, user_query, system_prompt)
 
-    save_memory(user_query, response, user_id)
 
     state["response"]   = response
     state["agent_used"] = "summarizer"
@@ -141,14 +132,14 @@ def _map_reduce_summarize(text: str, system_prompt: str) -> str:
     partial_summaries: list[str] = []
     for i, chunk in enumerate(chunks):
         partial = _call_llm(
-            _MAP_SYSTEM,
+            get_prompt("summarizer.map").template,
             f"Section {i + 1}:\n{chunk}",
         )
         partial_summaries.append(f"Section {i + 1} summary:\n{partial}")
 
     # Reduce phase
     combined = "\n\n".join(partial_summaries)
-    return _call_llm(_REDUCE_SYSTEM, combined)
+    return _call_llm(get_prompt("summarizer.reduce").template, combined)
 
 
 def _split_text(text: str, chunk_size: int, overlap: int) -> list[str]:
@@ -170,11 +161,14 @@ def _call_llm(system_prompt: str, user_prompt: str) -> str:
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ]
-        return groq_llm.chat(
+        return gateway.complete(
+            role=ModelRole.GENERAL_SYNTHESIS,
             messages=messages,
             temperature=0.2,
+            purpose=EgressPurpose.GENERAL_SYNTHESIS,
+            trust_class=TrustClass.SAFE_DERIVED_TEXT,
             max_tokens=768,
-        ).strip()
+        ).text.strip()
     except Exception as exc:  # noqa: BLE001
         logger.error("Summarizer LLM call failed: %s", exc)
         return f"Summarization failed: {exc}"

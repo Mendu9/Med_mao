@@ -1,0 +1,15 @@
+{
+  "purpose": "P04G: ten public questions, written before any run on them and without looking up what the corpus holds, scored once. No patient data.",
+  "questions": [
+    "Does lowering blood pressure reduce the risk of stroke?",
+    "Is type 2 diabetes associated with a higher risk of Alzheimer's disease?",
+    "What increases the risk of bleeding in the brain after thrombolysis for stroke?",
+    "Is hearing loss associated with dementia?",
+    "Is obesity associated with a higher risk of cardiovascular disease?",
+    "Do anti-amyloid antibodies cause amyloid-related imaging abnormalities?",
+    "Do SGLT2 inhibitors reduce hospital admission for heart failure?",
+    "Do women have worse outcomes than men after ischemic stroke?",
+    "Is air pollution associated with cardiovascular disease?",
+    "Does early rehabilitation improve recovery after stroke?"
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "manifest_id": "mao-ontology-v1",
+  "schema": "mao.artifacts.ontology_manifest/1.0.0",
+  "registry_schema": "mao.rag.ontology_registry/1.0.0",
+  "registry_fingerprint": "38352fb3257a8075dcaadea789b9704f3e165395a99b26573027146a3cb18e86",
+  "notes": "Rendered from mao/rag/ontology_registry.py; not a C6 index-manifest kind. Describes sources only: nothing here is downloaded, and no version below is pinned unless 'pinned' is true. Ontology pinning is P2-12.",
+  "sources": [
+    {
+      "source_id": "hpo",
+      "system": "Human Phenotype Ontology (HPO), OBO format, parsed with pronto",
+      "kind": "ontology",
+      "version": "unpinned (floating purl)",
+      "pinned": false,
+      "namespace": "HP: CURIEs (e.g. HP:0002511); the node key IS the CURIE",
+      "canonical_id_attribute": "ontology_id",
+      "urls": [
+        "http://purl.obolibrary.org/obo/hp.obo"
+      ],
+      "license": "unverified",
+      "license_evidence": "unverified",
+      "access": "public HTTP GET of the floating purl by pronto.Ontology() at build time; no auth; pronto is declared in requirements.txt (pronto>=2.5.0) and the loader returns 0 nodes when it is not importable",
+      "domains": [
+        "subtree HP:0002511 (alzheimer)",
+        "subtree HP:0001297 (stroke)",
+        "subtree HP:0000726 (dementia, always loaded)",
+        "subtree HP:0100543 (cognitive, always loaded)"
+      ],
+      "synonym_source": "none stored: load_hpo_subgraph writes term names only, no synonyms",
+      "mapping_source": "is_a edges to direct superclasses that are already loaded; no cross-ontology xrefs",
+      "normalization_policy": "node key = term.id; name = term.name or the id; no case folding; build_synonym_map maps name.lower() -> name",
+      "update_cadence": "upstream-controlled; each build takes whatever the purl resolves to (unpinned)",
+      "loaders": [
+        "mao.rag.ontology_loader:load_hpo_subgraph",
+        "mao.data.ingest_knowledge_bases:run"
+      ],
+      "graph_source_tags": [
+        "hpo"
+      ],
+      "graph_edge_types": [
+        "ontology"
+      ],
+      "network_at_build_time": true,
+      "network_at_query_time": false,
+      "content_sha256": null,
+      "notes": "Only mao.data.ingest_knowledge_bases:run (CLI, or the background task behind mao/api/routes/ingestion.py) triggers this at build time; nothing on the query path does. Edge type 'ontology' is NOT declared in manifests/graph.manifest.json, so a graph carrying these edges is refused at load."
+    },
+    {
+      "source_id": "mondo",
+      "system": "Mondo Disease Ontology (MONDO), OBO format, parsed with pronto",
+      "kind": "ontology",
+      "version": "unpinned (floating purl)",
+      "pinned": false,
+      "namespace": "MONDO: CURIEs (e.g. MONDO:0004975); the node key IS the CURIE",
+      "canonical_id_attribute": "ontology_id",
+      "urls": [
+        "http://purl.obolibrary.org/obo/mondo.obo"
+      ],
+      "license": "CC-BY-4.0",
+      "license_evidence": "repo: (G4-8) https://github.com/monarch-initiative/mondo/blob/master/LICENSE is the 'Creative Commons Attribution 4.0 International' licence text (read 2026-09-25). The purl itself is unpinned, so this cites the project's licence, not a pinned release's",
+      "access": "public HTTP GET of the floating purl by pronto.Ontology() at build time; no auth",
+      "domains": [
+        "subtree MONDO:0004975 (alzheimer)",
+        "subtree MONDO:0005098 (stroke)",
+        "subtree MONDO:0002254 (vascular_dementia)",
+        "subtree MONDO:0005180 (parkinson)"
+      ],
+      "synonym_source": "MONDO term synonyms (term.synonyms descriptions) stored raw on the node attribute 'synonyms'; consumed at query time by build_synonym_map -> retrieval.graph._expand_query (up to 5 canonical names appended)",
+      "mapping_source": "is_a edges to direct superclasses that are already loaded; no xrefs followed",
+      "normalization_policy": "node key = term.id; name = term.name; synonyms lowercased into the synonym map, each mapping to the canonical name",
+      "update_cadence": "upstream-controlled; each build takes whatever the purl resolves to (unpinned)",
+      "loaders": [
+        "mao.rag.ontology_loader:load_mondo_diseases",
+        "mao.rag.ontology_loader:build_synonym_map",
+        "mao.rag.retrieval.graph:_expand_query",
+        "mao.data.ingest_knowledge_bases:run"
+      ],
+      "graph_source_tags": [
+        "mondo"
+      ],
+      "graph_edge_types": [
+        "ontology"
+      ],
+      "network_at_build_time": true,
+      "network_at_query_time": false,
+      "content_sha256": null,
+      "notes": "Only mao.data.ingest_knowledge_bases:run (CLI, or the background task behind mao/api/routes/ingestion.py) triggers this at build time; nothing on the query path does."
+    },
+    {
+      "source_id": "primekg",
+      "system": "PrimeKG precision-medicine knowledge graph (kg.csv), Harvard Dataverse",
+      "kind": "knowledge_graph",
+      "version": "unpinned (fixed Dataverse datafile id 6180620; no checksum verified)",
+      "pinned": false,
+      "namespace": "source-native ids in the x_id/y_id columns, heterogeneous per x_source/y_source; the node KEY is the display name, not an id",
+      "canonical_id_attribute": "primekg_id",
+      "urls": [
+        "https://dataverse.harvard.edu/api/access/datafile/6180620"
+      ],
+      "license": "unverified",
+      "license_evidence": "unverified",
+      "access": "public HTTP GET (requests, streamed, ~370 MB) by download_primekg at build time; skipped when mao/data/primekg/kg.csv already exists",
+      "domains": [
+        "node types: disease, drug, gene/protein, effect/phenotype, biological_process, pathway",
+        "name keywords: alzheimer, dementia, cognitive, amyloid, tau, apoe, stroke, ischemi, hemorrhag, cerebrovascular, cerebral, neurodegenerat, parkinson, epilep, multiple sclerosis",
+        "at most 500,000 filtered rows"
+      ],
+      "synonym_source": "none",
+      "mapping_source": "PrimeKG's own edges; relation = display_relation (falls back to relation)",
+      "normalization_policy": "node key = x_name/y_name verbatim (str()); no case folding; first writer wins on node attributes because an existing node is never updated",
+      "update_cadence": "manual re-download only; the datafile id is fixed in code",
+      "loaders": [
+        "mao.rag.kg_loader:download_primekg",
+        "mao.rag.kg_loader:load_primekg",
+        "mao.data.ingest_knowledge_bases:run"
+      ],
+      "graph_source_tags": [
+        "primekg"
+      ],
+      "graph_edge_types": [
+        "kg"
+      ],
+      "network_at_build_time": true,
+      "network_at_query_time": false,
+      "content_sha256": null,
+      "notes": "Only mao.data.ingest_knowledge_bases:run (CLI, or the background task behind mao/api/routes/ingestion.py) triggers this at build time; nothing on the query path does."
+    },
+    {
+      "source_id": "alzkb",
+      "system": "AlzKB v2.0 CSV exports (Zenodo record 13647592)",
+      "kind": "knowledge_graph",
+      "version": "unpinned (whatever CSVs are placed in mao/data/alzkb; record 13647592 named in code)",
+      "pinned": false,
+      "namespace": "AlzKB node id column (id / nodeId / name); the node KEY is the name",
+      "canonical_id_attribute": "alzkb_id",
+      "urls": [
+        "https://zenodo.org/records/13647592"
+      ],
+      "license": "unverified",
+      "license_evidence": "unverified",
+      "access": "manual download by an operator into mao/data/alzkb; the loader reads local CSVs and makes no network call (the URL appears only in docstrings and log text)",
+      "domains": [
+        "whole export as provided (no domain filter applied)"
+      ],
+      "synonym_source": "none",
+      "mapping_source": "AlzKB's own edge files; relation = the edges_<type>.csv file stem",
+      "normalization_policy": "node key = name/label verbatim; edge endpoints are the raw source/target column values, which are ids while nodes are keyed by name, so an edge endpoint need not coincide with a loaded node",
+      "update_cadence": "manual",
+      "loaders": [
+        "mao.rag.kg_loader:load_alzkb",
+        "mao.data.ingest_knowledge_bases:run"
+      ],
+      "graph_source_tags": [
+        "alzkb"
+      ],
+      "graph_edge_types": [
+        "kg"
+      ],
+      "network_at_build_time": false,
+      "network_at_query_time": false,
+      "content_sha256": null,
+      "notes": ""
+    },
+    {
+      "source_id": "fastpath_synonyms",
+      "system": "hand-authored biomedical fast-path synonym table (retrieval/graph.py)",
+      "kind": "synonym_table",
+      "version": "1.0.0 (content sha256:0a2916724fce0b023b0dbf3e5b18500f276117e98c75cd8dd96a6eb21b1f1d32)",
+      "pinned": true,
+      "namespace": "none: surface strings, no canonical IDs",
+      "canonical_id_attribute": "none",
+      "urls": [],
+      "license": "repo-authored (the repository carries no LICENSE file)",
+      "license_evidence": "repo:mao/rag/retrieval/graph.py",
+      "access": "in-repo literal; no I/O",
+      "domains": [
+        "alzheimer cluster",
+        "stroke abbreviations",
+        "pharmacology/treatment",
+        "biomarkers/diagnostics",
+        "clinical-trial/study-design terms",
+        "genetics"
+      ],
+      "synonym_source": "mao/rag/retrieval/graph.py::_expand_query_with_synonyms._SYNONYMS",
+      "mapping_source": "none",
+      "normalization_policy": "case-insensitive substring match of each term on the raw query, in table order; the FIRST matching term appends its FIRST synonym only, unless that synonym is already in the query; at most one group per query",
+      "update_cadence": "changes only by code edit; pinned by content digest in tests",
+      "loaders": [
+        "mao.rag.retrieval.graph:_expand_query_with_synonyms",
+        "mao.rag.retrieval.graph:_expand_query"
+      ],
+      "graph_source_tags": [],
+      "graph_edge_types": [],
+      "network_at_build_time": false,
+      "network_at_query_time": false,
+      "content_sha256": "0a2916724fce0b023b0dbf3e5b18500f276117e98c75cd8dd96a6eb21b1f1d32",
+      "notes": ""
+    },
+    {
+      "source_id": "ner_cooccurrence",
+      "system": "spaCy NER for the co-occurrence entity graph: scispaCy en_ner_bc5cdr_md, falling back to en_core_sci_lg, then en_core_web_sm (+ regex biomedical patterns)",
+      "kind": "entity_extractor",
+      "version": "unpinned (whichever model is installed first in the fallback order; requirements.txt pins only en_core_web_sm 3.8.0)",
+      "pinned": false,
+      "namespace": "none: node key is the normalised entity text; node_type is the model's label scheme (BC5CDR: DISEASE / CHEMICAL)",
+      "canonical_id_attribute": "none",
+      "urls": [],
+      "license": "unverified",
+      "license_evidence": "unverified",
+      "access": "locally installed spaCy model packages; the loader makes no network call",
+      "domains": [
+        "whatever the ingested documents mention"
+      ],
+      "synonym_source": "none",
+      "mapping_source": "none: sentence-level co-occurrence, relation 'co-occurs_with'",
+      "normalization_policy": "graph_builder._normalize_entity on each entity; graph_builder.clean_graph drops non-biomedical nodes at every load_graph()",
+      "update_cadence": "changes when a different spaCy model is installed",
+      "loaders": [
+        "mao.rag.graph_builder:build_graph_from_documents",
+        "mao.rag.graph_builder:_load_nlp",
+        "mao.rag.graph_builder:extract_entities"
+      ],
+      "graph_source_tags": [
+        "document"
+      ],
+      "graph_edge_types": [
+        "co-occurrence"
+      ],
+      "network_at_build_time": false,
+      "network_at_query_time": false,
+      "content_sha256": null,
+      "notes": "extract_entities also runs at query time (pipeline step 5), locally. The edge attribute source=doc_id written by build_graph_from_documents does not survive serialisation: networkx.node_link_data writes the endpoint under the same key."
+    },
+    {
+      "source_id": "llm_triple_relations",
+      "system": "LLM-extracted semantic triples over a closed relation vocabulary (triple_extractor)",
+      "kind": "relation_vocabulary",
+      "version": "unpinned (repo-authored VALID_RELATIONS literal; extraction model resolved by the gateway)",
+      "pinned": false,
+      "namespace": "none: relation names from VALID_RELATIONS; entities are surface strings",
+      "canonical_id_attribute": "none",
+      "urls": [],
+      "license": "repo-authored (the repository carries no LICENSE file)",
+      "license_evidence": "repo:mao/rag/triple_extractor.py",
+      "access": "model gateway call (ModelRole.EXTRACTION_FAST, purpose EXTRACTION) during mao.data.ingest_alzheimers; egress via the approved gateway",
+      "domains": [
+        "whatever the ingested chunks mention"
+      ],
+      "synonym_source": "none",
+      "mapping_source": "relation normalised to VALID_RELATIONS by substring match",
+      "normalization_policy": "entities verbatim from the model output; relation lowercased, spaces/hyphens -> _",
+      "update_cadence": "changes by code edit or by a gateway model change",
+      "loaders": [
+        "mao.rag.triple_extractor:extract_triples",
+        "mao.rag.triple_extractor:add_triples_to_graph"
+      ],
+      "graph_source_tags": [],
+      "graph_edge_types": [
+        "extracted",
+        "semantic"
+      ],
+      "network_at_build_time": true,
+      "network_at_query_time": false,
+      "content_sha256": null,
+      "notes": "Edge type 'semantic' is NOT declared in manifests/graph.manifest.json, so a graph carrying these edges is refused at load. add_node also writes edge_type='extracted' as a NODE attribute."
+    }
+  ]
+}

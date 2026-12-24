@@ -1,0 +1,18 @@
+{
+ "backend": "qdrant-client local mode (in-process); no server",
+ "collection": "mao_knowledge__hx_73380376ef0e",
+ "differences": [],
+ "identical_top10": 68,
+ "identical_top100": 68,
+ "package": "mao-retrieval@1.0.0",
+ "package_digest": "b00a8ef71ab0de664b2aab0c49f6d9e6d0ee3e8fdb7986207d55429f62f5af25",
+ "replay": {
+  "collection": "mao_knowledge__hx_73380376ef0e",
+  "created": true,
+  "upserted": 584
+ },
+ "replay_verified": true,
+ "rule": "arm A in-process is used for W9 only if its top-10 document ranking equals the recorded W7-S1 cluster ranking for every W7-S1 question",
+ "schema": "mao.w9.control_reproduction/1.0.0",
+ "w7s1_questions": 68
+}

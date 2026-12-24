@@ -1,0 +1,58 @@
+{
+  "build_parameters": {
+    "build_environment": {
+      "batch_size": 32,
+      "device": "cpu",
+      "numpy": "1.26.4",
+      "omp_num_threads": "10",
+      "sentence_transformers": "5.4.1",
+      "torch": "2.9.1+cpu",
+      "torch_num_threads": 10,
+      "transformers": "4.57.1"
+    },
+    "chunk_digest": "6d32d5e29f69ce82c2e91873becc316d56d9d20fec99834d106a87472a236e44",
+    "chunks_sha256": "7e79b6e6859478ea2a1f618edb33cdb13e1feee800dd720f670bfd7a9fc68986",
+    "collection_schema": "a replay of the artifact per mao.rag.vector_topology (Wave 5 B2)",
+    "dense_index_identity": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+    "dense_index_schema": "mao.rag.dense_index/1.0.0",
+    "distance": "cosine",
+    "document_format": "{text}",
+    "dtype": "float32",
+    "embedding_spec": "pubmedbert-base",
+    "max_seq_length": 512,
+    "pooling": "mean",
+    "query_format": "{text}",
+    "query_model_id": "NeuML/pubmedbert-base-embeddings",
+    "query_revision": "b79526d6ef3645e0df4530322e266f24c829f5ef",
+    "query_weights_sha256": "929ddc16369bb4ff6f8e92a6ee9f5e0748f2bef33989b5617533dd50beebe4ef",
+    "weights_sha256": "929ddc16369bb4ff6f8e92a6ee9f5e0748f2bef33989b5617533dd50beebe4ef"
+  },
+  "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+  "index_kind": "vector",
+  "manifest_id": "mao-vector-candidate-pubmedbert-base-section-aware-v1",
+  "model": {
+    "dimension": 768,
+    "model_id": "NeuML/pubmedbert-base-embeddings",
+    "normalization": "cosine-normalised",
+    "revision": "b79526d6ef3645e0df4530322e266f24c829f5ef"
+  },
+  "notes": "P2-5 CANDIDATE dense index (Wave 5). Not read by any loader: shipped manifests load by fixed filename from manifests/. The file lives in the artifact cache under its identity directory and is re-verified (identity, both content digests, C2 ids, unit norms) on every load by mao.rag.dense_index. Rebuild with scripts/run_dense_benchmark.py under the recorded build_environment. Promotion is P2-12.",
+  "output": {
+    "bytes": 57080960,
+    "integrity": "content_digest",
+    "items": 18581,
+    "kind": "file",
+    "name": "mao-dense/dx_9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85/vectors.f32.npy",
+    "observed_utc": "2026-09-24T12:33:37+00:00",
+    "sha256": "098496c40d4aa64822a44bbae973ebe3bc8deb7de0bd86683c558bd14785f0b1"
+  },
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "file": "documents.parquet",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "status": "candidate"
+}

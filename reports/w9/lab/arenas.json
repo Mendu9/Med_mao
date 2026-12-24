@@ -1,0 +1,1606 @@
+{
+ "arena_aliases": {
+  "static_router": "router"
+ },
+ "arenas": {
+  "chunking": {
+   "benchmarks": [
+    "benchmark:benchmark-v1-c5#1b2ffbca91c09f987c66a2ea2878afe78f1742543fe58d54938c189b1a83d846",
+    "benchmark:w7s1-hop#fdd275949a394062191b9563940d9c4dfba8271bbb6737066f7cc57b53b79cba",
+    "benchmark:w9-hop#d2553be7a817ef8668ac517f88185b8babc3cb662cc7dd43ec7fb5cdf15d5b1e"
+   ],
+   "comparisons": [],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+    "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+    "dataset:w7s1-relevance-judgments@1.0.0#691710f3b8cdfc8f30fac852d3c62fb4302e7a6c8f81cd2046b6158e7331e442",
+    "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d"
+   ],
+   "decisions": [
+    "w7/DECISIONS.t00.r01",
+    "w7/DECISIONS.t01.r03",
+    "w7/DECISIONS.t05.r00",
+    "w7/DECISIONS.t05.r02"
+   ],
+   "experiments": [
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:chunking/w9.r-chunk-passage@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 2,
+    "regressions": [],
+    "series": 2
+   },
+   "incumbent": {
+    "note": "",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/chunking/chunker_id": "whole-document@1.0.0"
+    }
+   },
+   "name": "Chunking",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Chunking"
+  },
+  "corpus": {
+   "benchmarks": [],
+   "comparisons": [],
+   "corpora": [
+    {
+     "id": "corpus-v1",
+     "note": "Corpus V1 source manifest (revision and documents digest are the incumbent's)",
+     "source": {
+      "git_blob": "2c387ecdb9725f38d6082c609802b394084c8874",
+      "path": "manifests/corpus.manifest.json",
+      "sha256": "8c43c05dc38d96eac864a6e9e1bb85c0d278fbf978011acd9d1d13af40f96ddd",
+      "size": 1300
+     }
+    },
+    {
+     "id": "chunk-manifest",
+     "note": "whole-document chunking manifest of the promoted package",
+     "source": {
+      "git_blob": "06a01fc4e6c5d7e53ef6424cf45efa9ce2915249",
+      "path": "manifests/chunk.manifest.json",
+      "sha256": "72f7e879feea13cd9db250d677d202c14d702760c3d2fc8368438bab2aca8d59",
+      "size": 1087
+     }
+    },
+    {
+     "artifact": "~/.cache/mao/artifacts/w7s1/passages.jsonl",
+     "declared_by": {
+      "git_blob": "68e269c1b951326c786d0416b621497de0588362",
+      "path": "reports/w7s1/evalset/evalset.json",
+      "pointer": "/passage_export_sha256",
+      "sha256": "552484115c00385ebf365876d245f3351342ece821afc1b3558b88467ff728c4",
+      "size": 127859
+     },
+     "id": "w7s1-passage-export",
+     "note": "section-aware passage export (artifact cache, not tracked); passage-level arms index it in-process",
+     "sha256": "50bc3e4c406b744b61fd1f199b82df177fc74a8be951531177f81b6d384ceae0"
+    }
+   ],
+   "datasets": [],
+   "decisions": [
+    "w7/DECISIONS.t00.r00",
+    "w7/DECISIONS.t05.r03",
+    "w7/DECISIONS.t05.r13",
+    "w7/DECISIONS.t06.r10",
+    "w7/DECISIONS.t06.r11",
+    "w7/DECISIONS.t06.r12",
+    "w7/DECISIONS.t06.r16"
+   ],
+   "experiments": [],
+   "history": {
+    "points": 0,
+    "regressions": [],
+    "series": 0
+   },
+   "incumbent": {
+    "note": "",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/corpus/documents_sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290",
+     "/components/corpus/revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338"
+    }
+   },
+   "name": "Corpus/Data Quality",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Corpus/KB"
+  },
+  "embeddings": {
+   "benchmarks": [
+    "benchmark:benchmark-v1-c5#1b2ffbca91c09f987c66a2ea2878afe78f1742543fe58d54938c189b1a83d846"
+   ],
+   "comparisons": [
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "pubmedbert-base|fixed-words",
+     "pointer": "/comparisons/0",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "pubmedbert-base|fixed-words",
+     "pointer": "/comparisons/1",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "pubmedbert-base|sentence-pack",
+     "pointer": "/comparisons/2",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "pubmedbert-base|sentence-pack",
+     "pointer": "/comparisons/3",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "pubmedbert-base|section-aware",
+     "pointer": "/comparisons/4",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "pubmedbert-base|section-aware",
+     "pointer": "/comparisons/5",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "bge-base|whole-document",
+     "pointer": "/comparisons/6",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "bge-base|whole-document",
+     "pointer": "/comparisons/7",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "pubmedbert-base|section-aware",
+     "candidate": "bge-base|section-aware",
+     "pointer": "/comparisons/8",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "pubmedbert-base|section-aware",
+     "candidate": "bge-base|section-aware",
+     "pointer": "/comparisons/9",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "medcpt|whole-document",
+     "pointer": "/comparisons/10",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "pubmedbert-base|whole-document",
+     "candidate": "medcpt|whole-document",
+     "pointer": "/comparisons/11",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "pubmedbert-base|section-aware",
+     "candidate": "medcpt|section-aware",
+     "pointer": "/comparisons/12",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "pubmedbert-base|section-aware",
+     "candidate": "medcpt|section-aware",
+     "pointer": "/comparisons/13",
+     "source": "reports/w5/dense/dense_benchmark.json",
+     "verdict": "worse"
+    }
+   ],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094"
+   ],
+   "decisions": [
+    "w7/DECISIONS.t00.r02",
+    "w7/DECISIONS.t06.r04"
+   ],
+   "experiments": [],
+   "history": {
+    "points": 2,
+    "regressions": [],
+    "series": 2
+   },
+   "incumbent": {
+    "note": "",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/dense/model_id": "NeuML/pubmedbert-base-embeddings",
+     "/components/dense/model_revision": "b79526d6ef3645e0df4530322e266f24c829f5ef"
+    }
+   },
+   "name": "Embeddings",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Embeddings"
+  },
+  "fusion": {
+   "benchmarks": [
+    "benchmark:benchmark-v1-c5#1b2ffbca91c09f987c66a2ea2878afe78f1742543fe58d54938c189b1a83d846"
+   ],
+   "comparisons": [
+    {
+     "baseline": "incumbent",
+     "candidate": "native_dbsf|w1:1|d100",
+     "pointer": "/comparisons/0",
+     "source": "reports/w6/fusion/fusion_benchmark.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "native_dbsf|w1:1|d100",
+     "pointer": "/comparisons/1",
+     "source": "reports/w6/fusion/fusion_benchmark.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "rrf|k60|w1:1|d100",
+     "pointer": "/comparisons/2",
+     "source": "reports/w6/fusion/fusion_benchmark.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "rrf|k60|w1:1|d100",
+     "candidate": "native_dbsf|w1:1|d100",
+     "pointer": "/comparisons/3",
+     "source": "reports/w6/fusion/fusion_benchmark.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "dense",
+     "pointer": "/comparisons/4",
+     "source": "reports/w6/fusion/fusion_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "sparse",
+     "pointer": "/comparisons/5",
+     "source": "reports/w6/fusion/fusion_benchmark.json",
+     "verdict": "better"
+    }
+   ],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094"
+   ],
+   "decisions": [
+    "w4/README.t00.r03",
+    "w6/DECISIONS.t01.r00",
+    "w6/DECISIONS.t01.r01",
+    "w6/DECISIONS.t01.r02",
+    "w7/DECISIONS.t00.r05",
+    "w7/DECISIONS.t01.r00",
+    "w7/DECISIONS.t01.r01",
+    "w7/DECISIONS.t01.r02",
+    "w7/DECISIONS.t04.r00",
+    "w7/DECISIONS.t04.r01",
+    "w7/DECISIONS.t06.r05",
+    "w7/DECISIONS.t06.r06"
+   ],
+   "experiments": [],
+   "history": {
+    "points": 4,
+    "regressions": [],
+    "series": 2
+   },
+   "incumbent": {
+    "note": "",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/fusion/config_digest": "5bf836d1441d09e92ceeeede4e1aed859ab4fa4c51f703448df20877b3478ba3"
+    }
+   },
+   "name": "Hybrid/Fusion",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Sparse/Hybrid"
+  },
+  "graph": {
+   "benchmarks": [
+    "benchmark:w7s1-edge-precision#966cec10f9558f664d8ef1cf4399bc3c8b403e0faaa6be2f3974a459496bdb8d",
+    "benchmark:w7s1-hop#fdd275949a394062191b9563940d9c4dfba8271bbb6737066f7cc57b53b79cba",
+    "benchmark:w9-hop#d2553be7a817ef8668ac517f88185b8babc3cb662cc7dd43ec7fb5cdf15d5b1e"
+   ],
+   "comparisons": [
+    {
+     "baseline": "incumbent",
+     "candidate": "no_graph",
+     "pointer": "/comparisons/0",
+     "source": "reports/w4/graph/ablation/ablation.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "graph_1hop",
+     "pointer": "/comparisons/1",
+     "source": "reports/w4/graph/ablation/ablation.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "no_expansion",
+     "pointer": "/comparisons/2",
+     "source": "reports/w4/graph/ablation/ablation.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "dense_only",
+     "pointer": "/comparisons/3",
+     "source": "reports/w4/graph/ablation/ablation.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "no_graph",
+     "candidate": "graph_1hop",
+     "pointer": "/comparisons/4",
+     "source": "reports/w4/graph/ablation/ablation.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "no_graph",
+     "candidate": "incumbent",
+     "pointer": "/comparisons/5",
+     "source": "reports/w4/graph/ablation/ablation.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "no_graph",
+     "pointer": "/comparisons/0",
+     "source": "reports/w4/graph/ablation_noise_hashseed12345/ablation.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "no_graph",
+     "candidate": "incumbent",
+     "pointer": "/comparisons/1",
+     "source": "reports/w4/graph/ablation_noise_hashseed12345/ablation.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "A",
+     "candidate": "D",
+     "pointer": "/held_out_vs_A/D",
+     "source": "reports/w7s1/ablation/ablation_scores.json",
+     "verdict": null
+    },
+    {
+     "baseline": "A",
+     "candidate": "E",
+     "pointer": "/held_out_vs_A/E",
+     "source": "reports/w7s1/ablation/ablation_scores.json",
+     "verdict": null
+    }
+   ],
+   "corpora": [],
+   "datasets": [
+    "dataset:w7s1-edge-judgments@1.0.0#00212afc1543af91c4d58e77ac369631e42f0563b1839e939e5407484944dcf2",
+    "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+    "dataset:w7s1-ner-linking-gold@1.0.0#0722d8f4183f4a18286d8516a43a052cf76748155de6eda631cdc21af2128beb",
+    "dataset:w7s1-relevance-judgments@1.0.0#691710f3b8cdfc8f30fac852d3c62fb4302e7a6c8f81cd2046b6158e7331e442",
+    "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d"
+   ],
+   "decisions": [
+    "w4/README.t00.r01",
+    "w4/README.t00.r02",
+    "w6/DECISIONS.t00.r00",
+    "w7/DECISIONS.t00.r08",
+    "w7/DECISIONS.t05.r12",
+    "w7/DECISIONS.t06.r15",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r00",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r01",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r02",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r03",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r01",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r05",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r06",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r00",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r03",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r04",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r03",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r04",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r05"
+   ],
+   "experiments": [
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:graph/w7s1.matrix-r03@1",
+     "origin": "import"
+    },
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:graph/w7s1.matrix-r04@1",
+     "origin": "import"
+    },
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:graph/w7s1.matrix-r05@1",
+     "origin": "import"
+    },
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:graph/w9.r-graph-d@1",
+     "origin": "native"
+    },
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:graph/w9.r-graph-e@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 5,
+    "regressions": [],
+    "series": 5
+   },
+   "incumbent": {
+    "note": "null: the graph is off the request path (W7 / W7-S1)",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/graph": null
+    }
+   },
+   "name": "Graph/GraphRAG",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Ontology/Graph"
+  },
+  "history": {
+   "benchmarks": [],
+   "comparisons": [],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+    "dataset:phase1-injection-corpus@1.0.0#fb6b7062f4f2f1900e0a22a74c2191786467c4074c14fd11fda93bd489febb89",
+    "dataset:phase1-privacy-corpus@1.0.0#1f779019b6cad59c798bfde4079e72e25bdfed1d58cc2a3d04760d83dc813de8",
+    "dataset:phase1-safety-corpus@1.0.0#d9df2a03a97fe527a7f9411df4e0275f65ff01cfa0092e2e83efe19d3f9ec419",
+    "dataset:w7s1-edge-judgments@1.0.0#00212afc1543af91c4d58e77ac369631e42f0563b1839e939e5407484944dcf2",
+    "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+    "dataset:w7s1-ner-linking-gold@1.0.0#0722d8f4183f4a18286d8516a43a052cf76748155de6eda631cdc21af2128beb",
+    "dataset:w7s1-relevance-judgments@1.0.0#691710f3b8cdfc8f30fac852d3c62fb4302e7a6c8f81cd2046b6158e7331e442",
+    "dataset:w7s1-sufficiency-web-judgments@1.0.0#e2ef06e8534031fe76e85cda58bbe3548a7cb92aad1289721c6c28e5956ac1eb",
+    "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d"
+   ],
+   "decisions": [],
+   "experiments": [],
+   "history": {
+    "points": 42,
+    "regressions": [
+     {
+      "after": 0.4019078333002772,
+      "arena": "retrieval",
+      "before": 0.4047707991387865,
+      "benchmark": "benchmark_v1 44+16@1 held_out (title-derived; lexical bias)",
+      "delta": -0.0029,
+      "from": "baseline",
+      "metric": "recall_at_50",
+      "to": "W4"
+     }
+    ],
+    "series": 30
+   },
+   "incumbent": {
+    "note": "no single incumbent: each history point names the incumbent of its arena at its stage",
+    "source": null,
+    "values": {}
+   },
+   "name": "Regression History",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Regression History"
+  },
+  "ontology": {
+   "benchmarks": [
+    "benchmark:w7s1-hop#fdd275949a394062191b9563940d9c4dfba8271bbb6737066f7cc57b53b79cba",
+    "benchmark:w9-hop#d2553be7a817ef8668ac517f88185b8babc3cb662cc7dd43ec7fb5cdf15d5b1e"
+   ],
+   "comparisons": [
+    {
+     "baseline": "A",
+     "candidate": "B",
+     "pointer": "/held_out_vs_A/B",
+     "source": "reports/w7s1/ablation/ablation_scores.json",
+     "verdict": null
+    },
+    {
+     "baseline": "A",
+     "candidate": "C",
+     "pointer": "/held_out_vs_A/C",
+     "source": "reports/w7s1/ablation/ablation_scores.json",
+     "verdict": null
+    }
+   ],
+   "corpora": [],
+   "datasets": [
+    "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+    "dataset:w7s1-ner-linking-gold@1.0.0#0722d8f4183f4a18286d8516a43a052cf76748155de6eda631cdc21af2128beb",
+    "dataset:w7s1-relevance-judgments@1.0.0#691710f3b8cdfc8f30fac852d3c62fb4302e7a6c8f81cd2046b6158e7331e442",
+    "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d"
+   ],
+   "decisions": [
+    "w4/README.t00.r00",
+    "w7/DECISIONS.t00.r07",
+    "w7/DECISIONS.t06.r03",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r00",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r02",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r03",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r04",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r01",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r02",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r01",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r02",
+    "w7s1/S1-E2"
+   ],
+   "experiments": [
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:ontology/w7s1.matrix-r01@1",
+     "origin": "import"
+    },
+    {
+     "decision": "HOLD",
+     "experiment_id": "exp:ontology/w7s1.matrix-r02@1",
+     "origin": "import"
+    },
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:ontology/w9.r-armc@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 4,
+    "regressions": [],
+    "series": 4
+   },
+   "incumbent": {
+    "note": "",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/ontology/query_expansion": "mao.rag.retrieval.graph._expand_query"
+    }
+   },
+   "name": "Ontology/Entity Linking",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Ontology/Graph"
+  },
+  "performance": {
+   "benchmarks": [],
+   "comparisons": [],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094"
+   ],
+   "decisions": [
+    "w7/DECISIONS.t05.r09"
+   ],
+   "experiments": [],
+   "history": {
+    "points": 0,
+    "regressions": [],
+    "series": 0
+   },
+   "incumbent": {
+    "note": "latency/resource/cost evidence is cited only from the Join serial measurement window (S1)",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/package_digest": "b00a8ef71ab0de664b2aab0c49f6d9e6d0ee3e8fdb7986207d55429f62f5af25"
+    }
+   },
+   "name": "Latency/Cost/Resource",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Performance"
+  },
+  "privacy": {
+   "benchmarks": [],
+   "comparisons": [],
+   "corpora": [],
+   "datasets": [
+    "dataset:phase1-privacy-corpus@1.0.0#1f779019b6cad59c798bfde4079e72e25bdfed1d58cc2a3d04760d83dc813de8"
+   ],
+   "decisions": [],
+   "experiments": [
+    {
+     "decision": "RETAIN_INCUMBENT",
+     "experiment_id": "exp:privacy/phase1-regression.phase1-privacy-corpus@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 0,
+    "regressions": [],
+    "series": 0
+   },
+   "incumbent": {
+    "note": "the Phase-1 privacy gate (tests/trust), identified by its pinned corpus digest",
+    "source": null,
+    "values": {}
+   },
+   "name": "Privacy/Safe-Handoff regression",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Privacy"
+  },
+  "reranking": {
+   "benchmarks": [
+    "benchmark:benchmark-v1-c5#1b2ffbca91c09f987c66a2ea2878afe78f1742543fe58d54938c189b1a83d846",
+    "benchmark:w7s1-hop#fdd275949a394062191b9563940d9c4dfba8271bbb6737066f7cc57b53b79cba",
+    "benchmark:w9-hop#d2553be7a817ef8668ac517f88185b8babc3cb662cc7dd43ec7fb5cdf15d5b1e"
+   ],
+   "comparisons": [
+    {
+     "baseline": "bge-reranker-v2-m3@20",
+     "candidate": "fallback@10",
+     "pointer": "/comparisons/0",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "fallback@10",
+     "pointer": "/comparisons/1",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@10",
+     "candidate": "bge-reranker-v2-m3@10",
+     "pointer": "/comparisons/2",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@10",
+     "candidate": "medcpt-cross-encoder@10",
+     "pointer": "/comparisons/3",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "bge-reranker-v2-m3@10",
+     "candidate": "medcpt-cross-encoder@10",
+     "pointer": "/comparisons/4",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "fallback@10",
+     "candidate": "minilm-l6-msmarco@10",
+     "pointer": "/comparisons/5",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "bge-reranker-v2-m3@10",
+     "candidate": "minilm-l6-msmarco@10",
+     "pointer": "/comparisons/6",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "bge-reranker-v2-m3@20",
+     "pointer": "/comparisons/7",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "medcpt-cross-encoder@20",
+     "pointer": "/comparisons/8",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "bge-reranker-v2-m3@20",
+     "candidate": "medcpt-cross-encoder@20",
+     "pointer": "/comparisons/9",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "minilm-l6-msmarco@20",
+     "pointer": "/comparisons/10",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "bge-reranker-v2-m3@20",
+     "candidate": "minilm-l6-msmarco@20",
+     "pointer": "/comparisons/11",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@30",
+     "candidate": "bge-reranker-v2-m3@30",
+     "pointer": "/comparisons/12",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@30",
+     "candidate": "medcpt-cross-encoder@30",
+     "pointer": "/comparisons/13",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "bge-reranker-v2-m3@30",
+     "candidate": "medcpt-cross-encoder@30",
+     "pointer": "/comparisons/14",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "fallback@30",
+     "candidate": "minilm-l6-msmarco@30",
+     "pointer": "/comparisons/15",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "bge-reranker-v2-m3@30",
+     "candidate": "minilm-l6-msmarco@30",
+     "pointer": "/comparisons/16",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@50",
+     "candidate": "bge-reranker-v2-m3@50",
+     "pointer": "/comparisons/17",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@50",
+     "candidate": "medcpt-cross-encoder@50",
+     "pointer": "/comparisons/18",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "bge-reranker-v2-m3@50",
+     "candidate": "medcpt-cross-encoder@50",
+     "pointer": "/comparisons/19",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "fallback@50",
+     "candidate": "minilm-l6-msmarco@50",
+     "pointer": "/comparisons/20",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "bge-reranker-v2-m3@50",
+     "candidate": "minilm-l6-msmarco@50",
+     "pointer": "/comparisons/21",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "medcpt-cross-encoder@20",
+     "pointer": "/comparisons/22",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "minilm-l6-msmarco@20",
+     "pointer": "/comparisons/23",
+     "source": "reports/w6/rerank/rerank_benchmark.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "bge-reranker-v2-m3@20",
+     "pointer": "/comparisons/0",
+     "source": "reports/w7/eval/rerank_stage.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "ettin-reranker-32m@20",
+     "pointer": "/comparisons/1",
+     "source": "reports/w7/eval/rerank_stage.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "ettin-reranker-32m@20",
+     "pointer": "/comparisons/2",
+     "source": "reports/w7/eval/rerank_stage.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "medcpt-cross-encoder@20",
+     "pointer": "/comparisons/3",
+     "source": "reports/w7/eval/rerank_stage.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "medcpt-cross-encoder@20",
+     "pointer": "/comparisons/4",
+     "source": "reports/w7/eval/rerank_stage.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "minilm-l6-msmarco@20",
+     "pointer": "/comparisons/5",
+     "source": "reports/w7/eval/rerank_stage.json",
+     "verdict": "worse"
+    },
+    {
+     "baseline": "fallback@20",
+     "candidate": "minilm-l6-msmarco@20",
+     "pointer": "/comparisons/6",
+     "source": "reports/w7/eval/rerank_stage.json",
+     "verdict": "worse"
+    }
+   ],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+    "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+    "dataset:w7s1-relevance-judgments@1.0.0#691710f3b8cdfc8f30fac852d3c62fb4302e7a6c8f81cd2046b6158e7331e442",
+    "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d"
+   ],
+   "decisions": [
+    "w6/DECISIONS.t00.r01",
+    "w6/DECISIONS.t02.r00",
+    "w6/DECISIONS.t02.r01",
+    "w6/DECISIONS.t02.r02",
+    "w7/DECISIONS.t00.r06",
+    "w7/DECISIONS.t02.r00",
+    "w7/DECISIONS.t02.r01",
+    "w7/DECISIONS.t02.r02",
+    "w7/DECISIONS.t02.r03",
+    "w7/DECISIONS.t05.r01",
+    "w7/DECISIONS.t05.r10",
+    "w7/DECISIONS.t06.r07",
+    "w7/DECISIONS.t06.r08",
+    "w7/DECISIONS.t06.r09",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r00",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r01",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r02",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r03",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r04",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r08",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r09",
+    "w7s1/reranker"
+   ],
+   "experiments": [
+    {
+     "decision": "HOLD",
+     "experiment_id": "exp:reranking/w7s1.matrix-r08@1",
+     "origin": "import"
+    },
+    {
+     "decision": "NOT_MEASURABLE",
+     "experiment_id": "exp:reranking/w7s1.matrix-r09@1",
+     "origin": "import"
+    },
+    {
+     "decision": "RETAIN_INCUMBENT",
+     "experiment_id": "exp:reranking/w9.r-chunk-hard-negatives@1",
+     "origin": "native"
+    },
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:reranking/w9.r-rerank@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 9,
+    "regressions": [],
+    "series": 5
+   },
+   "incumbent": {
+    "note": "null: no reranker in mao-retrieval@1.0.0 (W7 RETIRE (none))",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/reranker": null
+    }
+   },
+   "name": "Reranking",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Reranking"
+  },
+  "retrieval": {
+   "benchmarks": [
+    "benchmark:benchmark-v1-c5#1b2ffbca91c09f987c66a2ea2878afe78f1742543fe58d54938c189b1a83d846",
+    "benchmark:w7s1-hop#fdd275949a394062191b9563940d9c4dfba8271bbb6737066f7cc57b53b79cba",
+    "benchmark:w9-hop#d2553be7a817ef8668ac517f88185b8babc3cb662cc7dd43ec7fb5cdf15d5b1e"
+   ],
+   "comparisons": [
+    {
+     "baseline": "P-INC@replay",
+     "candidate": "P-WD (promoted)",
+     "pointer": "/comparisons/0",
+     "source": "reports/w7/eval/pareto.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "P-INC@replay",
+     "candidate": "P-WD (promoted)",
+     "pointer": "/comparisons/1",
+     "source": "reports/w7/eval/pareto.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "P-INC served",
+     "candidate": "P-WD served",
+     "pointer": "/comparisons/2",
+     "source": "reports/w7/eval/pareto.json",
+     "verdict": "better"
+    },
+    {
+     "baseline": "evaluated package (E7)",
+     "candidate": "production retrieve() over the alias",
+     "pointer": "/comparisons/0",
+     "source": "reports/w7/promotion/request_path_reproduction.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "evaluated package (E7)",
+     "candidate": "production retrieve() over the alias",
+     "pointer": "/comparisons/1",
+     "source": "reports/w7/promotion/request_path_reproduction.json",
+     "verdict": "inconclusive"
+    }
+   ],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+    "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+    "dataset:w7s1-relevance-judgments@1.0.0#691710f3b8cdfc8f30fac852d3c62fb4302e7a6c8f81cd2046b6158e7331e442",
+    "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d"
+   ],
+   "decisions": [
+    "w7/DECISIONS.t00.r09",
+    "w7/DECISIONS.t03.r00",
+    "w7/DECISIONS.t03.r01",
+    "w7/DECISIONS.t03.r02",
+    "w7/DECISIONS.t03.r03",
+    "w7/DECISIONS.t04.r02",
+    "w7/DECISIONS.t05.r06",
+    "w7s1/CONSTRUCTION.t00.r00",
+    "w7s1/CONSTRUCTION.t00.r01",
+    "w7s1/CONSTRUCTION.t00.r02",
+    "w7s1/CONSTRUCTION.t00.r03",
+    "w7s1/CONSTRUCTION.t00.r04",
+    "w7s1/CONSTRUCTION.t00.r05",
+    "w7s1/CONSTRUCTION.t00.r06",
+    "w7s1/CONSTRUCTION.t00.r07",
+    "w7s1/CONSTRUCTION.t01.r00",
+    "w7s1/CONSTRUCTION.t01.r01",
+    "w7s1/CONSTRUCTION.t01.r02",
+    "w7s1/CONSTRUCTION.t01.r03",
+    "w7s1/CONSTRUCTION.t01.r04",
+    "w7s1/CONSTRUCTION.t01.r05",
+    "w7s1/CONSTRUCTION.t01.r06",
+    "w7s1/CONSTRUCTION.t01.r07",
+    "w7s1/CONSTRUCTION.t01.r08",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r00"
+   ],
+   "experiments": [
+    {
+     "decision": "RETAIN_INCUMBENT",
+     "experiment_id": "exp:retrieval/w7s1.matrix-r00@1",
+     "origin": "import"
+    },
+    {
+     "decision": "NOT_MEASURABLE",
+     "experiment_id": "exp:retrieval/w9.r-chunk-domain-scoping@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 12,
+    "regressions": [
+     {
+      "after": 0.4019078333002772,
+      "arena": "retrieval",
+      "before": 0.4047707991387865,
+      "benchmark": "benchmark_v1 44+16@1 held_out (title-derived; lexical bias)",
+      "delta": -0.0029,
+      "from": "baseline",
+      "metric": "recall_at_50",
+      "to": "W4"
+     }
+    ],
+    "series": 6
+   },
+   "incumbent": {
+    "note": "",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/package_digest": "b00a8ef71ab0de664b2aab0c49f6d9e6d0ee3e8fdb7986207d55429f62f5af25",
+     "/package_id": "mao-retrieval",
+     "/version": "1.0.0"
+    }
+   },
+   "name": "Retrieval",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Retrieval"
+  },
+  "router": {
+   "benchmarks": [],
+   "comparisons": [],
+   "corpora": [],
+   "datasets": [],
+   "decisions": [],
+   "experiments": [
+    {
+     "decision": "HOLD",
+     "experiment_id": "exp:static_router/w8-evidence@1",
+     "origin": "import"
+    },
+    {
+     "decision": "HOLD",
+     "experiment_id": "exp:static_router/w8-extract@1",
+     "origin": "import"
+    },
+    {
+     "decision": "RETAIN_INCUMBENT",
+     "experiment_id": "exp:static_router/w8-rewrite@1",
+     "origin": "import"
+    },
+    {
+     "decision": "RETAIN_INCUMBENT",
+     "experiment_id": "exp:static_router/w8-route@1",
+     "origin": "import"
+    },
+    {
+     "decision": "HOLD",
+     "experiment_id": "exp:static_router/w8-verify@1",
+     "origin": "import"
+    }
+   ],
+   "history": {
+    "points": 0,
+    "regressions": [],
+    "series": 0
+   },
+   "incumbent": {
+    "note": "fed by W8 at the Group-D Join; no router incumbent is recorded in W9",
+    "source": null,
+    "values": {}
+   },
+   "name": "Static Model/Router (fed by W8 at the Join)",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Models/Routing"
+  },
+  "safety": {
+   "benchmarks": [],
+   "comparisons": [],
+   "corpora": [],
+   "datasets": [
+    "dataset:phase1-injection-corpus@1.0.0#fb6b7062f4f2f1900e0a22a74c2191786467c4074c14fd11fda93bd489febb89",
+    "dataset:phase1-safety-corpus@1.0.0#d9df2a03a97fe527a7f9411df4e0275f65ff01cfa0092e2e83efe19d3f9ec419"
+   ],
+   "decisions": [],
+   "experiments": [
+    {
+     "decision": "RETAIN_INCUMBENT",
+     "experiment_id": "exp:safety/phase1-regression.phase1-injection-corpus@1",
+     "origin": "native"
+    },
+    {
+     "decision": "RETAIN_INCUMBENT",
+     "experiment_id": "exp:safety/phase1-regression.phase1-safety-corpus@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 0,
+    "regressions": [],
+    "series": 0
+   },
+   "incumbent": {
+    "note": "the Phase-1 safety and injection gate (tests/safety, tests/guardrails), identified by its corpus digests",
+    "source": null,
+    "values": {}
+   },
+   "name": "Safety/Injection regression",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Safety"
+  },
+  "sparse": {
+   "benchmarks": [
+    "benchmark:benchmark-v1-c5#1b2ffbca91c09f987c66a2ea2878afe78f1742543fe58d54938c189b1a83d846"
+   ],
+   "comparisons": [
+    {
+     "baseline": "incumbent",
+     "candidate": "biomedical",
+     "pointer": "/comparisons/0",
+     "source": "reports/w4/sparse/sparse_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "biomedical-stop",
+     "pointer": "/comparisons/1",
+     "source": "reports/w4/sparse/sparse_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "tuned",
+     "pointer": "/comparisons/2",
+     "source": "reports/w4/sparse/sparse_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "biomedical",
+     "pointer": "/comparisons/3",
+     "source": "reports/w4/sparse/sparse_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "biomedical-stop",
+     "pointer": "/comparisons/4",
+     "source": "reports/w4/sparse/sparse_benchmark.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "incumbent",
+     "candidate": "tuned",
+     "pointer": "/comparisons/5",
+     "source": "reports/w4/sparse/sparse_benchmark.json",
+     "verdict": "better"
+    }
+   ],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094"
+   ],
+   "decisions": [
+    "w7/DECISIONS.t00.r03",
+    "w7/DECISIONS.t05.r11",
+    "w7/DECISIONS.t06.r13",
+    "w7/DECISIONS.t06.r14"
+   ],
+   "experiments": [
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:sparse/groupd.r-chunk-bm25-fused@1",
+     "origin": "native"
+    },
+    {
+     "decision": "HOLD",
+     "experiment_id": "exp:sparse/w9.r-chunk-bm25@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 2,
+    "regressions": [],
+    "series": 2
+   },
+   "incumbent": {
+    "note": "",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/sparse/b": 0.75,
+     "/components/sparse/k1": 1.5,
+     "/components/sparse/manifest_id": "mao-sparse-v1"
+    }
+   },
+   "name": "Sparse/BM25",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Sparse/Hybrid"
+  },
+  "sufficiency": {
+   "benchmarks": [
+    "benchmark:w7s1-sufficiency#c3915b0e9b2a1aacbfad8578bfb80225a295dd9b1d2973dc20654cfdfdf5500b",
+    "benchmark:w9-sufficiency#a150e2319660e1804caf41a5c2e3da73a9bb61fdfe2de1ce1d28ce1aec79a721"
+   ],
+   "comparisons": [],
+   "corpora": [],
+   "datasets": [
+    "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+    "dataset:w7s1-sufficiency-web-judgments@1.0.0#e2ef06e8534031fe76e85cda58bbe3548a7cb92aad1289721c6c28e5956ac1eb",
+    "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d"
+   ],
+   "decisions": [
+    "w7/DECISIONS.t05.r04",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r00",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r01",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r02",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r06",
+    "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r07",
+    "w7s1/S1-E1"
+   ],
+   "experiments": [
+    {
+     "decision": "HOLD",
+     "experiment_id": "exp:sufficiency/w7s1.matrix-r06@1",
+     "origin": "import"
+    },
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:sufficiency/w7s1.matrix-r07@1",
+     "origin": "import"
+    },
+    {
+     "decision": "REJECT",
+     "experiment_id": "exp:sufficiency/w9.r-suff@1",
+     "origin": "native"
+    }
+   ],
+   "history": {
+    "points": 2,
+    "regressions": [],
+    "series": 2
+   },
+   "incumbent": {
+    "note": "PROMOTED_POLICY = None in mao/agents/sufficiency.py (owner decision S1-E1): always fall back",
+    "source": null,
+    "values": {}
+   },
+   "name": "Sufficiency/Fallback (extra: G7-2, R_SUFF)",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Retrieval"
+  },
+  "vector": {
+   "benchmarks": [],
+   "comparisons": [
+    {
+     "baseline": "local-mode native_dbsf",
+     "candidate": "cluster native_dbsf",
+     "pointer": "/comparisons/0",
+     "source": "reports/w7/promotion/server_equivalence.json",
+     "verdict": "inconclusive"
+    },
+    {
+     "baseline": "local-mode native_dbsf",
+     "candidate": "cluster native_dbsf",
+     "pointer": "/comparisons/1",
+     "source": "reports/w7/promotion/server_equivalence.json",
+     "verdict": "inconclusive"
+    }
+   ],
+   "corpora": [],
+   "datasets": [
+    "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094"
+   ],
+   "decisions": [
+    "w5/TOPOLOGY_DECISION.t00.r00",
+    "w5/TOPOLOGY_DECISION.t00.r01",
+    "w5/TOPOLOGY_DECISION.t00.r02",
+    "w5/TOPOLOGY_DECISION.t00.r03",
+    "w5/TOPOLOGY_DECISION.t00.r04",
+    "w5/TOPOLOGY_DECISION.t00.r05",
+    "w5/TOPOLOGY_DECISION.t00.r06",
+    "w5/TOPOLOGY_DECISION.t00.r07",
+    "w5/TOPOLOGY_DECISION.t00.r08",
+    "w5/TOPOLOGY_DECISION.t00.r09",
+    "w5/TOPOLOGY_DECISION.t00.r10",
+    "w5/TOPOLOGY_DECISION.t01.r00",
+    "w5/TOPOLOGY_DECISION.t01.r01",
+    "w5/TOPOLOGY_DECISION.t01.r02",
+    "w6/DECISIONS.t00.r02",
+    "w6/DECISIONS.t00.r03",
+    "w7/DECISIONS.t00.r04",
+    "w7/DECISIONS.t04.r03",
+    "w7/DECISIONS.t04.r04",
+    "w7/DECISIONS.t04.r05",
+    "w7/DECISIONS.t04.r06",
+    "w7/DECISIONS.t05.r05",
+    "w7/DECISIONS.t05.r07",
+    "w7/DECISIONS.t05.r08",
+    "w7/DECISIONS.t06.r00",
+    "w7/DECISIONS.t06.r01",
+    "w7/DECISIONS.t06.r02"
+   ],
+   "experiments": [],
+   "history": {
+    "points": 0,
+    "regressions": [],
+    "series": 0
+   },
+   "incumbent": {
+    "note": "",
+    "source": {
+     "git_blob": "78e3e8579a34db005f0d0de4bf3b167397242763",
+     "path": "manifests/retrieval_package.manifest.json",
+     "sha256": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+     "size": 5860
+    },
+    "values": {
+     "/components/serving/alias": "mao_retrieval",
+     "/components/serving/collection": "mao_knowledge__hx_73380376ef0e"
+    }
+   },
+   "name": "Vector/Qdrant",
+   "pending_datasets": [],
+   "promotions": [],
+   "view": "Retrieval"
+  }
+ },
+ "inputs": {
+  "datasets_registry_fingerprint": "da6064a004edf9600d154005e59e1cb7160e649d4d5ebd4e25e6c9d19afd0b64",
+  "history": {
+   "name": "history.json",
+   "sha256": "9223e2d5c342fce70b8c6da0eacdd0e82d3be3c2519edcb03bab05093c2f7c47"
+  },
+  "import_manifest": {
+   "name": "import_manifest.json",
+   "sha256": "d5cfb87296315df12dc09090faf2c6527e4e58c9bba700d6e0e09c3f9c595ece"
+  }
+ },
+ "invalid": {},
+ "required_arena_names": [
+  "Corpus/Data Quality",
+  "Chunking",
+  "Retrieval",
+  "Embeddings",
+  "Sparse/BM25",
+  "Hybrid/Fusion",
+  "Vector/Qdrant",
+  "Reranking",
+  "Ontology/Entity Linking",
+  "Graph/GraphRAG",
+  "Static Model/Router (fed by W8 at the Join)",
+  "Privacy/Safe-Handoff regression",
+  "Safety/Injection regression",
+  "Latency/Cost/Resource",
+  "Regression History"
+ ],
+ "rules": {
+  "comparison": [
+   [
+    "^reports/w4/graph/",
+    "graph"
+   ],
+   [
+    "^reports/w4/sparse/",
+    "sparse"
+   ],
+   [
+    "^reports/w4/chunking/",
+    "chunking"
+   ],
+   [
+    "^reports/w5/dense/",
+    "embeddings"
+   ],
+   [
+    "^reports/w6/fusion/",
+    "fusion"
+   ],
+   [
+    "^reports/w6/rerank/",
+    "reranking"
+   ],
+   [
+    "^reports/w7/eval/rerank_stage",
+    "reranking"
+   ],
+   [
+    "^reports/w7/eval/pareto",
+    "retrieval"
+   ],
+   [
+    "^reports/w7/promotion/server_equivalence",
+    "vector"
+   ],
+   [
+    "^reports/w7/promotion/",
+    "retrieval"
+   ],
+   [
+    "^reports/w7s1/ablation/.*#[BC]\\b",
+    "ontology"
+   ],
+   [
+    "^reports/w7s1/ablation/.*#[DE]\\b",
+    "graph"
+   ],
+   [
+    "^reports/w7s1/rerank/",
+    "reranking"
+   ]
+  ],
+  "decision": [
+   [
+    "CONSTRUCTION\\.md",
+    "retrieval"
+   ],
+   [
+    "TOPOLOGY_DECISION\\.md",
+    "vector"
+   ],
+   [
+    "rerank|MedCPT|MiniLM|cross-encoder|\\bW6-C2|\\bW7-R2\\b",
+    "reranking"
+   ],
+   [
+    "sufficiency|fallback|s_rel|\\bG7-2\\b|\\bW7-R6\\b|local-only",
+    "sufficiency"
+   ],
+   [
+    "ontology|\\bNER\\b|\\bentit(y|ies)\\b|linking|\\barm C\\b|annotator agreement|\\bW5-B2",
+    "ontology"
+   ],
+   [
+    "(?<!no )graph|\\bhop\\b|1-hop|2-hop|\\bedges?\\b|path coverage|\\bW4-A3",
+    "graph"
+   ],
+   [
+    "chunk|section-aware|passage|\\bW7-R[13]\\b",
+    "chunking"
+   ],
+   [
+    "embedding|encoder|\\bdense\\b|\\bW5-B1",
+    "embeddings"
+   ],
+   [
+    "sparse|BM25|\\bW4-A2",
+    "sparse"
+   ],
+   [
+    "fusion|DBSF|\\bRRF\\b|hybrid|\\bW6-C1",
+    "fusion"
+   ],
+   [
+    "qdrant|topology|\\bANN\\b|alias|collection|\\bindex\\b|cluster|\\bW5-R|\\bW5-J2|\\bW7-R(7|9|10)\\b",
+    "vector"
+   ],
+   [
+    "latency|\\bp50\\b|\\bp95\\b|thread|\\bW7-R5\\b",
+    "performance"
+   ],
+   [
+    "corpus|exclusion|\\bR7\\b|baseline|\\bW7-R4\\b|\\bW6-W60",
+    "corpus"
+   ],
+   [
+    "package|promot|manifest|registr|retrieval|\\bW7-R8\\b",
+    "retrieval"
+   ]
+  ],
+  "heading": [
+   [
+    "^Pareto$",
+    "retrieval"
+   ],
+   [
+    "^Reranker \\(S1R\\)$",
+    "reranking"
+   ],
+   [
+    "^G7-2 sufficiency",
+    "sufficiency"
+   ]
+  ]
+ },
+ "schema": "mao.evallab.arenas/1.0.0",
+ "surface_views": [
+  "Overview",
+  "Corpus/KB",
+  "Chunking",
+  "Retrieval",
+  "Embeddings",
+  "Sparse/Hybrid",
+  "Reranking",
+  "Ontology/Graph",
+  "Models/Routing",
+  "Privacy",
+  "Safety",
+  "Performance",
+  "Cost",
+  "Regression History",
+  "Pareto / promotion rationale"
+ ],
+ "unassigned": {
+  "comparisons": [],
+  "decisions": []
+ }
+}

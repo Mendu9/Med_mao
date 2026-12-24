@@ -1,0 +1,191 @@
+{
+  "audit": {
+    "complete_edges": 0,
+    "edge_attribute_keys": {
+      "edge_type": 5713,
+      "relation": 5713,
+      "weight": 5713
+    },
+    "edge_count": 5713,
+    "edge_endpoints_without_canonical_id": {
+      "both": 5713,
+      "either": 5713,
+      "object": 5713,
+      "subject": 5713
+    },
+    "edge_field_coverage": {
+      "confidence": {
+        "by_resolver": {},
+        "covered": 0,
+        "fraction": 0.0,
+        "resolvers": [
+          "edge:confidence"
+        ]
+      },
+      "created_at": {
+        "by_resolver": {},
+        "covered": 0,
+        "fraction": 0.0,
+        "resolvers": [
+          "edge:created_at"
+        ]
+      },
+      "evidence_id": {
+        "by_resolver": {},
+        "covered": 0,
+        "fraction": 0.0,
+        "resolvers": [
+          "edge:evidence_id",
+          "edge:source[not a registered tag]"
+        ]
+      },
+      "extractor": {
+        "by_resolver": {
+          "derived:edge_type->registry_loader(unique)": 5713
+        },
+        "covered": 5713,
+        "fraction": 1.0,
+        "resolvers": [
+          "edge:extractor",
+          "derived:edge_type->registry_loader(unique)"
+        ]
+      },
+      "extractor_revision": {
+        "by_resolver": {},
+        "covered": 0,
+        "fraction": 0.0,
+        "resolvers": [
+          "edge:extractor_revision"
+        ]
+      },
+      "object_id": {
+        "by_resolver": {},
+        "covered": 0,
+        "fraction": 0.0,
+        "resolvers": [
+          "object_node:ontology_id",
+          "object_node:primekg_id",
+          "object_node:alzkb_id"
+        ]
+      },
+      "ontology_provenance": {
+        "by_resolver": {},
+        "covered": 0,
+        "fraction": 0.0,
+        "resolvers": [
+          "edge:ontology_provenance"
+        ]
+      },
+      "predicate": {
+        "by_resolver": {
+          "edge:relation": 5713
+        },
+        "covered": 5713,
+        "fraction": 1.0,
+        "resolvers": [
+          "edge:relation"
+        ]
+      },
+      "source_id": {
+        "by_resolver": {
+          "derived:edge_type->registry_source(unique)": 5713
+        },
+        "covered": 5713,
+        "fraction": 1.0,
+        "resolvers": [
+          "edge:source_id",
+          "edge:source[registered tag]",
+          "derived:edge_type->registry_source(unique)"
+        ]
+      },
+      "source_version": {
+        "by_resolver": {},
+        "covered": 0,
+        "fraction": 0.0,
+        "resolvers": [
+          "edge:source_version"
+        ]
+      },
+      "subject_id": {
+        "by_resolver": {},
+        "covered": 0,
+        "fraction": 0.0,
+        "resolvers": [
+          "subject_node:ontology_id",
+          "subject_node:primekg_id",
+          "subject_node:alzkb_id"
+        ]
+      }
+    },
+    "edge_provenance_schema": "mao.graph.edge_provenance/1.0.0",
+    "edges_by_edge_type": {
+      "co-occurrence": 5713
+    },
+    "edges_by_relation": {
+      "co-occurs_with": 5713
+    },
+    "edges_by_source_attribute": {
+      "<absent>": 5713
+    },
+    "node_attribute_keys": {
+      "doc_id": 1766,
+      "name": 1766,
+      "node_type": 1766,
+      "source": 1766
+    },
+    "node_canonical_id": {
+      "attributes_consulted": [
+        "ontology_id",
+        "primekg_id",
+        "alzkb_id"
+      ],
+      "by_attribute": {
+        "alzkb_id": 0,
+        "ontology_id": 0,
+        "primekg_id": 0
+      },
+      "fraction": 0.0,
+      "with_any": 0
+    },
+    "node_count": 1766,
+    "nodes_by_node_type": {
+      "CHEMICAL": 697,
+      "DISEASE": 1069
+    },
+    "nodes_by_source": {
+      "document": 1766
+    },
+    "registry_fingerprint": "38352fb3257a8075dcaadea789b9704f3e165395a99b26573027146a3cb18e86",
+    "unmapped_edge_attributes": {
+      "weight": "a co-occurrence count (always 1 per sentence pair), not a confidence"
+    }
+  },
+  "edge_provenance_schema": "mao.graph.edge_provenance/1.0.0",
+  "generated_utc": "2026-09-25T16:31:33+00:00",
+  "input": {
+    "bytes": 1023112,
+    "declared_edge_types": [
+      "co-occurrence",
+      "kg"
+    ],
+    "manifest_id": "mao-graph-v1",
+    "manifest_integrity": "point_in_time_observation",
+    "manifest_sha256_matches": true,
+    "path": "mao/data/entity_graph.json",
+    "sha256": "24a5cc2b0f7402e6b182d31e05c427100ebcd96849dc9afb5cc9eff25029ff57"
+  },
+  "load_time_view": {
+    "edge_count": 5713,
+    "edges_removed": 0,
+    "node_count": 1766,
+    "nodes_removed": 0,
+    "what": "the same graph after graph_builder.clean_graph, which load_graph() runs at every load"
+  },
+  "notes": [
+    "networkx.node_link_data(edges='edges') writes each edge's endpoints under the keys 'source' and 'target', overwriting an edge ATTRIBUTE named 'source'. The builders write source=<doc_id> (co-occurrence) or source=<source tag> (ontology/KG) on edges, so that attribute does not survive a save/load round trip: a graph loaded from disk carries no edge 'source' attribute at all.",
+    "Coverage counts a field as covered when any declared resolver answers it; 'derived:' resolvers infer a value from edge_type through the ontology registry and are weaker than a recorded attribute. by_resolver separates the two.",
+    "A node key that is a surface string is never counted as a canonical ID.",
+    "Entity-linking precision/recall is NOT measured here: there is no independent gold set (deferred to P2-14 Evaluation Lab / control-plane decision)."
+  ],
+  "schema": "mao.graph.provenance_audit/1.0.0"
+}

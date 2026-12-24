@@ -1,0 +1,641 @@
+{
+ "arena": "ontology",
+ "candidate_by_rule": false,
+ "candidates": [
+  "component:package/mao-retrieval@1.0.0#b00a8ef71ab0",
+  "component:graph/arm-c-entity@1.0.0#c6ebcebec907"
+ ],
+ "code_sha": "f31d20ef7d2a96781cc5b0dc95b00897119e4f89",
+ "dataset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d/held_out",
+ "decision": "REJECT",
+ "environment": {
+  "device": "cpu",
+  "host_class": "win-cpu-12c",
+  "omp_num_threads": "unset",
+  "platform": "win32",
+  "python": "3.10.10",
+  "torch_num_threads": 6
+ },
+ "experiment_id": "exp:ontology/w9.r-armc@1",
+ "latency_resources_cost": {
+  "destination": "Group-D Join serial measurement window (S1)",
+  "reason": "latency/resource/cost numbers only from the Join serial window (S1)",
+  "status": "NOT_MEASURED"
+ },
+ "limitations": [
+  "authors wrote questions from gold passages (favours entity/lexical matching) - the W7-S1 S1-E2 caveat persists",
+  "relevance = gold + blind pooled judgments of the top-10 of A and the SELECTED arms; unpooled documents count as not relevant",
+  "AI annotators and judges, not clinicians",
+  "weight selected on W9 tuning (gold only): 0.25"
+ ],
+ "manifests": {
+  "evalset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d",
+  "package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0"
+ },
+ "metrics": {
+  "A": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.8649,
+      0.9662
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9189,
+     "n": 74
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.8176,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8784,
+     "n": 74
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.7857,
+      0.9078
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8522,
+     "n": 74
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.7838,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8649,
+     "n": 74
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.7027,
+      0.8784
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7973,
+     "n": 74
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.7485,
+      0.8557
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8044,
+     "n": 74
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.8076,
+      0.9212
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8666,
+     "n": 74
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9426,
+      0.9932
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9699,
+     "n": 74
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.6923,
+      0.8718
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7821,
+     "n": 52
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.5705,
+      0.7788
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6763,
+     "n": 52
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.5743,
+      0.7792
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6789,
+     "n": 52
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.5,
+      0.7692
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6346,
+     "n": 52
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.3846,
+      0.6538
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5192,
+     "n": 52
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.4974,
+      0.6702
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5834,
+     "n": 52
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.6044,
+      0.7781
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6926,
+     "n": 52
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.946,
+      0.9909
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9709,
+     "n": 52
+    }
+   }
+  },
+  "C@0.25": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.8851,
+      0.973
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9324,
+     "n": 74
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.777,
+      0.9054
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8446,
+     "n": 74
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.6579,
+      0.8011
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7296,
+     "n": 74
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.8243,
+      0.9595
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8919,
+     "n": 74
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.6351,
+      0.8378
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7432,
+     "n": 74
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.6627,
+      0.777
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7217,
+     "n": 74
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.8221,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8797,
+     "n": 74
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9493,
+      0.9932
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9747,
+     "n": 74
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.7532,
+      0.9006
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8301,
+     "n": 52
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.6122,
+      0.8109
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7147,
+     "n": 52
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.6323,
+      0.8202
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7263,
+     "n": 52
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.5577,
+      0.8077
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6923,
+     "n": 52
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.4231,
+      0.6923
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5577,
+     "n": 52
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.5465,
+      0.7007
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6243,
+     "n": 52
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.6567,
+      0.8174
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7373,
+     "n": 52
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9537,
+      0.9919
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9747,
+     "n": 52
+    }
+   }
+  },
+  "delta_vs_incumbent": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.0,
+      0.0338
+     ],
+     "delta": 0.0135,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      -0.0811,
+      0.0
+     ],
+     "delta": -0.0338,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "mrr_at_10": {
+     "ci95": [
+      -0.1955,
+      -0.056
+     ],
+     "delta": -0.1225,
+     "n": 74,
+     "verdict": "worse"
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.0,
+      0.0676
+     ],
+     "delta": 0.027,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      -0.1216,
+      0.0
+     ],
+     "delta": -0.0541,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      -0.1279,
+      -0.0395
+     ],
+     "delta": -0.0826,
+     "n": 74,
+     "verdict": "worse"
+    },
+    "recall_at_10": {
+     "ci95": [
+      -0.0053,
+      0.0367
+     ],
+     "delta": 0.013,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "recall_at_50": {
+     "ci95": [
+      -0.0039,
+      0.0203
+     ],
+     "delta": 0.0048,
+     "n": 74,
+     "verdict": "inconclusive"
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      -0.0096,
+      0.1154
+     ],
+     "delta": 0.0481,
+     "n": 52,
+     "verdict": "inconclusive"
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      -0.0385,
+      0.1154
+     ],
+     "delta": 0.0385,
+     "n": 52,
+     "verdict": "inconclusive"
+    },
+    "mrr_at_10": {
+     "ci95": [
+      -0.0204,
+      0.1218
+     ],
+     "delta": 0.0474,
+     "n": 52,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      -0.0385,
+      0.1538
+     ],
+     "delta": 0.0577,
+     "n": 52,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      -0.0577,
+      0.1346
+     ],
+     "delta": 0.0385,
+     "n": 52,
+     "verdict": "inconclusive"
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      -0.0047,
+      0.0879
+     ],
+     "delta": 0.0409,
+     "n": 52,
+     "verdict": "inconclusive"
+    },
+    "recall_at_10": {
+     "ci95": [
+      -0.016,
+      0.1175
+     ],
+     "delta": 0.0447,
+     "n": 52,
+     "verdict": "inconclusive"
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.0,
+      0.0115
+     ],
+     "delta": 0.0038,
+     "n": 52,
+     "verdict": "inconclusive"
+    }
+   }
+  }
+ },
+ "origin": "native",
+ "question": "Does arm C (W7-S1 linker on QUESTION text, weighted RRF with A) improve held-out multi-hop retrieval over the frozen control, and does it replicate on the W7-S1 set?",
+ "rationale": "WORSE on ['ndcg_at_10']",
+ "residual": "R_ARMC",
+ "residual_destination": "recorded; arm C stays off the request path (re-test only with a new independent set)",
+ "rule_inputs": {
+  "component": null,
+  "held_out": {
+   "hop_recall_at_10": {
+    "base": 0.9189,
+    "candidate": 0.9324,
+    "ci95": [
+     0.0,
+     0.0338
+    ],
+    "delta": 0.0135,
+    "improved": 2,
+    "metric": "hop_recall_at_10",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 0
+   },
+   "hop_recall_at_5": {
+    "base": 0.8784,
+    "candidate": 0.8446,
+    "ci95": [
+     -0.0811,
+     0.0
+    ],
+    "delta": -0.0338,
+    "improved": 1,
+    "metric": "hop_recall_at_5",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 5
+   },
+   "multihop_success_at_10": {
+    "base": 0.8649,
+    "candidate": 0.8919,
+    "ci95": [
+     0.0,
+     0.0676
+    ],
+    "delta": 0.027,
+    "improved": 2,
+    "metric": "multihop_success_at_10",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 0
+   },
+   "ndcg_at_10": {
+    "base": 0.8044,
+    "candidate": 0.7217,
+    "ci95": [
+     -0.1279,
+     -0.0395
+    ],
+    "delta": -0.0826,
+    "improved": 10,
+    "metric": "ndcg_at_10",
+    "n": 74,
+    "verdict": "worse",
+    "worse": 28
+   }
+  },
+  "rule": "graph_arm_decision",
+  "selection": {
+   "rule": "w9_rules.weight_select_key",
+   "tuning_gold_hop_recall_at_10": {
+    "0.25": 0.8667,
+    "0.5": 0.8267,
+    "1.0": 0.74
+   },
+   "weight": 0.25
+  },
+  "w7s1": {
+   "hop_recall_at_10": {
+    "base": 0.7821,
+    "candidate": 0.8301,
+    "ci95": [
+     -0.0096,
+     0.1154
+    ],
+    "delta": 0.0481,
+    "improved": 5,
+    "metric": "hop_recall_at_10",
+    "n": 52,
+    "verdict": "inconclusive",
+    "worse": 2
+   },
+   "hop_recall_at_5": {
+    "base": 0.6763,
+    "candidate": 0.7147,
+    "ci95": [
+     -0.0385,
+     0.1154
+    ],
+    "delta": 0.0385,
+    "improved": 7,
+    "metric": "hop_recall_at_5",
+    "n": 52,
+    "verdict": "inconclusive",
+    "worse": 3
+   },
+   "multihop_success_at_10": {
+    "base": 0.6346,
+    "candidate": 0.6923,
+    "ci95": [
+     -0.0385,
+     0.1538
+    ],
+    "delta": 0.0577,
+    "improved": 5,
+    "metric": "multihop_success_at_10",
+    "n": 52,
+    "verdict": "inconclusive",
+    "worse": 2
+   },
+   "ndcg_at_10": {
+    "base": 0.5834,
+    "candidate": 0.6243,
+    "ci95": [
+     -0.0047,
+     0.0879
+    ],
+    "delta": 0.0409,
+    "improved": 20,
+    "metric": "ndcg_at_10",
+    "n": 52,
+    "verdict": "inconclusive",
+    "worse": 14
+   }
+  }
+ },
+ "rule_outcome": {
+  "candidate": false,
+  "decision": "REJECT",
+  "gate": {
+   "better_on": [],
+   "passes": false,
+   "worse_on": [
+    "ndcg_at_10"
+   ]
+  },
+  "reason": "WORSE on ['ndcg_at_10']",
+  "replicated": false
+ },
+ "run_refs": [
+  "run:e5ae16b30f5240dd9989f392079ea0d3",
+  "run:dcec7d0a4206461482ff4435ab573b50",
+  "run:9861e39e73f943d0934efac90ed319ae"
+ ],
+ "schema": "mao.evallab.experiment/1.0.0",
+ "selection_rule_declared_at": "6eff252371ef20a67b8e6c720f6e7a1e5561ff74"
+}

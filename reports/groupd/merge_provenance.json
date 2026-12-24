@@ -1,0 +1,123 @@
+{
+ "baseline": "e653825035e5190fff950d3f82e276ac207753d5",
+ "contract": "MAO-P2-GD@1.0.0",
+ "first_parent_chain": [
+  {
+   "commit": "95684bc3ff67f3e71347bfd3bc5635d7df0565f1",
+   "parents": [
+    "e653825035e5190fff950d3f82e276ac207753d5",
+    "49972ec175228cefa4dd46e476936d1771a5c83f"
+   ],
+   "subject": "merge: join the frozen Wave-10 run explorer candidate (49972ec) into the Group-D Join"
+  },
+  {
+   "commit": "cd29863f6450ac2080816833000162f75a5fd963",
+   "parents": [
+    "95684bc3ff67f3e71347bfd3bc5635d7df0565f1",
+    "6fcca8d9ffc55dcc524981a086939967b76f416b"
+   ],
+   "subject": "merge: join the frozen Wave-9 evaluation lab candidate (6fcca8d) into the Group-D Join"
+  },
+  {
+   "commit": "beb0884c475a33405d0595c8fc730f0a73d09e04",
+   "parents": [
+    "cd29863f6450ac2080816833000162f75a5fd963",
+    "1fcae8881992da2542077a86323d64fd5ea5f1e3"
+   ],
+   "subject": "merge: join the frozen Wave-8 static model/router candidate (1fcae88) into the Group-D Join"
+  }
+ ],
+ "frozen_interfaces": {
+  "C1-C6": {
+   "drift": [],
+   "drift_allowed_idm1": [],
+   "files": 11
+  },
+  "CONTROL": {
+   "drift": [],
+   "drift_allowed_idm1": [],
+   "files": 7
+  },
+  "MODELREG": {
+   "drift": [
+    "mao/providers/registry.py"
+   ],
+   "drift_allowed_idm1": [
+    "mao/providers/registry.py"
+   ],
+   "files": 1
+  },
+  "PKG": {
+   "drift": [],
+   "drift_allowed_idm1": [],
+   "files": 3
+  },
+  "RUNREC": {
+   "drift": [],
+   "drift_allowed_idm1": [],
+   "files": 4
+  },
+  "TRUST": {
+   "drift": [],
+   "drift_allowed_idm1": [],
+   "files": 16
+  }
+ },
+ "idm1": {
+  "default_bindings_identical": true,
+  "new_model_record_fields": [
+   "capabilities",
+   "license",
+   "license_verified",
+   "source_url",
+   "weights_revision"
+  ],
+  "new_top_level_names": [
+   "BENCHMARK_CANDIDATES",
+   "_W8_GPT_OSS_20B",
+   "_W8_MINICPM5_1B",
+   "_W8_QWEN3_0_6B",
+   "production_records"
+  ],
+  "ok": true,
+  "problems": []
+ },
+ "join_branch": "p2/groupd-join",
+ "join_head_at_record": "beb0884c475a33405d0595c8fc730f0a73d09e04",
+ "join_owned_paths_changed": [],
+ "merge_order": [
+  "W10",
+  "W9",
+  "W8"
+ ],
+ "ok": true,
+ "problems": [],
+ "schema": "mao.groupd.merge_provenance/1.0.0",
+ "wave_file_sets_disjoint": true,
+ "waves": {
+  "W10": {
+   "ancestor_of_join_head": true,
+   "branch": "p2/w10-runs",
+   "commits": "7",
+   "files_changed_vs_baseline": 39,
+   "joined_blobs_equal_wave_blobs": true,
+   "sha": "49972ec175228cefa4dd46e476936d1771a5c83f"
+  },
+  "W8": {
+   "ancestor_of_join_head": true,
+   "branch": "p2/w8-models",
+   "commits": "22",
+   "files_changed_vs_baseline": 210,
+   "joined_blobs_equal_wave_blobs": true,
+   "sha": "1fcae8881992da2542077a86323d64fd5ea5f1e3"
+  },
+  "W9": {
+   "ancestor_of_join_head": true,
+   "branch": "p2/w9-evallab",
+   "commits": "38",
+   "files_changed_vs_baseline": 293,
+   "joined_blobs_equal_wave_blobs": true,
+   "sha": "6fcca8d9ffc55dcc524981a086939967b76f416b"
+  }
+ }
+}

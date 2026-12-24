@@ -1,0 +1,1682 @@
+[
+ {
+  "question_norm": "are antipsychotic drugs associated with higher mortality in people with dementia",
+  "pmid": "26813985",
+  "bears": true
+ },
+ {
+  "question_norm": "are antipsychotic drugs associated with higher mortality in people with dementia",
+  "pmid": "37929672",
+  "bears": false
+ },
+ {
+  "question_norm": "are antipsychotic drugs associated with higher mortality in people with dementia",
+  "pmid": "39547246",
+  "bears": false
+ },
+ {
+  "question_norm": "are antipsychotic drugs associated with higher mortality in people with dementia",
+  "pmid": "42179989",
+  "bears": true
+ },
+ {
+  "question_norm": "are arbs better than ace inhibitors at preventing strokes",
+  "pmid": "12791814",
+  "bears": false
+ },
+ {
+  "question_norm": "are arbs better than ace inhibitors at preventing strokes",
+  "pmid": "16265452",
+  "bears": false
+ },
+ {
+  "question_norm": "are arbs better than ace inhibitors at preventing strokes",
+  "pmid": "18378520",
+  "bears": true
+ },
+ {
+  "question_norm": "are arbs better than ace inhibitors at preventing strokes",
+  "pmid": "29642146",
+  "bears": true
+ },
+ {
+  "question_norm": "are statins better than ezetimibe at preventing strokes",
+  "pmid": "26039521",
+  "bears": true
+ },
+ {
+  "question_norm": "are statins better than ezetimibe at preventing strokes",
+  "pmid": "27412989",
+  "bears": true
+ },
+ {
+  "question_norm": "are statins better than ezetimibe at preventing strokes",
+  "pmid": "35508321",
+  "bears": true
+ },
+ {
+  "question_norm": "are statins better than ezetimibe at preventing strokes",
+  "pmid": "35863366",
+  "bears": true
+ },
+ {
+  "question_norm": "are statins better than ezetimibe at preventing strokes",
+  "pmid": "37019580",
+  "bears": true
+ },
+ {
+  "question_norm": "can people with mechanical heart valves take dabigatran instead of warfarin",
+  "pmid": "22709744",
+  "bears": true
+ },
+ {
+  "question_norm": "can people with mechanical heart valves take dabigatran instead of warfarin",
+  "pmid": "23991661",
+  "bears": true
+ },
+ {
+  "question_norm": "dabigatran versus warfarin which better prevents stroke in atrial fibrillation",
+  "pmid": "29044861",
+  "bears": false
+ },
+ {
+  "question_norm": "dabigatran versus warfarin which better prevents stroke in atrial fibrillation",
+  "pmid": "32984892",
+  "bears": false
+ },
+ {
+  "question_norm": "do ace inhibitors or angiotensin receptor blockers prevent recurrent stroke",
+  "pmid": "19454737",
+  "bears": true
+ },
+ {
+  "question_norm": "do ace inhibitors or angiotensin receptor blockers prevent recurrent stroke",
+  "pmid": "20491360",
+  "bears": true
+ },
+ {
+  "question_norm": "do ace inhibitors or angiotensin receptor blockers prevent recurrent stroke",
+  "pmid": "23736109",
+  "bears": false
+ },
+ {
+  "question_norm": "do ace inhibitors or angiotensin receptor blockers prevent recurrent stroke",
+  "pmid": "23834197",
+  "bears": false
+ },
+ {
+  "question_norm": "do ace inhibitors or angiotensin receptor blockers prevent recurrent stroke",
+  "pmid": "25064772",
+  "bears": true
+ },
+ {
+  "question_norm": "do ace inhibitors slow memory decline in people with high blood pressure",
+  "pmid": "1818999",
+  "bears": false
+ },
+ {
+  "question_norm": "do ace inhibitors slow memory decline in people with high blood pressure",
+  "pmid": "1882342",
+  "bears": false
+ },
+ {
+  "question_norm": "do anticoagulants prevent strokes in people with a patent foramen ovale",
+  "pmid": "28902590",
+  "bears": false
+ },
+ {
+  "question_norm": "do anticoagulants prevent strokes in people with a patent foramen ovale",
+  "pmid": "28902593",
+  "bears": true
+ },
+ {
+  "question_norm": "do anticoagulants prevent strokes in people with a patent foramen ovale",
+  "pmid": "29322216",
+  "bears": true
+ },
+ {
+  "question_norm": "do anticoagulants prevent strokes in people with a patent foramen ovale",
+  "pmid": "30274772",
+  "bears": true
+ },
+ {
+  "question_norm": "do anticoagulants reduce strokes in people with heart failure who have a normal heart rhythm",
+  "pmid": "19683639",
+  "bears": true
+ },
+ {
+  "question_norm": "do anticoagulants reduce strokes in people with heart failure who have a normal heart rhythm",
+  "pmid": "25788509",
+  "bears": false
+ },
+ {
+  "question_norm": "do anticoagulants reduce strokes in people with heart failure who have a normal heart rhythm",
+  "pmid": "33196155",
+  "bears": false
+ },
+ {
+  "question_norm": "do anticoagulants reduce strokes in people with heart failure who have a normal heart rhythm",
+  "pmid": "36335914",
+  "bears": false
+ },
+ {
+  "question_norm": "do anticoagulants reduce strokes in people with heart failure who have a normal heart rhythm",
+  "pmid": "36335915",
+  "bears": false
+ },
+ {
+  "question_norm": "do antiplatelet drugs lower the chance of another stroke after a mini stroke",
+  "pmid": "10365408",
+  "bears": true
+ },
+ {
+  "question_norm": "do antiplatelet drugs lower the chance of another stroke after a mini stroke",
+  "pmid": "18547948",
+  "bears": true
+ },
+ {
+  "question_norm": "do antiplatelet drugs lower the chance of another stroke after a mini stroke",
+  "pmid": "30158069",
+  "bears": false
+ },
+ {
+  "question_norm": "do antiplatelet drugs lower the chance of another stroke after a mini stroke",
+  "pmid": "40701985",
+  "bears": true
+ },
+ {
+  "question_norm": "do antiplatelet drugs lower the chance of another stroke after a mini stroke",
+  "pmid": "7827549",
+  "bears": true
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths after a heart attack",
+  "pmid": "38587241",
+  "bears": true
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths after a heart attack",
+  "pmid": "40884211",
+  "bears": true
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths after a heart attack",
+  "pmid": "40888702",
+  "bears": true
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths after a heart attack",
+  "pmid": "40897190",
+  "bears": true
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths in heart failure with reduced ejection fraction",
+  "pmid": "34895860",
+  "bears": true
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths in heart failure with reduced ejection fraction",
+  "pmid": "36356631",
+  "bears": false
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths in heart failure with reduced ejection fraction",
+  "pmid": "38587241",
+  "bears": false
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths in heart failure with reduced ejection fraction",
+  "pmid": "40888702",
+  "bears": false
+ },
+ {
+  "question_norm": "do beta blockers reduce deaths in heart failure with reduced ejection fraction",
+  "pmid": "41211954",
+  "bears": false
+ },
+ {
+  "question_norm": "do disease modifying therapies reduce relapses in multiple sclerosis",
+  "pmid": "34676448",
+  "bears": false
+ },
+ {
+  "question_norm": "do disease modifying therapies reduce relapses in multiple sclerosis",
+  "pmid": "36401339",
+  "bears": false
+ },
+ {
+  "question_norm": "do disease modifying therapies reduce relapses in multiple sclerosis",
+  "pmid": "38032059",
+  "bears": false
+ },
+ {
+  "question_norm": "do disease modifying therapies reduce relapses in multiple sclerosis",
+  "pmid": "40326993",
+  "bears": false
+ },
+ {
+  "question_norm": "do disease modifying therapies reduce relapses in multiple sclerosis",
+  "pmid": "40614415",
+  "bears": false
+ },
+ {
+  "question_norm": "do pcsk9 inhibitors lower the risk of stroke",
+  "pmid": "25773378",
+  "bears": true
+ },
+ {
+  "question_norm": "do pcsk9 inhibitors lower the risk of stroke",
+  "pmid": "30403574",
+  "bears": true
+ },
+ {
+  "question_norm": "do pcsk9 inhibitors lower the risk of stroke",
+  "pmid": "36031810",
+  "bears": true
+ },
+ {
+  "question_norm": "do pcsk9 inhibitors lower the risk of stroke",
+  "pmid": "41211925",
+  "bears": true
+ },
+ {
+  "question_norm": "do sglt2 inhibitors protect the kidneys in people with heart failure",
+  "pmid": "32970396",
+  "bears": true
+ },
+ {
+  "question_norm": "do sglt2 inhibitors protect the kidneys in people with heart failure",
+  "pmid": "33200892",
+  "bears": true
+ },
+ {
+  "question_norm": "do sglt2 inhibitors protect the kidneys in people with heart failure",
+  "pmid": "36173474",
+  "bears": false
+ },
+ {
+  "question_norm": "do sglt2 inhibitors protect the kidneys in people with heart failure",
+  "pmid": "37773799",
+  "bears": true
+ },
+ {
+  "question_norm": "do sglt2 inhibitors protect the kidneys in people with heart failure",
+  "pmid": "39400108",
+  "bears": true
+ },
+ {
+  "question_norm": "do sglt2 inhibitors such as empagliflozin reduce hospital admissions for heart failure",
+  "pmid": "30586757",
+  "bears": true
+ },
+ {
+  "question_norm": "do sglt2 inhibitors such as empagliflozin reduce hospital admissions for heart failure",
+  "pmid": "31912605",
+  "bears": true
+ },
+ {
+  "question_norm": "do sglt2 inhibitors such as empagliflozin reduce hospital admissions for heart failure",
+  "pmid": "35228754",
+  "bears": true
+ },
+ {
+  "question_norm": "do sglt2 inhibitors such as empagliflozin reduce hospital admissions for heart failure",
+  "pmid": "35611683",
+  "bears": false
+ },
+ {
+  "question_norm": "do sglt2 inhibitors such as empagliflozin reduce hospital admissions for heart failure",
+  "pmid": "38581389",
+  "bears": true
+ },
+ {
+  "question_norm": "do statins lower the chance of developing dementia in older adults",
+  "pmid": "18376061",
+  "bears": true
+ },
+ {
+  "question_norm": "do statins lower the chance of developing dementia in older adults",
+  "pmid": "18631958",
+  "bears": true
+ },
+ {
+  "question_norm": "do statins lower the chance of developing dementia in older adults",
+  "pmid": "41045938",
+  "bears": false
+ },
+ {
+  "question_norm": "do statins lower the risk of having a second stroke",
+  "pmid": "35508320",
+  "bears": false
+ },
+ {
+  "question_norm": "do statins lower the risk of having a second stroke",
+  "pmid": "38157499",
+  "bears": false
+ },
+ {
+  "question_norm": "do statins lower the risk of having a second stroke",
+  "pmid": "38587241",
+  "bears": false
+ },
+ {
+  "question_norm": "do statins lower the risk of having a second stroke",
+  "pmid": "39681285",
+  "bears": false
+ },
+ {
+  "question_norm": "do statins reduce the risk of a first heart attack in people with diabetes",
+  "pmid": "16954134",
+  "bears": false
+ },
+ {
+  "question_norm": "do statins reduce the risk of a first heart attack in people with diabetes",
+  "pmid": "17065671",
+  "bears": true
+ },
+ {
+  "question_norm": "do statins reduce the risk of a first heart attack in people with diabetes",
+  "pmid": "20228404",
+  "bears": false
+ },
+ {
+  "question_norm": "do statins reduce the risk of a first heart attack in people with diabetes",
+  "pmid": "27040132",
+  "bears": false
+ },
+ {
+  "question_norm": "do statins reduce the risk of a first heart attack in people with diabetes",
+  "pmid": "41206969",
+  "bears": false
+ },
+ {
+  "question_norm": "do triptans relieve acute migraine attacks",
+  "pmid": "22336849",
+  "bears": true
+ },
+ {
+  "question_norm": "do triptans relieve acute migraine attacks",
+  "pmid": "22336867",
+  "bears": true
+ },
+ {
+  "question_norm": "do triptans relieve acute migraine attacks",
+  "pmid": "22336869",
+  "bears": true
+ },
+ {
+  "question_norm": "do triptans relieve acute migraine attacks",
+  "pmid": "27521843",
+  "bears": false
+ },
+ {
+  "question_norm": "do triptans relieve acute migraine attacks",
+  "pmid": "37291500",
+  "bears": false
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the chance of a second heart attack",
+  "pmid": "28488692",
+  "bears": true
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the chance of a second heart attack",
+  "pmid": "28684083",
+  "bears": true
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the chance of a second heart attack",
+  "pmid": "30864165",
+  "bears": true
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the chance of a second heart attack",
+  "pmid": "35525255",
+  "bears": true
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the chance of a second heart attack",
+  "pmid": "39125324",
+  "bears": false
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the risk of dementia",
+  "pmid": "31209456",
+  "bears": true
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the risk of dementia",
+  "pmid": "35144237",
+  "bears": true
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the risk of dementia",
+  "pmid": "37133875",
+  "bears": true
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the risk of dementia",
+  "pmid": "39162889",
+  "bears": false
+ },
+ {
+  "question_norm": "does a mediterranean diet lower the risk of dementia",
+  "pmid": "39861466",
+  "bears": true
+ },
+ {
+  "question_norm": "does adding low dose rivaroxaban to aspirin reduce stroke in stable vascular disease",
+  "pmid": "31504399",
+  "bears": true
+ },
+ {
+  "question_norm": "does adding ticagrelor to aspirin prevent stroke after an acute ischaemic stroke or tia",
+  "pmid": "32668111",
+  "bears": true
+ },
+ {
+  "question_norm": "does alteplase improve recovery after an acute ischaemic stroke",
+  "pmid": "7477192",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than rivaroxaban in people with atrial fibrillation",
+  "pmid": "31918558",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than rivaroxaban in people with atrial fibrillation",
+  "pmid": "33538928",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than rivaroxaban in people with atrial fibrillation",
+  "pmid": "33677803",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than rivaroxaban in people with atrial fibrillation",
+  "pmid": "34949473",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than warfarin in atrial fibrillation",
+  "pmid": "21870978",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than warfarin in atrial fibrillation",
+  "pmid": "25527282",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than warfarin in atrial fibrillation",
+  "pmid": "30209126",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than warfarin in atrial fibrillation",
+  "pmid": "32160801",
+  "bears": true
+ },
+ {
+  "question_norm": "does apixaban cause less bleeding than warfarin in atrial fibrillation",
+  "pmid": "32938772",
+  "bears": false
+ },
+ {
+  "question_norm": "does apixaban prevent stroke better than warfarin in atrial fibrillation",
+  "pmid": "21870978",
+  "bears": true
+ },
+ {
+  "question_norm": "does aspirin for primary prevention reduce heart attacks in older adults",
+  "pmid": "15276392",
+  "bears": false
+ },
+ {
+  "question_norm": "does aspirin for primary prevention reduce heart attacks in older adults",
+  "pmid": "17982182",
+  "bears": false
+ },
+ {
+  "question_norm": "does aspirin for primary prevention reduce heart attacks in older adults",
+  "pmid": "29766750",
+  "bears": false
+ },
+ {
+  "question_norm": "does aspirin for primary prevention reduce heart attacks in older adults",
+  "pmid": "30158069",
+  "bears": true
+ },
+ {
+  "question_norm": "does aspirin for primary prevention reduce heart attacks in older adults",
+  "pmid": "40888737",
+  "bears": false
+ },
+ {
+  "question_norm": "does aspirin prevent dementia in older people",
+  "pmid": "27634976",
+  "bears": true
+ },
+ {
+  "question_norm": "does aspirin prevent dementia in older people",
+  "pmid": "30221596",
+  "bears": false
+ },
+ {
+  "question_norm": "does aspirin prevent dementia in older people",
+  "pmid": "30221597",
+  "bears": false
+ },
+ {
+  "question_norm": "does aspirin prevent dementia in older people",
+  "pmid": "31152740",
+  "bears": false
+ },
+ {
+  "question_norm": "does aspirin prevent dementia in older people",
+  "pmid": "32352165",
+  "bears": true
+ },
+ {
+  "question_norm": "does atorvastatin prevent stroke in people who have had a stroke or tia",
+  "pmid": "16899775",
+  "bears": true
+ },
+ {
+  "question_norm": "does blood pressure control after a transient ischaemic attack reduce the risk of stroke",
+  "pmid": "21187254",
+  "bears": true
+ },
+ {
+  "question_norm": "does blood pressure control after a transient ischaemic attack reduce the risk of stroke",
+  "pmid": "24121497",
+  "bears": false
+ },
+ {
+  "question_norm": "does blood pressure control after a transient ischaemic attack reduce the risk of stroke",
+  "pmid": "28166784",
+  "bears": false
+ },
+ {
+  "question_norm": "does blood pressure control after a transient ischaemic attack reduce the risk of stroke",
+  "pmid": "29743171",
+  "bears": false
+ },
+ {
+  "question_norm": "does blood pressure control after a transient ischaemic attack reduce the risk of stroke",
+  "pmid": "30957391",
+  "bears": false
+ },
+ {
+  "question_norm": "does cardiac rehabilitation improve survival after a heart attack",
+  "pmid": "26764059",
+  "bears": true
+ },
+ {
+  "question_norm": "does cardiac rehabilitation improve survival after a heart attack",
+  "pmid": "36746187",
+  "bears": true
+ },
+ {
+  "question_norm": "does cardiac rehabilitation improve survival after a heart attack",
+  "pmid": "38451843",
+  "bears": true
+ },
+ {
+  "question_norm": "does catheter ablation reduce strokes in people with atrial fibrillation",
+  "pmid": "38033089",
+  "bears": true
+ },
+ {
+  "question_norm": "does catheter ablation reduce strokes in people with atrial fibrillation",
+  "pmid": "39210723",
+  "bears": false
+ },
+ {
+  "question_norm": "does catheter ablation reduce strokes in people with atrial fibrillation",
+  "pmid": "41569249",
+  "bears": false
+ },
+ {
+  "question_norm": "does catheter ablation reduce strokes in people with atrial fibrillation",
+  "pmid": "42377292",
+  "bears": false
+ },
+ {
+  "question_norm": "does clopidogrel with aspirin reduce stroke after a high risk tia",
+  "pmid": "23803136",
+  "bears": true
+ },
+ {
+  "question_norm": "does clopidogrel with aspirin reduce stroke after a high risk tia",
+  "pmid": "29766750",
+  "bears": true
+ },
+ {
+  "question_norm": "does closing a patent foramen ovale prevent another stroke",
+  "pmid": "28902580",
+  "bears": true
+ },
+ {
+  "question_norm": "does closing a patent foramen ovale prevent another stroke",
+  "pmid": "28902590",
+  "bears": true
+ },
+ {
+  "question_norm": "does closing a patent foramen ovale prevent another stroke",
+  "pmid": "28902593",
+  "bears": true
+ },
+ {
+  "question_norm": "does cognitive behavioural therapy help insomnia in older adults",
+  "pmid": "25104471",
+  "bears": true
+ },
+ {
+  "question_norm": "does cognitive behavioural therapy help insomnia in older adults",
+  "pmid": "30264137",
+  "bears": true
+ },
+ {
+  "question_norm": "does cognitive behavioural therapy help insomnia in older adults",
+  "pmid": "31853633",
+  "bears": false
+ },
+ {
+  "question_norm": "does cognitive behavioural therapy help insomnia in older adults",
+  "pmid": "36461882",
+  "bears": true
+ },
+ {
+  "question_norm": "does cognitive behavioural therapy help insomnia in older adults",
+  "pmid": "40324067",
+  "bears": false
+ },
+ {
+  "question_norm": "does colchicine lower the risk of cardiovascular events after a heart attack",
+  "pmid": "31733140",
+  "bears": true
+ },
+ {
+  "question_norm": "does colchicine lower the risk of cardiovascular events after a heart attack",
+  "pmid": "33272780",
+  "bears": true
+ },
+ {
+  "question_norm": "does colchicine lower the risk of cardiovascular events after a heart attack",
+  "pmid": "34035401",
+  "bears": false
+ },
+ {
+  "question_norm": "does colchicine lower the risk of cardiovascular events after a heart attack",
+  "pmid": "39427026",
+  "bears": false
+ },
+ {
+  "question_norm": "does colchicine lower the risk of cardiovascular events after a heart attack",
+  "pmid": "41206969",
+  "bears": false
+ },
+ {
+  "question_norm": "does colchicine reduce heart attacks in people with coronary artery disease",
+  "pmid": "36747296",
+  "bears": false
+ },
+ {
+  "question_norm": "does colchicine reduce heart attacks in people with coronary artery disease",
+  "pmid": "38181203",
+  "bears": true
+ },
+ {
+  "question_norm": "does colchicine reduce heart attacks in people with coronary artery disease",
+  "pmid": "39115262",
+  "bears": true
+ },
+ {
+  "question_norm": "does colchicine reduce heart attacks in people with coronary artery disease",
+  "pmid": "40314333",
+  "bears": true
+ },
+ {
+  "question_norm": "does colchicine reduce heart attacks in people with coronary artery disease",
+  "pmid": "40314334",
+  "bears": true
+ },
+ {
+  "question_norm": "does constraint induced movement therapy improve arm function after stroke",
+  "pmid": "17077374",
+  "bears": true
+ },
+ {
+  "question_norm": "does constraint induced movement therapy improve arm function after stroke",
+  "pmid": "19608100",
+  "bears": true
+ },
+ {
+  "question_norm": "does constraint induced movement therapy improve arm function after stroke",
+  "pmid": "25387001",
+  "bears": false
+ },
+ {
+  "question_norm": "does constraint induced movement therapy improve arm function after stroke",
+  "pmid": "26446577",
+  "bears": true
+ },
+ {
+  "question_norm": "does constraint induced movement therapy improve arm function after stroke",
+  "pmid": "36545351",
+  "bears": true
+ },
+ {
+  "question_norm": "does edoxaban work as well as warfarin in atrial fibrillation",
+  "pmid": "24251359",
+  "bears": true
+ },
+ {
+  "question_norm": "does endovascular thrombectomy improve outcomes in acute ischaemic stroke",
+  "pmid": "25517348",
+  "bears": true
+ },
+ {
+  "question_norm": "does endovascular thrombectomy improve outcomes in acute ischaemic stroke",
+  "pmid": "26898852",
+  "bears": true
+ },
+ {
+  "question_norm": "does evolocumab prevent heart attacks in people with coronary heart disease",
+  "pmid": "28304224",
+  "bears": true
+ },
+ {
+  "question_norm": "does evolocumab prevent heart attacks in people with coronary heart disease",
+  "pmid": "28859947",
+  "bears": true
+ },
+ {
+  "question_norm": "does evolocumab prevent heart attacks in people with coronary heart disease",
+  "pmid": "28927706",
+  "bears": true
+ },
+ {
+  "question_norm": "does evolocumab prevent heart attacks in people with coronary heart disease",
+  "pmid": "30586750",
+  "bears": true
+ },
+ {
+  "question_norm": "does evolocumab prevent heart attacks in people with coronary heart disease",
+  "pmid": "41211925",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise help people after a tia",
+  "pmid": "21143864",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise help people after a tia",
+  "pmid": "25552615",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise help people after a tia",
+  "pmid": "28523989",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise help people after a tia",
+  "pmid": "29743171",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise help people after a tia",
+  "pmid": "34039033",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise help people after a tia",
+  "pmid": "34788569",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise help people after a tia",
+  "pmid": "35927622",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise improve symptoms in parkinson s disease",
+  "pmid": "35378605",
+  "bears": false
+ },
+ {
+  "question_norm": "does exercise improve symptoms in parkinson s disease",
+  "pmid": "35695530",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise improve symptoms in parkinson s disease",
+  "pmid": "36030894",
+  "bears": true
+ },
+ {
+  "question_norm": "does exercise improve symptoms in parkinson s disease",
+  "pmid": "42370476",
+  "bears": true
+ },
+ {
+  "question_norm": "does folic acid supplementation reduce the risk of stroke",
+  "pmid": "27858927",
+  "bears": true
+ },
+ {
+  "question_norm": "does folic acid supplementation reduce the risk of stroke",
+  "pmid": "31517834",
+  "bears": true
+ },
+ {
+  "question_norm": "does folic acid supplementation reduce the risk of stroke",
+  "pmid": "36480969",
+  "bears": false
+ },
+ {
+  "question_norm": "does folic acid supplementation reduce the risk of stroke",
+  "pmid": "38432716",
+  "bears": true
+ },
+ {
+  "question_norm": "does folic acid supplementation reduce the risk of stroke",
+  "pmid": "38748979",
+  "bears": false
+ },
+ {
+  "question_norm": "does gantenerumab slow decline in early alzheimer s disease",
+  "pmid": "37966285",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure control reduce the risk of dementia",
+  "pmid": "30688979",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering after a stroke prevent recurrent stroke",
+  "pmid": "23726159",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering after a stroke prevent recurrent stroke",
+  "pmid": "31355878",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering after intracerebral hemorrhage improve outcomes",
+  "pmid": "29084953",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering after intracerebral hemorrhage improve outcomes",
+  "pmid": "32011413",
+  "bears": false
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering after intracerebral hemorrhage improve outcomes",
+  "pmid": "35260801",
+  "bears": false
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering after intracerebral hemorrhage improve outcomes",
+  "pmid": "40541207",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering after intracerebral hemorrhage improve outcomes",
+  "pmid": "42848972",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering reduce the risk of dementia",
+  "pmid": "24493100",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering reduce the risk of dementia",
+  "pmid": "26545986",
+  "bears": false
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering reduce the risk of dementia",
+  "pmid": "39819096",
+  "bears": true
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering reduce the risk of dementia",
+  "pmid": "41159258",
+  "bears": false
+ },
+ {
+  "question_norm": "does intensive blood pressure lowering reduce the risk of dementia",
+  "pmid": "41293821",
+  "bears": true
+ },
+ {
+  "question_norm": "does lecanemab slow decline in early alzheimer s disease",
+  "pmid": "36449413",
+  "bears": true
+ },
+ {
+  "question_norm": "does levetiracetam prevent seizures after a stroke",
+  "pmid": "23128439",
+  "bears": true
+ },
+ {
+  "question_norm": "does levetiracetam prevent seizures after a stroke",
+  "pmid": "35963261",
+  "bears": true
+ },
+ {
+  "question_norm": "does levetiracetam prevent seizures after a stroke",
+  "pmid": "36207063",
+  "bears": false
+ },
+ {
+  "question_norm": "does levetiracetam prevent seizures after a stroke",
+  "pmid": "38748979",
+  "bears": false
+ },
+ {
+  "question_norm": "does levodopa slow the progression of parkinson s disease",
+  "pmid": "12374491",
+  "bears": false
+ },
+ {
+  "question_norm": "does levodopa slow the progression of parkinson s disease",
+  "pmid": "16606908",
+  "bears": true
+ },
+ {
+  "question_norm": "does levodopa slow the progression of parkinson s disease",
+  "pmid": "17308968",
+  "bears": true
+ },
+ {
+  "question_norm": "does levodopa slow the progression of parkinson s disease",
+  "pmid": "19822770",
+  "bears": false
+ },
+ {
+  "question_norm": "does levodopa slow the progression of parkinson s disease",
+  "pmid": "30303934",
+  "bears": false
+ },
+ {
+  "question_norm": "does losing weight reduce episodes of atrial fibrillation",
+  "pmid": "32690803",
+  "bears": false
+ },
+ {
+  "question_norm": "does losing weight reduce episodes of atrial fibrillation",
+  "pmid": "34583808",
+  "bears": true
+ },
+ {
+  "question_norm": "does losing weight reduce episodes of atrial fibrillation",
+  "pmid": "39217567",
+  "bears": false
+ },
+ {
+  "question_norm": "does losing weight reduce episodes of atrial fibrillation",
+  "pmid": "42263157",
+  "bears": false
+ },
+ {
+  "question_norm": "does losing weight reduce episodes of atrial fibrillation",
+  "pmid": "42265997",
+  "bears": false
+ },
+ {
+  "question_norm": "does memantine help people with moderate to severe alzheimer s disease",
+  "pmid": "12672860",
+  "bears": true
+ },
+ {
+  "question_norm": "does memantine help people with moderate to severe alzheimer s disease",
+  "pmid": "19874395",
+  "bears": true
+ },
+ {
+  "question_norm": "does memantine help people with moderate to severe alzheimer s disease",
+  "pmid": "22397651",
+  "bears": true
+ },
+ {
+  "question_norm": "does memantine help people with moderate to severe alzheimer s disease",
+  "pmid": "30891742",
+  "bears": true
+ },
+ {
+  "question_norm": "does music therapy reduce agitation in people with dementia",
+  "pmid": "28302633",
+  "bears": true
+ },
+ {
+  "question_norm": "does music therapy reduce agitation in people with dementia",
+  "pmid": "31610547",
+  "bears": false
+ },
+ {
+  "question_norm": "does music therapy reduce agitation in people with dementia",
+  "pmid": "37973488",
+  "bears": true
+ },
+ {
+  "question_norm": "does regular walking improve memory in people with mild cognitive impairment",
+  "pmid": "19940321",
+  "bears": true
+ },
+ {
+  "question_norm": "does regular walking lower the chance of a stroke in older women",
+  "pmid": "26936446",
+  "bears": false
+ },
+ {
+  "question_norm": "does regular walking lower the chance of a stroke in older women",
+  "pmid": "34409961",
+  "bears": true
+ },
+ {
+  "question_norm": "does regular walking lower the chance of a stroke in older women",
+  "pmid": "37573592",
+  "bears": false
+ },
+ {
+  "question_norm": "does regular walking lower the chance of a stroke in older women",
+  "pmid": "40005340",
+  "bears": false
+ },
+ {
+  "question_norm": "does regular walking lower the chance of a stroke in older women",
+  "pmid": "40401784",
+  "bears": false
+ },
+ {
+  "question_norm": "does repetitive transcranial magnetic stimulation improve depression after stroke",
+  "pmid": "32142730",
+  "bears": false
+ },
+ {
+  "question_norm": "does repetitive transcranial magnetic stimulation improve depression after stroke",
+  "pmid": "33070785",
+  "bears": false
+ },
+ {
+  "question_norm": "does repetitive transcranial magnetic stimulation improve depression after stroke",
+  "pmid": "36081895",
+  "bears": true
+ },
+ {
+  "question_norm": "does repetitive transcranial magnetic stimulation improve depression after stroke",
+  "pmid": "38512529",
+  "bears": false
+ },
+ {
+  "question_norm": "does rivaroxaban prevent recurrent stroke after an embolic stroke of undetermined source",
+  "pmid": "29766772",
+  "bears": true
+ },
+ {
+  "question_norm": "does rosuvastatin prevent heart attacks and strokes in healthy people with high c reactive protein",
+  "pmid": "18997196",
+  "bears": true
+ },
+ {
+  "question_norm": "does sacubitril valsartan reduce deaths in heart failure compared with enalapril",
+  "pmid": "25176015",
+  "bears": true
+ },
+ {
+  "question_norm": "does sacubitril valsartan reduce deaths in heart failure compared with enalapril",
+  "pmid": "29655829",
+  "bears": true
+ },
+ {
+  "question_norm": "does sacubitril valsartan reduce deaths in heart failure compared with enalapril",
+  "pmid": "38508844",
+  "bears": false
+ },
+ {
+  "question_norm": "does sacubitril valsartan reduce deaths in heart failure compared with enalapril",
+  "pmid": "38904251",
+  "bears": false
+ },
+ {
+  "question_norm": "does sacubitril valsartan reduce deaths in heart failure compared with enalapril",
+  "pmid": "39319469",
+  "bears": false
+ },
+ {
+  "question_norm": "does screening for atrial fibrillation with a wearable device prevent strokes",
+  "pmid": "28087552",
+  "bears": false
+ },
+ {
+  "question_norm": "does screening for atrial fibrillation with a wearable device prevent strokes",
+  "pmid": "33012748",
+  "bears": true
+ },
+ {
+  "question_norm": "does screening for atrial fibrillation with a wearable device prevent strokes",
+  "pmid": "33625468",
+  "bears": true
+ },
+ {
+  "question_norm": "does screening for atrial fibrillation with a wearable device prevent strokes",
+  "pmid": "37222916",
+  "bears": false
+ },
+ {
+  "question_norm": "does screening for atrial fibrillation with a wearable device prevent strokes",
+  "pmid": "41569211",
+  "bears": true
+ },
+ {
+  "question_norm": "does stopping smoking lower the risk of another heart attack",
+  "pmid": "12556541",
+  "bears": false
+ },
+ {
+  "question_norm": "does stopping smoking lower the risk of another heart attack",
+  "pmid": "25326910",
+  "bears": false
+ },
+ {
+  "question_norm": "does stopping smoking lower the risk of another heart attack",
+  "pmid": "2855516",
+  "bears": false
+ },
+ {
+  "question_norm": "does stopping smoking lower the risk of another heart attack",
+  "pmid": "34915839",
+  "bears": false
+ },
+ {
+  "question_norm": "does stopping smoking lower the risk of another heart attack",
+  "pmid": "35938889",
+  "bears": true
+ },
+ {
+  "question_norm": "does thrombectomy improve recovery after a large stroke",
+  "pmid": "26873954",
+  "bears": true
+ },
+ {
+  "question_norm": "does thrombectomy improve recovery after a large stroke",
+  "pmid": "27863833",
+  "bears": true
+ },
+ {
+  "question_norm": "does thrombectomy improve recovery after a large stroke",
+  "pmid": "28974628",
+  "bears": true
+ },
+ {
+  "question_norm": "does thrombectomy improve recovery after a large stroke",
+  "pmid": "41220130",
+  "bears": true
+ },
+ {
+  "question_norm": "does thrombectomy improve recovery after a large stroke",
+  "pmid": "41582814",
+  "bears": true
+ },
+ {
+  "question_norm": "does ticagrelor plus aspirin reduce recurrent stroke after a minor stroke or tia",
+  "pmid": "25023152",
+  "bears": false
+ },
+ {
+  "question_norm": "does ticagrelor plus aspirin reduce recurrent stroke after a minor stroke or tia",
+  "pmid": "2949396",
+  "bears": false
+ },
+ {
+  "question_norm": "does ticagrelor plus aspirin reduce recurrent stroke after a minor stroke or tia",
+  "pmid": "30706836",
+  "bears": false
+ },
+ {
+  "question_norm": "does ticagrelor plus aspirin reduce recurrent stroke after a minor stroke or tia",
+  "pmid": "33682440",
+  "bears": false
+ },
+ {
+  "question_norm": "does ticagrelor plus aspirin reduce recurrent stroke after a minor stroke or tia",
+  "pmid": "38752755",
+  "bears": false
+ },
+ {
+  "question_norm": "does treating sleep apnoea with cpap prevent strokes and heart attacks",
+  "pmid": "26763030",
+  "bears": true
+ },
+ {
+  "question_norm": "does treating sleep apnoea with cpap prevent strokes and heart attacks",
+  "pmid": "26914592",
+  "bears": true
+ },
+ {
+  "question_norm": "does treating sleep apnoea with cpap prevent strokes and heart attacks",
+  "pmid": "27571048",
+  "bears": true
+ },
+ {
+  "question_norm": "does treating sleep apnoea with cpap prevent strokes and heart attacks",
+  "pmid": "29636058",
+  "bears": true
+ },
+ {
+  "question_norm": "does treating sleep apnoea with cpap prevent strokes and heart attacks",
+  "pmid": "31839558",
+  "bears": true
+ },
+ {
+  "question_norm": "is anaemia associated with worse outcomes in heart failure",
+  "pmid": "32912445",
+  "bears": false
+ },
+ {
+  "question_norm": "is anaemia associated with worse outcomes in heart failure",
+  "pmid": "36982717",
+  "bears": false
+ },
+ {
+  "question_norm": "is anaemia associated with worse outcomes in heart failure",
+  "pmid": "39527395",
+  "bears": false
+ },
+ {
+  "question_norm": "is anaemia associated with worse outcomes in heart failure",
+  "pmid": "40377177",
+  "bears": false
+ },
+ {
+  "question_norm": "is anaemia associated with worse outcomes in heart failure",
+  "pmid": "41177386",
+  "bears": false
+ },
+ {
+  "question_norm": "is aspirin with dipyridamole better than clopidogrel for preventing recurrent stroke",
+  "pmid": "18753638",
+  "bears": true
+ },
+ {
+  "question_norm": "is atrial fibrillation associated with silent brain infarcts",
+  "pmid": "2241443",
+  "bears": true
+ },
+ {
+  "question_norm": "is atrial fibrillation associated with silent brain infarcts",
+  "pmid": "22779430",
+  "bears": false
+ },
+ {
+  "question_norm": "is atrial fibrillation associated with silent brain infarcts",
+  "pmid": "25012298",
+  "bears": false
+ },
+ {
+  "question_norm": "is atrial fibrillation associated with silent brain infarcts",
+  "pmid": "27881833",
+  "bears": false
+ },
+ {
+  "question_norm": "is atrial fibrillation associated with silent brain infarcts",
+  "pmid": "28902580",
+  "bears": false
+ },
+ {
+  "question_norm": "is chronic stress associated with coronary heart disease",
+  "pmid": "31092312",
+  "bears": false
+ },
+ {
+  "question_norm": "is chronic stress associated with coronary heart disease",
+  "pmid": "32227756",
+  "bears": false
+ },
+ {
+  "question_norm": "is chronic stress associated with coronary heart disease",
+  "pmid": "37471501",
+  "bears": false
+ },
+ {
+  "question_norm": "is chronic stress associated with coronary heart disease",
+  "pmid": "39996455",
+  "bears": false
+ },
+ {
+  "question_norm": "is clopidogrel better than aspirin for preventing another ischaemic stroke",
+  "pmid": "23117724",
+  "bears": false
+ },
+ {
+  "question_norm": "is clopidogrel better than aspirin for preventing another ischaemic stroke",
+  "pmid": "25468508",
+  "bears": true
+ },
+ {
+  "question_norm": "is clopidogrel better than aspirin for preventing another ischaemic stroke",
+  "pmid": "32668111",
+  "bears": false
+ },
+ {
+  "question_norm": "is clopidogrel plus aspirin better than aspirin alone after a minor stroke",
+  "pmid": "23803136",
+  "bears": true
+ },
+ {
+  "question_norm": "is clopidogrel plus aspirin better than aspirin alone after a minor stroke",
+  "pmid": "29766750",
+  "bears": true
+ },
+ {
+  "question_norm": "is coffee drinking associated with a lower risk of parkinson s disease",
+  "pmid": "12205639",
+  "bears": true
+ },
+ {
+  "question_norm": "is coffee drinking associated with a lower risk of parkinson s disease",
+  "pmid": "22505763",
+  "bears": true
+ },
+ {
+  "question_norm": "is dabigatran better than warfarin at preventing stroke in atrial fibrillation",
+  "pmid": "19717844",
+  "bears": true
+ },
+ {
+  "question_norm": "is dabigatran safer than warfarin for people with a mechanical heart valve",
+  "pmid": "26892845",
+  "bears": false
+ },
+ {
+  "question_norm": "is dapagliflozin better than empagliflozin for people with heart failure",
+  "pmid": "38432338",
+  "bears": true
+ },
+ {
+  "question_norm": "is dapagliflozin better than empagliflozin for people with heart failure",
+  "pmid": "38498097",
+  "bears": true
+ },
+ {
+  "question_norm": "is dapagliflozin better than empagliflozin for people with heart failure",
+  "pmid": "38635113",
+  "bears": false
+ },
+ {
+  "question_norm": "is dapagliflozin better than empagliflozin for people with heart failure",
+  "pmid": "40352167",
+  "bears": true
+ },
+ {
+  "question_norm": "is edoxaban safer than warfarin for elderly people with atrial fibrillation",
+  "pmid": "24251359",
+  "bears": true
+ },
+ {
+  "question_norm": "is edoxaban safer than warfarin for elderly people with atrial fibrillation",
+  "pmid": "26460886",
+  "bears": true
+ },
+ {
+  "question_norm": "is edoxaban safer than warfarin for elderly people with atrial fibrillation",
+  "pmid": "26856226",
+  "bears": true
+ },
+ {
+  "question_norm": "is edoxaban safer than warfarin for elderly people with atrial fibrillation",
+  "pmid": "29129251",
+  "bears": true
+ },
+ {
+  "question_norm": "is edoxaban safer than warfarin for elderly people with atrial fibrillation",
+  "pmid": "30635112",
+  "bears": true
+ },
+ {
+  "question_norm": "is epilepsy associated with a higher risk of sudden death",
+  "pmid": "25404374",
+  "bears": false
+ },
+ {
+  "question_norm": "is epilepsy associated with a higher risk of sudden death",
+  "pmid": "27988968",
+  "bears": true
+ },
+ {
+  "question_norm": "is epilepsy associated with a higher risk of sudden death",
+  "pmid": "30017838",
+  "bears": true
+ },
+ {
+  "question_norm": "is epilepsy associated with a higher risk of sudden death",
+  "pmid": "37451075",
+  "bears": false
+ },
+ {
+  "question_norm": "is epilepsy associated with a higher risk of sudden death",
+  "pmid": "40638013",
+  "bears": false
+ },
+ {
+  "question_norm": "is erenumab effective for preventing chronic migraine",
+  "pmid": "28460892",
+  "bears": true
+ },
+ {
+  "question_norm": "is erenumab effective for preventing chronic migraine",
+  "pmid": "29171821",
+  "bears": true
+ },
+ {
+  "question_norm": "is erenumab effective for preventing chronic migraine",
+  "pmid": "35690723",
+  "bears": true
+ },
+ {
+  "question_norm": "is erenumab effective for preventing chronic migraine",
+  "pmid": "36855951",
+  "bears": true
+ },
+ {
+  "question_norm": "is erenumab effective for preventing chronic migraine",
+  "pmid": "39365169",
+  "bears": true
+ },
+ {
+  "question_norm": "is high blood pressure in pregnancy associated with heart disease later in life",
+  "pmid": "17975258",
+  "bears": true
+ },
+ {
+  "question_norm": "is high blood pressure in pregnancy associated with heart disease later in life",
+  "pmid": "33028606",
+  "bears": true
+ },
+ {
+  "question_norm": "is high blood pressure in pregnancy associated with heart disease later in life",
+  "pmid": "35905265",
+  "bears": true
+ },
+ {
+  "question_norm": "is high blood pressure in pregnancy associated with heart disease later in life",
+  "pmid": "37950919",
+  "bears": false
+ },
+ {
+  "question_norm": "is high salt intake associated with a higher risk of stroke",
+  "pmid": "15633617",
+  "bears": false
+ },
+ {
+  "question_norm": "is high salt intake associated with a higher risk of stroke",
+  "pmid": "19018737",
+  "bears": false
+ },
+ {
+  "question_norm": "is high salt intake associated with a higher risk of stroke",
+  "pmid": "19934192",
+  "bears": true
+ },
+ {
+  "question_norm": "is high salt intake associated with a higher risk of stroke",
+  "pmid": "23558164",
+  "bears": false
+ },
+ {
+  "question_norm": "is high salt intake associated with a higher risk of stroke",
+  "pmid": "29907351",
+  "bears": true
+ },
+ {
+  "question_norm": "is indobufen as good as aspirin after an ischaemic stroke",
+  "pmid": "37121237",
+  "bears": true
+ },
+ {
+  "question_norm": "is long term use of proton pump inhibitors associated with dementia",
+  "pmid": "30926204",
+  "bears": true
+ },
+ {
+  "question_norm": "is long term use of proton pump inhibitors associated with dementia",
+  "pmid": "31895707",
+  "bears": true
+ },
+ {
+  "question_norm": "is long term use of proton pump inhibitors associated with dementia",
+  "pmid": "32476013",
+  "bears": true
+ },
+ {
+  "question_norm": "is long term use of proton pump inhibitors associated with dementia",
+  "pmid": "35830032",
+  "bears": false
+ },
+ {
+  "question_norm": "is memantine plus donepezil better than donepezil alone in moderate alzheimer s disease",
+  "pmid": "22397651",
+  "bears": true
+ },
+ {
+  "question_norm": "is prasugrel or ticagrelor better after a heart attack",
+  "pmid": "26037292",
+  "bears": true
+ },
+ {
+  "question_norm": "is prasugrel or ticagrelor better after a heart attack",
+  "pmid": "31475799",
+  "bears": true
+ },
+ {
+  "question_norm": "is prasugrel or ticagrelor better after a heart attack",
+  "pmid": "32334703",
+  "bears": true
+ },
+ {
+  "question_norm": "is prasugrel or ticagrelor better after a heart attack",
+  "pmid": "42201709",
+  "bears": true
+ },
+ {
+  "question_norm": "is rivaroxaban as effective as enoxaparin for preventing blood clots after hip replacement",
+  "pmid": "18579811",
+  "bears": true
+ },
+ {
+  "question_norm": "is rivaroxaban as effective as enoxaparin for preventing blood clots after hip replacement",
+  "pmid": "26200403",
+  "bears": true
+ },
+ {
+  "question_norm": "is rivaroxaban as effective as enoxaparin for preventing blood clots after hip replacement",
+  "pmid": "32700655",
+  "bears": true
+ },
+ {
+  "question_norm": "is rivaroxaban as effective as enoxaparin for preventing blood clots after hip replacement",
+  "pmid": "34550034",
+  "bears": true
+ },
+ {
+  "question_norm": "is rivaroxaban as effective as warfarin for stroke prevention in atrial fibrillation",
+  "pmid": "21830957",
+  "bears": true
+ },
+ {
+  "question_norm": "is tenecteplase as effective as alteplase for acute ischaemic stroke",
+  "pmid": "24716681",
+  "bears": false
+ },
+ {
+  "question_norm": "is tenecteplase as effective as alteplase for acute ischaemic stroke",
+  "pmid": "29694815",
+  "bears": true
+ },
+ {
+  "question_norm": "is tenecteplase as effective as alteplase for acute ischaemic stroke",
+  "pmid": "36449231",
+  "bears": true
+ },
+ {
+  "question_norm": "is tenecteplase as effective as alteplase for acute ischaemic stroke",
+  "pmid": "38884324",
+  "bears": false
+ },
+ {
+  "question_norm": "is tenecteplase as good as alteplase for acute ischaemic stroke",
+  "pmid": "35779553",
+  "bears": true
+ },
+ {
+  "question_norm": "is ticagrelor or clopidogrel better at preventing heart attacks after a coronary stent",
+  "pmid": "26848185",
+  "bears": true
+ },
+ {
+  "question_norm": "is ticagrelor or clopidogrel better at preventing heart attacks after a coronary stent",
+  "pmid": "27297843",
+  "bears": true
+ },
+ {
+  "question_norm": "is ticagrelor or clopidogrel better at preventing heart attacks after a coronary stent",
+  "pmid": "38355265",
+  "bears": true
+ },
+ {
+  "question_norm": "is ticagrelor or clopidogrel better at preventing heart attacks after a coronary stent",
+  "pmid": "42201709",
+  "bears": true
+ },
+ {
+  "question_norm": "is ticagrelor versus clopidogrel more effective after a minor stroke",
+  "pmid": "22090660",
+  "bears": false
+ },
+ {
+  "question_norm": "is ticagrelor versus clopidogrel more effective after a minor stroke",
+  "pmid": "29058279",
+  "bears": false
+ },
+ {
+  "question_norm": "is ticagrelor versus clopidogrel more effective after a minor stroke",
+  "pmid": "29525822",
+  "bears": false
+ },
+ {
+  "question_norm": "is ticagrelor versus clopidogrel more effective after a minor stroke",
+  "pmid": "34708996",
+  "bears": true
+ }
+]

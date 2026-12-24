@@ -1,0 +1,1853 @@
+{
+  "arms": [
+    {
+      "arm_id": "incumbent",
+      "c3": {
+        "checked_by": "mao.eval.comparison.ranking_from_results(require_c2=True)",
+        "empty_lists": 0,
+        "lists_checked": 577,
+        "results_emitted": 28850,
+        "retriever_id": "sparse.bm25",
+        "score_scale": "bm25_okapi"
+      },
+      "index": {
+        "mean_doc_tokens": 5925.498287671233,
+        "vocabulary": 166365
+      },
+      "manifest": "manifests/sparse.manifest.json",
+      "parameters": {
+        "b": 0.75,
+        "implementation": "rank_bm25.BM25Okapi",
+        "k1": 1.5,
+        "tokenizer_id": "lowercase-whitespace@1.0.0"
+      },
+      "results": {
+        "full": {
+          "held_out": {
+            "average_precision": {
+              "ci_high": 0.31313103232264394,
+              "ci_low": 0.25541376681154,
+              "mean": 0.28371093865244523,
+              "n": 157
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9443281771307247,
+              "ci_low": 0.8736275401880497,
+              "mean": 0.9098978869679506,
+              "n": 157
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.6936593732476839,
+              "ci_low": 0.6328567582825564,
+              "mean": 0.6645823527223689,
+              "n": 157
+            },
+            "precision_at_10": {
+              "ci_high": 0.33057324840764335,
+              "ci_low": 0.2751592356687898,
+              "mean": 0.30254777070063693,
+              "n": 157
+            },
+            "recall_at_50": {
+              "ci_high": 0.578215147385375,
+              "ci_low": 0.5127478884425745,
+              "mean": 0.5453778109286289,
+              "n": 157
+            }
+          },
+          "tuning": {
+            "average_precision": {
+              "ci_high": 0.31600746796141316,
+              "ci_low": 0.27364354043525263,
+              "mean": 0.2942266847280767,
+              "n": 420
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9303968253968253,
+              "ci_low": 0.8878231292517008,
+              "mean": 0.909764739229025,
+              "n": 420
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.6854862949465869,
+              "ci_low": 0.6461225996281681,
+              "mean": 0.666167405538048,
+              "n": 420
+            },
+            "precision_at_10": {
+              "ci_high": 0.3135714285714284,
+              "ci_low": 0.28285714285714275,
+              "mean": 0.2980952380952381,
+              "n": 420
+            },
+            "recall_at_50": {
+              "ci_high": 0.5792761220473742,
+              "ci_low": 0.5370588453401046,
+              "mean": 0.5572388961777026,
+              "n": 420
+            }
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": {
+              "ci_high": 0.42238899279620445,
+              "ci_low": 0.21848617356602842,
+              "mean": 0.30416139201639586,
+              "n": 16
+            },
+            "mrr_at_10": {
+              "ci_high": 1.0,
+              "ci_low": 0.796875,
+              "mean": 0.921875,
+              "n": 16
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7670630897075714,
+              "ci_low": 0.5610271932302482,
+              "mean": 0.6664371430911792,
+              "n": 16
+            },
+            "precision_at_10": {
+              "ci_high": 0.39375000000000004,
+              "ci_low": 0.21875,
+              "mean": 0.3,
+              "n": 16
+            },
+            "recall_at_50": {
+              "ci_high": 0.6498647186147185,
+              "ci_low": 0.47808042903151593,
+              "mean": 0.5586615366835388,
+              "n": 16
+            }
+          },
+          "tuning": {
+            "average_precision": {
+              "ci_high": 0.3466083018953573,
+              "ci_low": 0.22020486236547232,
+              "mean": 0.2798735161201496,
+              "n": 44
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9772727272727273,
+              "ci_low": 0.8522727272727273,
+              "mean": 0.9204545454545454,
+              "n": 44
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7305897030666124,
+              "ci_low": 0.6188446163607462,
+              "mean": 0.6751980755603564,
+              "n": 44
+            },
+            "precision_at_10": {
+              "ci_high": 0.3204545454545454,
+              "ci_low": 0.21818181818181817,
+              "mean": 0.2681818181818182,
+              "n": 44
+            },
+            "recall_at_50": {
+              "ci_high": 0.5775741179606091,
+              "ci_low": 0.44657648066195443,
+              "mean": 0.5097639753750133,
+              "n": 44
+            }
+          }
+        }
+      },
+      "role": "incumbent"
+    },
+    {
+      "arm_id": "biomedical",
+      "c3": {
+        "checked_by": "mao.eval.comparison.ranking_from_results(require_c2=True)",
+        "empty_lists": 0,
+        "lists_checked": 577,
+        "results_emitted": 28850,
+        "retriever_id": "sparse.bm25",
+        "score_scale": "bm25_okapi"
+      },
+      "index": {
+        "mean_doc_tokens": 5761.04794520548,
+        "vocabulary": 75838
+      },
+      "manifest": "manifests/candidates/sparse.biomedical.manifest.json",
+      "parameters": {
+        "b": 0.75,
+        "implementation": "rank_bm25.BM25Okapi",
+        "k1": 1.5,
+        "tokenizer_id": "biomedical@1.0.0"
+      },
+      "results": {
+        "full": {
+          "held_out": {
+            "average_precision": {
+              "ci_high": 0.31197357915853463,
+              "ci_low": 0.2530485127965613,
+              "mean": 0.2818987874791112,
+              "n": 157
+            },
+            "mrr_at_10": {
+              "ci_high": 0.964968152866242,
+              "ci_low": 0.9005307855626327,
+              "mean": 0.934819532908705,
+              "n": 157
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7003173535098869,
+              "ci_low": 0.6390822873088519,
+              "mean": 0.6709153022200013,
+              "n": 157
+            },
+            "precision_at_10": {
+              "ci_high": 0.3178343949044587,
+              "ci_low": 0.2656050955414014,
+              "mean": 0.2910828025477707,
+              "n": 157
+            },
+            "recall_at_50": {
+              "ci_high": 0.5850888561451515,
+              "ci_low": 0.5179869099015577,
+              "mean": 0.5500135500266721,
+              "n": 157
+            }
+          },
+          "tuning": {
+            "average_precision": {
+              "ci_high": 0.31433976710651435,
+              "ci_low": 0.2727967192260328,
+              "mean": 0.2925919145526984,
+              "n": 420
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9494047619047618,
+              "ci_low": 0.9109920634920635,
+              "mean": 0.9310317460317461,
+              "n": 420
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.690870782736523,
+              "ci_low": 0.6533664645758007,
+              "mean": 0.6722733146644967,
+              "n": 420
+            },
+            "precision_at_10": {
+              "ci_high": 0.3116666666666665,
+              "ci_low": 0.2807142857142858,
+              "mean": 0.29595238095238097,
+              "n": 420
+            },
+            "recall_at_50": {
+              "ci_high": 0.5796105641315503,
+              "ci_low": 0.5383690718346087,
+              "mean": 0.5582936853786256,
+              "n": 420
+            }
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": {
+              "ci_high": 0.418998881110433,
+              "ci_low": 0.21422740435040874,
+              "mean": 0.30012903421977144,
+              "n": 16
+            },
+            "mrr_at_10": {
+              "ci_high": 1.0,
+              "ci_low": 0.90625,
+              "mean": 0.96875,
+              "n": 16
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7819373524674755,
+              "ci_low": 0.6097548676429457,
+              "mean": 0.6967146366468184,
+              "n": 16
+            },
+            "precision_at_10": {
+              "ci_high": 0.33125000000000004,
+              "ci_low": 0.18750000000000003,
+              "mean": 0.25625,
+              "n": 16
+            },
+            "recall_at_50": {
+              "ci_high": 0.646649531024531,
+              "ci_low": 0.4833525472112428,
+              "mean": 0.5600573108615711,
+              "n": 16
+            }
+          },
+          "tuning": {
+            "average_precision": {
+              "ci_high": 0.34470758519919076,
+              "ci_low": 0.2202545523156829,
+              "mean": 0.2793537458276911,
+              "n": 44
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9772727272727273,
+              "ci_low": 0.8693181818181818,
+              "mean": 0.9261363636363636,
+              "n": 44
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7362330054771898,
+              "ci_low": 0.6312000564111262,
+              "mean": 0.6848319116572558,
+              "n": 44
+            },
+            "precision_at_10": {
+              "ci_high": 0.29999999999999993,
+              "ci_low": 0.20909090909090908,
+              "mean": 0.25227272727272726,
+              "n": 44
+            },
+            "recall_at_50": {
+              "ci_high": 0.6024217727929252,
+              "ci_low": 0.46781031820489916,
+              "mean": 0.53179226516482,
+              "n": 44
+            }
+          }
+        }
+      },
+      "role": "candidate"
+    },
+    {
+      "arm_id": "biomedical-stop",
+      "c3": {
+        "checked_by": "mao.eval.comparison.ranking_from_results(require_c2=True)",
+        "empty_lists": 0,
+        "lists_checked": 577,
+        "results_emitted": 28850,
+        "retriever_id": "sparse.bm25",
+        "score_scale": "bm25_okapi"
+      },
+      "index": {
+        "mean_doc_tokens": 4309.034246575343,
+        "vocabulary": 75807
+      },
+      "manifest": "manifests/candidates/sparse.biomedical-stop.manifest.json",
+      "parameters": {
+        "b": 0.75,
+        "implementation": "rank_bm25.BM25Okapi",
+        "k1": 1.5,
+        "tokenizer_id": "biomedical-stop@1.0.0"
+      },
+      "results": {
+        "full": {
+          "held_out": {
+            "average_precision": {
+              "ci_high": 0.31308303686731814,
+              "ci_low": 0.254449433170755,
+              "mean": 0.282994459092108,
+              "n": 157
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9641188959660297,
+              "ci_low": 0.9008189262966334,
+              "mean": 0.9342432514407036,
+              "n": 157
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7012805537663096,
+              "ci_low": 0.6391267971666937,
+              "mean": 0.6718106744838497,
+              "n": 157
+            },
+            "precision_at_10": {
+              "ci_high": 0.3216560509554141,
+              "ci_low": 0.26815286624203866,
+              "mean": 0.2942675159235669,
+              "n": 157
+            },
+            "recall_at_50": {
+              "ci_high": 0.582718971461938,
+              "ci_low": 0.5156696409318242,
+              "mean": 0.5481294538296788,
+              "n": 157
+            }
+          },
+          "tuning": {
+            "average_precision": {
+              "ci_high": 0.31538007689715447,
+              "ci_low": 0.2737686526759266,
+              "mean": 0.2936465544077006,
+              "n": 420
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9508219954648527,
+              "ci_low": 0.9135374149659862,
+              "mean": 0.9327040816326531,
+              "n": 420
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.6924818388753227,
+              "ci_low": 0.655108162742621,
+              "mean": 0.673875428003304,
+              "n": 420
+            },
+            "precision_at_10": {
+              "ci_high": 0.3121428571428576,
+              "ci_low": 0.2816666666666665,
+              "mean": 0.2969047619047619,
+              "n": 420
+            },
+            "recall_at_50": {
+              "ci_high": 0.5814822373311488,
+              "ci_low": 0.5396416771374991,
+              "mean": 0.5601632968314562,
+              "n": 420
+            }
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": {
+              "ci_high": 0.4223645932543847,
+              "ci_low": 0.21508506565671273,
+              "mean": 0.30174506166928317,
+              "n": 16
+            },
+            "mrr_at_10": {
+              "ci_high": 1.0,
+              "ci_low": 0.90625,
+              "mean": 0.96875,
+              "n": 16
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7826865387569856,
+              "ci_low": 0.6094781992699027,
+              "mean": 0.6976944050124787,
+              "n": 16
+            },
+            "precision_at_10": {
+              "ci_high": 0.3375,
+              "ci_low": 0.19375000000000003,
+              "mean": 0.2625,
+              "n": 16
+            },
+            "recall_at_50": {
+              "ci_high": 0.6450396825396825,
+              "ci_low": 0.4808166631755342,
+              "mean": 0.5581544064669941,
+              "n": 16
+            }
+          },
+          "tuning": {
+            "average_precision": {
+              "ci_high": 0.3482620803299774,
+              "ci_low": 0.2229243276314234,
+              "mean": 0.28237944562859957,
+              "n": 44
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9829545454545454,
+              "ci_low": 0.8806818181818182,
+              "mean": 0.9375,
+              "n": 44
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7408964133613639,
+              "ci_low": 0.6391738285677558,
+              "mean": 0.6907747083351798,
+              "n": 44
+            },
+            "precision_at_10": {
+              "ci_high": 0.30227272727272725,
+              "ci_low": 0.2113636363636363,
+              "mean": 0.2545454545454545,
+              "n": 44
+            },
+            "recall_at_50": {
+              "ci_high": 0.6047797448110929,
+              "ci_low": 0.46992087625572554,
+              "mean": 0.5338779189746119,
+              "n": 44
+            }
+          }
+        }
+      },
+      "role": "candidate"
+    },
+    {
+      "arm_id": "tuned",
+      "c3": {
+        "checked_by": "mao.eval.comparison.ranking_from_results(require_c2=True)",
+        "empty_lists": 0,
+        "lists_checked": 577,
+        "results_emitted": 28850,
+        "retriever_id": "sparse.bm25",
+        "score_scale": "bm25_okapi"
+      },
+      "index": {
+        "mean_doc_tokens": 4309.034246575343,
+        "vocabulary": 75807
+      },
+      "manifest": "manifests/candidates/sparse.biomedical-stop.k1-2.b-0.9.manifest.json",
+      "parameters": {
+        "b": 0.9,
+        "implementation": "rank_bm25.BM25Okapi",
+        "k1": 2.0,
+        "tokenizer_id": "biomedical-stop@1.0.0"
+      },
+      "results": {
+        "full": {
+          "held_out": {
+            "average_precision": {
+              "ci_high": 0.322453087804299,
+              "ci_low": 0.263516845074372,
+              "mean": 0.2922696700686104,
+              "n": 157
+            },
+            "mrr_at_10": {
+              "ci_high": 0.970276008492569,
+              "ci_low": 0.9113588110403398,
+              "mean": 0.942144373673036,
+              "n": 157
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7096795405329158,
+              "ci_low": 0.648134587460136,
+              "mean": 0.679975731451651,
+              "n": 157
+            },
+            "precision_at_10": {
+              "ci_high": 0.33375796178343964,
+              "ci_low": 0.2796178343949047,
+              "mean": 0.3057324840764331,
+              "n": 157
+            },
+            "recall_at_50": {
+              "ci_high": 0.5964374383454975,
+              "ci_low": 0.5300541084053063,
+              "mean": 0.5628040690095103,
+              "n": 157
+            }
+          },
+          "tuning": {
+            "average_precision": {
+              "ci_high": 0.32540027284616524,
+              "ci_low": 0.28397328456243204,
+              "mean": 0.30405791995394565,
+              "n": 420
+            },
+            "mrr_at_10": {
+              "ci_high": 0.9593518518518518,
+              "ci_low": 0.9242781557067271,
+              "mean": 0.9427078609221466,
+              "n": 420
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.6993042262915868,
+              "ci_low": 0.6620437616518957,
+              "mean": 0.6807975970319503,
+              "n": 420
+            },
+            "precision_at_10": {
+              "ci_high": 0.3226190476190475,
+              "ci_low": 0.28999999999999987,
+              "mean": 0.305952380952381,
+              "n": 420
+            },
+            "recall_at_50": {
+              "ci_high": 0.5927689041922107,
+              "ci_low": 0.5515702237628549,
+              "mean": 0.5716581375994321,
+              "n": 420
+            }
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": {
+              "ci_high": 0.4305769477681904,
+              "ci_low": 0.2227136144085623,
+              "mean": 0.3103294514221947,
+              "n": 16
+            },
+            "mrr_at_10": {
+              "ci_high": 1.0,
+              "ci_low": 0.90625,
+              "mean": 0.96875,
+              "n": 16
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.7860335275616663,
+              "ci_low": 0.6068148726383894,
+              "mean": 0.6984404177406573,
+              "n": 16
+            },
+            "precision_at_10": {
+              "ci_high": 0.3375,
+              "ci_low": 0.19375000000000003,
+              "mean": 0.2625,
+              "n": 16
+            },
+            "recall_at_50": {
+              "ci_high": 0.6478772586109542,
+              "ci_low": 0.48660499779232247,
+              "mean": 0.5625179289471891,
+              "n": 16
+            }
+          },
+          "tuning": {
+            "average_precision": {
+              "ci_high": 0.35738137561129535,
+              "ci_low": 0.23090899618851937,
+              "mean": 0.2905540739257319,
+              "n": 44
+            },
+            "mrr_at_10": {
+              "ci_high": 1.0,
+              "ci_low": 0.9166666666666667,
+              "mean": 0.9621212121212122,
+              "n": 44
+            },
+            "ndcg_at_10": {
+              "ci_high": 0.74657694509211,
+              "ci_low": 0.6518758605520402,
+              "mean": 0.6999055561815127,
+              "n": 44
+            },
+            "precision_at_10": {
+              "ci_high": 0.32499999999999996,
+              "ci_low": 0.22045454545454543,
+              "mean": 0.27045454545454545,
+              "n": 44
+            },
+            "recall_at_50": {
+              "ci_high": 0.6183934492035169,
+              "ci_low": 0.4813704077147099,
+              "mean": 0.5469704003595196,
+              "n": 44
+            }
+          }
+        }
+      },
+      "role": "tuned"
+    }
+  ],
+  "benchmark": {
+    "benchmark_id": "mao-retrieval-benchmark-v1",
+    "bias_exposure": "Every query is the verbatim title of its grade-3 document, and grades 1-2 were found by title-term overlap: the set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL. Every arm here is lexical, so the bias does not favour one arm over another by construction, but a tokenizer that matches title vocabulary more aggressively is rewarded by exactly that bias. Any sparse win reported here is BIAS-EXPOSED and indicative only; it is not evidence against dense retrieval and not a promotion case (promotion is P2-12).",
+    "fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+    "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+    "queries": 577,
+    "split_sizes": {
+      "held_out": 157,
+      "tuning": 420
+    }
+  },
+  "caveats": [
+    "Every query is the verbatim title of its grade-3 document, and grades 1-2 were found by title-term overlap: the set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL. Every arm here is lexical, so the bias does not favour one arm over another by construction, but a tokenizer that matches title vocabulary more aggressively is rewarded by exactly that bias. Any sparse win reported here is BIAS-EXPOSED and indicative only; it is not evidence against dense retrieval and not a promotion case (promotion is P2-12).",
+    "Leg-level only: raw queries, no expansion, no dense leg, no fusion, no reranker. A leg gain need not survive fusion; that is measured at J1, not here.",
+    "3 candidate arms are compared with one incumbent without a multiplicity correction; each verdict is read on its own interval.",
+    "The 44+16@1 held-out split has 16 queries: only large effects can be distinguished there.",
+    "The selected k1/b (2, 0.9) lies on the edge of the declared grid, so the grid did not bracket the tuning optimum; a wider grid is a later tuning question, not something to extend after reading held-out numbers."
+  ],
+  "code_sha": "ccb493c3b99bafb303ec06c58a459855cb06a65a",
+  "comparisons": [
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "biomedical",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.6751980755603564,
+          "candidate_mean": 0.6848319116572558,
+          "ci_high": 0.03981991904268118,
+          "ci_low": -0.017068351641073662,
+          "mean_delta": 0.009633836096899391,
+          "metric": "ndcg_at_10",
+          "n": 44,
+          "n_improved": 13,
+          "n_tied": 15,
+          "n_worse": 16,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5097639753750133,
+          "candidate_mean": 0.53179226516482,
+          "ci_high": 0.05079906940544803,
+          "ci_low": -0.0022534378074789596,
+          "mean_delta": 0.022028289789806765,
+          "metric": "recall_at_50",
+          "n": 44,
+          "n_improved": 13,
+          "n_tied": 22,
+          "n_worse": 9,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.9204545454545454,
+          "candidate_mean": 0.9261363636363636,
+          "ci_high": 0.056818181818181816,
+          "ci_low": -0.045454545454545456,
+          "mean_delta": 0.005681818181818182,
+          "metric": "mrr_at_10",
+          "n": 44,
+          "n_improved": 2,
+          "n_tied": 40,
+          "n_worse": 2,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2681818181818182,
+          "candidate_mean": 0.25227272727272726,
+          "ci_high": 0.0022727272727272752,
+          "ci_low": -0.03636363636363636,
+          "mean_delta": -0.015909090909090904,
+          "metric": "precision_at_10",
+          "n": 44,
+          "n_improved": 5,
+          "n_tied": 29,
+          "n_worse": 10,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2798735161201496,
+          "candidate_mean": 0.2793537458276911,
+          "ci_high": 0.00905636661246629,
+          "ci_low": -0.00950200299214197,
+          "mean_delta": -0.0005197702924584463,
+          "metric": "average_precision",
+          "n": 44,
+          "n_improved": 17,
+          "n_tied": 5,
+          "n_worse": 22,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.6664371430911792,
+          "candidate_mean": 0.6967146366468184,
+          "ci_high": 0.11222680592259787,
+          "ci_low": -0.025311614156721146,
+          "mean_delta": 0.03027749355563923,
+          "metric": "ndcg_at_10",
+          "n": 16,
+          "n_improved": 5,
+          "n_tied": 4,
+          "n_worse": 7,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5586615366835388,
+          "candidate_mean": 0.5600573108615711,
+          "ci_high": 0.051318484383000504,
+          "ci_low": -0.04962647306397305,
+          "mean_delta": 0.001395774178032251,
+          "metric": "recall_at_50",
+          "n": 16,
+          "n_improved": 5,
+          "n_tied": 7,
+          "n_worse": 4,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.921875,
+          "candidate_mean": 0.96875,
+          "ci_high": 0.125,
+          "ci_low": 0.0,
+          "mean_delta": 0.046875,
+          "metric": "mrr_at_10",
+          "n": 16,
+          "n_improved": 2,
+          "n_tied": 14,
+          "n_worse": 0,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3,
+          "candidate_mean": 0.25625,
+          "ci_high": 0.00625,
+          "ci_low": -0.09999999999999999,
+          "mean_delta": -0.043750000000000004,
+          "metric": "precision_at_10",
+          "n": 16,
+          "n_improved": 3,
+          "n_tied": 7,
+          "n_worse": 6,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.30416139201639586,
+          "candidate_mean": 0.30012903421977144,
+          "ci_high": 0.019100836554769914,
+          "ci_low": -0.02575326939753771,
+          "mean_delta": -0.004032357796624425,
+          "metric": "average_precision",
+          "n": 16,
+          "n_improved": 6,
+          "n_tied": 1,
+          "n_worse": 9,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "stage": "candidate",
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "verdict": "inconclusive"
+    },
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "biomedical-stop",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.6751980755603564,
+          "candidate_mean": 0.6907747083351798,
+          "ci_high": 0.04550248441216162,
+          "ci_low": -0.009516724573675292,
+          "mean_delta": 0.015576632774823419,
+          "metric": "ndcg_at_10",
+          "n": 44,
+          "n_improved": 14,
+          "n_tied": 16,
+          "n_worse": 14,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5097639753750133,
+          "candidate_mean": 0.5338779189746119,
+          "ci_high": 0.052061422120199555,
+          "ci_low": -0.000607017257725977,
+          "mean_delta": 0.02411394359959851,
+          "metric": "recall_at_50",
+          "n": 44,
+          "n_improved": 16,
+          "n_tied": 19,
+          "n_worse": 9,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.9204545454545454,
+          "candidate_mean": 0.9375,
+          "ci_high": 0.06818181818181818,
+          "ci_low": -0.022727272727272728,
+          "mean_delta": 0.017045454545454544,
+          "metric": "mrr_at_10",
+          "n": 44,
+          "n_improved": 2,
+          "n_tied": 41,
+          "n_worse": 1,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2681818181818182,
+          "candidate_mean": 0.2545454545454545,
+          "ci_high": 0.006818181818181818,
+          "ci_low": -0.03409090909090909,
+          "mean_delta": -0.013636363636363634,
+          "metric": "precision_at_10",
+          "n": 44,
+          "n_improved": 6,
+          "n_tied": 28,
+          "n_worse": 10,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2798735161201496,
+          "candidate_mean": 0.28237944562859957,
+          "ci_high": 0.012666743300608713,
+          "ci_low": -0.0068777342907332985,
+          "mean_delta": 0.0025059295084500295,
+          "metric": "average_precision",
+          "n": 44,
+          "n_improved": 16,
+          "n_tied": 5,
+          "n_worse": 23,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.6664371430911792,
+          "candidate_mean": 0.6976944050124787,
+          "ci_high": 0.11157912207023167,
+          "ci_low": -0.02356540153834282,
+          "mean_delta": 0.03125726192129947,
+          "metric": "ndcg_at_10",
+          "n": 16,
+          "n_improved": 5,
+          "n_tied": 4,
+          "n_worse": 7,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5586615366835388,
+          "candidate_mean": 0.5581544064669941,
+          "ci_high": 0.04835017846939306,
+          "ci_low": -0.051101234115347005,
+          "mean_delta": -0.0005071302165446517,
+          "metric": "recall_at_50",
+          "n": 16,
+          "n_improved": 5,
+          "n_tied": 7,
+          "n_worse": 4,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.921875,
+          "candidate_mean": 0.96875,
+          "ci_high": 0.125,
+          "ci_low": 0.0,
+          "mean_delta": 0.046875,
+          "metric": "mrr_at_10",
+          "n": 16,
+          "n_improved": 2,
+          "n_tied": 14,
+          "n_worse": 0,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3,
+          "candidate_mean": 0.2625,
+          "ci_high": 0.012499999999999997,
+          "ci_low": -0.08750000000000001,
+          "mean_delta": -0.0375,
+          "metric": "precision_at_10",
+          "n": 16,
+          "n_improved": 3,
+          "n_tied": 7,
+          "n_worse": 6,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.30416139201639586,
+          "candidate_mean": 0.30174506166928317,
+          "ci_high": 0.022154339171247837,
+          "ci_low": -0.02512897890831928,
+          "mean_delta": -0.0024163303471126715,
+          "metric": "average_precision",
+          "n": 16,
+          "n_improved": 6,
+          "n_tied": 1,
+          "n_worse": 9,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "stage": "candidate",
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "verdict": "inconclusive"
+    },
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "tuned",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.6751980755603564,
+          "candidate_mean": 0.6999055561815127,
+          "ci_high": 0.05701537734635618,
+          "ci_low": -0.0027997540878200913,
+          "mean_delta": 0.024707480621156342,
+          "metric": "ndcg_at_10",
+          "n": 44,
+          "n_improved": 17,
+          "n_tied": 17,
+          "n_worse": 10,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5097639753750133,
+          "candidate_mean": 0.5469704003595196,
+          "ci_high": 0.06636673932128477,
+          "ci_low": 0.01188425813071884,
+          "mean_delta": 0.03720642498450625,
+          "metric": "recall_at_50",
+          "n": 44,
+          "n_improved": 15,
+          "n_tied": 24,
+          "n_worse": 5,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9204545454545454,
+          "candidate_mean": 0.9621212121212122,
+          "ci_high": 0.09848484848484848,
+          "ci_low": -0.0075757575757575794,
+          "mean_delta": 0.041666666666666664,
+          "metric": "mrr_at_10",
+          "n": 44,
+          "n_improved": 5,
+          "n_tied": 38,
+          "n_worse": 1,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2681818181818182,
+          "candidate_mean": 0.27045454545454545,
+          "ci_high": 0.027272727272727268,
+          "ci_low": -0.02045454545454545,
+          "mean_delta": 0.002272727272727273,
+          "metric": "precision_at_10",
+          "n": 44,
+          "n_improved": 8,
+          "n_tied": 29,
+          "n_worse": 7,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2798735161201496,
+          "candidate_mean": 0.2905540739257319,
+          "ci_high": 0.019874806250920637,
+          "ci_low": 0.0015511434983526003,
+          "mean_delta": 0.010680557805582358,
+          "metric": "average_precision",
+          "n": 44,
+          "n_improved": 24,
+          "n_tied": 5,
+          "n_worse": 15,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.6664371430911792,
+          "candidate_mean": 0.6984404177406573,
+          "ci_high": 0.11226322968988026,
+          "ci_low": -0.024677018933068902,
+          "mean_delta": 0.03200327464947816,
+          "metric": "ndcg_at_10",
+          "n": 16,
+          "n_improved": 5,
+          "n_tied": 3,
+          "n_worse": 8,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5586615366835388,
+          "candidate_mean": 0.5625179289471891,
+          "ci_high": 0.0542242703533026,
+          "ci_low": -0.044128787878787865,
+          "mean_delta": 0.003856392263650331,
+          "metric": "recall_at_50",
+          "n": 16,
+          "n_improved": 3,
+          "n_tied": 9,
+          "n_worse": 4,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.921875,
+          "candidate_mean": 0.96875,
+          "ci_high": 0.125,
+          "ci_low": 0.0,
+          "mean_delta": 0.046875,
+          "metric": "mrr_at_10",
+          "n": 16,
+          "n_improved": 2,
+          "n_tied": 14,
+          "n_worse": 0,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3,
+          "candidate_mean": 0.2625,
+          "ci_high": 0.012499999999999997,
+          "ci_low": -0.08750000000000001,
+          "mean_delta": -0.0375,
+          "metric": "precision_at_10",
+          "n": 16,
+          "n_improved": 3,
+          "n_tied": 7,
+          "n_worse": 6,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.30416139201639586,
+          "candidate_mean": 0.3103294514221947,
+          "ci_high": 0.02868266428310893,
+          "ci_low": -0.01449513380982037,
+          "mean_delta": 0.0061680594057988555,
+          "metric": "average_precision",
+          "n": 16,
+          "n_improved": 8,
+          "n_tied": 1,
+          "n_worse": 7,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "stage": "candidate",
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "verdict": "inconclusive"
+    },
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "biomedical",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.666167405538048,
+          "candidate_mean": 0.6722733146644967,
+          "ci_high": 0.013842554471739096,
+          "ci_low": -0.0009426738229996096,
+          "mean_delta": 0.006105909126448731,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 152,
+          "n_tied": 106,
+          "n_worse": 162,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5572388961777026,
+          "candidate_mean": 0.5582936853786256,
+          "ci_high": 0.008603192838103627,
+          "ci_low": -0.0065973055791948105,
+          "mean_delta": 0.0010547892009229536,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 102,
+          "n_tied": 204,
+          "n_worse": 114,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.909764739229025,
+          "candidate_mean": 0.9310317460317461,
+          "ci_high": 0.036547619047619044,
+          "ci_low": 0.007851473922902493,
+          "mean_delta": 0.02126700680272109,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 31,
+          "n_tied": 374,
+          "n_worse": 15,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.2980952380952381,
+          "candidate_mean": 0.29595238095238097,
+          "ci_high": 0.004761904761904765,
+          "ci_low": -0.009047619047619047,
+          "mean_delta": -0.002142857142857143,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 71,
+          "n_tied": 270,
+          "n_worse": 79,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2942266847280767,
+          "candidate_mean": 0.2925919145526984,
+          "ci_high": 0.0026052020692630055,
+          "ci_low": -0.005861137250214359,
+          "mean_delta": -0.0016347701753782814,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 182,
+          "n_tied": 29,
+          "n_worse": 209,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.6645823527223689,
+          "candidate_mean": 0.6709153022200013,
+          "ci_high": 0.022045236133314435,
+          "ci_low": -0.008886227173200765,
+          "mean_delta": 0.0063329494976323425,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 64,
+          "n_tied": 31,
+          "n_worse": 62,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5453778109286289,
+          "candidate_mean": 0.5500135500266721,
+          "ci_high": 0.02015778832295533,
+          "ci_low": -0.0103130886739557,
+          "mean_delta": 0.004635739098043104,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 40,
+          "n_tied": 73,
+          "n_worse": 44,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.9098978869679506,
+          "candidate_mean": 0.934819532908705,
+          "ci_high": 0.050778485491861286,
+          "ci_low": -0.0007582650894752828,
+          "mean_delta": 0.024921645940754217,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 14,
+          "n_tied": 138,
+          "n_worse": 5,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.30254777070063693,
+          "candidate_mean": 0.2910828025477707,
+          "ci_high": 0.0012738853503184721,
+          "ci_low": -0.024840764331210196,
+          "mean_delta": -0.011464968152866243,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 26,
+          "n_tied": 95,
+          "n_worse": 36,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.28371093865244523,
+          "candidate_mean": 0.2818987874791112,
+          "ci_high": 0.008823827018279903,
+          "ci_low": -0.01177083654801271,
+          "mean_delta": -0.0018121511733340556,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 70,
+          "n_tied": 7,
+          "n_worse": 80,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "stage": "candidate",
+      "subset_id": "full",
+      "verdict": "inconclusive"
+    },
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "biomedical-stop",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.666167405538048,
+          "candidate_mean": 0.673875428003304,
+          "ci_high": 0.015407350628989461,
+          "ci_low": 0.0006724514874143638,
+          "mean_delta": 0.007708022465256101,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 153,
+          "n_tied": 102,
+          "n_worse": 165,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.5572388961777026,
+          "candidate_mean": 0.5601632968314562,
+          "ci_high": 0.010467420639595538,
+          "ci_low": -0.004751141959012292,
+          "mean_delta": 0.0029244006537535614,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 109,
+          "n_tied": 200,
+          "n_worse": 111,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.909764739229025,
+          "candidate_mean": 0.9327040816326531,
+          "ci_high": 0.038534580498866204,
+          "ci_low": 0.009092970521541949,
+          "mean_delta": 0.02293934240362812,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 32,
+          "n_tied": 374,
+          "n_worse": 14,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.2980952380952381,
+          "candidate_mean": 0.2969047619047619,
+          "ci_high": 0.0059523809523809555,
+          "ci_low": -0.008095238095238096,
+          "mean_delta": -0.001190476190476189,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 72,
+          "n_tied": 272,
+          "n_worse": 76,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2942266847280767,
+          "candidate_mean": 0.2936465544077006,
+          "ci_high": 0.0037149844612132618,
+          "ci_low": -0.004821303109990259,
+          "mean_delta": -0.0005801303203761264,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 182,
+          "n_tied": 28,
+          "n_worse": 210,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.6645823527223689,
+          "candidate_mean": 0.6718106744838497,
+          "ci_high": 0.022392485543357273,
+          "ci_low": -0.0070377710219654945,
+          "mean_delta": 0.00722832176148084,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 63,
+          "n_tied": 35,
+          "n_worse": 59,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.5453778109286289,
+          "candidate_mean": 0.5481294538296788,
+          "ci_high": 0.018307243679567577,
+          "ci_low": -0.012428777105193491,
+          "mean_delta": 0.0027516429010499372,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 36,
+          "n_tied": 79,
+          "n_worse": 42,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.9098978869679506,
+          "candidate_mean": 0.9342432514407036,
+          "ci_high": 0.048230714791224344,
+          "ci_low": -0.0008391466990193107,
+          "mean_delta": 0.024345364472753005,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 15,
+          "n_tied": 138,
+          "n_worse": 4,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.30254777070063693,
+          "candidate_mean": 0.2942675159235669,
+          "ci_high": 0.005095541401273885,
+          "ci_low": -0.021656050955414015,
+          "mean_delta": -0.008280254777070065,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 31,
+          "n_tied": 89,
+          "n_worse": 37,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.28371093865244523,
+          "candidate_mean": 0.282994459092108,
+          "ci_high": 0.010474614540869353,
+          "ci_low": -0.011114658424377217,
+          "mean_delta": -0.0007164795603372115,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 72,
+          "n_tied": 7,
+          "n_worse": 78,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "stage": "candidate",
+      "subset_id": "full",
+      "verdict": "inconclusive"
+    },
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "tuned",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.666167405538048,
+          "candidate_mean": 0.6807975970319503,
+          "ci_high": 0.023288958637452145,
+          "ci_low": 0.007065115819142493,
+          "mean_delta": 0.014630191493902354,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 175,
+          "n_tied": 105,
+          "n_worse": 140,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.5572388961777026,
+          "candidate_mean": 0.5716581375994321,
+          "ci_high": 0.02199533182406632,
+          "ci_low": 0.006467696573378046,
+          "mean_delta": 0.014419241421729444,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 133,
+          "n_tied": 197,
+          "n_worse": 90,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.909764739229025,
+          "candidate_mean": 0.9427078609221466,
+          "ci_high": 0.05096560846560847,
+          "ci_low": 0.01648148148148149,
+          "mean_delta": 0.032943121693121684,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 39,
+          "n_tied": 365,
+          "n_worse": 16,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.2980952380952381,
+          "candidate_mean": 0.305952380952381,
+          "ci_high": 0.0157142857142857,
+          "ci_low": 2.3129646346357427e-18,
+          "mean_delta": 0.007857142857142856,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 91,
+          "n_tied": 259,
+          "n_worse": 70,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.2942266847280767,
+          "candidate_mean": 0.30405791995394565,
+          "ci_high": 0.014578419516183548,
+          "ci_low": 0.0054797382859296155,
+          "mean_delta": 0.009831235225868965,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 229,
+          "n_tied": 29,
+          "n_worse": 162,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.6645823527223689,
+          "candidate_mean": 0.679975731451651,
+          "ci_high": 0.031117375024006657,
+          "ci_low": 0.0012254211090453216,
+          "mean_delta": 0.015393378729282134,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 72,
+          "n_tied": 36,
+          "n_worse": 49,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.5453778109286289,
+          "candidate_mean": 0.5628040690095103,
+          "ci_high": 0.03270283021513747,
+          "ci_low": 0.0026124359876254512,
+          "mean_delta": 0.017426258080881368,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 50,
+          "n_tied": 70,
+          "n_worse": 37,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9098978869679506,
+          "candidate_mean": 0.942144373673036,
+          "ci_high": 0.05662723688201395,
+          "ci_low": 0.0066171266808209474,
+          "mean_delta": 0.03224648670508543,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 16,
+          "n_tied": 138,
+          "n_worse": 3,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.30254777070063693,
+          "candidate_mean": 0.3057324840764331,
+          "ci_high": 0.0178343949044586,
+          "ci_low": -0.010828025477707004,
+          "mean_delta": 0.003184713375796182,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 40,
+          "n_tied": 84,
+          "n_worse": 33,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.28371093865244523,
+          "candidate_mean": 0.2922696700686104,
+          "ci_high": 0.019345672779046384,
+          "ci_low": -0.0013793472104993763,
+          "mean_delta": 0.008558731416165153,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 90,
+          "n_tied": 8,
+          "n_worse": 59,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "stage": "candidate",
+      "subset_id": "full",
+      "verdict": "better"
+    }
+  ],
+  "corpus": {
+    "chunk_ids_digest": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+    "chunker_id": "whole-document@1.0.0",
+    "corpus_revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "documents": 584
+  },
+  "generated_utc": "2026-09-23T15:55:49+00:00",
+  "headline": [
+    {
+      "arm_id": "incumbent",
+      "held_out.mrr_at_10": 0.921875,
+      "held_out.ndcg_at_10": 0.6664371430911792,
+      "held_out.recall_at_50": 0.5586615366835388,
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "tuning.mrr_at_10": 0.9204545454545454,
+      "tuning.ndcg_at_10": 0.6751980755603564,
+      "tuning.recall_at_50": 0.5097639753750133,
+      "verdict_vs_incumbent": "baseline"
+    },
+    {
+      "arm_id": "biomedical",
+      "held_out.mrr_at_10": 0.96875,
+      "held_out.ndcg_at_10": 0.6967146366468184,
+      "held_out.recall_at_50": 0.5600573108615711,
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "tuning.mrr_at_10": 0.9261363636363636,
+      "tuning.ndcg_at_10": 0.6848319116572558,
+      "tuning.recall_at_50": 0.53179226516482,
+      "verdict_vs_incumbent": "inconclusive"
+    },
+    {
+      "arm_id": "biomedical-stop",
+      "held_out.mrr_at_10": 0.96875,
+      "held_out.ndcg_at_10": 0.6976944050124787,
+      "held_out.recall_at_50": 0.5581544064669941,
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "tuning.mrr_at_10": 0.9375,
+      "tuning.ndcg_at_10": 0.6907747083351798,
+      "tuning.recall_at_50": 0.5338779189746119,
+      "verdict_vs_incumbent": "inconclusive"
+    },
+    {
+      "arm_id": "tuned",
+      "held_out.mrr_at_10": 0.96875,
+      "held_out.ndcg_at_10": 0.6984404177406573,
+      "held_out.recall_at_50": 0.5625179289471891,
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "tuning.mrr_at_10": 0.9621212121212122,
+      "tuning.ndcg_at_10": 0.6999055561815127,
+      "tuning.recall_at_50": 0.5469704003595196,
+      "verdict_vs_incumbent": "inconclusive"
+    },
+    {
+      "arm_id": "incumbent",
+      "held_out.mrr_at_10": 0.9098978869679506,
+      "held_out.ndcg_at_10": 0.6645823527223689,
+      "held_out.recall_at_50": 0.5453778109286289,
+      "subset_id": "full",
+      "tuning.mrr_at_10": 0.909764739229025,
+      "tuning.ndcg_at_10": 0.666167405538048,
+      "tuning.recall_at_50": 0.5572388961777026,
+      "verdict_vs_incumbent": "baseline"
+    },
+    {
+      "arm_id": "biomedical",
+      "held_out.mrr_at_10": 0.934819532908705,
+      "held_out.ndcg_at_10": 0.6709153022200013,
+      "held_out.recall_at_50": 0.5500135500266721,
+      "subset_id": "full",
+      "tuning.mrr_at_10": 0.9310317460317461,
+      "tuning.ndcg_at_10": 0.6722733146644967,
+      "tuning.recall_at_50": 0.5582936853786256,
+      "verdict_vs_incumbent": "inconclusive"
+    },
+    {
+      "arm_id": "biomedical-stop",
+      "held_out.mrr_at_10": 0.9342432514407036,
+      "held_out.ndcg_at_10": 0.6718106744838497,
+      "held_out.recall_at_50": 0.5481294538296788,
+      "subset_id": "full",
+      "tuning.mrr_at_10": 0.9327040816326531,
+      "tuning.ndcg_at_10": 0.673875428003304,
+      "tuning.recall_at_50": 0.5601632968314562,
+      "verdict_vs_incumbent": "inconclusive"
+    },
+    {
+      "arm_id": "tuned",
+      "held_out.mrr_at_10": 0.942144373673036,
+      "held_out.ndcg_at_10": 0.679975731451651,
+      "held_out.recall_at_50": 0.5628040690095103,
+      "subset_id": "full",
+      "tuning.mrr_at_10": 0.9427078609221466,
+      "tuning.ndcg_at_10": 0.6807975970319503,
+      "tuning.recall_at_50": 0.5716581375994321,
+      "verdict_vs_incumbent": "better"
+    }
+  ],
+  "manifests": {
+    "combined_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+    "combined_manifest_checksum_unchanged": true,
+    "shipped_sparse_build_parameters": {
+      "b": 0.75,
+      "implementation": "rank_bm25.BM25Okapi",
+      "k1": 1.5,
+      "tokenizer_id": "lowercase-whitespace@1.0.0"
+    },
+    "shipped_sparse_manifest_id": "mao-sparse-v1"
+  },
+  "not_taken": [
+    {
+      "arm": "dense_only",
+      "destination": "J1 fusion ablation (scripts/run_fusion_ablation.py, W4/A3) from the primary checkout",
+      "reason": "needs the populated Qdrant collection, which only the primary checkout addresses; worktree benchmarks are leg-level (no vector store, no model)",
+      "status": "deferred"
+    },
+    {
+      "arm": "dense_bm25_fusion",
+      "destination": "J1 fusion ablation from the primary checkout",
+      "reason": "same as dense_only; fusion/RRF tuning itself is Wave 6",
+      "status": "deferred"
+    },
+    {
+      "arm": "native_qdrant_sparse",
+      "destination": "Wave 5 B2",
+      "reason": "writing or rebuilding any vector collection is a W4 non-goal",
+      "status": "deferred"
+    },
+    {
+      "arm": "learned_sparse",
+      "destination": "none",
+      "reason": "SPLADE-class models need a model download, GPU-scale inference and a licence review; new runtime dependencies and downloads are W4 non-goals",
+      "status": "not_taken"
+    },
+    {
+      "arm": "stemming",
+      "destination": "none",
+      "reason": "no stemmer ships with the stdlib and nltk is not installed; adding a dependency is a W4 non-goal",
+      "status": "not_taken"
+    }
+  ],
+  "protocol": {
+    "deciding_metrics": [
+      "ndcg_at_10",
+      "recall_at_50"
+    ],
+    "deciding_split": "held_out",
+    "reported_metrics": [
+      "ndcg_at_10",
+      "recall_at_50",
+      "mrr_at_10",
+      "precision_at_10",
+      "average_precision"
+    ],
+    "subsets": [
+      {
+        "definition": "the first N query_ids of each split in ascending lexicographic order: 44 of 420 tuning and 16 of 157 held_out. query_id is 'c5_' + sha256 of the query's content, so this order is independent of subject, length and corpus position. Reproduce with mao.eval.run_record.QuerySubset.stratified_id_prefix(load_benchmark(...), n_tuning=44, n_held_out=16).",
+        "n_queries": 60,
+        "subset_id": "sorted-id-prefix/44+16@1"
+      },
+      {
+        "definition": "all 577 queries of mao-retrieval-benchmark-v1, both splits, no sampling",
+        "n_queries": 577,
+        "subset_id": "full"
+      }
+    ],
+    "version": "mao.eval.comparison/1.0.0"
+  },
+  "query_form": {
+    "form": "raw",
+    "statement": "BM25 is fed the RAW benchmark query text for every arm. The production pipeline feeds BM25 the ontology-expanded query; expansion is owned by W4/A3 and is held at the incumbent here (identically absent for every arm), so any difference between arms is attributable to the tokenizer / k1 / b alone. Absolute numbers are therefore leg-level on raw queries, not production-pipeline numbers."
+  },
+  "retriever_id": "sparse.bm25",
+  "schema": "mao.reports.w4.sparse_benchmark/1.0.0",
+  "selection": {
+    "chosen": {
+      "b": 0.9,
+      "k1": 2.0
+    },
+    "chosen_on_grid_boundary": true,
+    "chosen_tokenizer": "biomedical-stop@1.0.0",
+    "grid": {
+      "k1=0.9,b=0.4": {
+        "ndcg_at_10": 0.6544655290382374
+      },
+      "k1=0.9,b=0.6": {
+        "ndcg_at_10": 0.6608663228735265
+      },
+      "k1=0.9,b=0.75": {
+        "ndcg_at_10": 0.6644805463527337
+      },
+      "k1=0.9,b=0.9": {
+        "ndcg_at_10": 0.6669369490691155
+      },
+      "k1=1.2,b=0.4": {
+        "ndcg_at_10": 0.6587131414258794
+      },
+      "k1=1.2,b=0.6": {
+        "ndcg_at_10": 0.665836841977546
+      },
+      "k1=1.2,b=0.75": {
+        "ndcg_at_10": 0.6720702037966121
+      },
+      "k1=1.2,b=0.9": {
+        "ndcg_at_10": 0.6738622695131776
+      },
+      "k1=1.5,b=0.4": {
+        "ndcg_at_10": 0.6615469404174521
+      },
+      "k1=1.5,b=0.6": {
+        "ndcg_at_10": 0.6701550041815455
+      },
+      "k1=1.5,b=0.75": {
+        "ndcg_at_10": 0.673875428003304
+      },
+      "k1=1.5,b=0.9": {
+        "ndcg_at_10": 0.6772038915800321
+      },
+      "k1=2,b=0.4": {
+        "ndcg_at_10": 0.6648501075793058
+      },
+      "k1=2,b=0.6": {
+        "ndcg_at_10": 0.674276499570507
+      },
+      "k1=2,b=0.75": {
+        "ndcg_at_10": 0.6760858139271148
+      },
+      "k1=2,b=0.9": {
+        "ndcg_at_10": 0.6807975970319503
+      }
+    },
+    "grid_tie_rule": "exact tie -> the shipped k1/b (1.5, 0.75), then ascending (k1, b)",
+    "incumbent_k1_b_not_tuned": "the incumbent is held exactly as shipped",
+    "metric": "ndcg_at_10",
+    "population": "the tuning split of the full set (420 queries); held-out queries are never ranked by a grid point",
+    "split": "tuning",
+    "tokenizer_scores": {
+      "biomedical-stop@1.0.0": 0.673875428003304,
+      "biomedical@1.0.0": 0.6722733146644967
+    },
+    "tokenizer_tie_rule": "exact tie -> earlier-declared tokenizer",
+    "tuned_arm": "tuned"
+  },
+  "stage": "candidate",
+  "stopwords_digest": "031f9a0136889d8fa3cabb97e1231cb26541d998a3e5c8987f4ffefcca5d0256",
+  "task": "W4/A2 (P2-6 sparse retrieval)",
+  "tie_break": "score descending, then corpus order (ascending corpus index)",
+  "tokenizers": {
+    "biomedical-stop@1.0.0": "biomedical@1.0.0, then drop every token in the declared stopword list (31 words: Lucene's English stop set minus 'no' and 'not'; sha256 031f9a0136889d8fa3cabb97e1231cb26541d998a3e5c8987f4ffefcca5d0256).",
+    "biomedical@1.0.0": "1. map U+2010/U+2011 to '-'; 2. unicodedata.normalize('NFKC'); 3. str.casefold(); 4. tokens = re.findall(r'[^\\W_]+(?:[-./][^\\W_]+)*') — runs of Unicode letters/digits (Greek included, underscore excluded) joined by a single internal '-', '.' or '/'. Edge punctuation is stripped, numbers are kept, all other characters separate.",
+    "lowercase-whitespace@1.0.0": "text.lower().split() — lowercase, split on str.split() whitespace; punctuation kept."
+  },
+  "top_k": 50
+}

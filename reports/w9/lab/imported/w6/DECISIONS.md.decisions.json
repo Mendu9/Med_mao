@@ -1,0 +1,266 @@
+[
+ {
+  "cells": {
+   "Change": "`expand_via_graph` walks its frontier in seed then discovery order (was a hash-salted set)",
+   "Evidence": "fusion lists 60/60 identical across PYTHONHASHSEED 0/1/12345 (W4: 2/60) — `w60/repeatability/`",
+   "Obligation": "W4-J1-1 / G4-5"
+  },
+  "identity": "decision:w6/DECISIONS.t00.r00",
+  "kind": "evidence",
+  "line": 13,
+  "record_id": "w6/DECISIONS.t00.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "Obligation",
+    "Change",
+    "Evidence"
+   ],
+   "heading": "W60 — deterministic foundation (production-path changes, each named by an obligation)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Change": "legs declare `score_scale`/`retriever_id`; the no-reranker fallback sorts only a provably single-scale list, else keeps the fusion order",
+   "Evidence": "`tests/rag/test_reranker_fallback_comparability.py`",
+   "Obligation": "R-15"
+  },
+  "identity": "decision:w6/DECISIONS.t00.r01",
+  "kind": "evidence",
+  "line": 14,
+  "record_id": "w6/DECISIONS.t00.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "Obligation",
+    "Change",
+    "Evidence"
+   ],
+   "heading": "W60 — deterministic foundation (production-path changes, each named by an obligation)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Change": "reranker loaded from its snapshot at `953dc6f6…` (weights sha256 pinned); unpinned models refused into the fallback; revision in cache key and run record",
+   "Evidence": "`tests/rag/test_reranker_revision_pin.py`",
+   "Obligation": "W5-R49b"
+  },
+  "identity": "decision:w6/DECISIONS.t00.r02",
+  "kind": "evidence",
+  "line": 15,
+  "record_id": "w6/DECISIONS.t00.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "Obligation",
+    "Change",
+    "Evidence"
+   ],
+   "heading": "W60 — deterministic foundation (production-path changes, each named by an obligation)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Change": "ANN-vs-exact recall at depths 20–200",
+   "Evidence": "`w60/ann_depth.json`",
+   "Obligation": "W5-J2-2"
+  },
+  "identity": "decision:w6/DECISIONS.t00.r03",
+  "kind": "evidence",
+  "line": 16,
+  "record_id": "w6/DECISIONS.t00.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "Obligation",
+    "Change",
+    "Evidence"
+   ],
+   "heading": "W60 — deterministic foundation (production-path changes, each named by an obligation)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Recall@50": "0.490",
+   "held-out (full, n=157)": "incumbent RRF k60 1:1 depth 20",
+   "nDCG@10": "0.685"
+  },
+  "identity": "decision:w6/DECISIONS.t01.r00",
+  "kind": "evidence",
+  "line": 35,
+  "record_id": "w6/DECISIONS.t01.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "held-out (full, n=157)",
+    "Recall@50",
+    "nDCG@10"
+   ],
+   "heading": "C1 — fusion (P2-8)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "Recall@50": "0.595",
+   "held-out (full, n=157)": "selected native DBSF depth 100",
+   "nDCG@10": "0.720"
+  },
+  "identity": "decision:w6/DECISIONS.t01.r01",
+  "kind": "evidence",
+  "line": 36,
+  "record_id": "w6/DECISIONS.t01.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "held-out (full, n=157)",
+    "Recall@50",
+    "nDCG@10"
+   ],
+   "heading": "C1 — fusion (P2-8)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "Recall@50": "+0.105 [0.085, 0.124] BETTER",
+   "held-out (full, n=157)": "Δ (paired bootstrap 95% CI)",
+   "nDCG@10": "+0.034 [0.017, 0.054] BETTER"
+  },
+  "identity": "decision:w6/DECISIONS.t01.r02",
+  "kind": "evidence",
+  "line": 37,
+  "record_id": "w6/DECISIONS.t01.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "held-out (full, n=157)",
+    "Recall@50",
+    "nDCG@10"
+   ],
+   "heading": "C1 — fusion (P2-8)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "nDCG@10 held-out, reranked vs fusion order at the same top_n": "bge-reranker-v2-m3 @20 (n=16)",
+   "Δ [95% CI]": "−0.105 [−0.192, −0.028]"
+  },
+  "identity": "decision:w6/DECISIONS.t02.r00",
+  "kind": "evidence",
+  "line": 60,
+  "record_id": "w6/DECISIONS.t02.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "nDCG@10 held-out, reranked vs fusion order at the same top_n",
+    "Δ [95% CI]"
+   ],
+   "heading": "C2 — reranking (P2-9), against the frozen candidate only",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "nDCG@10 held-out, reranked vs fusion order at the same top_n": "MedCPT @20 (full, n=157)",
+   "Δ [95% CI]": "−0.052 [−0.077, −0.027]"
+  },
+  "identity": "decision:w6/DECISIONS.t02.r01",
+  "kind": "evidence",
+  "line": 61,
+  "record_id": "w6/DECISIONS.t02.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "nDCG@10 held-out, reranked vs fusion order at the same top_n",
+    "Δ [95% CI]"
+   ],
+   "heading": "C2 — reranking (P2-9), against the frozen candidate only",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "nDCG@10 held-out, reranked vs fusion order at the same top_n": "MiniLM @20 (full, n=157)",
+   "Δ [95% CI]": "−0.102 [−0.134, −0.073]"
+  },
+  "identity": "decision:w6/DECISIONS.t02.r02",
+  "kind": "evidence",
+  "line": 62,
+  "record_id": "w6/DECISIONS.t02.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "817b66869318f10031ef9df6a14f23f68f6acba1",
+   "path": "reports/w6/DECISIONS.md",
+   "sha256": "e188275ebe261a8ab249f93f7d5f80f49815405c1f3405780aa13245ee0b7bad",
+   "size": 4852
+  },
+  "table": {
+   "header": [
+    "nDCG@10 held-out, reranked vs fusion order at the same top_n",
+    "Δ [95% CI]"
+   ],
+   "heading": "C2 — reranking (P2-9), against the frozen candidate only",
+   "index": 2
+  }
+ }
+]

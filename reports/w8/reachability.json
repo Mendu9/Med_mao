@@ -1,0 +1,70 @@
+{
+ "MC_W8_1": "RESOLVED_BY_RESTORED_ACCESS",
+ "earlier_probes": [
+  {
+   "at": "2026-09-27T16:27:29Z",
+   "benchmark_candidates_live": {
+    "openai/gpt-oss-120b": true,
+    "openai/gpt-oss-20b": true,
+    "openai/gpt-oss-safeguard-20b": true,
+    "qwen/qwen3.8-27b": true
+   },
+   "n_models": 11,
+   "probe": "sdk models.list (groq python SDK, max_retries=0)",
+   "provider": "groq",
+   "reachable": true
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-09-27 (materialization)",
+   "http_status": 403,
+   "note": "api.groq.com answered 403 'Access denied. Please check your network settings.' with and without credentials; escalated as MC-W8-1 (W8_RESOLVED_EXECUTION).",
+   "provider": "groq",
+   "reachable": false
+  },
+  {
+   "at": "2026-09-27T10:18Z",
+   "note": "control plane: VPN disconnected by the user; groq.Groq().models.list() succeeded.",
+   "provider": "groq",
+   "reachable": true
+  }
+ ],
+ "hosted_arms": "MEASURABLE",
+ "probes": [
+  {
+   "at": "2026-10-01T16:33:56Z",
+   "benchmark_candidates_live": {
+    "openai/gpt-oss-120b": true,
+    "openai/gpt-oss-20b": true,
+    "openai/gpt-oss-safeguard-20b": true,
+    "qwen/qwen3.8-27b": true
+   },
+   "n_models": 11,
+   "probe": "sdk models.list (groq python SDK, max_retries=0)",
+   "provider": "groq",
+   "reachable": true
+  },
+  {
+   "at": "2026-09-30T02:42:15Z",
+   "models": {
+    "Qwen/Qwen3-0.6B": {
+     "matches_pin": true,
+     "pinned": "c1899de289a04d12100db370d81485cdf75e47ca",
+     "reachable": true,
+     "sha": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "openbmb/MiniCPM5-1B": {
+     "matches_pin": true,
+     "pinned": "87179e5c1f455ef22e6223592d2d61351b525bfc",
+     "reachable": true,
+     "sha": "87179e5c1f455ef22e6223592d2d61351b525bfc"
+    }
+   },
+   "probe": "HfApi.model_info at pinned revision",
+   "provider": "huggingface_hub",
+   "reachable": true
+  }
+ ],
+ "schema": "mao.w8.reachability/1.0.0"
+}

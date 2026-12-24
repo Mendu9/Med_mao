@@ -1,0 +1,58 @@
+{
+  "build_parameters": {
+    "build_environment": {
+      "batch_size": 32,
+      "device": "cpu",
+      "numpy": "1.26.4",
+      "omp_num_threads": "10",
+      "sentence_transformers": "5.4.1",
+      "torch": "2.9.1+cpu",
+      "torch_num_threads": 10,
+      "transformers": "4.57.1"
+    },
+    "chunk_digest": "5194e761d0c42b6b9a9729a7ef3952d5ce66064e8fb8c87f0b41b220e8489899",
+    "chunks_sha256": "f4e3a54ad72e4ca8d1d75c5b5157cf5b260665076e3790ad504b03d8dff21b57",
+    "collection_schema": "a replay of the artifact per mao.rag.vector_topology (Wave 5 B2)",
+    "dense_index_identity": "44e0340b969e42b2bbd656c15016c5545310ff6ea0a9d14a79c3ba167a8c7755",
+    "dense_index_schema": "mao.rag.dense_index/1.0.0",
+    "distance": "cosine",
+    "document_format": "{text}",
+    "dtype": "float32",
+    "embedding_spec": "pubmedbert-base",
+    "max_seq_length": 512,
+    "pooling": "mean",
+    "query_format": "{text}",
+    "query_model_id": "NeuML/pubmedbert-base-embeddings",
+    "query_revision": "b79526d6ef3645e0df4530322e266f24c829f5ef",
+    "query_weights_sha256": "929ddc16369bb4ff6f8e92a6ee9f5e0748f2bef33989b5617533dd50beebe4ef",
+    "weights_sha256": "929ddc16369bb4ff6f8e92a6ee9f5e0748f2bef33989b5617533dd50beebe4ef"
+  },
+  "chunker_id": "fixed-words@1.0.0/overlap_words=32,window_words=256,word_pattern=nonspace",
+  "index_kind": "vector",
+  "manifest_id": "mao-vector-candidate-pubmedbert-base-fixed-words-v1",
+  "model": {
+    "dimension": 768,
+    "model_id": "NeuML/pubmedbert-base-embeddings",
+    "normalization": "cosine-normalised",
+    "revision": "b79526d6ef3645e0df4530322e266f24c829f5ef"
+  },
+  "notes": "P2-5 CANDIDATE dense index (Wave 5). Not read by any loader: shipped manifests load by fixed filename from manifests/. The file lives in the artifact cache under its identity directory and is re-verified (identity, both content digests, C2 ids, unit norms) on every load by mao.rag.dense_index. Rebuild with scripts/run_dense_benchmark.py under the recorded build_environment. Promotion is P2-12.",
+  "output": {
+    "bytes": 48113792,
+    "integrity": "content_digest",
+    "items": 15662,
+    "kind": "file",
+    "name": "mao-dense/dx_44e0340b969e42b2bbd656c15016c5545310ff6ea0a9d14a79c3ba167a8c7755/vectors.f32.npy",
+    "observed_utc": "2026-09-24T12:33:37+00:00",
+    "sha256": "042c8cbdedcab512af02c6cc50c2955d5a45759737471edb00b116c5eedc07e0"
+  },
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "file": "documents.parquet",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "status": "candidate"
+}

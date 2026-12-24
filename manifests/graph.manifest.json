@@ -1,0 +1,31 @@
+{
+  "manifest_id": "mao-graph-v1",
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "index_kind": "graph",
+  "chunker_id": "whole-document@1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "file": "documents.parquet",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "build_parameters": {
+    "edge_types": [
+      "co-occurrence",
+      "kg"
+    ],
+    "max_hops": 3,
+    "serialization": "networkx.node_link_data(edges='edges')"
+  },
+  "output": {
+    "kind": "file",
+    "name": "entity_graph.json",
+    "integrity": "point_in_time_observation",
+    "sha256": "24a5cc2b0f7402e6b182d31e05c427100ebcd96849dc9afb5cc9eff25029ff57",
+    "bytes": 1023112,
+    "observed_utc": "2026-09-18T03:30:24+00:00",
+    "not_reproducible_because": "the entity graph is accreted, not derived: ingest_alzheimers, ingest_pubmed, ingest_wikipedia and ingest_knowledge_bases each load_graph() and then save_graph(), so the bytes depend on which ingesters ran and in what order. It is also not a function of the pinned corpus alone — kg_loader merges PrimeKG and AlzKB. Until an explicit build step derives it deterministically this checksum records one observation. What is still refused is a graph whose edge types or serialization disagree with the declaration above."
+  },
+  "notes": "Making this reproducible means giving the graph a single build entry point, the way scripts/materialize_corpus.py gave the sparse corpus one. That is a change to the ingestion architecture and is recorded rather than taken here."
+}

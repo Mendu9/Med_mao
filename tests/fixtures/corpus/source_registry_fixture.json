@@ -1,0 +1,25 @@
+{
+  "schema": "mao.corpus.registry/1.0.0",
+  "generated_utc": "2025-01-01T00:00:00Z",
+  "notes": "A two-row source registry for tests. Row one's text is committed under tests/fixtures/corpus/source_text/; row two's is deliberately absent, so a partial re-fetch can be exercised without depending on whether this machine holds the untracked corpus.",
+  "documents": [
+    {
+      "doc_id": "PMCFIXTURE0001",
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMCFIXTURE0001/",
+      "sha256": "1e0a335cc71c98a81fa6e52fda2df748911c8d547221cb81a8419c36e21b6f3d",
+      "license_id": "CC0-1.0",
+      "category": "stroke",
+      "bytes": 531,
+      "char_count": 531
+    },
+    {
+      "doc_id": "PMCFIXTURE0002",
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMCFIXTURE0002/",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "CC0-1.0",
+      "category": "alzheimers",
+      "bytes": 1,
+      "char_count": 1
+    }
+  ]
+}

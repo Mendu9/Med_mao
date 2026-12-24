@@ -1,0 +1,4611 @@
+{
+ "purpose": "The public demo's medicine vocabulary (owner rulings on the fifth run, point 2). Frozen: built once by scripts/build_medicine_vocabulary.py and read only.",
+ "source": "MeSH (U.S. National Library of Medicine) via NCBI E-utilities: headings, entry terms and pharmacologic actions; classes without a MeSH action name their WHO ATC group.",
+ "retrieved": "2026-12-17",
+ "medicines": {
+  "warfarin": {
+   "mesh": "D014859",
+   "heading": "Warfarin",
+   "names": [
+    "warfarin",
+    "warfarin potassium",
+    "warfarin sodium",
+    "coumadin",
+    "marevan",
+    "gen-warfarin",
+    "aldocumar",
+    "coumadine",
+    "apo-warfarin",
+    "tedicumar",
+    "warfant"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticoagulants",
+    "Rodenticides"
+   ]
+  },
+  "acenocoumarol": {
+   "mesh": "D000074",
+   "heading": "Acenocoumarol",
+   "names": [
+    "acenocoumarol",
+    "acenocoumarin",
+    "nicoumalone",
+    "sinthrome",
+    "sinkumar",
+    "sintrom",
+    "mini-sintrom",
+    "minisintrom",
+    "mini sintrom",
+    "syncoumar",
+    "syncumar",
+    "synthrom"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticoagulants"
+   ]
+  },
+  "phenprocoumon": {
+   "mesh": "D010644",
+   "heading": "Phenprocoumon",
+   "names": [
+    "phenprocoumon",
+    "phenprocoumalol",
+    "phenprocoumarol",
+    "phenylpropylhydroxycumarinum",
+    "marcoumar",
+    "marcumar",
+    "liquamar",
+    "falithrom",
+    "phenprogramma"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticoagulants"
+   ]
+  },
+  "apixaban": {
+   "mesh": "C522181",
+   "heading": "apixaban",
+   "names": [
+    "apixaban",
+    "eliquis"
+   ],
+   "question_names": [],
+   "actions": [
+    "Factor Xa Inhibitors"
+   ]
+  },
+  "rivaroxaban": {
+   "mesh": "D000069552",
+   "heading": "Rivaroxaban",
+   "names": [
+    "rivaroxaban",
+    "xarelto"
+   ],
+   "question_names": [],
+   "actions": [
+    "Factor Xa Inhibitors"
+   ]
+  },
+  "edoxaban": {
+   "mesh": "C552171",
+   "heading": "edoxaban",
+   "names": [
+    "edoxaban",
+    "lixiana",
+    "edoxaban tosylate",
+    "savaysa"
+   ],
+   "question_names": [],
+   "actions": [
+    "Factor Xa Inhibitors"
+   ]
+  },
+  "dabigatran": {
+   "mesh": "D000069604",
+   "heading": "Dabigatran",
+   "names": [
+    "dabigatran",
+    "dabigatran etexilate",
+    "pradaxa",
+    "dabigatran etexilate mesylate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antithrombins"
+   ]
+  },
+  "heparin": {
+   "mesh": "D006493",
+   "heading": "Heparin",
+   "names": [
+    "heparin",
+    "heparinic acid",
+    "unfractionated heparin",
+    "sodium heparin",
+    "heparin sodium",
+    "alpha-heparin",
+    "alpha heparin",
+    "liquaemin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticoagulants",
+    "Fibrinolytic Agents"
+   ]
+  },
+  "enoxaparin": {
+   "mesh": "D017984",
+   "heading": "Enoxaparin",
+   "names": [
+    "enoxaparin",
+    "enoxaparine",
+    "clexane",
+    "lovenox"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticoagulants",
+    "Fibrinolytic Agents"
+   ]
+  },
+  "dalteparin": {
+   "mesh": "D017985",
+   "heading": "Dalteparin",
+   "names": [
+    "dalteparin",
+    "tedelparin",
+    "dalteparin sodium",
+    "fragmin",
+    "fragmine"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticoagulants",
+    "Fibrinolytic Agents"
+   ]
+  },
+  "tinzaparin": {
+   "mesh": "D000078222",
+   "heading": "Tinzaparin",
+   "names": [
+    "tinzaparin",
+    "innohep",
+    "tinzaparin sodium"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticoagulants",
+    "Fibrinolytic Agents"
+   ]
+  },
+  "fondaparinux": {
+   "mesh": "D000077425",
+   "heading": "Fondaparinux",
+   "names": [
+    "fondaparinux",
+    "fondaparinux sodium",
+    "arixtra",
+    "quixidar"
+   ],
+   "question_names": [],
+   "actions": [
+    "Factor Xa Inhibitors"
+   ]
+  },
+  "argatroban": {
+   "mesh": "C031942",
+   "heading": "argatroban",
+   "names": [
+    "argatroban",
+    "mmtqap",
+    "argatroban monohydrate",
+    "argatroban hydrate",
+    "acova",
+    "novastan",
+    "argatroban anhydrous"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antithrombins",
+    "Platelet Aggregation Inhibitors"
+   ]
+  },
+  "bivalirudin": {
+   "mesh": "C074619",
+   "heading": "bivalirudin",
+   "names": [
+    "bivalirudin",
+    "hirulog",
+    "angiomax",
+    "angiomax rtu",
+    "bivalirudin trifluoroacetate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antithrombins"
+   ]
+  },
+  "aspirin": {
+   "mesh": "D001241",
+   "heading": "Aspirin",
+   "names": [
+    "aspirin",
+    "acetylsalicylic acid",
+    "solprin",
+    "polopirin",
+    "solupsan",
+    "easprin",
+    "zorprin",
+    "acetysal",
+    "acylpyrin",
+    "colfarit",
+    "ecotrin",
+    "endosprin",
+    "magnecyl",
+    "micristin",
+    "polopiryna",
+    "aloxiprimum",
+    "dispril"
+   ],
+   "question_names": [
+    "asa"
+   ],
+   "actions": [
+    "Anti-Inflammatory Agents, Non-Steroidal",
+    "Antipyretics",
+    "Cyclooxygenase Inhibitors",
+    "Fibrinolytic Agents",
+    "Platelet Aggregation Inhibitors"
+   ]
+  },
+  "clopidogrel": {
+   "mesh": "D000077144",
+   "heading": "Clopidogrel",
+   "names": [
+    "clopidogrel",
+    "plavix",
+    "clopidogrel bisulfate",
+    "iscover",
+    "clopidogrel napadisilate",
+    "clopidogrel besylate",
+    "clopidogrel besilate",
+    "clopidogrel hydrochloride",
+    "clopidogrel sandoz",
+    "clopidogrel-mepha",
+    "clopidogrel mepha"
+   ],
+   "question_names": [],
+   "actions": [
+    "Platelet Aggregation Inhibitors",
+    "Purinergic P2Y Receptor Antagonists"
+   ]
+  },
+  "ticagrelor": {
+   "mesh": "D000077486",
+   "heading": "Ticagrelor",
+   "names": [
+    "ticagrelor",
+    "brilique",
+    "brilinta"
+   ],
+   "question_names": [],
+   "actions": [
+    "Platelet Aggregation Inhibitors",
+    "Purinergic P2Y Receptor Antagonists"
+   ]
+  },
+  "prasugrel": {
+   "mesh": "D000068799",
+   "heading": "Prasugrel Hydrochloride",
+   "names": [
+    "prasugrel",
+    "prasugrel hydrochloride",
+    "prasugrel hcl",
+    "efient",
+    "effient"
+   ],
+   "question_names": [],
+   "actions": [
+    "Platelet Aggregation Inhibitors"
+   ]
+  },
+  "ticlopidine": {
+   "mesh": "D013988",
+   "heading": "Ticlopidine",
+   "names": [
+    "ticlopidine",
+    "ticlopidine hydrochloride",
+    "ticlid",
+    "ticlodix",
+    "ticlodone"
+   ],
+   "question_names": [],
+   "actions": [
+    "Cytochrome P-450 CYP2C19 Inhibitors",
+    "Fibrinolytic Agents",
+    "Platelet Aggregation Inhibitors",
+    "Purinergic P2Y Receptor Antagonists"
+   ]
+  },
+  "cangrelor": {
+   "mesh": "C117446",
+   "heading": "cangrelor",
+   "names": [
+    "cangrelor",
+    "kengreal",
+    "cangrelor tetrasodium"
+   ],
+   "question_names": [],
+   "actions": [
+    "Platelet Aggregation Inhibitors",
+    "Purinergic P2Y Receptor Antagonists"
+   ]
+  },
+  "dipyridamole": {
+   "mesh": "D004176",
+   "heading": "Dipyridamole",
+   "names": [
+    "dipyridamole",
+    "dipyramidole",
+    "persantine",
+    "persantin",
+    "curantil",
+    "kurantil",
+    "curantyl",
+    "antistenocardin",
+    "novo-dipiradol",
+    "novo dipiradol",
+    "miosen",
+    "apo-dipyridamole",
+    "apo dipyridamole",
+    "cerebrovase"
+   ],
+   "question_names": [],
+   "actions": [
+    "Phosphodiesterase Inhibitors",
+    "Platelet Aggregation Inhibitors",
+    "Vasodilator Agents"
+   ]
+  },
+  "cilostazol": {
+   "mesh": "D000077407",
+   "heading": "Cilostazol",
+   "names": [
+    "cilostazol",
+    "pletal"
+   ],
+   "question_names": [],
+   "actions": [
+    "Bronchodilator Agents",
+    "Fibrinolytic Agents",
+    "Neuroprotective Agents",
+    "Phosphodiesterase 3 Inhibitors",
+    "Platelet Aggregation Inhibitors",
+    "Vasodilator Agents"
+   ]
+  },
+  "abciximab": {
+   "mesh": "D000077284",
+   "heading": "Abciximab",
+   "names": [
+    "abciximab",
+    "centorx",
+    "reopro",
+    "clotinab"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticoagulants",
+    "Platelet Aggregation Inhibitors"
+   ]
+  },
+  "eptifibatide": {
+   "mesh": "D000077542",
+   "heading": "Eptifibatide",
+   "names": [
+    "eptifibatide",
+    "epifibratide",
+    "epifibatide",
+    "integrilin",
+    "integrelin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Platelet Aggregation Inhibitors"
+   ]
+  },
+  "tirofiban": {
+   "mesh": "D000077466",
+   "heading": "Tirofiban",
+   "names": [
+    "tirofiban",
+    "aggrastat",
+    "tirofiban hydrochloride",
+    "agrastat",
+    "tirofiban hydrochloride monohydrate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Fibrinolytic Agents",
+    "Platelet Aggregation Inhibitors"
+   ]
+  },
+  "alteplase": {
+   "mesh": "D010959",
+   "heading": "Tissue Plasminogen Activator",
+   "names": [
+    "alteplase",
+    "tissue plasminogen activator",
+    "tissue-type plasminogen activator",
+    "tissue type plasminogen activator",
+    "t-plasminogen activator",
+    "t plasminogen activator",
+    "tisokinase",
+    "actilyse",
+    "lysatec rt-pa",
+    "lysatec rtpa",
+    "lysatec rt pa",
+    "activase"
+   ],
+   "question_names": [
+    "tpa",
+    "t-pa",
+    "rt-pa",
+    "rtpa"
+   ],
+   "actions": [
+    "Fibrinolytic Agents"
+   ]
+  },
+  "tenecteplase": {
+   "mesh": "D000077785",
+   "heading": "Tenecteplase",
+   "names": [
+    "tenecteplase",
+    "metalyse",
+    "tnkase"
+   ],
+   "question_names": [],
+   "actions": [
+    "Fibrinolytic Agents"
+   ]
+  },
+  "reteplase": {
+   "mesh": "C087896",
+   "heading": "reteplase",
+   "names": [
+    "reteplase",
+    "rapilysin",
+    "retavase"
+   ],
+   "question_names": [],
+   "actions": [
+    "Fibrinolytic Agents"
+   ]
+  },
+  "streptokinase": {
+   "mesh": "D013300",
+   "heading": "Streptokinase",
+   "names": [
+    "streptokinase",
+    "kabikinase",
+    "streptase",
+    "avelizin",
+    "awelysin",
+    "celiase",
+    "distreptase",
+    "kabivitrum",
+    "streptodecase"
+   ],
+   "question_names": [],
+   "actions": [
+    "Fibrinolytic Agents"
+   ]
+  },
+  "urokinase": {
+   "mesh": "D014568",
+   "heading": "Urokinase-Type Plasminogen Activator",
+   "names": [
+    "urokinase",
+    "urokinase-type plasminogen activator",
+    "urokinase type plasminogen activator",
+    "urinary plasminogen activator",
+    "u-plasminogen activator",
+    "u plasminogen activator",
+    "kidney plasminogen activator",
+    "renokinase",
+    "abbokinase"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "idarucizumab": {
+   "mesh": "C000594745",
+   "heading": "idarucizumab",
+   "names": [
+    "idarucizumab",
+    "praxbind",
+    "adabi-fab"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "andexanet alfa": {
+   "mesh": "C580915",
+   "heading": "PRT064445",
+   "names": [
+    "andexanet alfa",
+    "andexanet",
+    "adenexanet alfa"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "protamine": {
+   "mesh": "D011479",
+   "heading": "Protamines",
+   "names": [
+    "protamine",
+    "protamines",
+    "protamine chloride",
+    "protamine sulfate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Heparin Antagonists"
+   ]
+  },
+  "tranexamic acid": {
+   "mesh": "D014148",
+   "heading": "Tranexamic Acid",
+   "names": [
+    "tranexamic acid",
+    "amcha",
+    "t-amcha",
+    "cyklokapron",
+    "ugurol",
+    "transamin",
+    "amchafibrin",
+    "anvitoff",
+    "spotof",
+    "exacyl"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antifibrinolytic Agents"
+   ]
+  },
+  "atorvastatin": {
+   "mesh": "D000069059",
+   "heading": "Atorvastatin",
+   "names": [
+    "atorvastatin",
+    "lipitor",
+    "atorvastatin calcium",
+    "calcium salt atorvastatin",
+    "atorvastatin calcium anhydrous",
+    "liptonorm",
+    "atorvastatin calcium hydrate",
+    "atorvastatin calcium trihydrate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticholesteremic Agents",
+    "Hydroxymethylglutaryl-CoA Reductase Inhibitors"
+   ]
+  },
+  "rosuvastatin": {
+   "mesh": "D000068718",
+   "heading": "Rosuvastatin Calcium",
+   "names": [
+    "rosuvastatin",
+    "rosuvastatin calcium",
+    "crestor"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticholesteremic Agents",
+    "Hydroxymethylglutaryl-CoA Reductase Inhibitors"
+   ]
+  },
+  "simvastatin": {
+   "mesh": "D019821",
+   "heading": "Simvastatin",
+   "names": [
+    "simvastatin",
+    "zocor",
+    "synvinolin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticholesteremic Agents",
+    "Hydroxymethylglutaryl-CoA Reductase Inhibitors",
+    "Hypolipidemic Agents"
+   ]
+  },
+  "pravastatin": {
+   "mesh": "D017035",
+   "heading": "Pravastatin",
+   "names": [
+    "pravastatin",
+    "eptastatin",
+    "pravastatin tert-octylamine salt",
+    "pravastatin tert octylamine salt",
+    "pravastatin sodium",
+    "pravastatin sodium salt",
+    "pravachol",
+    "pravacol",
+    "pravasin",
+    "selektine",
+    "lipostat",
+    "elisor",
+    "apo-pravastatin",
+    "apo pravastatin",
+    "bristacol",
+    "prareduct",
+    "mevalotin",
+    "lin-pravastatin",
+    "lin pravastatin",
+    "lipemol",
+    "liplat",
+    "vasten",
+    "nu-pravastatin",
+    "nu pravastatin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticholesteremic Agents",
+    "Hydroxymethylglutaryl-CoA Reductase Inhibitors"
+   ]
+  },
+  "lovastatin": {
+   "mesh": "D008148",
+   "heading": "Lovastatin",
+   "names": [
+    "lovastatin",
+    "mevinolin",
+    "monacolin k",
+    "mevacor"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticholesteremic Agents",
+    "Hydroxymethylglutaryl-CoA Reductase Inhibitors"
+   ]
+  },
+  "fluvastatin": {
+   "mesh": "D000077340",
+   "heading": "Fluvastatin",
+   "names": [
+    "fluvastatin",
+    "lescol",
+    "fluvastatin sodium",
+    "fluindostatin",
+    "fluvastatin sodium salt"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "pitavastatin": {
+   "mesh": "C108475",
+   "heading": "pitavastatin",
+   "names": [
+    "pitavastatin",
+    "itavastatin",
+    "pitavastatin lactone",
+    "nisvastatin",
+    "pitavastatin calcium",
+    "itavastatin calcium"
+   ],
+   "question_names": [],
+   "actions": [
+    "Hydroxymethylglutaryl-CoA Reductase Inhibitors"
+   ]
+  },
+  "ezetimibe": {
+   "mesh": "D000069438",
+   "heading": "Ezetimibe",
+   "names": [
+    "ezetimibe",
+    "ezetimib",
+    "zetia",
+    "ezetrol"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticholesteremic Agents"
+   ]
+  },
+  "evolocumab": {
+   "mesh": "C577155",
+   "heading": "evolocumab",
+   "names": [
+    "evolocumab",
+    "repatha"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticholesteremic Agents",
+    "PCSK9 Inhibitors"
+   ]
+  },
+  "alirocumab": {
+   "mesh": "C571059",
+   "heading": "alirocumab",
+   "names": [
+    "alirocumab",
+    "praluent"
+   ],
+   "question_names": [],
+   "actions": [
+    "PCSK9 Inhibitors"
+   ]
+  },
+  "inclisiran": {
+   "mesh": "C585830",
+   "heading": "ALN-PCS",
+   "names": [
+    "inclisiran",
+    "aln-pcs",
+    "aln-pcssc",
+    "leqvio"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "bempedoic acid": {
+   "mesh": "C581236",
+   "heading": "8-hydroxy-2,2,14,14-tetramethylpentadecanedioic acid",
+   "names": [
+    "bempedoic acid",
+    "nexletol",
+    "nilemdo"
+   ],
+   "question_names": [],
+   "actions": [
+    "Enzyme Inhibitors",
+    "Hypoglycemic Agents",
+    "Hypolipidemic Agents"
+   ]
+  },
+  "icosapent ethyl": {
+   "mesh": "C035276",
+   "heading": "eicosapentaenoic acid ethyl ester",
+   "names": [
+    "icosapent ethyl",
+    "icosapent",
+    "eicosapentaenoic acid ethyl ester",
+    "ethyl eicosapentaenoate",
+    "ethyl icosapentaenoate",
+    "ethyl eicosapentaenoic acid",
+    "ethyl-epa",
+    "ethyl-eicosapentaenoic acid",
+    "epadel",
+    "vascepa"
+   ],
+   "question_names": [],
+   "actions": [
+    "Lipid Regulating Agents",
+    "Platelet Aggregation Inhibitors"
+   ]
+  },
+  "fenofibrate": {
+   "mesh": "D011345",
+   "heading": "Fenofibrate",
+   "names": [
+    "fenofibrate",
+    "procetofen",
+    "phenofibrate",
+    "procetofene",
+    "lipanthyl",
+    "lipantil",
+    "lipidil-ter",
+    "lipidil ter",
+    "lipidil",
+    "secalip",
+    "supralip",
+    "fenofibrat fph",
+    "apo-feno-micro",
+    "apo feno micro",
+    "apo-fenofibrate",
+    "apo fenofibrate",
+    "controlip",
+    "durafenat",
+    "lofibra",
+    "gen-fenofibrate",
+    "gen fenofibrate",
+    "liparison",
+    "livesan",
+    "mtw-fenofibrat",
+    "mtw fenofibrat",
+    "tricor",
+    "normalip",
+    "novo-fenofibrate",
+    "novo fenofibrate",
+    "nu-fenofibrate",
+    "nu fenofibrate",
+    "pms-fenofibrate micro",
+    "pms fenofibrate micro",
+    "fenobeta",
+    "fenofanton",
+    "fenofibrat abz",
+    "fenofibrat al",
+    "fenofibrat azu",
+    "fenofibrat heumann",
+    "fenofibrat hexal",
+    "fenofibrat stada",
+    "fenofibrat von ct",
+    "fenofibrat-ratiopharm",
+    "fenofibrat ratiopharm",
+    "antara micronized procetofen"
+   ],
+   "question_names": [],
+   "actions": [
+    "Hypolipidemic Agents"
+   ]
+  },
+  "gemfibrozil": {
+   "mesh": "D015248",
+   "heading": "Gemfibrozil",
+   "names": [
+    "gemfibrozil",
+    "gemfibrosil",
+    "lopid",
+    "lopid r",
+    "lipur",
+    "apo-gemfibrozil",
+    "apogemfibrozil",
+    "apo gemfibrozil",
+    "ausgem",
+    "bolutol",
+    "chem mart gemfibrozil",
+    "dbl gemfibrozil",
+    "decrelip",
+    "gemfibrozilo bayvit",
+    "gemfibrozilo bexal",
+    "gemfibrozilo ur",
+    "gemhexal",
+    "gen-gemfibrozil",
+    "gengemfibrozil",
+    "gen gemfibrozil",
+    "genrx gemfibrozil",
+    "healthsense gemfibrozil",
+    "jezil",
+    "lipazil",
+    "lipox gemfi",
+    "litarek",
+    "novo-gemfibrozil",
+    "novo gemfibrozil",
+    "nu-gemfibrozil",
+    "nugemfibrozil",
+    "nu gemfibrozil",
+    "pilder",
+    "pms-gemfibrozil",
+    "pms gemfibrozil",
+    "sbpa gemfibrozil",
+    "terry white chemists gemfibrozil",
+    "trialmin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Cytochrome P-450 CYP2C8 Inhibitors",
+    "Hypolipidemic Agents"
+   ]
+  },
+  "bezafibrate": {
+   "mesh": "D001629",
+   "heading": "Bezafibrate",
+   "names": [
+    "bezafibrate",
+    "bezalip",
+    "cedur",
+    "bezamerck",
+    "bezafisal",
+    "lipox",
+    "reducterol",
+    "azufibrat",
+    "befibrat",
+    "beza-lande",
+    "beza lande",
+    "beza-puren",
+    "beza puren",
+    "bezabeta",
+    "bezacur",
+    "bezafibrat pb",
+    "regadrin b",
+    "sklerofibrat",
+    "solibay",
+    "difaterol",
+    "eulitop",
+    "durabezur"
+   ],
+   "question_names": [],
+   "actions": [
+    "Hypolipidemic Agents"
+   ]
+  },
+  "niacin": {
+   "mesh": "D009525",
+   "heading": "Niacin",
+   "names": [
+    "niacin",
+    "nicotinic acid",
+    "nicotinate",
+    "enduracin",
+    "induracin",
+    "nicobid",
+    "nicamin",
+    "nicocap",
+    "nicolar",
+    "wampocap",
+    "hemihydrate niacin lithium salt",
+    "niacin potassium salt",
+    "niacin aluminum salt",
+    "niacin ammonium salt",
+    "niacin tartrate",
+    "niacin zinc salt",
+    "niacin lithium salt",
+    "niacin sodium salt",
+    "niacin hydrochloride",
+    "niacin magnesium salt",
+    "niacin calcium salt",
+    "lithium nicotinate",
+    "niacin tosylate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Hypolipidemic Agents",
+    "Vasodilator Agents",
+    "Vitamin B Complex"
+   ]
+  },
+  "ramipril": {
+   "mesh": "D017257",
+   "heading": "Ramipril",
+   "names": [
+    "ramipril",
+    "triatec",
+    "acovil",
+    "altace",
+    "delix",
+    "ramace",
+    "tritace",
+    "zabien",
+    "carasel",
+    "vesdil"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents"
+   ]
+  },
+  "lisinopril": {
+   "mesh": "D017706",
+   "heading": "Lisinopril",
+   "names": [
+    "lisinopril",
+    "lysinopril",
+    "zestril",
+    "prinivil"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents",
+    "Cardiotonic Agents"
+   ]
+  },
+  "enalapril": {
+   "mesh": "D004656",
+   "heading": "Enalapril",
+   "names": [
+    "enalapril",
+    "renitec",
+    "renitek",
+    "enalapril maleate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents"
+   ]
+  },
+  "perindopril": {
+   "mesh": "D020913",
+   "heading": "Perindopril",
+   "names": [
+    "perindopril",
+    "pirindopril",
+    "perstarium",
+    "perindopril erbumine"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents"
+   ]
+  },
+  "captopril": {
+   "mesh": "D002216",
+   "heading": "Captopril",
+   "names": [
+    "captopril",
+    "capoten",
+    "lopirin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents"
+   ]
+  },
+  "quinapril": {
+   "mesh": "D000077583",
+   "heading": "Quinapril",
+   "names": [
+    "quinapril",
+    "accupril",
+    "quinapril hydrochloride"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents",
+    "Cardiovascular Agents"
+   ]
+  },
+  "trandolapril": {
+   "mesh": "C052035",
+   "heading": "trandolapril",
+   "names": [
+    "trandolapril",
+    "mavik",
+    "gopten",
+    "odrik",
+    "udrik"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents"
+   ]
+  },
+  "benazepril": {
+   "mesh": "C044946",
+   "heading": "benazepril",
+   "names": [
+    "benazepril",
+    "benazapril",
+    "benzazepril",
+    "benazepril hydrochloride",
+    "lotensin",
+    "cibacen",
+    "briem",
+    "labopal"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents"
+   ]
+  },
+  "fosinopril": {
+   "mesh": "D017328",
+   "heading": "Fosinopril",
+   "names": [
+    "fosinopril",
+    "fosenopril",
+    "fosinopril sodium",
+    "monopril",
+    "staril",
+    "newace",
+    "fosinorm",
+    "fozitec",
+    "fosinil",
+    "fositens",
+    "dynacil",
+    "tensocardil",
+    "hiperlex"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin-Converting Enzyme Inhibitors",
+    "Antihypertensive Agents"
+   ]
+  },
+  "losartan": {
+   "mesh": "D019808",
+   "heading": "Losartan",
+   "names": [
+    "losartan",
+    "losartan potassium",
+    "losartan monopotassium salt",
+    "cozaar"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin II Type 1 Receptor Blockers",
+    "Anti-Arrhythmia Agents",
+    "Antihypertensive Agents"
+   ]
+  },
+  "valsartan": {
+   "mesh": "D000068756",
+   "heading": "Valsartan",
+   "names": [
+    "valsartan",
+    "diovan",
+    "kalpress",
+    "miten",
+    "nisis",
+    "provas",
+    "tareg"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin II Type 1 Receptor Blockers",
+    "Antihypertensive Agents"
+   ]
+  },
+  "candesartan": {
+   "mesh": "C081643",
+   "heading": "candesartan",
+   "names": [
+    "candesartan",
+    "candesartan cilexetil",
+    "atacand"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin II Type 1 Receptor Blockers",
+    "Antihypertensive Agents"
+   ]
+  },
+  "irbesartan": {
+   "mesh": "D000077405",
+   "heading": "Irbesartan",
+   "names": [
+    "irbesartan",
+    "aprovel",
+    "karvea",
+    "avapro"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin II Type 1 Receptor Blockers",
+    "Antihypertensive Agents"
+   ]
+  },
+  "telmisartan": {
+   "mesh": "D000077333",
+   "heading": "Telmisartan",
+   "names": [
+    "telmisartan",
+    "pritor",
+    "micardis"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin II Type 1 Receptor Blockers",
+    "Antihypertensive Agents"
+   ]
+  },
+  "olmesartan": {
+   "mesh": "D000068557",
+   "heading": "Olmesartan Medoxomil",
+   "names": [
+    "olmesartan",
+    "olmesartan medoxomil",
+    "benicar",
+    "olmetec"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin II Type 1 Receptor Blockers",
+    "Antihypertensive Agents"
+   ]
+  },
+  "azilsartan": {
+   "mesh": "C521273",
+   "heading": "azilsartan",
+   "names": [
+    "azilsartan",
+    "azilsartan medoxomil",
+    "edarbi"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "eprosartan": {
+   "mesh": "C068373",
+   "heading": "eprosartan",
+   "names": [
+    "eprosartan",
+    "teveten"
+   ],
+   "question_names": [],
+   "actions": [
+    "Angiotensin II Type 2 Receptor Blockers",
+    "Antihypertensive Agents"
+   ]
+  },
+  "sacubitril": {
+   "mesh": "C000717211",
+   "heading": "sacubitril",
+   "names": [
+    "sacubitril",
+    "sacubitril/valsartan",
+    "sacubitril-valsartan",
+    "entresto"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "metoprolol": {
+   "mesh": "D008790",
+   "heading": "Metoprolol",
+   "names": [
+    "metoprolol",
+    "betaloc",
+    "betaloc-astra",
+    "betaloc astra",
+    "spesicor",
+    "spesikor",
+    "metoprolol tartrate",
+    "lopressor",
+    "betalok",
+    "beloc-duriles",
+    "beloc duriles",
+    "metoprolol succinate",
+    "metoprolol cr-xl",
+    "metoprolol cr xl",
+    "toprol-xl",
+    "toprol xl",
+    "seloken",
+    "toprol"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic beta-1 Receptor Antagonists",
+    "Anti-Arrhythmia Agents",
+    "Antihypertensive Agents",
+    "Sympatholytics"
+   ]
+  },
+  "bisoprolol": {
+   "mesh": "D017298",
+   "heading": "Bisoprolol",
+   "names": [
+    "bisoprolol",
+    "concor",
+    "bisoprolol fumarate",
+    "bisoprolol hydrochloride",
+    "bisoprolol methanesulfonate salt"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic beta-1 Receptor Antagonists",
+    "Antihypertensive Agents",
+    "Sympatholytics"
+   ]
+  },
+  "carvedilol": {
+   "mesh": "D000077261",
+   "heading": "Carvedilol",
+   "names": [
+    "carvedilol",
+    "coreg",
+    "dilatrend",
+    "querto",
+    "carvedilol hydrochloride",
+    "coropres",
+    "eucardic",
+    "kredex"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic alpha-1 Receptor Antagonists",
+    "Adrenergic beta-Antagonists",
+    "Antihypertensive Agents",
+    "Antioxidants",
+    "Calcium Channel Blockers",
+    "Vasodilator Agents"
+   ]
+  },
+  "atenolol": {
+   "mesh": "D001262",
+   "heading": "Atenolol",
+   "names": [
+    "atenolol",
+    "tenormine",
+    "tenormin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic beta-1 Receptor Antagonists",
+    "Anti-Arrhythmia Agents",
+    "Antihypertensive Agents",
+    "Sympatholytics"
+   ]
+  },
+  "propranolol": {
+   "mesh": "D011433",
+   "heading": "Propranolol",
+   "names": [
+    "propranolol",
+    "propanolol",
+    "rexigen",
+    "propranolol hydrochloride",
+    "inderal",
+    "avlocardyl",
+    "obsidan",
+    "obzidan",
+    "dociton",
+    "betadren",
+    "dexpropranolol",
+    "anaprilin",
+    "anapriline"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic beta-Antagonists",
+    "Anti-Arrhythmia Agents",
+    "Antihypertensive Agents",
+    "Vasodilator Agents"
+   ]
+  },
+  "nebivolol": {
+   "mesh": "D000068577",
+   "heading": "Nebivolol",
+   "names": [
+    "nebivolol",
+    "nebilet",
+    "nebivolol hydrochloride",
+    "bystolic",
+    "lobivon",
+    "silostar"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic beta-1 Receptor Agonists",
+    "Antihypertensive Agents",
+    "Vasodilator Agents"
+   ]
+  },
+  "labetalol": {
+   "mesh": "D007741",
+   "heading": "Labetalol",
+   "names": [
+    "labetalol",
+    "labetolol",
+    "trandate",
+    "normodyne",
+    "albetol",
+    "dilevalol",
+    "r-labetalol r",
+    "r labetalol r",
+    "labetalol hydrochloride",
+    "apo-labetalol",
+    "apolabetalol",
+    "apo labetalol",
+    "presolol"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic alpha-1 Receptor Antagonists",
+    "Adrenergic beta-Antagonists",
+    "Antihypertensive Agents",
+    "Sympathomimetics"
+   ]
+  },
+  "nadolol": {
+   "mesh": "D009248",
+   "heading": "Nadolol",
+   "names": [
+    "nadolol",
+    "corgard",
+    "solgol"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic beta-Antagonists",
+    "Anti-Arrhythmia Agents",
+    "Antihypertensive Agents",
+    "Sympatholytics"
+   ]
+  },
+  "sotalol": {
+   "mesh": "D013015",
+   "heading": "Sotalol",
+   "names": [
+    "sotalol",
+    "sotalol hydrochloride",
+    "sotalol monohydrochloride",
+    "darob"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic beta-Antagonists",
+    "Anti-Arrhythmia Agents",
+    "Sympatholytics"
+   ]
+  },
+  "esmolol": {
+   "mesh": "C036604",
+   "heading": "esmolol",
+   "names": [
+    "esmolol",
+    "brevibloc",
+    "esmolol hydrochloride"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic beta-1 Receptor Antagonists"
+   ]
+  },
+  "amlodipine": {
+   "mesh": "D017311",
+   "heading": "Amlodipine",
+   "names": [
+    "amlodipine",
+    "norvasc",
+    "amlor",
+    "istin",
+    "amlodipine maleate",
+    "amlodipine besylate",
+    "astudal",
+    "amlodis"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Calcium Channel Blockers",
+    "Vasodilator Agents"
+   ]
+  },
+  "nifedipine": {
+   "mesh": "D009543",
+   "heading": "Nifedipine",
+   "names": [
+    "nifedipine",
+    "procardia xl",
+    "nifedipine-gtis",
+    "nifedipine gtis",
+    "adalat",
+    "nifedipine monohydrochloride",
+    "procardia",
+    "nifangin",
+    "fenigidin",
+    "corinfar",
+    "korinfar",
+    "cordipin",
+    "cordipine",
+    "vascard"
+   ],
+   "question_names": [],
+   "actions": [
+    "Calcium Channel Blockers",
+    "Tocolytic Agents",
+    "Vasodilator Agents"
+   ]
+  },
+  "felodipine": {
+   "mesh": "D015736",
+   "heading": "Felodipine",
+   "names": [
+    "felodipine",
+    "plendil",
+    "modip",
+    "flodil",
+    "felo biochemie",
+    "felo-puren",
+    "felo puren",
+    "felobeta",
+    "felocor",
+    "felodur",
+    "felogamma",
+    "fensel",
+    "renedil",
+    "munobal",
+    "felodipin abz",
+    "felodipin al",
+    "felodipin azu",
+    "felodipin dura",
+    "felodipin heumann",
+    "felodipin stada",
+    "felodipin von ct",
+    "felodipin-ratiopharm",
+    "felodipin ratiopharm",
+    "perfudal"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Arrhythmia Agents",
+    "Antihypertensive Agents",
+    "Calcium Channel Blockers",
+    "Vasodilator Agents"
+   ]
+  },
+  "nimodipine": {
+   "mesh": "D009553",
+   "heading": "Nimodipine",
+   "names": [
+    "nimodipine",
+    "nimotop",
+    "admon",
+    "brainal",
+    "calnit",
+    "kenesil",
+    "nimodipin hexal",
+    "nimodipin-isis",
+    "nimodipin isis",
+    "nimodipino bayvit",
+    "remontal",
+    "nymalize"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Calcium Channel Blockers",
+    "Vasodilator Agents"
+   ]
+  },
+  "nicardipine": {
+   "mesh": "D009529",
+   "heading": "Nicardipine",
+   "names": [
+    "nicardipine",
+    "nicardipine la",
+    "perdipine",
+    "nicardipino seid",
+    "cardene",
+    "antagonil",
+    "vasonase",
+    "cardene sr",
+    "nicardipine hydrochloride",
+    "loxen",
+    "lucenfal",
+    "dagan",
+    "flusemide",
+    "lecibral",
+    "lincil",
+    "nicardipino ratiopharm",
+    "ridene"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Calcium Channel Blockers",
+    "Vasodilator Agents"
+   ]
+  },
+  "lercanidipine": {
+   "mesh": "C060343",
+   "heading": "lercanidipine",
+   "names": [
+    "lercanidipine",
+    "lercanidipine hydrochloride",
+    "zanidip",
+    "lerdip",
+    "lercadip"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Calcium Channel Blockers"
+   ]
+  },
+  "diltiazem": {
+   "mesh": "D004110",
+   "heading": "Diltiazem",
+   "names": [
+    "diltiazem",
+    "diltiazem malate",
+    "dilacor xr",
+    "dilzem",
+    "aldizem",
+    "cardil",
+    "cardizem",
+    "dilren",
+    "diltiazem hydrochloride",
+    "tiazac",
+    "dilacor"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Calcium Channel Blockers",
+    "Cardiovascular Agents",
+    "Vasodilator Agents"
+   ]
+  },
+  "verapamil": {
+   "mesh": "D014700",
+   "heading": "Verapamil",
+   "names": [
+    "verapamil",
+    "iproveratril",
+    "falicard",
+    "izoptin",
+    "isoptin",
+    "isoptine",
+    "dexverapamil",
+    "finoptin",
+    "calan",
+    "lekoptin",
+    "cordilox",
+    "verapamil hydrochloride"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Arrhythmia Agents",
+    "Calcium Channel Blockers",
+    "Vasodilator Agents"
+   ]
+  },
+  "hydrochlorothiazide": {
+   "mesh": "D006852",
+   "heading": "Hydrochlorothiazide",
+   "names": [
+    "hydrochlorothiazide",
+    "dichlothiazide",
+    "dihydrochlorothiazide",
+    "sectrazide",
+    "oretic",
+    "hypothiazide",
+    "hydrodiuril",
+    "esidrix",
+    "esidrex"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Diuretics",
+    "Sodium Chloride Symporter Inhibitors"
+   ]
+  },
+  "chlorthalidone": {
+   "mesh": "D002752",
+   "heading": "Chlorthalidone",
+   "names": [
+    "chlorthalidone",
+    "chlortalidone",
+    "oxodoline",
+    "phthalamudine",
+    "chlorphthalidolone",
+    "hygroton",
+    "thalitone"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Diuretics",
+    "Sodium Chloride Symporter Inhibitors"
+   ]
+  },
+  "indapamide": {
+   "mesh": "D007190",
+   "heading": "Indapamide",
+   "names": [
+    "indapamide",
+    "metindamide"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Diuretics",
+    "Sodium Chloride Symporter Inhibitors"
+   ]
+  },
+  "furosemide": {
+   "mesh": "D005665",
+   "heading": "Furosemide",
+   "names": [
+    "furosemide",
+    "frusemide",
+    "frusemid",
+    "fursemide",
+    "lasix",
+    "furosemide monosodium salt",
+    "furosemide monohydrochloride",
+    "fusid",
+    "furantral",
+    "furanthril",
+    "errolon"
+   ],
+   "question_names": [],
+   "actions": [
+    "Diuretics",
+    "Sodium Potassium Chloride Symporter Inhibitors"
+   ]
+  },
+  "bumetanide": {
+   "mesh": "D002034",
+   "heading": "Bumetanide",
+   "names": [
+    "bumetanide",
+    "bumethanide",
+    "bumedyl",
+    "bumex",
+    "burinex",
+    "drenural",
+    "fordiuran",
+    "miccil"
+   ],
+   "question_names": [],
+   "actions": [
+    "Diuretics",
+    "Sodium Potassium Chloride Symporter Inhibitors"
+   ]
+  },
+  "torsemide": {
+   "mesh": "D000077786",
+   "heading": "Torsemide",
+   "names": [
+    "torsemide",
+    "torasemide",
+    "demadex"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Diuretics",
+    "Sodium Potassium Chloride Symporter Inhibitors"
+   ]
+  },
+  "spironolactone": {
+   "mesh": "D013148",
+   "heading": "Spironolactone",
+   "names": [
+    "spironolactone",
+    "verospirone",
+    "spirolactone",
+    "veroshpiron",
+    "aldactone",
+    "aldactone a",
+    "spirolang",
+    "aquareduct",
+    "duraspiron",
+    "espironolactona alter",
+    "espironolactona mundogen",
+    "flumach",
+    "frumikal",
+    "jenaspiron",
+    "novo-spiroton",
+    "novospiroton",
+    "novo spiroton",
+    "practon",
+    "spiractin",
+    "spiro von ct",
+    "spirobeta",
+    "spirogamma",
+    "spironone",
+    "spirospare",
+    "verospiron",
+    "spirono-isis",
+    "spirono isis"
+   ],
+   "question_names": [],
+   "actions": [
+    "Diuretics",
+    "Mineralocorticoid Receptor Antagonists"
+   ]
+  },
+  "eplerenone": {
+   "mesh": "D000077545",
+   "heading": "Eplerenone",
+   "names": [
+    "eplerenone",
+    "eplerenon",
+    "inspra"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Mineralocorticoid Receptor Antagonists"
+   ]
+  },
+  "finerenone": {
+   "mesh": "C576501",
+   "heading": "finerenone",
+   "names": [
+    "finerenone",
+    "kerendia"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "digoxin": {
+   "mesh": "D004077",
+   "heading": "Digoxin",
+   "names": [
+    "digoxin",
+    "lanoxin",
+    "lenoxin",
+    "lanoxin-pg",
+    "lanoxin pg",
+    "lanoxicaps",
+    "dilanacin",
+    "mapluxin",
+    "lanicor",
+    "lanacordin",
+    "digoxine nativelle",
+    "hemigoxine nativelle",
+    "digoxina boehringer",
+    "digoregen",
+    "digitek",
+    "digacin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Arrhythmia Agents",
+    "Cardiotonic Agents",
+    "Enzyme Inhibitors"
+   ]
+  },
+  "ivabradine": {
+   "mesh": "D000077550",
+   "heading": "Ivabradine",
+   "names": [
+    "ivabradine",
+    "corlanor"
+   ],
+   "question_names": [],
+   "actions": [
+    "Cardiovascular Agents"
+   ]
+  },
+  "vericiguat": {
+   "mesh": "C000603960",
+   "heading": "vericiguat",
+   "names": [
+    "vericiguat",
+    "verquvo"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "hydralazine": {
+   "mesh": "D006830",
+   "heading": "Hydralazine",
+   "names": [
+    "hydralazine",
+    "apressin",
+    "hydrazinophthalazine",
+    "hydrallazin",
+    "nepresol",
+    "hydralazine hydrochloride",
+    "apressoline",
+    "apresoline",
+    "hydralazine mono-hydrochloride",
+    "hydralazine mono hydrochloride"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antihypertensive Agents",
+    "Vasodilator Agents"
+   ]
+  },
+  "isosorbide dinitrate": {
+   "mesh": "D007548",
+   "heading": "Isosorbide Dinitrate",
+   "names": [
+    "isosorbide dinitrate",
+    "isotrate",
+    "isoket",
+    "isordil",
+    "sorbitrate",
+    "dilatrate",
+    "iso-bid",
+    "isobid",
+    "iso bid",
+    "isodinit",
+    "isomak r",
+    "nitrosorbide",
+    "sorbonit"
+   ],
+   "question_names": [],
+   "actions": [
+    "Nitric Oxide Donors",
+    "Vasodilator Agents"
+   ]
+  },
+  "isosorbide mononitrate": {
+   "mesh": "C030397",
+   "heading": "isosorbide-5-mononitrate",
+   "names": [
+    "isosorbide mononitrate",
+    "monocinque",
+    "imdur",
+    "monoket",
+    "olicard-retard",
+    "elantan",
+    "monizid",
+    "mononit"
+   ],
+   "question_names": [],
+   "actions": [
+    "Nitric Oxide Donors",
+    "Vasodilator Agents"
+   ]
+  },
+  "nitroglycerin": {
+   "mesh": "D005996",
+   "heading": "Nitroglycerin",
+   "names": [
+    "nitroglycerin",
+    "glyceryl trinitrate",
+    "nitroglycerine",
+    "nitro-dur",
+    "nitrodur",
+    "nitro dur",
+    "sustac",
+    "tridil",
+    "trinitrin",
+    "anginine",
+    "gilustenon",
+    "nitrangin",
+    "nitro-bid",
+    "nitrobid",
+    "nitro bid",
+    "nitrocard",
+    "nitroderm",
+    "nitroderm tts",
+    "nitroglyn",
+    "nitrol",
+    "nitrolan",
+    "nitrong",
+    "nitrospan",
+    "nitrostat",
+    "perlinganit",
+    "susadrin",
+    "sustak",
+    "sustonit",
+    "transderm nitro",
+    "trinitrolong"
+   ],
+   "question_names": [
+    "gtn"
+   ],
+   "actions": [
+    "Explosive Agents",
+    "Vasodilator Agents"
+   ]
+  },
+  "ranolazine": {
+   "mesh": "D000069458",
+   "heading": "Ranolazine",
+   "names": [
+    "ranolazine",
+    "renolazine",
+    "ranexa",
+    "ranolazine hydrochloride",
+    "ranolazine hcl",
+    "ranolazine dihydrochloride"
+   ],
+   "question_names": [],
+   "actions": [
+    "Cardiovascular Agents",
+    "Sodium Channel Blockers"
+   ]
+  },
+  "amiodarone": {
+   "mesh": "D000638",
+   "heading": "Amiodarone",
+   "names": [
+    "amiodarone",
+    "amiobeta",
+    "cordarone",
+    "kordaron",
+    "amiodarex",
+    "cordarex",
+    "trangorex",
+    "amiodarona",
+    "amiohexal",
+    "aratac",
+    "braxan",
+    "corbionax",
+    "ortacrone",
+    "rytmarone",
+    "tachydaron",
+    "amiodarone hydrochloride"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Arrhythmia Agents",
+    "Cytochrome P-450 CYP1A2 Inhibitors",
+    "Cytochrome P-450 CYP2C9 Inhibitors",
+    "Cytochrome P-450 CYP2D6 Inhibitors",
+    "Cytochrome P-450 CYP3A Inhibitors",
+    "Potassium Channel Blockers",
+    "Sodium Channel Blockers",
+    "Vasodilator Agents"
+   ]
+  },
+  "dronedarone": {
+   "mesh": "D000077764",
+   "heading": "Dronedarone",
+   "names": [
+    "dronedarone",
+    "multaq"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Arrhythmia Agents"
+   ]
+  },
+  "flecainide": {
+   "mesh": "D005424",
+   "heading": "Flecainide",
+   "names": [
+    "flecainide",
+    "tambocor",
+    "flecainide acetate",
+    "flecainide monoacetate",
+    "flecadura",
+    "flecainid-isis",
+    "flecainid isis",
+    "flecatab",
+    "apocard"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Arrhythmia Agents",
+    "Voltage-Gated Sodium Channel Blockers"
+   ]
+  },
+  "propafenone": {
+   "mesh": "D011405",
+   "heading": "Propafenone",
+   "names": [
+    "propafenone",
+    "prolecofen",
+    "rythmol",
+    "rytmonorm",
+    "arythmol",
+    "norfenon",
+    "pintoform",
+    "propafenon minden",
+    "fenoprain",
+    "propafenone hydrochloride",
+    "apo-propafenone",
+    "cuxafenon",
+    "jutanorm",
+    "nistaken",
+    "propamerck",
+    "rytmogenat",
+    "rytmo-puren",
+    "propafenon hexal",
+    "baxarytmon",
+    "propafenon al"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Arrhythmia Agents",
+    "Voltage-Gated Sodium Channel Blockers"
+   ]
+  },
+  "colchicine": {
+   "mesh": "D003078",
+   "heading": "Colchicine",
+   "names": [
+    "colchicine",
+    "colcrys"
+   ],
+   "question_names": [],
+   "actions": [
+    "Gout Suppressants",
+    "Tubulin Modulators"
+   ]
+  },
+  "empagliflozin": {
+   "mesh": "C570240",
+   "heading": "empagliflozin",
+   "names": [
+    "empagliflozin",
+    "jardiance"
+   ],
+   "question_names": [],
+   "actions": [
+    "Sodium-Glucose Transporter 2 Inhibitors"
+   ]
+  },
+  "dapagliflozin": {
+   "mesh": "C529054",
+   "heading": "dapagliflozin",
+   "names": [
+    "dapagliflozin",
+    "farxiga",
+    "forxiga"
+   ],
+   "question_names": [],
+   "actions": [
+    "Sodium-Glucose Transporter 2 Inhibitors"
+   ]
+  },
+  "canagliflozin": {
+   "mesh": "D000068896",
+   "heading": "Canagliflozin",
+   "names": [
+    "canagliflozin",
+    "invokana",
+    "anhydrous canagliflozin",
+    "canagliflozin hemihydrate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Sodium-Glucose Transporter 2 Inhibitors"
+   ]
+  },
+  "sotagliflozin": {
+   "mesh": "C575681",
+   "heading": "sotagliflozin",
+   "names": [
+    "sotagliflozin",
+    "inpefa"
+   ],
+   "question_names": [],
+   "actions": [
+    "Sodium-Glucose Transporter 2 Inhibitors"
+   ]
+  },
+  "ertugliflozin": {
+   "mesh": "C570288",
+   "heading": "ertugliflozin",
+   "names": [
+    "ertugliflozin",
+    "steglatro"
+   ],
+   "question_names": [],
+   "actions": [
+    "Sodium-Glucose Transporter 2 Inhibitors"
+   ]
+  },
+  "semaglutide": {
+   "mesh": "D000099194",
+   "heading": "Semaglutide",
+   "names": [
+    "semaglutide",
+    "ozempic",
+    "rybelsus",
+    "wegovy"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Obesity Agents",
+    "Glucagon-Like Peptide-1 Receptor Agonists"
+   ]
+  },
+  "liraglutide": {
+   "mesh": "D000069450",
+   "heading": "Liraglutide",
+   "names": [
+    "liraglutide",
+    "victoza",
+    "saxenda"
+   ],
+   "question_names": [],
+   "actions": [
+    "Glucagon-Like Peptide-1 Receptor Agonists",
+    "Incretins"
+   ]
+  },
+  "dulaglutide": {
+   "mesh": "C555680",
+   "heading": "dulaglutide",
+   "names": [
+    "dulaglutide",
+    "trulicity"
+   ],
+   "question_names": [],
+   "actions": [
+    "Glucagon-Like Peptide-1 Receptor Agonists"
+   ]
+  },
+  "exenatide": {
+   "mesh": "D000077270",
+   "heading": "Exenatide",
+   "names": [
+    "exenatide",
+    "byetta",
+    "bydureon"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Obesity Agents",
+    "Glucagon-Like Peptide-1 Receptor Agonists",
+    "Incretins"
+   ]
+  },
+  "tirzepatide": {
+   "mesh": "D000098860",
+   "heading": "Tirzepatide",
+   "names": [
+    "tirzepatide",
+    "zepbound",
+    "mounjaro"
+   ],
+   "question_names": [],
+   "actions": [
+    "Glucagon-Like Peptide-1 Receptor Agonists"
+   ]
+  },
+  "metformin": {
+   "mesh": "D008687",
+   "heading": "Metformin",
+   "names": [
+    "metformin",
+    "dimethylbiguanidine",
+    "dimethylguanylguanidine",
+    "glucophage",
+    "metformin hydrochloride",
+    "metformin hcl"
+   ],
+   "question_names": [],
+   "actions": [
+    "Hypoglycemic Agents"
+   ]
+  },
+  "pioglitazone": {
+   "mesh": "D000077205",
+   "heading": "Pioglitazone",
+   "names": [
+    "pioglitazone",
+    "pioglitazone hydrochloride",
+    "actos"
+   ],
+   "question_names": [],
+   "actions": [
+    "Hypoglycemic Agents"
+   ]
+  },
+  "donepezil": {
+   "mesh": "D000077265",
+   "heading": "Donepezil",
+   "names": [
+    "donepezil",
+    "donepezil hydrochloride",
+    "aricept",
+    "eranz",
+    "donepezilium oxalate trihydrate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Cholinesterase Inhibitors",
+    "Nootropic Agents"
+   ]
+  },
+  "rivastigmine": {
+   "mesh": "D000068836",
+   "heading": "Rivastigmine",
+   "names": [
+    "rivastigmine",
+    "exelon",
+    "rivastigminetartrate",
+    "rivastigmine hydrogen tartrate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Cholinesterase Inhibitors",
+    "Neuroprotective Agents"
+   ]
+  },
+  "galantamine": {
+   "mesh": "D005702",
+   "heading": "Galantamine",
+   "names": [
+    "galantamine",
+    "galantamin",
+    "galanthamine",
+    "lycoremine",
+    "nivaline",
+    "nivalin",
+    "galanthamine hydrobromide",
+    "razadyne",
+    "reminyl"
+   ],
+   "question_names": [],
+   "actions": [
+    "Cholinesterase Inhibitors",
+    "Nootropic Agents",
+    "Parasympathomimetics"
+   ]
+  },
+  "memantine": {
+   "mesh": "D008559",
+   "heading": "Memantine",
+   "names": [
+    "memantine",
+    "memantin",
+    "memantine hydrochloride",
+    "axura",
+    "ebixa",
+    "namenda"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antiparkinson Agents",
+    "Dopamine Agents",
+    "Excitatory Amino Acid Antagonists"
+   ]
+  },
+  "lecanemab": {
+   "mesh": "C000612089",
+   "heading": "lecanemab",
+   "names": [
+    "lecanemab",
+    "lecanemab-irmb",
+    "leqembi"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "donanemab": {
+   "mesh": "C000729112",
+   "heading": "donanemab",
+   "names": [
+    "donanemab",
+    "donanemab-azbt",
+    "kisunla"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "aducanumab": {
+   "mesh": "C000600266",
+   "heading": "aducanumab",
+   "names": [
+    "aducanumab",
+    "aduhelm",
+    "aducanumab-avwa"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "levodopa": {
+   "mesh": "D007980",
+   "heading": "Levodopa",
+   "names": [
+    "levodopa",
+    "l-dopa",
+    "sinemet",
+    "madopar",
+    "l dopa",
+    "larodopa",
+    "levopa",
+    "dopaflex",
+    "dopar"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antiparkinson Agents",
+    "Dopamine Agents"
+   ]
+  },
+  "carbidopa": {
+   "mesh": "D002230",
+   "heading": "Carbidopa",
+   "names": [
+    "carbidopa",
+    "methyldopahydrazine",
+    "lodosin",
+    "lodosyn"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antiparkinson Agents",
+    "Aromatic Amino Acid Decarboxylase Inhibitors",
+    "Dopamine Agents"
+   ]
+  },
+  "pramipexole": {
+   "mesh": "D000077487",
+   "heading": "Pramipexole",
+   "names": [
+    "pramipexole",
+    "pramipexol",
+    "mirapex",
+    "sifrol",
+    "pramipexole dihydrochloride",
+    "pramipexole hydrochloride monohydrate",
+    "pramipexole dihydrochloride anhydrous"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antioxidants",
+    "Antiparkinson Agents",
+    "Dopamine Agonists"
+   ]
+  },
+  "ropinirole": {
+   "mesh": "C046649",
+   "heading": "ropinirole",
+   "names": [
+    "ropinirole",
+    "ropinirol",
+    "ropinirole hydrochloride",
+    "requip"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antiparkinson Agents",
+    "Dopamine Agonists"
+   ]
+  },
+  "rotigotine": {
+   "mesh": "C047508",
+   "heading": "rotigotine",
+   "names": [
+    "rotigotine",
+    "rotigotine cds",
+    "neupro"
+   ],
+   "question_names": [],
+   "actions": [
+    "Dopamine Agonists"
+   ]
+  },
+  "rasagiline": {
+   "mesh": "C031967",
+   "heading": "rasagiline",
+   "names": [
+    "rasagiline",
+    "rasagiline hydrochloride",
+    "azilect"
+   ],
+   "question_names": [],
+   "actions": [
+    "Monoamine Oxidase Inhibitors",
+    "Neuroprotective Agents"
+   ]
+  },
+  "selegiline": {
+   "mesh": "D012642",
+   "heading": "Selegiline",
+   "names": [
+    "selegiline",
+    "l-deprenyl",
+    "selegyline",
+    "deprenyl",
+    "eldepryl",
+    "selegiline hydrochloride",
+    "deprenalin",
+    "deprenil",
+    "zelapar",
+    "yumex",
+    "humex",
+    "jumex",
+    "emsam"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antidepressive Agents",
+    "Antiparkinson Agents",
+    "Monoamine Oxidase Inhibitors",
+    "Neuroprotective Agents"
+   ]
+  },
+  "safinamide": {
+   "mesh": "C092797",
+   "heading": "safinamide",
+   "names": [
+    "safinamide",
+    "safinamide methanesulfonate",
+    "fbap methanesulfonate",
+    "xadago"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "entacapone": {
+   "mesh": "C071192",
+   "heading": "entacapone",
+   "names": [
+    "entacapone",
+    "comtan",
+    "comtess"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antiparkinson Agents",
+    "Catechol O-Methyltransferase Inhibitors"
+   ]
+  },
+  "opicapone": {
+   "mesh": "C549349",
+   "heading": "opicapone",
+   "names": [
+    "opicapone",
+    "ongentys"
+   ],
+   "question_names": [],
+   "actions": [
+    "Catechol O-Methyltransferase Inhibitors"
+   ]
+  },
+  "amantadine": {
+   "mesh": "D000547",
+   "heading": "Amantadine",
+   "names": [
+    "amantadine",
+    "adamantylamine",
+    "amantadine sulfate",
+    "symmetrel",
+    "mantadix",
+    "endantadine",
+    "viregyt",
+    "wiregyt",
+    "amantadine hydrochloride",
+    "midantan",
+    "adekin",
+    "amanta-hci-azu",
+    "amantahciazu",
+    "amanta hci azu",
+    "amantadin stada",
+    "amantadin-ratiopharm",
+    "amantadinratiopharm",
+    "amantadin ratiopharm",
+    "amantadina juventus",
+    "amantadina llorente",
+    "amixx",
+    "cerebramed",
+    "gen-amantadine",
+    "genamantadine",
+    "gen amantadine",
+    "infecto-flu",
+    "infectoflu",
+    "infecto flu",
+    "pms-amantadine",
+    "pmsamantadine",
+    "pms amantadine",
+    "symadine",
+    "amantadin al",
+    "amantadin-neuraxpharm",
+    "amantadinneuraxpharm",
+    "amantadin neuraxpharm",
+    "tregor",
+    "amanta-sulfate-azu",
+    "amantasulfateazu",
+    "amanta sulfate azu",
+    "amantadin azu"
+   ],
+   "question_names": [],
+   "actions": [
+    "Analgesics, Non-Narcotic",
+    "Antiparkinson Agents",
+    "Antiviral Agents",
+    "Dopamine Agents"
+   ]
+  },
+  "apomorphine": {
+   "mesh": "D001058",
+   "heading": "Apomorphine",
+   "names": [
+    "apomorphine",
+    "apomorphine chloride",
+    "anhydrous apomorphine hydrochloride",
+    "apomorphine hydrochloride anhydrous",
+    "apomorphine hydrochloride",
+    "apokinon",
+    "apomorphin-teclapharm",
+    "apomorphin teclapharm",
+    "britaject",
+    "hemihydrate apomorphine hydrochloride"
+   ],
+   "question_names": [],
+   "actions": [
+    "Dopamine Agonists",
+    "Emetics"
+   ]
+  },
+  "levetiracetam": {
+   "mesh": "D000077287",
+   "heading": "Levetiracetam",
+   "names": [
+    "levetiracetam",
+    "s-isomer etiracetam",
+    "s isomer etiracetam",
+    "r-isomer etiracetam",
+    "r isomer etiracetam",
+    "keppra",
+    "etiracetam"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Nootropic Agents"
+   ]
+  },
+  "lamotrigine": {
+   "mesh": "D000077213",
+   "heading": "Lamotrigine",
+   "names": [
+    "lamotrigine",
+    "lamictal",
+    "labileno",
+    "crisomet",
+    "lamiktal"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Antipsychotic Agents",
+    "Calcium Channel Blockers",
+    "Sodium Channel Blockers"
+   ]
+  },
+  "valproate": {
+   "mesh": "D014635",
+   "heading": "Valproic Acid",
+   "names": [
+    "valproate",
+    "valproic acid",
+    "divalproex",
+    "sodium valproate",
+    "valproate sodium",
+    "dipropyl acetate",
+    "magnesium valproate",
+    "divalproex sodium",
+    "semisodium valproate",
+    "depakote",
+    "vupral",
+    "ergenyl",
+    "depakene",
+    "convulsofin",
+    "depakine",
+    "calcium valproate",
+    "valproate calcium",
+    "propylisopropylacetic acid"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Antimanic Agents",
+    "Enzyme Inhibitors",
+    "GABA Agents"
+   ]
+  },
+  "carbamazepine": {
+   "mesh": "D002220",
+   "heading": "Carbamazepine",
+   "names": [
+    "carbamazepine",
+    "tegretol",
+    "carbamazepine phosphate",
+    "carbamazepine hydrochloride",
+    "carbamazepine acetate",
+    "carbamazepine dihydrate",
+    "amizepine",
+    "carbazepin",
+    "epitol",
+    "finlepsin",
+    "neurotol",
+    "carbamazepine anhydrous"
+   ],
+   "question_names": [],
+   "actions": [
+    "Analgesics, Non-Narcotic",
+    "Anticonvulsants",
+    "Antimanic Agents",
+    "Cytochrome P-450 CYP3A Inducers",
+    "Sodium Channel Blockers"
+   ]
+  },
+  "oxcarbazepine": {
+   "mesh": "D000078330",
+   "heading": "Oxcarbazepine",
+   "names": [
+    "oxcarbazepine",
+    "trileptal",
+    "timox"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Cytochrome P-450 CYP3A Inducers",
+    "Voltage-Gated Sodium Channel Blockers"
+   ]
+  },
+  "eslicarbazepine": {
+   "mesh": "C416835",
+   "heading": "eslicarbazepine acetate",
+   "names": [
+    "eslicarbazepine",
+    "eslicarbazepine acetate",
+    "aptiom",
+    "zebinix"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Voltage-Gated Sodium Channel Blockers"
+   ]
+  },
+  "phenytoin": {
+   "mesh": "D010672",
+   "heading": "Phenytoin",
+   "names": [
+    "phenytoin",
+    "diphenylhydantoin",
+    "fenitoin",
+    "dihydan",
+    "difenin",
+    "dilantin",
+    "epamin",
+    "hydantol",
+    "antisacer",
+    "epanutin",
+    "phenytoin sodium",
+    "sodium diphenylhydantoinate",
+    "phenhydan"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Cytochrome P-450 CYP1A2 Inducers",
+    "Voltage-Gated Sodium Channel Blockers"
+   ]
+  },
+  "lacosamide": {
+   "mesh": "D000078334",
+   "heading": "Lacosamide",
+   "names": [
+    "lacosamide",
+    "vimpat"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Voltage-Gated Sodium Channel Blockers"
+   ]
+  },
+  "topiramate": {
+   "mesh": "D000077236",
+   "heading": "Topiramate",
+   "names": [
+    "topiramate",
+    "topamax",
+    "epitomax"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Hypoglycemic Agents"
+   ]
+  },
+  "zonisamide": {
+   "mesh": "D000078305",
+   "heading": "Zonisamide",
+   "names": [
+    "zonisamide",
+    "zonisamide monosodium",
+    "zonegran"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Calcium Channel Blockers"
+   ]
+  },
+  "brivaracetam": {
+   "mesh": "C482793",
+   "heading": "brivaracetam",
+   "names": [
+    "brivaracetam",
+    "briviact"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants"
+   ]
+  },
+  "perampanel": {
+   "mesh": "C551441",
+   "heading": "perampanel",
+   "names": [
+    "perampanel",
+    "fycompa",
+    "perampanel hydrate"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "cenobamate": {
+   "mesh": "C000654784",
+   "heading": "Cenobamate",
+   "names": [
+    "cenobamate",
+    "xcopri"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants"
+   ]
+  },
+  "clobazam": {
+   "mesh": "D000078306",
+   "heading": "Clobazam",
+   "names": [
+    "clobazam",
+    "urbanyl",
+    "frisium"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Anxiety Agents",
+    "Anticonvulsants",
+    "GABA-A Receptor Agonists"
+   ]
+  },
+  "gabapentin": {
+   "mesh": "D000077206",
+   "heading": "Gabapentin",
+   "names": [
+    "gabapentin",
+    "apo-gabapentin",
+    "apogabapentin",
+    "apo gabapentin",
+    "gabapentin hexal",
+    "gabapentin stada",
+    "gabapentin-ratiopharm",
+    "gabapentin ratiopharm",
+    "novo-gabapentin",
+    "novogabapentin",
+    "novo gabapentin",
+    "pms-gabapentin",
+    "neurontin",
+    "convalis"
+   ],
+   "question_names": [],
+   "actions": [
+    "Analgesics",
+    "Anti-Anxiety Agents",
+    "Anticonvulsants",
+    "Antimanic Agents",
+    "Excitatory Amino Acid Antagonists"
+   ]
+  },
+  "pregabalin": {
+   "mesh": "D000069583",
+   "heading": "Pregabalin",
+   "names": [
+    "pregabalin",
+    "lyrica"
+   ],
+   "question_names": [],
+   "actions": [
+    "Analgesics",
+    "Anti-Anxiety Agents",
+    "Anticonvulsants",
+    "Calcium Channel Blockers"
+   ]
+  },
+  "phenobarbital": {
+   "mesh": "D010634",
+   "heading": "Phenobarbital",
+   "names": [
+    "phenobarbital",
+    "phenemal",
+    "phenobarbitone",
+    "phenylethylbarbituric acid",
+    "phenylbarbital",
+    "gardenal",
+    "hysteps",
+    "phenobarbital sodium",
+    "monosodium salt phenobarbital"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anticonvulsants",
+    "Cytochrome P-450 CYP2B6 Inducers",
+    "Cytochrome P-450 CYP3A Inducers",
+    "Excitatory Amino Acid Antagonists",
+    "GABA Modulators",
+    "Hypnotics and Sedatives"
+   ]
+  },
+  "sumatriptan": {
+   "mesh": "D018170",
+   "heading": "Sumatriptan",
+   "names": [
+    "sumatriptan",
+    "sumatriptan succinate",
+    "imigran"
+   ],
+   "question_names": [],
+   "actions": [
+    "Serotonin 5-HT1 Receptor Agonists",
+    "Vasoconstrictor Agents"
+   ]
+  },
+  "rizatriptan": {
+   "mesh": "C093622",
+   "heading": "rizatriptan",
+   "names": [
+    "rizatriptan",
+    "maxalt",
+    "rizatriptan benzoate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Serotonin Receptor Agonists"
+   ]
+  },
+  "zolmitriptan": {
+   "mesh": "C089750",
+   "heading": "zolmitriptan",
+   "names": [
+    "zolmitriptan",
+    "zomig",
+    "zomigoro",
+    "ascotop",
+    "flezol"
+   ],
+   "question_names": [],
+   "actions": [
+    "Serotonin 5-HT1 Receptor Agonists"
+   ]
+  },
+  "eletriptan": {
+   "mesh": "C115647",
+   "heading": "eletriptan",
+   "names": [
+    "eletriptan",
+    "eletriptan hydrobromide",
+    "relpax"
+   ],
+   "question_names": [],
+   "actions": [
+    "Serotonin Receptor Agonists"
+   ]
+  },
+  "naratriptan": {
+   "mesh": "C106783",
+   "heading": "naratriptan",
+   "names": [
+    "naratriptan",
+    "naratriptan hydrochloride",
+    "amerge",
+    "colatan",
+    "naramig"
+   ],
+   "question_names": [],
+   "actions": [
+    "Serotonin 5-HT1 Receptor Agonists",
+    "Vasoconstrictor Agents"
+   ]
+  },
+  "almotriptan": {
+   "mesh": "C409045",
+   "heading": "almotriptan",
+   "names": [
+    "almotriptan",
+    "axert",
+    "almotriptan malate",
+    "almogran"
+   ],
+   "question_names": [],
+   "actions": [
+    "Serotonin Receptor Agonists"
+   ]
+  },
+  "frovatriptan": {
+   "mesh": "C108128",
+   "heading": "frovatriptan",
+   "names": [
+    "frovatriptan",
+    "frova",
+    "frovelan",
+    "frovatriptan succinate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Serotonin Receptor Agonists"
+   ]
+  },
+  "erenumab": {
+   "mesh": "C000605816",
+   "heading": "erenumab",
+   "names": [
+    "erenumab",
+    "aimovig",
+    "erenumab-aooe"
+   ],
+   "question_names": [],
+   "actions": [
+    "Calcitonin Gene-Related Peptide Receptor Antagonists"
+   ]
+  },
+  "fremanezumab": {
+   "mesh": "C000604315",
+   "heading": "fremanezumab",
+   "names": [
+    "fremanezumab",
+    "fremanezumab-vfrm",
+    "ajovy"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "galcanezumab": {
+   "mesh": "C000628360",
+   "heading": "galcanezumab",
+   "names": [
+    "galcanezumab",
+    "galcanezumab-gnlm",
+    "emgality"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "eptinezumab": {
+   "mesh": "C000628361",
+   "heading": "eptinezumab",
+   "names": [
+    "eptinezumab",
+    "vyepti"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "rimegepant": {
+   "mesh": "C578443",
+   "heading": "rimegepant sulfate",
+   "names": [
+    "rimegepant",
+    "rimegepant sulfate",
+    "nurtec odt"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "ubrogepant": {
+   "mesh": "C000615620",
+   "heading": "ubrogepant",
+   "names": [
+    "ubrogepant",
+    "ubrelvy"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "atogepant": {
+   "mesh": "C000718987",
+   "heading": "atogepant",
+   "names": [
+    "atogepant",
+    "qulipta",
+    "atogepant monohydrate"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "lasmiditan": {
+   "mesh": "C554777",
+   "heading": "lasmiditan",
+   "names": [
+    "lasmiditan",
+    "lasmiditan hydrochloride",
+    "reyvow"
+   ],
+   "question_names": [],
+   "actions": [
+    "Serotonin Receptor Agonists"
+   ]
+  },
+  "onabotulinumtoxinA": {
+   "mesh": "D019274",
+   "heading": "Botulinum Toxins, Type A",
+   "names": [
+    "onabotulinumtoxina",
+    "botulinum toxin",
+    "botulinum toxin type a",
+    "botox",
+    "type a botulinum toxins",
+    "botulinum a toxin",
+    "botulinum neurotoxin a",
+    "botulinum neurotoxin type a",
+    "botulinum toxin a",
+    "clostridium botulinum a toxin",
+    "oculinum",
+    "meditoxin",
+    "vistabel",
+    "neuronox",
+    "vistabex"
+   ],
+   "question_names": [],
+   "actions": [
+    "Acetylcholine Release Inhibitors",
+    "Neuromuscular Agents",
+    "Neurotoxins"
+   ]
+  },
+  "amitriptyline": {
+   "mesh": "D000639",
+   "heading": "Amitriptyline",
+   "names": [
+    "amitriptyline",
+    "lentizol",
+    "saroten",
+    "tryptizol",
+    "tryptanol",
+    "elavil",
+    "amitriptyline hydrochloride",
+    "laroxyl",
+    "damilen",
+    "sarotex",
+    "tryptine",
+    "syneudon",
+    "triptafen",
+    "novoprotect",
+    "amineurin",
+    "amitrip",
+    "amitrol",
+    "anapsique",
+    "apo-amitriptyline",
+    "apo amitriptyline",
+    "domical",
+    "amitriptylin beta",
+    "amitriptylin desitin",
+    "amitriptylin rph",
+    "amitriptylin-neuraxpharm",
+    "amitriptylin neuraxpharm",
+    "endep"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adrenergic Uptake Inhibitors",
+    "Analgesics, Non-Narcotic",
+    "Antidepressive Agents, Tricyclic"
+   ]
+  },
+  "fluoxetine": {
+   "mesh": "D005473",
+   "heading": "Fluoxetine",
+   "names": [
+    "fluoxetine",
+    "fluoxetin",
+    "prozac",
+    "fluoxetine hydrochloride",
+    "sarafem"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antidepressive Agents, Second-Generation",
+    "Cytochrome P-450 CYP2D6 Inhibitors",
+    "Selective Serotonin Reuptake Inhibitors"
+   ]
+  },
+  "citalopram": {
+   "mesh": "D015283",
+   "heading": "Citalopram",
+   "names": [
+    "citalopram",
+    "cytalopram",
+    "citalopram hydrobromide",
+    "seropram",
+    "celexa"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antidepressive Agents, Second-Generation",
+    "Selective Serotonin Reuptake Inhibitors"
+   ]
+  },
+  "escitalopram": {
+   "mesh": "D000089983",
+   "heading": "Escitalopram",
+   "names": [
+    "escitalopram",
+    "lexapro",
+    "escitalopram oxalate"
+   ],
+   "question_names": [],
+   "actions": [
+    "Selective Serotonin Reuptake Inhibitors"
+   ]
+  },
+  "sertraline": {
+   "mesh": "D020280",
+   "heading": "Sertraline",
+   "names": [
+    "sertraline",
+    "zoloft",
+    "altruline",
+    "lustral",
+    "sertraline hydrochloride",
+    "apo-sertraline",
+    "apo sertraline",
+    "aremis",
+    "besitran",
+    "gen-sertraline",
+    "gen sertraline",
+    "gladem",
+    "novo-sertraline",
+    "novo sertraline",
+    "ratio-sertraline",
+    "ratio sertraline",
+    "rhoxal-sertraline",
+    "rhoxal sertraline",
+    "sealdin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antidepressive Agents",
+    "Selective Serotonin Reuptake Inhibitors"
+   ]
+  },
+  "melatonin": {
+   "mesh": "D008550",
+   "heading": "Melatonin",
+   "names": [
+    "melatonin"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antioxidants",
+    "Central Nervous System Depressants"
+   ]
+  },
+  "zolpidem": {
+   "mesh": "D000077334",
+   "heading": "Zolpidem",
+   "names": [
+    "zolpidem",
+    "ambien",
+    "zolpidem tartrate",
+    "zolpidem hemitartrate",
+    "amsic",
+    "bikalm",
+    "dalparan",
+    "stilnoct",
+    "stilnox",
+    "zodormdura",
+    "zoldem",
+    "zolirin",
+    "zolpi-lich",
+    "zolpi lich",
+    "zolpinox",
+    "zolpidem abz",
+    "zolpimist"
+   ],
+   "question_names": [],
+   "actions": [
+    "GABA-A Receptor Agonists",
+    "Sleep Aids, Pharmaceutical"
+   ]
+  },
+  "suvorexant": {
+   "mesh": "C551624",
+   "heading": "suvorexant",
+   "names": [
+    "suvorexant",
+    "belsomra"
+   ],
+   "question_names": [],
+   "actions": [
+    "Orexin Receptor Antagonists",
+    "Sleep Aids, Pharmaceutical"
+   ]
+  },
+  "lemborexant": {
+   "mesh": "C000634104",
+   "heading": "lemborexant",
+   "names": [
+    "lemborexant",
+    "dayvigo"
+   ],
+   "question_names": [],
+   "actions": [
+    "Orexin Receptor Antagonists"
+   ]
+  },
+  "daridorexant": {
+   "mesh": "C000634383",
+   "heading": "daridorexant",
+   "names": [
+    "daridorexant",
+    "nemorexant",
+    "quviviq"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "paracetamol": {
+   "mesh": "D000082",
+   "heading": "Acetaminophen",
+   "names": [
+    "paracetamol",
+    "acetaminophen",
+    "n-acetyl-p-aminophenol",
+    "acetamidophenol",
+    "acetominophen",
+    "p-acetamidophenol",
+    "p-hydroxyacetanilide",
+    "hydroxyacetanilide",
+    "algotropyl",
+    "acamol",
+    "datril",
+    "panadol",
+    "tylenol",
+    "acetaco",
+    "acephen"
+   ],
+   "question_names": [
+    "tylenol"
+   ],
+   "actions": [
+    "Analgesics, Non-Narcotic",
+    "Antipyretics"
+   ]
+  },
+  "ibuprofen": {
+   "mesh": "D007052",
+   "heading": "Ibuprofen",
+   "names": [
+    "ibuprofen",
+    "ibuprofen-zinc",
+    "ibuprofen zinc",
+    "salprofen",
+    "brufen",
+    "motrin",
+    "ibumetin",
+    "nuprin",
+    "rufen",
+    "trauma-dolgit gel",
+    "trauma dolgit gel",
+    "sodium salt ibuprofen",
+    "calcium salt ibuprofen",
+    "magnesium salt ibuprofen",
+    "aluminum salt ibuprofen",
+    "zinc salt ibuprofen",
+    "potassium salt ibuprofen",
+    "advil"
+   ],
+   "question_names": [],
+   "actions": [
+    "Analgesics, Non-Narcotic",
+    "Anti-Inflammatory Agents, Non-Steroidal",
+    "Cyclooxygenase Inhibitors"
+   ]
+  },
+  "edaravone": {
+   "mesh": "D000077553",
+   "heading": "Edaravone",
+   "names": [
+    "edaravone",
+    "edarabone",
+    "norantipyrine",
+    "norphenazone",
+    "radicava",
+    "phenylmethylpyrazolone"
+   ],
+   "question_names": [],
+   "actions": [
+    "Free Radical Scavengers",
+    "Neuroprotective Agents"
+   ]
+  },
+  "citicoline": {
+   "mesh": "D003566",
+   "heading": "Cytidine Diphosphate Choline",
+   "names": [
+    "citicoline",
+    "cytidine diphosphate choline",
+    "cidifos",
+    "cdp choline",
+    "citicholine",
+    "cyticholine"
+   ],
+   "question_names": [],
+   "actions": [
+    "Nootropic Agents"
+   ]
+  },
+  "cerebrolysin": {
+   "mesh": "C006952",
+   "heading": "cerebrolysin",
+   "names": [
+    "cerebrolysin",
+    "cerebrolyzin",
+    "cerebrolysin ebewe",
+    "cerebrolysine",
+    "renacenz"
+   ],
+   "question_names": [],
+   "actions": [
+    "Neuroprotective Agents",
+    "Nootropic Agents"
+   ]
+  },
+  "mannitol": {
+   "mesh": "D008353",
+   "heading": "Mannitol",
+   "names": [
+    "mannitol",
+    "osmofundin",
+    "osmitrol"
+   ],
+   "question_names": [],
+   "actions": [
+    "Diuretics, Osmotic",
+    "Sweetening Agents"
+   ]
+  },
+  "nerinetide": {
+   "mesh": "C000731677",
+   "heading": "nerinetide",
+   "names": [
+    "nerinetide"
+   ],
+   "question_names": [],
+   "actions": []
+  },
+  "glibenclamide": {
+   "mesh": "D005905",
+   "heading": "Glyburide",
+   "names": [
+    "glibenclamide",
+    "glyburide",
+    "glybenclamide",
+    "neogluconin",
+    "micronase",
+    "maninil",
+    "euglucon n",
+    "diabeta",
+    "daonil"
+   ],
+   "question_names": [],
+   "actions": [
+    "Hypoglycemic Agents"
+   ]
+  },
+  "minocycline": {
+   "mesh": "D008911",
+   "heading": "Minocycline",
+   "names": [
+    "minocycline",
+    "minocin",
+    "minocin mr",
+    "minocycline hydrochloride",
+    "minocycline monohydrochloride",
+    "akamin",
+    "akne-puren",
+    "akne puren",
+    "aknemin",
+    "aknin-mino",
+    "aknin mino",
+    "aknosan",
+    "apo-minocycline",
+    "apo minocycline",
+    "arestin",
+    "dynacin",
+    "lederderm",
+    "blemix",
+    "cyclomin",
+    "dentomycin",
+    "icht-oral",
+    "icht oral",
+    "klinomycin",
+    "minakne",
+    "mino-wolff",
+    "mino wolff",
+    "minoclir",
+    "minolis",
+    "minoplus",
+    "mestacine",
+    "minomycin",
+    "minotab",
+    "mynocine"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Bacterial Agents"
+   ]
+  },
+  "natalizumab": {
+   "mesh": "D000069442",
+   "heading": "Natalizumab",
+   "names": [
+    "natalizumab",
+    "antegren",
+    "tysabri"
+   ],
+   "question_names": [],
+   "actions": [
+    "Immunologic Factors"
+   ]
+  },
+  "ocrelizumab": {
+   "mesh": "C533411",
+   "heading": "ocrelizumab",
+   "names": [
+    "ocrelizumab",
+    "ocrevus"
+   ],
+   "question_names": [],
+   "actions": [
+    "Immunologic Factors"
+   ]
+  },
+  "fingolimod": {
+   "mesh": "D000068876",
+   "heading": "Fingolimod Hydrochloride",
+   "names": [
+    "fingolimod",
+    "fingolimod hydrochloride",
+    "gilenya",
+    "gilenia"
+   ],
+   "question_names": [],
+   "actions": [
+    "Immunosuppressive Agents",
+    "Sphingosine 1 Phosphate Receptor Modulators"
+   ]
+  },
+  "dimethyl fumarate": {
+   "mesh": "D000069462",
+   "heading": "Dimethyl Fumarate",
+   "names": [
+    "dimethyl fumarate",
+    "dimethylfumarate",
+    "fumaderm",
+    "tecfidera"
+   ],
+   "question_names": [],
+   "actions": [
+    "Dermatologic Agents",
+    "Immunosuppressive Agents",
+    "Radiation-Sensitizing Agents"
+   ]
+  },
+  "interferon beta": {
+   "mesh": "D016899",
+   "heading": "Interferon-beta",
+   "names": [
+    "interferon beta",
+    "interferon-beta",
+    "beta interferon",
+    "beta-interferon",
+    "fibroblast interferon",
+    "fiblaferon"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antineoplastic Agents",
+    "Antiviral Agents",
+    "Immunologic Factors"
+   ]
+  },
+  "glatiramer": {
+   "mesh": "D000068717",
+   "heading": "Glatiramer Acetate",
+   "names": [
+    "glatiramer",
+    "glatiramer acetate",
+    "copaxone"
+   ],
+   "question_names": [],
+   "actions": [
+    "Adjuvants, Immunologic",
+    "Antirheumatic Agents",
+    "Immunosuppressive Agents"
+   ]
+  },
+  "quetiapine": {
+   "mesh": "D000069348",
+   "heading": "Quetiapine Fumarate",
+   "names": [
+    "quetiapine",
+    "quetiapine fumarate",
+    "seroquel"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antidepressive Agents",
+    "Antipsychotic Agents"
+   ]
+  },
+  "risperidone": {
+   "mesh": "D018967",
+   "heading": "Risperidone",
+   "names": [
+    "risperidone",
+    "risperidal",
+    "risperdal consta"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antipsychotic Agents",
+    "Dopamine Antagonists",
+    "Serotonin Antagonists"
+   ]
+  },
+  "olanzapine": {
+   "mesh": "D000077152",
+   "heading": "Olanzapine",
+   "names": [
+    "olanzapine",
+    "zyprexa",
+    "olanzapine pamoate",
+    "zolafren"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antiemetics",
+    "Antipsychotic Agents",
+    "Selective Serotonin Reuptake Inhibitors"
+   ]
+  },
+  "haloperidol": {
+   "mesh": "D006220",
+   "heading": "Haloperidol",
+   "names": [
+    "haloperidol",
+    "haldol"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Dyskinesia Agents",
+    "Antiemetics",
+    "Antipsychotic Agents",
+    "Dopamine Antagonists"
+   ]
+  },
+  "aripiprazole": {
+   "mesh": "D000068180",
+   "heading": "Aripiprazole",
+   "names": [
+    "aripiprazole",
+    "aripiprazol",
+    "abilify"
+   ],
+   "question_names": [],
+   "actions": [
+    "Antidepressive Agents",
+    "Antipsychotic Agents",
+    "Dopamine Agonists",
+    "Dopamine D2 Receptor Antagonists",
+    "Serotonin 5-HT1 Receptor Agonists",
+    "Serotonin 5-HT2 Receptor Antagonists"
+   ]
+  },
+  "omeprazole": {
+   "mesh": "D009853",
+   "heading": "Omeprazole",
+   "names": [
+    "omeprazole",
+    "prilosec",
+    "omeprazole sodium",
+    "omeprazole magnesium"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Ulcer Agents",
+    "Proton Pump Inhibitors"
+   ]
+  },
+  "esomeprazole": {
+   "mesh": "D064098",
+   "heading": "Esomeprazole",
+   "names": [
+    "esomeprazole",
+    "nexium",
+    "esomeprazole sodium",
+    "esomeprazole magnesium",
+    "esomeprazole potassium",
+    "esomeprazole strontium",
+    "esomeprazole strontium anhydrous"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Ulcer Agents",
+    "Proton Pump Inhibitors"
+   ]
+  },
+  "lansoprazole": {
+   "mesh": "D064747",
+   "heading": "Lansoprazole",
+   "names": [
+    "lansoprazole",
+    "lansoprazoles",
+    "lansoprazol",
+    "prevacid",
+    "takepron",
+    "agopton",
+    "bamalite",
+    "promeco",
+    "lanzor",
+    "monolitum",
+    "opiren",
+    "pro ulco",
+    "ulpax",
+    "zoton",
+    "lansol",
+    "lansoprazole sodium",
+    "ogast",
+    "prezal",
+    "ogastro"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Ulcer Agents",
+    "Proton Pump Inhibitors"
+   ]
+  },
+  "pantoprazole": {
+   "mesh": "D000077402",
+   "heading": "Pantoprazole",
+   "names": [
+    "pantoprazole",
+    "protonix",
+    "pantoprazole sodium"
+   ],
+   "question_names": [],
+   "actions": [
+    "Anti-Ulcer Agents",
+    "Proton Pump Inhibitors"
+   ]
+  }
+ },
+ "classes": {
+  "anticoagulants": {
+   "source": "MeSH pharmacologic action D000925 (Anticoagulants)",
+   "names": [
+    "anticoagulants",
+    "anticoagulant",
+    "anticoagulation",
+    "anticoagulant therapy",
+    "oral anticoagulants",
+    "oral anticoagulation"
+   ],
+   "question_names": [
+    "blood thinners",
+    "blood thinner"
+   ],
+   "members": [
+    "warfarin",
+    "acenocoumarol",
+    "phenprocoumon",
+    "heparin",
+    "enoxaparin",
+    "dalteparin",
+    "tinzaparin",
+    "dabigatran",
+    "argatroban",
+    "bivalirudin",
+    "apixaban",
+    "rivaroxaban",
+    "edoxaban",
+    "fondaparinux"
+   ],
+   "sub": [
+    "direct oral anticoagulants",
+    "vitamin K antagonists",
+    "low-molecular-weight heparins",
+    "factor Xa inhibitors",
+    "direct thrombin inhibitors"
+   ],
+   "ending": ""
+  },
+  "factor Xa inhibitors": {
+   "source": "MeSH pharmacologic action D065427 (Factor Xa Inhibitors); members also by WHO INN stem -xaban",
+   "names": [
+    "factor xa inhibitors",
+    "factor xa inhibitor",
+    "anti-xa",
+    "xabans",
+    "xa inhibitors",
+    "xa inhibitor"
+   ],
+   "question_names": [],
+   "members": [
+    "apixaban",
+    "rivaroxaban",
+    "edoxaban",
+    "fondaparinux"
+   ],
+   "sub": [],
+   "ending": "xaban"
+  },
+  "direct thrombin inhibitors": {
+   "source": "MeSH pharmacologic action D000991 (Antithrombins); members also by WHO INN stem -gatran",
+   "names": [
+    "direct thrombin inhibitors",
+    "thrombin inhibitors",
+    "antithrombins"
+   ],
+   "question_names": [],
+   "members": [
+    "dabigatran",
+    "argatroban",
+    "bivalirudin"
+   ],
+   "sub": [],
+   "ending": "gatran"
+  },
+  "antiplatelets": {
+   "source": "MeSH pharmacologic action D010975 (Platelet Aggregation Inhibitors)",
+   "names": [
+    "antiplatelet",
+    "antiplatelets",
+    "antiplatelet agents",
+    "antiplatelet drugs",
+    "antiplatelet therapy",
+    "anti-platelet",
+    "platelet aggregation inhibitors",
+    "dual antiplatelet therapy",
+    "dapt"
+   ],
+   "question_names": [],
+   "members": [
+    "aspirin",
+    "clopidogrel",
+    "ticagrelor",
+    "prasugrel",
+    "ticlopidine",
+    "cangrelor",
+    "dipyridamole",
+    "cilostazol",
+    "abciximab",
+    "eptifibatide",
+    "tirofiban"
+   ],
+   "sub": [
+    "P2Y12 inhibitors"
+   ],
+   "ending": ""
+  },
+  "P2Y12 inhibitors": {
+   "source": "MeSH pharmacologic action D058921 (Purinergic P2Y Receptor Antagonists)",
+   "names": [
+    "p2y12 inhibitors",
+    "p2y12 inhibitor",
+    "p2y12 receptor antagonists",
+    "p2y12 receptor inhibitors"
+   ],
+   "question_names": [],
+   "members": [
+    "clopidogrel",
+    "ticagrelor",
+    "ticlopidine",
+    "cangrelor",
+    "prasugrel"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "thrombolytics": {
+   "source": "MeSH pharmacologic action D005343 (Fibrinolytic Agents)",
+   "names": [
+    "thrombolytics",
+    "thrombolytic",
+    "thrombolysis",
+    "thrombolytic therapy",
+    "thrombolytic agents",
+    "fibrinolytic agents",
+    "fibrinolytics",
+    "fibrinolytic therapy",
+    "intravenous thrombolysis"
+   ],
+   "question_names": [],
+   "members": [
+    "alteplase",
+    "tenecteplase",
+    "reteplase",
+    "streptokinase",
+    "urokinase"
+   ],
+   "sub": [],
+   "ending": "teplase"
+  },
+  "statins": {
+   "source": "MeSH pharmacologic action D019161 (Hydroxymethylglutaryl-CoA Reductase Inhibitors); members also by WHO INN stem -vastatin",
+   "names": [
+    "statins",
+    "statin",
+    "hmg-coa reductase inhibitors",
+    "statin therapy"
+   ],
+   "question_names": [],
+   "members": [
+    "atorvastatin",
+    "rosuvastatin",
+    "simvastatin",
+    "pravastatin",
+    "lovastatin",
+    "pitavastatin",
+    "fluvastatin"
+   ],
+   "sub": [],
+   "ending": "statin"
+  },
+  "PCSK9 inhibitors": {
+   "source": "MeSH pharmacologic action D000091362 (PCSK9 Inhibitors)",
+   "names": [
+    "pcsk9 inhibitors",
+    "pcsk9 inhibitor",
+    "pcsk9 inhibition",
+    "pcsk9 antibodies",
+    "pcsk9 monoclonal antibodies"
+   ],
+   "question_names": [],
+   "members": [
+    "evolocumab",
+    "alirocumab",
+    "inclisiran"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "lipid-lowering medicines": {
+   "source": "MeSH pharmacologic action D000924 (Anticholesteremic Agents)",
+   "names": [
+    "lipid-lowering therapy",
+    "lipid-lowering drugs",
+    "lipid-lowering agents",
+    "lipid-lowering treatment",
+    "cholesterol-lowering drugs",
+    "cholesterol-lowering therapy",
+    "anticholesteremic agents"
+   ],
+   "question_names": [],
+   "members": [
+    "atorvastatin",
+    "rosuvastatin",
+    "simvastatin",
+    "pravastatin",
+    "lovastatin",
+    "ezetimibe",
+    "evolocumab",
+    "bempedoic acid",
+    "icosapent ethyl",
+    "fenofibrate",
+    "gemfibrozil",
+    "bezafibrate",
+    "alirocumab",
+    "inclisiran",
+    "pitavastatin",
+    "fluvastatin"
+   ],
+   "sub": [
+    "statins",
+    "PCSK9 inhibitors",
+    "fibrates"
+   ],
+   "ending": ""
+  },
+  "ACE inhibitors": {
+   "source": "MeSH pharmacologic action D000806 (Angiotensin-Converting Enzyme Inhibitors); members also by WHO INN stem -pril",
+   "names": [
+    "ace inhibitors",
+    "ace inhibitor",
+    "ace-inhibitors",
+    "ace-inhibitor",
+    "acei",
+    "ace-i",
+    "ace-is",
+    "angiotensin-converting enzyme inhibitors",
+    "angiotensin-converting enzyme inhibitor",
+    "angiotensin converting enzyme inhibitors",
+    "angiotensin converting enzyme inhibitor"
+   ],
+   "question_names": [],
+   "members": [
+    "ramipril",
+    "lisinopril",
+    "enalapril",
+    "perindopril",
+    "captopril",
+    "quinapril",
+    "trandolapril",
+    "benazepril",
+    "fosinopril"
+   ],
+   "sub": [],
+   "ending": "pril"
+  },
+  "angiotensin receptor blockers": {
+   "source": "MeSH pharmacologic action D047228 (Angiotensin II Type 1 Receptor Blockers); members also by WHO INN stem -sartan",
+   "names": [
+    "angiotensin receptor blockers",
+    "angiotensin receptor blocker",
+    "angiotensin ii receptor blockers",
+    "angiotensin ii receptor blocker",
+    "angiotensin-receptor blockers",
+    "angiotensin receptor antagonists",
+    "angiotensin ii receptor antagonists",
+    "angiotensin ii type 1 receptor blockers",
+    "arbs",
+    "arb",
+    "sartans"
+   ],
+   "question_names": [],
+   "members": [
+    "losartan",
+    "valsartan",
+    "candesartan",
+    "irbesartan",
+    "telmisartan",
+    "olmesartan",
+    "azilsartan",
+    "eprosartan"
+   ],
+   "sub": [],
+   "ending": "sartan"
+  },
+  "beta blockers": {
+   "source": "MeSH pharmacologic action D000319 (Adrenergic beta-Antagonists); members also by WHO INN stem -olol",
+   "names": [
+    "beta blockers",
+    "beta blocker",
+    "beta-blockers",
+    "beta-blocker",
+    "β-blockers",
+    "β-blocker",
+    "beta-adrenergic blockers",
+    "beta-adrenergic blocking agents",
+    "beta-adrenergic receptor blockers",
+    "adrenergic beta-antagonists",
+    "beta-blockade",
+    "beta blockade"
+   ],
+   "question_names": [],
+   "members": [
+    "metoprolol",
+    "bisoprolol",
+    "carvedilol",
+    "atenolol",
+    "propranolol",
+    "labetalol",
+    "nadolol",
+    "sotalol",
+    "esmolol",
+    "nebivolol"
+   ],
+   "sub": [],
+   "ending": "olol"
+  },
+  "calcium channel blockers": {
+   "source": "MeSH pharmacologic action D002121 (Calcium Channel Blockers); members also by WHO INN stem -dipine",
+   "names": [
+    "calcium channel blockers",
+    "calcium channel blocker",
+    "calcium-channel blockers",
+    "calcium antagonists",
+    "calcium antagonist",
+    "ccbs",
+    "dihydropyridines"
+   ],
+   "question_names": [],
+   "members": [
+    "diltiazem",
+    "verapamil",
+    "amlodipine",
+    "nifedipine",
+    "felodipine",
+    "nimodipine",
+    "nicardipine",
+    "lercanidipine"
+   ],
+   "sub": [],
+   "ending": "dipine"
+  },
+  "diuretics": {
+   "source": "MeSH pharmacologic action D004232 (Diuretics)",
+   "names": [
+    "diuretics",
+    "diuretic",
+    "diuretic therapy"
+   ],
+   "question_names": [],
+   "members": [
+    "hydrochlorothiazide",
+    "chlorthalidone",
+    "indapamide",
+    "furosemide",
+    "bumetanide",
+    "torsemide",
+    "spironolactone",
+    "eplerenone"
+   ],
+   "sub": [
+    "thiazide diuretics",
+    "mineralocorticoid receptor antagonists"
+   ],
+   "ending": ""
+  },
+  "thiazide diuretics": {
+   "source": "MeSH pharmacologic action D049993 (Sodium Chloride Symporter Inhibitors)",
+   "names": [
+    "thiazide diuretics",
+    "thiazide diuretic",
+    "thiazides",
+    "thiazide",
+    "thiazide-like diuretics",
+    "sodium chloride symporter inhibitors"
+   ],
+   "question_names": [],
+   "members": [
+    "hydrochlorothiazide",
+    "chlorthalidone",
+    "indapamide"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "mineralocorticoid receptor antagonists": {
+   "source": "MeSH pharmacologic action D000451 (Mineralocorticoid Receptor Antagonists)",
+   "names": [
+    "mineralocorticoid receptor antagonists",
+    "mineralocorticoid receptor antagonist",
+    "mras",
+    "mra",
+    "aldosterone antagonists",
+    "aldosterone antagonist"
+   ],
+   "question_names": [],
+   "members": [
+    "spironolactone",
+    "eplerenone"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "antihypertensive medicines": {
+   "source": "MeSH pharmacologic action D000959 (Antihypertensive Agents)",
+   "names": [
+    "antihypertensives",
+    "antihypertensive",
+    "antihypertensive agents",
+    "antihypertensive drugs",
+    "antihypertensive medications",
+    "antihypertensive treatment",
+    "antihypertensive therapy",
+    "blood pressure-lowering drugs",
+    "blood pressure lowering drugs",
+    "blood pressure-lowering medications"
+   ],
+   "question_names": [],
+   "members": [
+    "ramipril",
+    "lisinopril",
+    "enalapril",
+    "perindopril",
+    "captopril",
+    "quinapril",
+    "trandolapril",
+    "benazepril",
+    "fosinopril",
+    "losartan",
+    "valsartan",
+    "candesartan",
+    "irbesartan",
+    "telmisartan",
+    "olmesartan",
+    "eprosartan",
+    "metoprolol",
+    "bisoprolol",
+    "carvedilol",
+    "atenolol",
+    "propranolol",
+    "nebivolol",
+    "labetalol",
+    "nadolol",
+    "amlodipine",
+    "felodipine",
+    "nimodipine",
+    "nicardipine",
+    "lercanidipine",
+    "diltiazem",
+    "hydrochlorothiazide",
+    "chlorthalidone",
+    "indapamide",
+    "torsemide",
+    "eplerenone",
+    "hydralazine",
+    "spironolactone",
+    "verapamil",
+    "nifedipine",
+    "sotalol",
+    "esmolol",
+    "azilsartan"
+   ],
+   "sub": [
+    "ACE inhibitors",
+    "angiotensin receptor blockers",
+    "beta blockers",
+    "calcium channel blockers",
+    "thiazide diuretics",
+    "mineralocorticoid receptor antagonists"
+   ],
+   "ending": ""
+  },
+  "antiarrhythmics": {
+   "source": "MeSH pharmacologic action D000889 (Anti-Arrhythmia Agents)",
+   "names": [
+    "antiarrhythmics",
+    "antiarrhythmic",
+    "antiarrhythmic drugs",
+    "antiarrhythmic agents",
+    "anti-arrhythmia agents"
+   ],
+   "question_names": [],
+   "members": [
+    "metoprolol",
+    "atenolol",
+    "propranolol",
+    "nadolol",
+    "sotalol",
+    "verapamil",
+    "digoxin",
+    "amiodarone",
+    "dronedarone",
+    "flecainide",
+    "propafenone"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "SGLT2 inhibitors": {
+   "source": "MeSH pharmacologic action D000077203 (Sodium-Glucose Transporter 2 Inhibitors); members also by WHO INN stem -gliflozin",
+   "names": [
+    "sglt2 inhibitors",
+    "sglt2 inhibitor",
+    "sglt-2 inhibitors",
+    "sglt-2 inhibitor",
+    "sglt2i",
+    "gliflozins",
+    "sodium-glucose cotransporter 2 inhibitors",
+    "sodium-glucose co-transporter 2 inhibitors",
+    "sodium-glucose cotransporter-2 inhibitors"
+   ],
+   "question_names": [],
+   "members": [
+    "empagliflozin",
+    "dapagliflozin",
+    "canagliflozin",
+    "sotagliflozin",
+    "ertugliflozin"
+   ],
+   "sub": [],
+   "ending": "gliflozin"
+  },
+  "GLP-1 receptor agonists": {
+   "source": "MeSH pharmacologic action D000097789 (Glucagon-Like Peptide-1 Receptor Agonists); members also by WHO INN stem -glutide",
+   "names": [
+    "glp-1 receptor agonists",
+    "glp-1 receptor agonist",
+    "glp-1 ras",
+    "glp-1 ra",
+    "glp-1 agonists",
+    "glp1 receptor agonists",
+    "glucagon-like peptide-1 receptor agonists",
+    "glucagon-like peptide 1 receptor agonists"
+   ],
+   "question_names": [],
+   "members": [
+    "semaglutide",
+    "liraglutide",
+    "dulaglutide",
+    "exenatide",
+    "tirzepatide"
+   ],
+   "sub": [],
+   "ending": "glutide"
+  },
+  "cholinesterase inhibitors": {
+   "source": "MeSH pharmacologic action D002800 (Cholinesterase Inhibitors)",
+   "names": [
+    "cholinesterase inhibitors",
+    "cholinesterase inhibitor",
+    "acetylcholinesterase inhibitors",
+    "acetylcholinesterase inhibitor",
+    "anticholinesterases"
+   ],
+   "question_names": [],
+   "members": [
+    "donepezil",
+    "rivastigmine",
+    "galantamine"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "triptans": {
+   "source": "MeSH pharmacologic action D058825 (Serotonin 5-HT1 Receptor Agonists); members also by WHO INN stem -triptan",
+   "names": [
+    "triptans",
+    "triptan"
+   ],
+   "question_names": [],
+   "members": [
+    "sumatriptan",
+    "rizatriptan",
+    "zolmitriptan",
+    "eletriptan",
+    "naratriptan",
+    "almotriptan",
+    "frovatriptan"
+   ],
+   "sub": [],
+   "ending": "triptan"
+  },
+  "CGRP antagonists": {
+   "source": "MeSH pharmacologic action D000077221 (Calcitonin Gene-Related Peptide Receptor Antagonists); members also by WHO INN stem -gepant",
+   "names": [
+    "cgrp antagonists",
+    "cgrp receptor antagonists",
+    "cgrp inhibitors",
+    "gepants",
+    "anti-cgrp",
+    "cgrp monoclonal antibodies",
+    "cgrp-targeted",
+    "calcitonin gene-related peptide receptor antagonists"
+   ],
+   "question_names": [],
+   "members": [
+    "erenumab",
+    "rimegepant",
+    "ubrogepant",
+    "atogepant",
+    "fremanezumab",
+    "galcanezumab",
+    "eptinezumab"
+   ],
+   "sub": [],
+   "ending": "gepant"
+  },
+  "antiseizure medicines": {
+   "source": "MeSH pharmacologic action D000927 (Anticonvulsants)",
+   "names": [
+    "anticonvulsants",
+    "anticonvulsant",
+    "antiepileptic drugs",
+    "antiepileptic drug",
+    "antiepileptics",
+    "antiepileptic",
+    "antiseizure medications",
+    "antiseizure medication",
+    "antiseizure drugs",
+    "anti-seizure medications",
+    "anti-epileptic drugs",
+    "aeds",
+    "asms"
+   ],
+   "question_names": [],
+   "members": [
+    "levetiracetam",
+    "lamotrigine",
+    "valproate",
+    "carbamazepine",
+    "oxcarbazepine",
+    "eslicarbazepine",
+    "phenytoin",
+    "lacosamide",
+    "topiramate",
+    "zonisamide",
+    "brivaracetam",
+    "cenobamate",
+    "clobazam",
+    "gabapentin",
+    "pregabalin",
+    "phenobarbital",
+    "perampanel"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "dopamine agonists": {
+   "source": "MeSH pharmacologic action D018491 (Dopamine Agonists)",
+   "names": [
+    "dopamine agonists",
+    "dopamine agonist"
+   ],
+   "question_names": [],
+   "members": [
+    "pramipexole",
+    "ropinirole",
+    "rotigotine",
+    "apomorphine"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "SSRIs": {
+   "source": "MeSH pharmacologic action D017367 (Selective Serotonin Reuptake Inhibitors)",
+   "names": [
+    "ssris",
+    "ssri",
+    "selective serotonin reuptake inhibitors",
+    "selective serotonin reuptake inhibitor"
+   ],
+   "question_names": [],
+   "members": [
+    "fluoxetine",
+    "citalopram",
+    "escitalopram",
+    "sertraline"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "antidepressants": {
+   "source": "MeSH pharmacologic action D000928 (Antidepressive Agents)",
+   "names": [
+    "antidepressants",
+    "antidepressant",
+    "antidepressant drugs",
+    "antidepressive agents"
+   ],
+   "question_names": [],
+   "members": [
+    "amitriptyline",
+    "fluoxetine",
+    "citalopram",
+    "sertraline",
+    "escitalopram"
+   ],
+   "sub": [
+    "SSRIs"
+   ],
+   "ending": ""
+  },
+  "antipsychotics": {
+   "source": "MeSH pharmacologic action D014150 (Antipsychotic Agents)",
+   "names": [
+    "antipsychotics",
+    "antipsychotic",
+    "antipsychotic drugs",
+    "antipsychotic medications",
+    "antipsychotic agents",
+    "neuroleptics",
+    "neuroleptic"
+   ],
+   "question_names": [],
+   "members": [
+    "quetiapine",
+    "risperidone",
+    "olanzapine",
+    "haloperidol",
+    "aripiprazole"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "proton pump inhibitors": {
+   "source": "MeSH pharmacologic action D054328 (Proton Pump Inhibitors); members also by WHO INN stem -prazole",
+   "names": [
+    "proton pump inhibitors",
+    "proton pump inhibitor",
+    "ppis",
+    "ppi"
+   ],
+   "question_names": [],
+   "members": [
+    "omeprazole",
+    "esomeprazole",
+    "lansoprazole",
+    "pantoprazole"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "direct oral anticoagulants": {
+   "source": "WHO ATC B01AE07 (dabigatran etexilate), B01AF (direct factor Xa inhibitors) (MeSH has no pharmacologic action for it)",
+   "names": [
+    "direct oral anticoagulants",
+    "direct oral anticoagulant",
+    "doacs",
+    "doac",
+    "noacs",
+    "noac",
+    "novel oral anticoagulants",
+    "non-vitamin k antagonist oral anticoagulants",
+    "non-vitamin k oral anticoagulants"
+   ],
+   "question_names": [],
+   "members": [
+    "apixaban",
+    "rivaroxaban",
+    "edoxaban",
+    "dabigatran"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "vitamin K antagonists": {
+   "source": "WHO ATC B01AA (vitamin K antagonists) (MeSH has no pharmacologic action for it)",
+   "names": [
+    "vitamin k antagonists",
+    "vitamin k antagonist",
+    "vkas",
+    "vka",
+    "coumarins",
+    "coumarin anticoagulants"
+   ],
+   "question_names": [],
+   "members": [
+    "warfarin",
+    "acenocoumarol",
+    "phenprocoumon"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "low-molecular-weight heparins": {
+   "source": "WHO ATC B01AB (heparin group) (MeSH has no pharmacologic action for it)",
+   "names": [
+    "low-molecular-weight heparins",
+    "low-molecular-weight heparin",
+    "low molecular weight heparins",
+    "low molecular weight heparin",
+    "lmwh",
+    "lmwhs"
+   ],
+   "question_names": [],
+   "members": [
+    "enoxaparin",
+    "dalteparin",
+    "tinzaparin"
+   ],
+   "sub": [],
+   "ending": "parin"
+  },
+  "fibrates": {
+   "source": "WHO ATC C10AB (fibrates) (MeSH has no pharmacologic action for it)",
+   "names": [
+    "fibrates",
+    "fibrate"
+   ],
+   "question_names": [],
+   "members": [
+    "fenofibrate",
+    "gemfibrozil",
+    "bezafibrate"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "anti-amyloid antibodies": {
+   "source": "WHO ATC N06DX (other anti-dementia drugs) (MeSH has no pharmacologic action for it)",
+   "names": [
+    "anti-amyloid antibodies",
+    "anti-amyloid monoclonal antibodies",
+    "anti-amyloid therapy",
+    "anti-amyloid therapies",
+    "anti-amyloid drugs",
+    "amyloid-targeting therapies"
+   ],
+   "question_names": [],
+   "members": [
+    "lecanemab",
+    "donanemab",
+    "aducanumab"
+   ],
+   "sub": [],
+   "ending": ""
+  },
+  "nitrates": {
+   "source": "WHO ATC C01DA (organic nitrates) (MeSH has no pharmacologic action for it)",
+   "names": [
+    "nitrates",
+    "organic nitrates",
+    "nitrate therapy"
+   ],
+   "question_names": [],
+   "members": [
+    "nitroglycerin",
+    "isosorbide dinitrate",
+    "isosorbide mononitrate"
+   ],
+   "sub": [],
+   "ending": ""
+  }
+ }
+}

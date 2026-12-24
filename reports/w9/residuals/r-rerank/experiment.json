@@ -1,0 +1,686 @@
+{
+ "arena": "reranking",
+ "candidate_by_rule": false,
+ "candidates": [
+  "component:package/mao-retrieval@1.0.0#b00a8ef71ab0",
+  "component:reranker/bge-reranker-v2-m3@1.0.0#db7079e69929"
+ ],
+ "code_sha": "f31d20ef7d2a96781cc5b0dc95b00897119e4f89",
+ "dataset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d/held_out",
+ "decision": "REJECT",
+ "environment": {
+  "device": "cpu",
+  "host_class": "win-cpu-12c",
+  "omp_num_threads": "unset",
+  "platform": "win32",
+  "python": "3.10.10",
+  "torch_num_threads": 6
+ },
+ "experiment_id": "exp:reranking/w9.r-rerank@1",
+ "latency_resources_cost": {
+  "destination": "Group-D Join serial measurement window (S1)",
+  "reason": "latency/resource/cost numbers only from the Join serial window (S1)",
+  "status": "NOT_MEASURED"
+ },
+ "licence": {
+  "bge-reranker-v2-m3": {
+   "card_license": "apache-2.0",
+   "license_file_bytes": null,
+   "model_id": "BAAI/bge-reranker-v2-m3",
+   "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+   "rule": "card front-matter licence is permissive (apache-2.0/mit/bsd) and any LICENSE file is non-empty, read at the pinned revision from the byte-verified snapshot",
+   "scored": true,
+   "verified": true,
+   "weights_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+  },
+  "ettin-reranker-32m": {
+   "card_license": "apache-2.0",
+   "license_file_bytes": null,
+   "model_id": "cross-encoder/ettin-reranker-32m-v1",
+   "revision": "b33e5ceb5110773ea9cf5e00c9bedc83a8c2afdd",
+   "rule": "card front-matter licence is permissive (apache-2.0/mit/bsd) and any LICENSE file is non-empty, read at the pinned revision from the byte-verified snapshot",
+   "scored": true,
+   "verified": true,
+   "weights_sha256": "1fb540f3ad6cd4d4e4c5cfe3be48586f1fd50ae80578f2d430d1b74f5d52d95e"
+  },
+  "medcpt-cross-encoder": {
+   "card_license": null,
+   "license_file_bytes": 0,
+   "model_id": "ncbi/MedCPT-Cross-Encoder",
+   "revision": "71caf65d4927987813984f54c284405a13fcca49",
+   "rule": "card front-matter licence is permissive (apache-2.0/mit/bsd) and any LICENSE file is non-empty, read at the pinned revision from the byte-verified snapshot",
+   "scored": false,
+   "verified": false,
+   "weights_sha256": "61d5ccd48869e03500544525fc231641d7daa9ba267b202c82724750038dc1e0"
+  },
+  "minilm-l6-msmarco": {
+   "card_license": "apache-2.0",
+   "license_file_bytes": null,
+   "model_id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+   "rule": "card front-matter licence is permissive (apache-2.0/mit/bsd) and any LICENSE file is non-empty, read at the pinned revision from the byte-verified snapshot",
+   "scored": true,
+   "verified": true,
+   "weights_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae"
+  }
+ },
+ "limitations": [
+  "authors wrote questions from gold passages (favours entity/lexical matching) - the W7-S1 S1-E2 caveat persists",
+  "relevance = gold + blind pooled judgments of the top-10 of A and the SELECTED arms; unpooled documents count as not relevant",
+  "AI annotators and judges, not clinicians",
+  "cost not measured (Join window); the cost-quality curve below is quality only",
+  "MedCPT licence re-check: None (verified=False)"
+ ],
+ "manifests": {
+  "evalset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d",
+  "package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0"
+ },
+ "metrics": {
+  "A": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.8649,
+      0.9662
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9189,
+     "n": 74
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.8176,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8784,
+     "n": 74
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.7857,
+      0.9078
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8522,
+     "n": 74
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.7838,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8649,
+     "n": 74
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.7027,
+      0.8784
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7973,
+     "n": 74
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.7485,
+      0.8557
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8044,
+     "n": 74
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.8076,
+      0.9212
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8666,
+     "n": 74
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9426,
+      0.9932
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9699,
+     "n": 74
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.6923,
+      0.8718
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7821,
+     "n": 52
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.5705,
+      0.7788
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6763,
+     "n": 52
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.5743,
+      0.7792
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6789,
+     "n": 52
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.5,
+      0.7692
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6346,
+     "n": 52
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.3846,
+      0.6538
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5192,
+     "n": 52
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.4974,
+      0.6702
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5834,
+     "n": 52
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.6044,
+      0.7781
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6926,
+     "n": 52
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.946,
+      0.9909
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9709,
+     "n": 52
+    }
+   }
+  },
+  "bge-reranker-v2-m3|P8|L512": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.8919,
+      0.973
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9392,
+     "n": 74
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.8514,
+      0.9527
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9054,
+     "n": 74
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.816,
+      0.9396
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8827,
+     "n": 74
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.8243,
+      0.9595
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8919,
+     "n": 74
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.7703,
+      0.9324
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8514,
+     "n": 74
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.7821,
+      0.8954
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8405,
+     "n": 74
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.829,
+      0.9344
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8848,
+     "n": 74
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9426,
+      0.9932
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9699,
+     "n": 74
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.8173,
+      0.9519
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8942,
+     "n": 52
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.8077,
+      0.9423
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8846,
+     "n": 52
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.8192,
+      0.9654
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8981,
+     "n": 52
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.7115,
+      0.9231
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8269,
+     "n": 52
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.6923,
+      0.9038
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8077,
+     "n": 52
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.7304,
+      0.88
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8083,
+     "n": 52
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.7504,
+      0.8983
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8268,
+     "n": 52
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.946,
+      0.9909
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9709,
+     "n": 52
+    }
+   }
+  },
+  "delta_vs_incumbent": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      -0.0135,
+      0.0541
+     ],
+     "delta": 0.0203,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      -0.027,
+      0.0811
+     ],
+     "delta": 0.027,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "mrr_at_10": {
+     "ci95": [
+      -0.0454,
+      0.1048
+     ],
+     "delta": 0.0305,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      -0.0405,
+      0.0946
+     ],
+     "delta": 0.027,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      -0.027,
+      0.1486
+     ],
+     "delta": 0.0541,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      -0.0156,
+      0.0875
+     ],
+     "delta": 0.0362,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "recall_at_10": {
+     "ci95": [
+      -0.0198,
+      0.0529
+     ],
+     "delta": 0.0182,
+     "n": 74,
+     "verdict": "inconclusive"
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 74,
+     "verdict": "inconclusive"
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.0481,
+      0.1891
+     ],
+     "delta": 0.1122,
+     "n": 52,
+     "verdict": "better"
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.1218,
+      0.2981
+     ],
+     "delta": 0.2083,
+     "n": 52,
+     "verdict": "better"
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.1235,
+      0.3094
+     ],
+     "delta": 0.2192,
+     "n": 52,
+     "verdict": "better"
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.0962,
+      0.3077
+     ],
+     "delta": 0.1923,
+     "n": 52,
+     "verdict": "better"
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.1538,
+      0.4231
+     ],
+     "delta": 0.2885,
+     "n": 52,
+     "verdict": "better"
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.1569,
+      0.2988
+     ],
+     "delta": 0.2248,
+     "n": 52,
+     "verdict": "better"
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.0686,
+      0.2096
+     ],
+     "delta": 0.1342,
+     "n": 52,
+     "verdict": "better"
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 52,
+     "verdict": "inconclusive"
+    }
+   }
+  }
+ },
+ "origin": "native",
+ "question": "Does licence-verified passage-aware MaxP reranking of A's top-20 improve held-out nDCG@10 or hop-recall@10 over the frozen control, and does it replicate on the W7-S1 set?",
+ "rationale": "no held-out BETTER on a deciding metric",
+ "residual": "R_RERANK",
+ "residual_destination": "no reranker on the request path (mao-retrieval@1.0.0 unchanged)",
+ "rule_inputs": {
+  "held_out": {
+   "hop_recall_at_10": {
+    "base": 0.9189,
+    "candidate": 0.9392,
+    "ci95": [
+     -0.0135,
+     0.0541
+    ],
+    "delta": 0.0203,
+    "improved": 5,
+    "metric": "hop_recall_at_10",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 2
+   },
+   "hop_recall_at_5": {
+    "base": 0.8784,
+    "candidate": 0.9054,
+    "ci95": [
+     -0.027,
+     0.0811
+    ],
+    "delta": 0.027,
+    "improved": 7,
+    "metric": "hop_recall_at_5",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 3
+   },
+   "multihop_success_at_10": {
+    "base": 0.8649,
+    "candidate": 0.8919,
+    "ci95": [
+     -0.0405,
+     0.0946
+    ],
+    "delta": 0.027,
+    "improved": 4,
+    "metric": "multihop_success_at_10",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 2
+   },
+   "ndcg_at_10": {
+    "base": 0.8044,
+    "candidate": 0.8405,
+    "ci95": [
+     -0.0156,
+     0.0875
+    ],
+    "delta": 0.0362,
+    "improved": 24,
+    "metric": "ndcg_at_10",
+    "n": 74,
+    "verdict": "inconclusive",
+    "worse": 14
+   }
+  },
+  "licence_verified": true,
+  "rule": "rerank_decision",
+  "selection": "bge-reranker-v2-m3|P8|L512",
+  "w7s1": {
+   "hop_recall_at_10": {
+    "base": 0.7821,
+    "candidate": 0.8942,
+    "ci95": [
+     0.0481,
+     0.1891
+    ],
+    "delta": 0.1122,
+    "improved": 10,
+    "metric": "hop_recall_at_10",
+    "n": 52,
+    "verdict": "better",
+    "worse": 0
+   },
+   "hop_recall_at_5": {
+    "base": 0.6763,
+    "candidate": 0.8846,
+    "ci95": [
+     0.1218,
+     0.2981
+    ],
+    "delta": 0.2083,
+    "improved": 19,
+    "metric": "hop_recall_at_5",
+    "n": 52,
+    "verdict": "better",
+    "worse": 1
+   },
+   "multihop_success_at_10": {
+    "base": 0.6346,
+    "candidate": 0.8269,
+    "ci95": [
+     0.0962,
+     0.3077
+    ],
+    "delta": 0.1923,
+    "improved": 10,
+    "metric": "multihop_success_at_10",
+    "n": 52,
+    "verdict": "better",
+    "worse": 0
+   },
+   "ndcg_at_10": {
+    "base": 0.5834,
+    "candidate": 0.8083,
+    "ci95": [
+     0.1569,
+     0.2988
+    ],
+    "delta": 0.2248,
+    "improved": 39,
+    "metric": "ndcg_at_10",
+    "n": 52,
+    "verdict": "better",
+    "worse": 1
+   }
+  }
+ },
+ "rule_outcome": {
+  "candidate": false,
+  "decision": "REJECT",
+  "gate": {
+   "better_on": [],
+   "passes": false,
+   "worse_on": []
+  },
+  "reason": "no held-out BETTER on a deciding metric",
+  "replicated": false
+ },
+ "run_refs": [
+  "run:5fdf52469b6747a58f306e84c8a44306"
+ ],
+ "schema": "mao.evallab.experiment/1.0.0",
+ "selection_rule_declared_at": "6eff252371ef20a67b8e6c720f6e7a1e5561ff74",
+ "tuning_curve_ndcg_at_10_gold": {
+  "bge-reranker-v2-m3|P3|L256": 0.7615,
+  "bge-reranker-v2-m3|P3|L512": 0.7969,
+  "bge-reranker-v2-m3|P8|L256": 0.7895,
+  "bge-reranker-v2-m3|P8|L512": 0.8044,
+  "ettin-reranker-32m|P3|L256": 0.7698,
+  "ettin-reranker-32m|P3|L512": 0.7835,
+  "ettin-reranker-32m|P8|L256": 0.7733,
+  "ettin-reranker-32m|P8|L512": 0.7767,
+  "minilm-l6-msmarco|P3|L256": 0.7152,
+  "minilm-l6-msmarco|P3|L512": 0.7317,
+  "minilm-l6-msmarco|P8|L256": 0.74,
+  "minilm-l6-msmarco|P8|L512": 0.7599
+ }
+}

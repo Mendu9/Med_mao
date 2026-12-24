@@ -1,0 +1,32 @@
+{
+  "manifest_id": "mao-vector-v1",
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "index_kind": "vector",
+  "chunker_id": "whole-document@1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "file": "documents.parquet",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "model": {
+    "model_id": "NeuML/pubmedbert-base-embeddings",
+    "revision": "b79526d6ef3645e0df4530322e266f24c829f5ef",
+    "dimension": 768,
+    "normalization": "cosine-normalised"
+  },
+  "build_parameters": {
+    "distance": "cosine",
+    "collection_schema": "chunk_id:str, text:str, doc_id:str, source:str"
+  },
+  "output": {
+    "kind": "collection",
+    "name": "<resolved by mao.rag.vector_store.collection_name>",
+    "integrity": "point_in_time_observation",
+    "sha256": "02e79b7ce96e1010c74db7817d4b14ee09176246c5f5b2eb015fc4688ba0e971",
+    "observed_utc": "2026-09-18T03:30:24+00:00",
+    "not_reproducible_because": "the vector index is a live Qdrant/Chroma collection — mutable server state, not a file. Its contents are whatever the server currently holds, so no checksum over it is a guarantee. The collection NAME is deliberately not pinned either: mao.rag.vector_store.collection_name() owns that mapping and audit 7.1 adds a per-worktree suffix to it. What this manifest still refuses is a collection whose dimension or distance disagrees with the model above."
+  },
+  "notes": "The sha256 is a digest of the declared identity, recorded so two manifests describing different vector spaces are distinguishable. It is explicitly NOT a digest of the collection's contents, which cannot be taken."
+}

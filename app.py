@@ -1,24 +1,14 @@
-"""HuggingFace Spaces entrypoint — delegates to app/streamlit_app.py."""
-import runpy, sys, os
+"""Med MAO — HuggingFace Spaces entry point.
 
-# Ensure the project root is on the path
-sys.path.insert(0, os.path.dirname(__file__))
+HF Spaces reads ``app_file: app.py`` from the README front-matter, so this file
+must stay at the repo root. It is a shim: all HF-specific deployment glue lives
+in deploy/huggingface/space_entrypoint.py (P1-16).
+"""
+import os
+import sys
 
-# Disable heavy components that aren't available on HF free tier by default.
-# Users can override these via HF Space secrets.
-os.environ.setdefault("MAO_DISABLE_MEM0", "1")    # Mem0 needs ChromaDB (local service) — disabled by default; set 0 + CHROMA_* secrets to enable
-os.environ.setdefault("MAO_DISABLE_GRAPH", "0")   # Graph enabled
-os.environ.setdefault("MAO_DISABLE_BM25", "0")    # BM25 enabled (lazy-loaded on first query)
-os.environ.setdefault("MAO_DISABLE_RERANKER", "0")  # Reranker enabled
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-# Prevent TensorFlow import hang (FlagEmbedding / reranker)
-os.environ.setdefault("USE_TF", "0")
-os.environ.setdefault("USE_TORCH", "1")
+from deploy.huggingface.space_entrypoint import main  # noqa: E402
 
-# Point HF model cache to a writable location on HF Spaces
-os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
-os.environ.setdefault("TRANSFORMERS_CACHE", "/tmp/hf_cache")
-os.environ.setdefault("SENTENCE_TRANSFORMERS_HOME", "/tmp/hf_cache/sentence_transformers")
-os.environ.setdefault("TORCH_HOME", "/tmp/hf_cache/torch")
-
-runpy.run_module("app.streamlit_app", run_name="__main__", alter_sys=True)
+main()

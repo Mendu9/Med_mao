@@ -1,0 +1,970 @@
+[
+ {
+  "cells": {
+   "provenance and determinism": "graph identity",
+   "result": "`a2525dcdc3f1…` — two fresh builds (PYTHONHASHSEED 0, 4242): byte-identical"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r00",
+  "kind": "evidence",
+  "line": 85,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "provenance and determinism",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "provenance and determinism": "edges / evidence locations",
+   "result": "24,375 / 66,648"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r01",
+  "kind": "evidence",
+  "line": 86,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "provenance and determinism",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "provenance and determinism": "provenance completeness (all edges)",
+   "result": "1.0"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r02",
+  "kind": "evidence",
+  "line": 87,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "provenance and determinism",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "provenance and determinism": "unsupported-edge rate (all edges)",
+   "result": "0"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r03",
+  "kind": "evidence",
+  "line": 88,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t00.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "provenance and determinism",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "extraction quality (60 gold passages)": "NER exact P/R/F1",
+   "result": "0.51 / 0.57 / **0.54** (CI 0.48–0.60); overlap F1 0.67"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r00",
+  "kind": "evidence",
+  "line": 92,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "extraction quality (60 gold passages)",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "extraction quality (60 gold passages)": "per type (overlap F1)",
+   "result": "disease 0.64, drug 0.62, pathway/process 0.35, gene 0.14 (recall 0.08), phenotype 0.13"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r01",
+  "kind": "evidence",
+  "line": 93,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "extraction quality (60 gold passages)",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "extraction quality (60 gold passages)": "linking accuracy",
+   "result": "0.47 on matched mentions, **0.34 end to end** (CI 0.30–0.39)"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r02",
+  "kind": "evidence",
+  "line": 94,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "extraction quality (60 gold passages)",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "extraction quality (60 gold passages)": "refusal / ambiguity / ontology coverage",
+   "result": "0.45 / 0.09 / 0.96"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r03",
+  "kind": "evidence",
+  "line": 95,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "extraction quality (60 gold passages)",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "extraction quality (60 gold passages)": "annotator agreement (20 passages)",
+   "result": "token κ 0.93, span F1 0.91"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r04",
+  "kind": "evidence",
+  "line": 96,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "extraction quality (60 gold passages)",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "extraction quality (60 gold passages)": "judged edge precision (170 edges, blind)",
+   "result": "**0.15** (CI 0.11–0.21): 46% entity errors, 39% unrelated co-mentions; 0.136 when weighted by edge-type share (the per-type floor of 3 raised the declared 150 to 170)"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r05",
+  "kind": "evidence",
+  "line": 97,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r05",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "extraction quality (60 gold passages)",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "extraction quality (60 gold passages)": "path coverage (37 relation questions)",
+   "result": "**0.24** (bridge linked 0.65 → in both hop passages and joined by an edge 0.24)"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r06",
+  "kind": "evidence",
+  "line": 98,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t01.r06",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "extraction quality (60 gold passages)",
+    "result"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "added p50": "—",
+   "arm": "A control",
+   "hop-recall@10": "0.692",
+   "multi-hop@10": "0.500",
+   "nDCG@10": "0.503",
+   "rule": "—"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r00",
+  "kind": "evidence",
+  "line": 104,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "arm",
+    "nDCG@10",
+    "hop-recall@10",
+    "multi-hop@10",
+    "added p50",
+    "rule"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "added p50": "6 ms",
+   "arm": "B +ontology normalisation",
+   "hop-recall@10": "+0.077 (inconcl.)",
+   "multi-hop@10": "+0.077 (inconcl.)",
+   "nDCG@10": "+0.046 (inconcl.)",
+   "rule": "fail"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r01",
+  "kind": "evidence",
+  "line": 105,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "arm",
+    "nDCG@10",
+    "hop-recall@10",
+    "multi-hop@10",
+    "added p50",
+    "rule"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "added p50": "20 ms",
+   "arm": "C +NER/linking",
+   "hop-recall@10": "+0.096 [0.019, 0.192]",
+   "multi-hop@10": "+0.154 [0.038, 0.308]",
+   "nDCG@10": "+0.091 [0.017, 0.172]",
+   "rule": "**pass**"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r02",
+  "kind": "evidence",
+  "line": 106,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "arm",
+    "nDCG@10",
+    "hop-recall@10",
+    "multi-hop@10",
+    "added p50",
+    "rule"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "added p50": "22 ms",
+   "arm": "D +1-hop",
+   "hop-recall@10": "",
+   "multi-hop@10": "",
+   "nDCG@10": "identical to C",
+   "rule": "fail (edges)"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r03",
+  "kind": "evidence",
+  "line": 107,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "arm",
+    "nDCG@10",
+    "hop-recall@10",
+    "multi-hop@10",
+    "added p50",
+    "rule"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "added p50": "36 ms",
+   "arm": "E +2-hop",
+   "hop-recall@10": "+0.115 [0.038, 0.231]",
+   "multi-hop@10": "+0.192 [0.038, 0.346]",
+   "nDCG@10": "+0.082 [0.011, 0.160]",
+   "rule": "fail (edges)"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r04",
+  "kind": "evidence",
+  "line": 108,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t02.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "arm",
+    "nDCG@10",
+    "hop-recall@10",
+    "multi-hop@10",
+    "added p50",
+    "rule"
+   ],
+   "heading": "GraphRAG (S1G, S1A)",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "coverage gained*": "0",
+   "fallback (egress)": "0%",
+   "false-insufficient": "0",
+   "false-sufficient": "22/22 (1.00)",
+   "held-out (n = 34; 22 truly insufficient)": "local only"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r00",
+  "kind": "evidence",
+  "line": 138,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "held-out (n = 34; 22 truly insufficient)",
+    "false-sufficient",
+    "false-insufficient",
+    "fallback (egress)",
+    "coverage gained*"
+   ],
+   "heading": "G7-2 sufficiency and fallback (S1S)",
+   "index": 3
+  }
+ },
+ {
+  "cells": {
+   "coverage gained*": "14/22 (0.64)",
+   "fallback (egress)": "100%",
+   "false-insufficient": "12/12 (1.00)",
+   "false-sufficient": "0",
+   "held-out (n = 34; 22 truly insufficient)": "always fallback"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r01",
+  "kind": "evidence",
+  "line": 139,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "held-out (n = 34; 22 truly insufficient)",
+    "false-sufficient",
+    "false-insufficient",
+    "fallback (egress)",
+    "coverage gained*"
+   ],
+   "heading": "G7-2 sufficiency and fallback (S1S)",
+   "index": 3
+  }
+ },
+ {
+  "cells": {
+   "coverage gained*": "14/22 (0.64)",
+   "fallback (egress)": "97%",
+   "false-insufficient": "12/12 (1.00)",
+   "false-sufficient": "1/22 (0.045, CI 0.008–0.22)",
+   "held-out (n = 34; 22 truly insufficient)": "calibrated `s_rel ≥ 1.9076`"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r02",
+  "kind": "evidence",
+  "line": 140,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t03.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "held-out (n = 34; 22 truly insufficient)",
+    "false-sufficient",
+    "false-insufficient",
+    "fallback (egress)",
+    "coverage gained*"
+   ],
+   "heading": "G7-2 sufficiency and fallback (S1S)",
+   "index": 3
+  }
+ },
+ {
+  "cells": {
+   "MedCPT MaxP": "0.721",
+   "control": "0.503",
+   "held-out (n = 26)": "nDCG@10",
+   "Δ [95% CI]": "**+0.218 [0.101, 0.345]**"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r00",
+  "kind": "evidence",
+  "line": 170,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "held-out (n = 26)",
+    "control",
+    "MedCPT MaxP",
+    "Δ [95% CI]"
+   ],
+   "heading": "Reranker (S1R)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "MedCPT MaxP": "0.800",
+   "control": "0.566",
+   "held-out (n = 26)": "MRR@10",
+   "Δ [95% CI]": "+0.233 [0.091, 0.385]"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r01",
+  "kind": "evidence",
+  "line": 171,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "held-out (n = 26)",
+    "control",
+    "MedCPT MaxP",
+    "Δ [95% CI]"
+   ],
+   "heading": "Reranker (S1R)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "MedCPT MaxP": "0.789",
+   "control": "0.577",
+   "held-out (n = 26)": "hop-recall@5",
+   "Δ [95% CI]": "+0.212 [0.058, 0.365]"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r02",
+  "kind": "evidence",
+  "line": 172,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "held-out (n = 26)",
+    "control",
+    "MedCPT MaxP",
+    "Δ [95% CI]"
+   ],
+   "heading": "Reranker (S1R)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "MedCPT MaxP": "0.846",
+   "control": "0.692",
+   "held-out (n = 26)": "hop-recall@10",
+   "Δ [95% CI]": "+0.154 [0.058, 0.269]"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r03",
+  "kind": "evidence",
+  "line": 173,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "held-out (n = 26)",
+    "control",
+    "MedCPT MaxP",
+    "Δ [95% CI]"
+   ],
+   "heading": "Reranker (S1R)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "MedCPT MaxP": "0.769",
+   "control": "0.500",
+   "held-out (n = 26)": "multi-hop success@10",
+   "Δ [95% CI]": "+0.269 [0.115, 0.462]"
+  },
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r04",
+  "kind": "evidence",
+  "line": 174,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t04.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "held-out (n = 26)",
+    "control",
+    "MedCPT MaxP",
+    "Δ [95% CI]"
+   ],
+   "heading": "Reranker (S1R)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "component": "A frozen control `mao-retrieval@1.0.0`",
+   "decision": "retained",
+   "re-test": "P2-14"
+  },
+  "decision_class": "RETAIN_INCUMBENT",
+  "decision_verbatim": "retained",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r00",
+  "kind": "decision",
+  "line": 192,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "B ontology normalisation",
+   "decision": "rejected (inconclusive)",
+   "re-test": "P2-14"
+  },
+  "decision_class": "REJECT",
+  "decision_verbatim": "rejected (inconclusive)",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r01",
+  "kind": "decision",
+  "line": 193,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "C NER/entity linking",
+   "decision": "held, not promoted (owner S1-E2); rule pass on held-out, not reproduced on tuning",
+   "re-test": "P2-14 after an extraction rebuild"
+  },
+  "decision_class": "HOLD",
+  "decision_verbatim": "held, not promoted (owner S1-E2); rule pass on held-out, not reproduced on tuning",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r02",
+  "kind": "decision",
+  "line": 194,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "D 1-hop",
+   "decision": "rejected (edge precision; ≡ C)",
+   "re-test": "same"
+  },
+  "decision_class": "REJECT",
+  "decision_verbatim": "rejected (edge precision; ≡ C)",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r03",
+  "kind": "decision",
+  "line": 195,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "E 2-hop",
+   "decision": "rejected (edge precision)",
+   "re-test": "same"
+  },
+  "decision_class": "REJECT",
+  "decision_verbatim": "rejected (edge precision)",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r04",
+  "kind": "decision",
+  "line": 196,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "graph build",
+   "decision": "off the request path; provenance and determinism accepted, extraction fails",
+   "re-test": "same"
+  },
+  "decision_class": "REJECT",
+  "decision_verbatim": "off the request path; provenance and determinism accepted, extraction fails",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r05",
+  "kind": "decision",
+  "line": 197,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r05",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "sufficiency `s_rel ≥ 1.9076`",
+   "decision": "not promoted (owner S1-E1); `PROMOTED_POLICY = None`",
+   "re-test": "P2-14 (larger independent set)"
+  },
+  "decision_class": "HOLD",
+  "decision_verbatim": "not promoted (owner S1-E1); `PROMOTED_POLICY = None`",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r06",
+  "kind": "decision",
+  "line": 198,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r06",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "local-only / always-fallback",
+   "decision": "rejected / served fail-safe while uncalibrated",
+   "re-test": "P2-14"
+  },
+  "decision_class": "REJECT",
+  "decision_verbatim": "rejected / served fail-safe while uncalibrated",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r07",
+  "kind": "decision",
+  "line": 199,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r07",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "MedCPT MaxP reranker",
+   "decision": "helps; not promoted (licence, cost); supersedes \"rerankers are worse\"",
+   "re-test": "P2-14 (licensed, acceptable cost)"
+  },
+  "decision_class": "HOLD",
+  "decision_verbatim": "helps; not promoted (licence, cost); supersedes \"rerankers are worse\"",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r08",
+  "kind": "decision",
+  "line": 200,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r08",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "component": "bge-reranker-v2-m3",
+   "decision": "not re-run",
+   "re-test": "P2-14"
+  },
+  "decision_class": "NOT_MEASURABLE",
+  "decision_verbatim": "not re-run",
+  "identity": "decision:w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r09",
+  "kind": "decision",
+  "line": 201,
+  "record_id": "w7s1/RETRIEVAL_PROMOTION_DECISION.t05.r09",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "8828b0d8a9abb08ebf8ebad39b0c89b862f81e28",
+   "path": "reports/w7/RETRIEVAL_PROMOTION_DECISION.md",
+   "sha256": "898a894f439adcda850601bea04b22a24dbc3d421629f9be790285c408ffdd87",
+   "size": 15427
+  },
+  "table": {
+   "header": [
+    "component",
+    "decision",
+    "re-test"
+   ],
+   "heading": "Decision matrix (summary)",
+   "index": 5
+  }
+ }
+]

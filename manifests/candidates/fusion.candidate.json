@@ -1,0 +1,93 @@
+{
+  "benchmark": {
+    "benchmark_id": "mao-retrieval-benchmark-v1",
+    "fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094"
+  },
+  "candidate_lists_sha256": "a03356c63b67eac82305354108b86f27f721e4e86eb73dfc9a00835757e7bdb7",
+  "common_identity": {
+    "chunk_ids_digest": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+    "chunker_id": "whole-document@1.0.0",
+    "chunks": 584,
+    "combined_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+    "dense": {
+      "artifact": "dx_e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+      "identity": "e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+      "model": "NeuML/pubmedbert-base-embeddings@b79526d6ef3645e0df4530322e266f24c829f5ef",
+      "search": "exact cosine over unit float32 vectors, ties by artifact row order",
+      "vectors_sha256": "90138fd225d0f8990508fa15aa8f591b3a771936d9e0bd6976f4031aed345434"
+    },
+    "sparse": {
+      "b": 0.75,
+      "k1": 1.5,
+      "manifest_id": "mao-sparse-v1",
+      "ties": "corpus order",
+      "tokenizer_id": "lowercase-whitespace@1.0.0"
+    }
+  },
+  "config": {
+    "chunker_id": "whole-document@1.0.0",
+    "dense_search": {
+      "mode": "exact"
+    },
+    "depth": 100,
+    "legs": {
+      "dense": "e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+      "sparse": "qdrant-native-sparse|modifier=IDF|lowercase-whitespace@1.0.0|client-tf k1=1.5 b=0.75|scripts.run_native_sparse_benchmark (W5 B2)"
+    },
+    "method": "native_dbsf",
+    "rrf_k": null,
+    "schema": "mao.rag.fusion_config/1.0.0",
+    "weights": {
+      "dense": 1.0,
+      "sparse": 1.0
+    }
+  },
+  "config_digest": "5bf836d1441d09e92ceeeede4e1aed859ab4fa4c51f703448df20877b3478ba3",
+  "dense_search_rule": {
+    "chunked_identity_requirement": {
+      "collection": "mao_knowledge__dx_9b2c6e5ac067",
+      "depth_checked": 100,
+      "hnsw_ef": 512,
+      "note": "if P2-12 promotes a >=10k-point chunked index, the dense leg must be searched at this hnsw_ef (or exactly) to keep ANN recall@depth >= 0.999"
+    },
+    "measured_as": "exact cosine over the artifact (C1); a served replay must reproduce it",
+    "mode": "exact",
+    "source": "reports/w6/w60/ann_depth.json",
+    "whole_document_identity": {
+      "collection": "mao_knowledge__dx_e9e0f4cda01f",
+      "indexed_vectors": 0,
+      "note": "584 points sit below Qdrant's full-scan threshold: search is exhaustive at any hnsw_ef",
+      "rule_R6": "default"
+    }
+  },
+  "execution": "A native method runs inside Qdrant: a dense prefetch and a native-sparse prefetch, each to `depth`, fused server-side (unweighted - the weights field is nominal). It was measured in Qdrant LOCAL mode (qdrant_client's in-process reimplementation); a served deployment must show the server's fusion reproduces these lists before promotion, and adopting it replaces the rank_bm25 leg with Qdrant's native sparse leg (P2-12).",
+  "git_sha": "dd1802f15762d92afc7a67250e9ef961a17cbd8f",
+  "leg_lists_sha256": {
+    "dense": "eefc22faf39e5f44005cbc9f6265d1bfdf86e9df4d618412bd2a91975655955b",
+    "sparse": "00bbdd3ee78f8147cbe13fbc4b1de84c26bb817c3f806fb176aca746fcc781e2"
+  },
+  "query_expansion": {
+    "changed": 271,
+    "expanded_sha256": "192e26d6e0d038dd42f2ec7a5992600fd02eb0f0cd4183623365c277a61f2218",
+    "function": "mao.rag.retrieval.graph._expand_query",
+    "queries": 577
+  },
+  "report": "reports/w6/fusion/fusion_benchmark.json",
+  "schema": "mao.rag.fusion_candidate/1.0.0",
+  "selected_arm": "native_dbsf|w1:1|d100",
+  "selection": {
+    "best_tuning_recall_at_50": 0.6132283684671597,
+    "eligible": 81,
+    "incumbent_tuning_ndcg_at_10": 0.6772939705340345,
+    "ndcg_floor": 0.6722939705340345,
+    "rule": "max tuning Recall@50 s.t. tuning nDCG@10 >= incumbent - 0.005; ties within 0.002 -> higher tuning nDCG@10 -> family order rrf<minmax<zscore<native_rrf<native_dbsf (single legs last) -> smaller depth -> k nearest 60 -> dense weight nearest 1 -> label",
+    "selected": "native_dbsf|w1:1|d100",
+    "split_read": "tuning",
+    "subset_read": "full",
+    "tied_within_0.002": [
+      "native_dbsf|w1:1|d100",
+      "rrf|k30|w1:1|d100"
+    ]
+  },
+  "status": "candidate (Wave 6 C1) - frozen before any reranker is scored; not read by any production loader"
+}

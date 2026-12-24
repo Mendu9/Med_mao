@@ -1,0 +1,113 @@
+{
+  "admitted_documents": 584,
+  "artifact": "dx_e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+  "census": {
+    "admitted_documents_absent": 0,
+    "c2_chunk_id_points": 584,
+    "collection": "mao_knowledge__dx_e9e0f4cda01f",
+    "declared": {
+      "chunker_id": "whole-document@1.0.0",
+      "corpus_revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338"
+    },
+    "distinct_documents": 584,
+    "documents_in_pinned_corpus": 584,
+    "findings": [],
+    "matches_declared_identity": true,
+    "observed_config": {
+      "datatype": "float32",
+      "distance": "Cosine",
+      "full_scan_threshold": 10000,
+      "hnsw_ef_construct": 100,
+      "hnsw_m": 16,
+      "on_disk_payload": true,
+      "payload_schema": {
+        "doc_id": "keyword",
+        "index_identity": "keyword"
+      },
+      "points": 584,
+      "quantization": null,
+      "replication_factor": 1,
+      "shard_number": 1,
+      "sparse_vectors": null,
+      "vector_size": 768
+    },
+    "payload_key_coverage": {
+      "chunk_id": 1.0,
+      "chunker_id": 1.0,
+      "doc_id": 1.0,
+      "doc_sha256": 1.0,
+      "index_identity": 1.0,
+      "section": 1.0,
+      "source": 1.0,
+      "span_end": 1.0,
+      "span_start": 1.0
+    },
+    "points": 584,
+    "points_in_pinned_corpus": 584
+  },
+  "collection": "mao_knowledge__dx_e9e0f4cda01f",
+  "generated_utc": "2026-09-25T16:51:34+00:00",
+  "requirement": "P2-12-REQ-W5-1",
+  "schema": "mao.reports.w7.replay_verification/1.0.0",
+  "verification": {
+    "collection": "mao_knowledge__dx_e9e0f4cda01f",
+    "contract": {
+      "contract_version": "mao.rag.vector_topology/1.0.0",
+      "datatype": "float32",
+      "dimension": 768,
+      "distance": "Cosine",
+      "full_scan_threshold": 10000,
+      "hnsw_ef_construct": 100,
+      "hnsw_m": 16,
+      "identity_digest": "e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+      "on_disk_payload": true,
+      "payload_fields": [
+        "chunk_id",
+        "doc_id",
+        "source",
+        "text",
+        "chunker_id",
+        "doc_sha256",
+        "span_start",
+        "span_end",
+        "section",
+        "index_identity"
+      ],
+      "payload_indexes": {
+        "doc_id": "keyword",
+        "index_identity": "keyword"
+      },
+      "quantization": null,
+      "replication_factor": 1,
+      "shard_number": 1
+    },
+    "identity_digest": "e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+    "max_abs_vector_diff": 0.0,
+    "observed": {
+      "datatype": "float32",
+      "distance": "Cosine",
+      "full_scan_threshold": 10000,
+      "hnsw_ef_construct": 100,
+      "hnsw_m": 16,
+      "on_disk_payload": true,
+      "payload_schema": {
+        "doc_id": "keyword",
+        "index_identity": "keyword"
+      },
+      "points": 584,
+      "quantization": null,
+      "replication_factor": 1,
+      "shard_number": 1,
+      "sparse_vectors": null,
+      "vector_size": 768
+    },
+    "payload_mismatches": 0,
+    "points": 584,
+    "points_with_identity": 584,
+    "sample_seed": 20260924,
+    "sampled": 584,
+    "unreported": []
+  },
+  "verified": true,
+  "writes": "none (read-only: get_collection, count, retrieve, scroll)"
+}

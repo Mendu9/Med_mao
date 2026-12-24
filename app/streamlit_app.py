@@ -1,7 +1,7 @@
-"""Streamlit frontend for MAO: 6-tab interface (Chat, Graph Explorer, MRI Scan, Report, Health, Eval)."""
+"""Med MAO — Streamlit web interface."""
 from __future__ import annotations
 
-import base64
+import logging
 import os
 import sys
 import time
@@ -16,13 +16,30 @@ if _PROJECT_ROOT not in sys.path:
 
 import requests
 import streamlit as st
+from app.dashboard.ui import render_evals
+from mao.api.client_address import FORWARDED_FOR_HEADER as _FORWARDED_FOR_HEADER
+from mao.api.client_address import forwarded_chain_within_bounds as _forwarded_chain_within_bounds
 from app.graph_explorer import render_graph_explorer
+from app import public_page
+from mao.safety.emergency import NOTICE as _EMERGENCY
+from mao.safety.emergency import check as _emergency_check
+from mao.safety.emergency import without_stopped as _without_stopped
+from mao.safety.public_notice import (
+    BUILT_IN_REPORT_NAME,
+    EMERGENCY_NOTICE,
+    NO_REAL_PATIENT_DATA,
+    RESEARCH_DISCLAIMER,
+    on_public_space,
+)
+
+#: The report tab's heading on the public demo, where it shows library quotes, not a summary (owner, 2026-12-13).
+PUBLIC_REPORT_HEADING = "Related research from the library (not about this patient)"
 
 # ---------------------------------------------------------------------------
 # Page config — must be the very first Streamlit call
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="MAO Clinical AI",
+    page_title="Med MAO",
     layout="wide",
     page_icon="\U0001f9e0",
     initial_sidebar_state="collapsed",
@@ -31,21 +48,12 @@ st.set_page_config(
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
+logger = logging.getLogger(__name__)
 API_URL: str = os.getenv("MAO_API_URL", "http://localhost:8080")
 
-# Intent -> badge color mapping
-_INTENT_COLORS: dict[str, str] = {
-    "graphrag":   "blue",
-    "clinical":   "red",
-    "code":       "green",
-    "tool":       "orange",
-    "sql":        "violet",
-    "summarize":  "gray",
-    "multimodal": "blue",
-    "critic":     "orange",
-    "chitchat":   "green",
-    "fallback":   "gray",
-}
+# Intent badge colours are derived from the backend's canonical intent list —
+# see app/intent_badges.py. The UI does not keep its own copy.
+from app.intent_badges import colour_for as _intent_colour
 
 # Node-type color palette is owned by graph_explorer.py (_NODE_TYPE_PALETTE).
 # streamlit_app.py no longer duplicates it.
@@ -78,6 +86,60 @@ _init_session_state()
 # API helpers
 # ---------------------------------------------------------------------------
 
+#: SR-02/D-04: the API counts the per-IP limit on an address taken from the chain this UI
+#: forwards. Streamlit talks to the browser and the API call goes over loopback, so without this
+#: every caller on the Space shares one bucket. The API believes the header only from a trusted
+#: loopback hop, and it alone picks the entry (mao/api/client_address.py).
+def _request_headers() -> dict[str, str]:
+    """The current request's headers, or {} where the runtime does not expose them."""
+    try:
+        return dict(st.context.headers or {})
+    except Exception:  # noqa: BLE001 - older Streamlit, or no request context
+        return {}
+
+
+def _browser_chain() -> str | None:
+    """The browser-facing `X-Forwarded-For` value, unchanged, or None.
+
+    This UI applies no hop rule and parses nothing: the API applies `MAO_TRUSTED_PROXY_HOPS` once,
+    to this exact chain (`mao/api/client_address.py::effective_client_ip`). Applying it here as
+    well made a 2-hop deployment hand the API a one-entry chain, which it then refused, so every
+    caller fell back to the loopback bucket (HIGH-A), and made the API's hop-count observation
+    count that one entry instead of the chain HF delivered (HIGH-B).
+
+    A value over the shared bound (`forwarded_chain_within_bounds`) is not forwarded at all rather
+    than truncated, because cutting either end would change which entry the API takes.
+    """
+    headers = _request_headers()
+    raw = headers.get("X-Forwarded-For") or headers.get("x-forwarded-for")
+    if not raw:
+        return None
+    raw = str(raw)
+    return raw if _forwarded_chain_within_bounds(raw) else None
+
+
+def _chat_headers() -> dict[str, str]:
+    """Headers for every `/chat` call: the browser's chain, verbatim, when there is one."""
+    chain = _browser_chain()
+    return {_FORWARDED_FOR_HEADER: chain} if chain else {}
+
+
+RATE_LIMITED_MESSAGE = (
+    "You have reached the rate limit for this demo. Please wait a minute and try again."
+)
+
+
+def _rate_limit_message(resp) -> str:
+    try:
+        detail = str((resp.json() or {}).get("detail") or "")
+    except Exception:  # noqa: BLE001
+        detail = ""
+    return detail or RATE_LIMITED_MESSAGE
+
+
+ANSWER_FAILED = "_[The answer failed part-way and has been discarded. Please try again.]_"
+
+
 def _stream_response(
     query: str,
     user_id: str,
@@ -92,6 +154,11 @@ def _stream_response(
     Timeout tuple (connect=10s, read=300s): the read timeout must be generous because
     graph traversal + cross-encoder reranking + Groq LLM can take 60-180 s on CPU.
     """
+    # The API makes the same check first. Made here too, so that the answer does not depend on reaching the API.
+    emergency = _emergency_check(query)
+    if emergency.message:
+        yield emergency.message
+        return
     payload = {
         "query": query,
         "user_id": user_id,
@@ -102,9 +169,13 @@ def _stream_response(
         with requests.post(
             f"{API_URL}/chat/stream",
             json=payload,
+            headers=_chat_headers(),
             stream=True,
             timeout=(10, 300),  # (connect_timeout_s, read_timeout_s)
         ) as resp:
+            if resp.status_code == 429:
+                yield _rate_limit_message(resp)
+                return
             if resp.status_code == 400:
                 try:
                     detail = resp.json().get("detail", "This query is outside my clinical scope.")
@@ -125,19 +196,44 @@ def _stream_response(
                     if token.startswith("__meta__:"):
                         yield token  # pass through raw for caller to handle
                         continue
-                    yield token + " "
+                    try:
+                        import json as _json
+                        token = _json.loads(token)
+                    except Exception:
+                        pass  # not JSON-encoded, use as-is
+                    yield token
     except requests.exceptions.ConnectionError:
-        yield (
-            "\n\n_[Error: Cannot connect to backend. "
-            f"Is the API running at {API_URL}?]_"
-        )
+        logger.warning("chat stream: cannot connect to the API at %s", API_URL)
+        yield f"\n\n_[{_unreachable_message()}]_"
     except requests.exceptions.ReadTimeout:
         # Stream read timed out — fall back to blocking /chat with a longer timeout
         yield "\n\n_[Stream timed out — retrying via direct endpoint...]_\n\n"
-        text, _ = _chat_fallback(query, user_id, history, metadata)
+        text, data = _chat_fallback(query, user_id, history, metadata)
         yield text
+        if data:
+            # As the stream's trailing frame: without it a refusal or a notice on this path is lost.
+            import json as _json
+            yield f"__meta__:{_json.dumps(data)}"
     except Exception as exc:
-        yield f"\n\n_[Streaming error: {exc}]_"
+        logger.warning("chat stream failed: %s", type(exc).__name__)
+        yield f"\n\n_[{public_page.SERVICE_ERROR}]_"
+
+
+def _api_starting() -> bool:
+    """Whether the Space's in-process API is still loading (deploy/huggingface/space_entrypoint.py). Off a Space, or
+    when that module is not loaded, never."""
+    if not on_public_space():
+        return False
+    try:
+        from deploy.huggingface import space_entrypoint
+    except ImportError:
+        return False
+    return space_entrypoint.api_starting()
+
+
+def _unreachable_message() -> str:
+    """What a refused connection shows: the starting message while the API loads, otherwise the service error."""
+    return public_page.STARTING if _api_starting() else public_page.SERVICE_ERROR
 
 
 def _chat_fallback(
@@ -154,7 +250,10 @@ def _chat_fallback(
         "metadata": metadata or {},
     }
     try:
-        resp = requests.post(f"{API_URL}/chat", json=payload, timeout=(10, 300))
+        resp = requests.post(f"{API_URL}/chat", json=payload, headers=_chat_headers(),
+                             timeout=(10, 300))
+        if resp.status_code == 429:
+            return _rate_limit_message(resp), {}
         if resp.status_code == 400:
             detail = resp.json().get("detail", "This query is outside my clinical scope.")
             return detail, {}
@@ -162,18 +261,37 @@ def _chat_fallback(
         data = resp.json()
         return data.get("response", ""), data
     except requests.exceptions.ConnectionError:
-        return (
-            f"Cannot connect to backend at {API_URL}. "
-            "Is the API server running?",
-            {},
-        )
+        logger.warning("chat: cannot connect to the API at %s", API_URL)
+        return _unreachable_message(), {}
     except Exception as exc:
-        return f"Error: {exc}", {}
+        logger.warning("chat failed: %s", type(exc).__name__)
+        return public_page.SERVICE_ERROR, {}
+
+
+def _post_report_analysis(payload: dict[str, Any]) -> tuple[str, Any]:
+    """POST the Report Analysis query to `/chat`. The third caller of that route.
+
+    Returns ``("ok", data)``, ``("rate_limited", message)`` or ``("rejected", detail)``.
+
+    It is a function, not inline in the tab, so it can be tested like the other two callers. It
+    used to post without `_chat_headers()` and go straight to `raise_for_status()`, so the
+    browser's address never reached the API - every report analysis was charged to the loopback
+    bucket - and a rate-limited user read "Analysis failed: 429 Client Error", which reads like a
+    fault in the app (Tier B review HIGH-5).
+    """
+    resp = requests.post(f"{API_URL}/chat", json=payload, headers=_chat_headers(),
+                         timeout=(10, 300))
+    if resp.status_code == 429:
+        return "rate_limited", _rate_limit_message(resp)
+    if resp.status_code == 400:
+        return "rejected", resp.json().get("detail", "Request rejected by guardrails.")
+    resp.raise_for_status()
+    return "ok", resp.json()
 
 
 def _fetch_eval_dashboard() -> dict[str, Any]:
     try:
-        resp = requests.get(f"{API_URL}/eval/dashboard", timeout=10)
+        resp = requests.get(f"{API_URL}/eval/dashboard", headers=_legacy_eval_headers(), timeout=10)
         resp.raise_for_status()
         return resp.json()
     except Exception as exc:
@@ -212,9 +330,71 @@ def _fetch_graph_topology() -> dict[str, Any]:
 # Tab 1: Chat
 # ---------------------------------------------------------------------------
 
+#: D-03 v1 (SR-01): the token `mao.agents.evidence_refusal.EVIDENCE_REFUSAL` puts on a refusal.
+EVIDENCE_REFUSAL = "evidence_service_unavailable"
+EVIDENCE_REFUSAL_NOTICE = (
+    "Evidence service unavailable: no answer was generated for this question. This is a temporary "
+    "system condition, not a clinical finding. Please try again later."
+)
+
+
+def _is_evidence_refusal(meta: dict[str, Any]) -> bool:
+    """Whether a /chat response, or a /chat/stream metadata frame, is the evidence refusal."""
+    nested = meta.get("metadata") or {}
+    return EVIDENCE_REFUSAL in (meta.get("refusal"), nested.get("refusal") if isinstance(nested, dict) else None)
+
+
+def _evidence_tier_notice(meta: dict[str, Any]) -> str:
+    """D-03 HA: the code-set notice on an answer served from the in-image evidence copy, or ""."""
+    nested = meta.get("metadata") or {}
+    nested_notice = nested.get("evidence_tier_notice") if isinstance(nested, dict) else None
+    return str(meta.get("evidence_tier_notice") or nested_notice or "")
+
+
+def _collapsed_abstracts(meta: dict[str, Any]) -> list[dict[str, Any]]:
+    """P04J: the public demo's studies that have no labelled conclusion, numbered as the answer numbers them."""
+    nested = meta.get("metadata") or {}
+    search = meta.get("evidence_search") or (nested.get("evidence_search") if isinstance(nested, dict) else None)
+    studies = (search or {}).get("studies") or []
+    return [{"n": n, "title": study.get("title", ""), "abstract": study.get("abstract")}
+            for n, study in enumerate(studies, 1) if study.get("abstract")]
+
+
+def _render_collapsed_abstracts(kept: list[dict[str, Any]], *, in_expander: bool = False) -> None:
+    """Each whole abstract in an expander, every section quoted whole under its own label. Inside an expander (a saved
+    search) each is shown under a bold label instead: Streamlit 1.40, the Space's locked version, refuses an expander
+    inside an expander and stops the page there (in-image test, 2026-12-19)."""
+    from mao.public_search.display import escape, quote
+
+    for item in kept:
+        title = f"Whole abstract: {item['n']}. {escape(str(item['title']))}"
+        sections = []
+        for section in item["abstract"]:
+            quoted = quote(str(section.get("text", "")))
+            label = section.get("label")
+            sections.append(f"*{escape(str(label))}*\n{quoted}" if label else quoted)
+        if in_expander:
+            st.markdown(f"**{title}**")
+            for text in sections:
+                st.markdown(text)
+            continue
+        with st.expander(title):
+            for text in sections:
+                st.markdown(text)
+
+
 def _render_response_meta(meta: dict[str, Any]) -> None:
     """Render response metadata inline below an assistant message."""
     nested_meta = meta.get("metadata") or {}
+
+    # A refusal is shown as a refusal: a notice, and none of the answer furniture below (no
+    # sources, no scores, no confidence warning), because there is no answer for them to describe.
+    if _is_evidence_refusal(meta):
+        st.info(EVIDENCE_REFUSAL_NOTICE)
+        return
+
+    if _evidence_tier_notice(meta):
+        st.info(_evidence_tier_notice(meta))
 
     # Uncertainty warning
     uncertainty = meta.get("uncertainty_flag", False)
@@ -233,8 +413,7 @@ def _render_response_meta(meta: dict[str, Any]) -> None:
     parts: list[str] = []
     intent = meta.get("intent", "")
     if intent:
-        color = _INTENT_COLORS.get(intent, "gray")
-        parts.append(f":{color}[{intent}]")
+        parts.append(f":{_intent_colour(intent)}[{intent}]")
     agent = meta.get("agent_used", "")
     if agent:
         parts.append(f"`{agent}`")
@@ -295,22 +474,44 @@ def _render_response_meta(meta: dict[str, Any]) -> None:
                 st.markdown(f"- _{str(item)[:80]}_")
 
 
+def _render_saved_searches() -> None:
+    """P11 M-5: the saved example searches, from the committed store only (no request), on the public Space."""
+    from mao.public_search import saved
+
+    store = saved.load()
+    if store is None:
+        return
+    st.markdown("### Saved example searches")
+    st.caption(saved.INTRO)
+    for entry in store.searches:
+        with st.expander(saved.heading(store, entry)):
+            st.markdown(entry["response"])
+            _render_collapsed_abstracts(_collapsed_abstracts(entry), in_expander=True)
+
+
 def _render_chat_tab() -> None:
     """Render the Chat tab with streaming responses and inline metadata."""
-    st.markdown("### Chat with MAO")
-    st.markdown(
-        "_Ask about Alzheimer's disease, stroke, brain health, or request clinical summaries._"
-    )
+    st.warning(EMERGENCY_NOTICE)
+    st.markdown("## Chat with Med MAO")
+    st.markdown(public_page.ASK if on_public_space() else
+                "_Ask about Alzheimer's disease, stroke, brain health, or request clinical summaries._")
+    if _api_starting():
+        st.info(public_page.STARTING)
 
     # Render conversation history
     for msg in st.session_state["messages"]:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
+            _render_collapsed_abstracts(msg.get("abstracts") or [])
+            if msg.get("notice"):
+                st.info(msg["notice"])
 
     # Chat input
-    user_input = st.chat_input(
-        "Ask about Alzheimer's, stroke, or brain health..."
-    )
+    st.caption(f"**{NO_REAL_PATIENT_DATA}** {_disclaimer()}")
+    st.caption(EMERGENCY_NOTICE)
+    if on_public_space():
+        st.caption(public_page.QUESTION_HINT)
+    user_input = st.chat_input("Type a research question")
 
     if user_input:
         st.session_state["request_count"] += 1
@@ -330,11 +531,27 @@ def _render_chat_tab() -> None:
         resp_data: dict[str, Any] = {}
 
         with st.chat_message("assistant"):
+            outcome = _emergency_check(user_input)
+            notice = outcome.notice
+            if not outcome.message and _without_stopped(history)[1]:
+                notice = _EMERGENCY.notice
+            early = st.empty()
+            if notice:
+                early.warning(notice)  # at once: the answer can take minutes
             placeholder = st.empty()
+            if on_public_space():
+                from mao.public_search.display import SEARCHING
+
+                placeholder.markdown(SEARCHING)  # the first frame of the answer replaces it
+            failed = False
 
             for token in _stream_response(
                 user_input, st.session_state["user_id"], history
             ):
+                if not isinstance(token, str):
+                    # An error frame: what was shown is void, so the partial answer goes.
+                    failed = True
+                    continue
                 if token.startswith("__meta__:"):
                     try:
                         import json as _json
@@ -345,14 +562,24 @@ def _render_chat_tab() -> None:
                     continue
                 full_response += token
                 placeholder.markdown(full_response + " ▌")
+            early.empty()  # only now: a retry can take minutes
+            if failed:
+                full_response = ANSWER_FAILED
+            # The API puts the notice above an answer. A refusal or an outage carries none, so it is added here.
+            if notice and notice not in full_response:
+                full_response = f"{notice}\n\n{full_response}"
             placeholder.markdown(full_response)
+            abstracts = [] if failed else _collapsed_abstracts(resp_data)
+            _render_collapsed_abstracts(abstracts)
 
             # Render metadata inline below the response
             if resp_data:
                 _render_response_meta(resp_data)
 
         st.session_state["messages"].append(
-            {"role": "assistant", "content": full_response}
+            # `notice` and `abstracts` are for display only: `history` above sends role and content.
+            {"role": "assistant", "content": full_response, "notice": _evidence_tier_notice(resp_data),
+             "abstracts": abstracts}
         )
         if resp_data:
             st.session_state["last_metadata"] = resp_data
@@ -363,6 +590,9 @@ def _render_chat_tab() -> None:
         st.session_state["last_metadata"] = {}
         st.rerun()
 
+    if on_public_space():
+        _render_saved_searches()  # below the box, which nine of them pushed two screens down on a phone
+
 
 # ---------------------------------------------------------------------------
 # Tab 2: Graph Explorer
@@ -370,124 +600,102 @@ def _render_chat_tab() -> None:
 
 def _render_graph_tab() -> None:
     """Render the Graph Explorer tab — delegates to the Streamlit-native module."""
+    _public_notices()
     render_graph_explorer()
 
 
 # ---------------------------------------------------------------------------
-# Tab 3: MRI Scan
+# The MRI Scan tab was here. It is retired with the prediction workflow it
+# drove (M-3): it uploaded a scan as `image_b64` and posted it to /chat,
+# which routed to `clinical_node`'s image branch. That branch no longer
+# predicts anything, so the tab could only ever have rendered a refusal.
+# Written reports are still analysed — see the Patient Report tab below.
 # ---------------------------------------------------------------------------
-
-def _render_mri_tab() -> None:
-    """Render the MRI Scan tab — brain MRI image upload and clinical assessment."""
-    st.markdown("### MRI Scan Analysis")
-    st.info("Upload a brain MRI scan for AI-assisted clinical assessment.")
-
-    st.warning(
-        "**Disclaimer:** For research purposes only. "
-        "This is NOT a clinical diagnosis tool. "
-        "Always consult a qualified radiologist and neurologist."
-    )
-
-    uploaded_file = st.file_uploader(
-        "Upload MRI scan",
-        type=["jpg", "jpeg", "png", "nii"],
-        help="JPEG/PNG for standard images, NIfTI (.nii) for volumetric scans",
-    )
-
-    clinical_notes = st.text_area(
-        "Additional clinical context (optional)",
-        placeholder="e.g. 65-year-old patient with progressive memory loss, MMSE score 22...",
-        height=100,
-        key="mri_clinical_notes",
-    )
-
-    if uploaded_file is not None:
-        if uploaded_file.type in ("image/jpeg", "image/png"):
-            st.image(uploaded_file, caption="Uploaded scan", use_container_width=False, width=400)
-
-        if st.button("Analyse MRI", type="primary"):
-            with st.spinner("Analysing MRI scan... This may take 30-60 seconds."):
-                file_bytes = uploaded_file.read()
-                b64 = base64.b64encode(file_bytes).decode("utf-8")
-
-                query = (
-                    "Analyse this MRI scan and provide a clinical assessment including "
-                    "findings, differential diagnosis, and recommended next steps."
-                )
-                meta_payload: dict[str, Any] = {
-                    "image_b64": b64,
-                    "modality": "image",
-                    "filename": uploaded_file.name,
-                }
-
-                if clinical_notes.strip():
-                    query += f"\n\nClinical context: {clinical_notes.strip()}"
-
-                payload = {
-                    "query": query,
-                    "user_id": st.session_state["user_id"],
-                    "chat_history": [],
-                    "metadata": meta_payload,
-                }
-
-                try:
-                    resp = requests.post(f"{API_URL}/chat", json=payload, timeout=180)
-                    if resp.status_code == 400:
-                        st.warning(resp.json().get("detail", "Request rejected by guardrails."))
-                    else:
-                        resp.raise_for_status()
-                        data = resp.json()
-                        response_text = data.get("response", "No response received.")
-
-                        st.markdown("### Clinical Assessment")
-                        st.markdown(response_text)
-
-                        nested_meta = data.get("metadata") or {}
-                        mode = nested_meta.get("mode", "")
-                        agent = data.get("agent_used", "")
-                        intent = data.get("intent", "")
-                        latency = data.get("latency_ms", 0)
-                        if agent or intent:
-                            st.caption(
-                                f"Agent: `{agent}` | Intent: `{intent}` | "
-                                f"Mode: `{mode}` | Latency: {latency:.0f} ms"
-                            )
-
-                except requests.exceptions.ConnectionError:
-                    st.error(f"Cannot connect to backend at {API_URL}. Is the API server running?")
-                except Exception as exc:
-                    st.error(f"Analysis failed: {exc}")
-
-    st.divider()
-    st.markdown(
-        "**MRI modalities:** T1-weighted, T2-weighted, FLAIR, DWI, SWI\n\n"
-        "**Output includes:** Findings, differential diagnosis, recommended next steps"
-    )
 
 
 # ---------------------------------------------------------------------------
 # Tab 4: Patient Report
 # ---------------------------------------------------------------------------
 
+def _render_report_result(data: dict[str, Any]) -> None:
+    """The Report Analysis result: the summary, or - D-03 v1 - the evidence refusal, shown as one."""
+    if _is_evidence_refusal(data):
+        st.info(EVIDENCE_REFUSAL_NOTICE)
+        return
+    response_text = data.get("response", "No response received.")
+
+    # On the public demo the report is answered with library quotes, which are not about this patient (owner, 2026-12-13).
+    st.markdown(f"### {PUBLIC_REPORT_HEADING if on_public_space() else 'Clinical Summary'}")
+    st.markdown(response_text)
+    if _evidence_tier_notice(data):
+        st.info(_evidence_tier_notice(data))
+
+    # Show structured extraction if present in metadata
+    nested_meta = data.get("metadata") or {}
+    structured = nested_meta.get("structured_fields") or {}
+    if structured:
+        st.divider()
+        st.markdown("#### Extracted Fields")
+        for key, val in structured.items():
+            if val:
+                st.markdown(f"**{key.title()}:** {val}")
+
+    # Show agent/latency caption
+    agent = data.get("agent_used", "")
+    intent = data.get("intent", "")
+    latency = data.get("latency_ms", 0)
+    mode = nested_meta.get("mode", "")
+    if (agent or intent) and not on_public_space():  # internal names, no use to a visitor
+        st.caption(
+            f"Agent: `{agent}` | Intent: `{intent}` | "
+            f"Mode: `{mode}` | Latency: {latency:.0f} ms"
+        )
+
+
+def _disclaimer() -> str:
+    """The search disclaimer on a public Space, where no model writes (owner, 2026-12-13); the research one elsewhere."""
+    from mao.public_search.display import SEARCH_DISCLAIMER
+
+    return SEARCH_DISCLAIMER if on_public_space() else RESEARCH_DISCLAIMER
+
+
+def _public_notices() -> None:
+    """The emergency notice and the disclaimer on a public tab that asks no question, as on those that do."""
+    if on_public_space():
+        st.warning(EMERGENCY_NOTICE)
+        st.caption(_disclaimer())
+
+
+def _without_doses(report: str) -> str:
+    """The invented report with the doses in its medicine list hidden: the public demo shows no dose."""
+    from mao.public_search import doses
+
+    return "\n".join(doses.hide(line, whole_field=False) if line.startswith("- ") else line
+                     for line in report.split("\n"))
+
+
 def _render_report_tab() -> None:
-    """Render the Patient Report tab — PDF upload and clinical summary."""
-    st.markdown("### Patient Report Analysis")
-    st.info("Upload a patient report PDF for AI-assisted clinical summary.")
+    """Render the Patient Report tab: the built-in invented report and its summary. PDF uploads are off in release 1."""
+    st.warning(EMERGENCY_NOTICE)
+    public = on_public_space()
+    st.markdown("## Research related to an invented patient report" if public else "## Patient Report Analysis")
+    if public:
+        st.info("Try the built-in report below. It is invented: it describes no real person. The demo looks in its "
+                "library for research related to it, and does not interpret it. "
+                "This public demo does not accept uploads.")
+    else:
+        st.info("PDF uploads are switched off in this release. Try the built-in invented report.")
 
-    st.warning(
-        "**Disclaimer:** For research purposes only. "
-        "This is NOT a clinical diagnosis tool. "
-        "Always consult a qualified clinician."
-    )
+    st.warning(f"**{NO_REAL_PATIENT_DATA}** {_disclaimer()}")
 
-    # --- Demo mode: let user try without uploading a real PDF ---
+    # --- The built-in invented report. Owner, 2026-12-20: PDF uploads are off in release 1 (A26). ---
     use_demo = st.checkbox(
-        "Use sample clinical report (demo — no PDF required)",
+        "Use the built-in report (invented, not a real patient)",
         value=False,
         key="report_use_demo",
     )
-    _DEMO_REPORT = """NEUROLOGY OUTPATIENT CLINIC — DISCHARGE SUMMARY
-Patient: [REDACTED]  |  Age: 72  |  Sex: M  |  Date: 2025-11-14
+    _DEMO_REPORT = """NEUROLOGY OUTPATIENT CLINIC — DISCHARGE SUMMARY (invented example, not a real patient)
+Patient: invented  |  Age: 72  |  Sex: M  |  Date: 2025-11-14
 
 PRESENTING COMPLAINT
 Progressive memory loss over 18 months. Difficulty with word-finding, getting lost in familiar areas, and managing finances.
@@ -520,47 +728,38 @@ PLAN
 CLINICIAN: Dr. A. Patel, Consultant Neurologist
 """
 
-    uploaded_file = st.file_uploader(
-        "Upload patient report (PDF)",
-        type=["pdf"],
-        help="Discharge summaries, neuropsychological assessments, radiology reports, neurology letters.",
-        disabled=use_demo,
-    )
+    with st.expander("Read the invented report"):
+        st.code(_without_doses(_DEMO_REPORT) if public else _DEMO_REPORT, language=None, wrap_lines=True)
 
+    example = "memory loss and driving" if public else "explain the test results in plain words"
     clinical_notes = st.text_area(
-        "Additional clinical context (optional)",
-        placeholder="e.g. 65-year-old patient with progressive memory loss, MMSE score 22...",
+        "Words to add to the search (optional)" if public else "Additional clinical context (optional)",
+        placeholder=f"{NO_REAL_PATIENT_DATA} For example: {example}.",
         height=90,
         key="report_clinical_notes",
     )
 
-    report_ready = use_demo or (uploaded_file is not None)
-
-    if report_ready:
-        if st.button("Analyse Report", type="primary"):
-            with st.spinner("Extracting and analysing report... (30-90 s)"):
-                if use_demo:
-                    # Send demo text directly as query without PDF
-                    query = (
-                        "Analyse this medical report and provide a structured clinical summary "
-                        "with key findings, diagnosis, medications, and recommended next steps.\n\n"
-                        f"REPORT:\n{_DEMO_REPORT}"
-                    )
-                    meta_payload: dict[str, Any] = {"filename": "demo_neurology_report.txt"}
-                else:
-                    file_bytes = uploaded_file.read()  # type: ignore[union-attr]
-                    b64 = base64.b64encode(file_bytes).decode("utf-8")
-                    query = (
-                        "Analyse this medical report and provide a structured clinical summary "
-                        "with key findings, diagnosis, medications, and recommended next steps."
-                    )
-                    meta_payload = {
-                        "report_b64": b64,
-                        "filename": uploaded_file.name,  # type: ignore[union-attr]
-                    }
+    if use_demo:
+        if st.button("Find related research" if public else "Analyse Report", type="primary"):
+            with st.spinner("Searching the library..." if public else "Analysing the report... (30-90 s)"):
+                # The report goes as typed text, through the scrubber and its residual check.
+                query = (
+                    "Analyse this medical report and provide a structured clinical summary "
+                    "with key findings, diagnosis, medications, and recommended next steps.\n\n"
+                    f"REPORT:\n{_DEMO_REPORT}"
+                )
+                meta_payload: dict[str, Any] = {"filename": BUILT_IN_REPORT_NAME}
 
                 if clinical_notes.strip():
                     query += f"\n\nAdditional clinical context: {clinical_notes.strip()}"
+
+                # As in the chat: the answer must not depend on reaching the API.
+                emergency = _emergency_check(clinical_notes)
+                if emergency.message:
+                    st.error(emergency.message)
+                    return
+                if emergency.notice:
+                    st.warning(emergency.notice)
 
                 payload = {
                     "query": query,
@@ -570,55 +769,82 @@ CLINICIAN: Dr. A. Patel, Consultant Neurologist
                 }
 
                 try:
-                    resp = requests.post(f"{API_URL}/chat", json=payload, timeout=(10, 300))
-                    if resp.status_code == 400:
-                        st.warning(resp.json().get("detail", "Request rejected by guardrails."))
+                    kind, value = _post_report_analysis(payload)
+                    if kind in {"rate_limited", "rejected"}:
+                        st.warning(value)
                     else:
-                        resp.raise_for_status()
-                        data = resp.json()
-                        response_text = data.get("response", "No response received.")
-
-                        st.markdown("### Clinical Summary")
-                        st.markdown(response_text)
-
-                        # Show structured extraction if present in metadata
-                        nested_meta = data.get("metadata") or {}
-                        structured = nested_meta.get("structured_fields") or {}
-                        if structured:
-                            st.divider()
-                            st.markdown("#### Extracted Fields")
-                            for key, val in structured.items():
-                                if val:
-                                    st.markdown(f"**{key.title()}:** {val}")
-
-                        # Show agent/latency caption
-                        agent = data.get("agent_used", "")
-                        intent = data.get("intent", "")
-                        latency = data.get("latency_ms", 0)
-                        mode = nested_meta.get("mode", "")
-                        if agent or intent:
-                            st.caption(
-                                f"Agent: `{agent}` | Intent: `{intent}` | "
-                                f"Mode: `{mode}` | Latency: {latency:.0f} ms"
-                            )
+                        _render_report_result(value)
 
                 except requests.exceptions.ConnectionError:
-                    st.error(f"Cannot connect to backend at {API_URL}. Is the API server running?")
+                    logger.warning("report: cannot connect to the API at %s", API_URL)
+                    st.error(_unreachable_message())
                 except Exception as exc:
-                    st.error(f"Analysis failed: {exc}")
+                    logger.warning("report failed: %s", type(exc).__name__)
+                    st.error(public_page.SERVICE_ERROR)
 
+    if public:
+        return
     st.divider()
     st.markdown(
-        "**Accepted report types:** discharge summaries, neuropsychological assessments, "
-        "radiology reports, neurology letters, neuropsychiatric evaluations\n\n"
+        "**PDF uploads are switched off in this release.**\n\n"
         "**Output includes:** Diagnosis summary, key findings, medication list, next steps\n\n"
-        "Tick **'Use sample clinical report'** above to run the demo without uploading."
+        "Tick **'Use the built-in report'** above to run the demo."
     )
 
 
 # ---------------------------------------------------------------------------
 # Tab 5: System Health
 # ---------------------------------------------------------------------------
+
+# (response field, display label) for every dependency /health reports.
+#
+# This is data, not four hand-written `health.get("...")` calls, because those
+# had drifted: the panel read `chromadb` and `redis` while the API returned
+# `vector_store` and no Redis field at all, so two tiles rendered "unknown"
+# permanently and nothing failed. `tests/app/test_health_panel_matches_the_api.py`
+# binds these names to `HealthResponse.model_fields`, which only works if the
+# renderer reads them from here.
+#: Fields whose value is a PROBE RESULT: "ok" or an error string, badged green/red.
+HEALTH_PANELS: tuple[tuple[str, str], ...] = (
+    ("groq", "Groq LLM"),
+    ("vector_store", "Vector store"),
+    ("postgres", "PostgreSQL"),
+    ("redis", "Redis"),
+)
+
+#: Fields whose value DESCRIBES this process rather than grading a dependency
+#: (audit §7.1). They must be surfaced — "ok" says a store answered, never which
+#: collection it answered for, and under concurrent worktrees that is the
+#: question — but badging them green/red would render every one of them red,
+#: because their value is never the literal "ok".
+#:
+#: WHICH TUPLE A NEW ``/health`` FIELD BELONGS IN, and exactly how far the guards
+#: reach:
+#:
+#: * A field whose value is a PROBE RESULT — "ok" when the dependency answered,
+#:   an error string when it did not — belongs in ``HEALTH_PANELS``. That is what
+#:   earns it a green/red badge.
+#: * A field whose value is a DESCRIPTOR — a collection name, a workspace id, an
+#:   endpoint — belongs here. It is rendered as text.
+#:
+#: The split CANNOT be used to hide a field.
+#: ``tests/app/test_health_panel_matches_the_api.py::test_every_probed_dependency_is_surfaced``
+#: asserts declared == displayed over the UNION of both tuples, and the renderer
+#: iterates both, so a field in either tuple is shown and a field in neither is a
+#: red build.
+#:
+#: The split CAN, however, silence GRADING, and nothing in the suite stops it:
+#: a genuine probe result parked here renders as plain text and quietly loses its
+#: red badge, so a real outage would show as grey prose instead of a red tile.
+#: Nothing distinguishes a probe result from a descriptor automatically — this
+#: paragraph is documentation, NOT a guard, and it will not stop anyone. Hardening
+#: it (assert no HEALTH_IDENTITY field's live value is the literal "ok") is
+#: recorded as a deferred item, not done here.
+HEALTH_IDENTITY: tuple[tuple[str, str], ...] = (
+    ("vector_target", "Corpus target"),
+    ("workspace", "Workspace"),
+)
+
 
 def _status_badge(status: str) -> str:
     """Return a Streamlit colored-text badge for a service status string."""
@@ -629,7 +855,7 @@ def _status_badge(status: str) -> str:
 
 def _render_health_tab() -> None:
     """Render the System Health dashboard."""
-    st.markdown("### System Health")
+    st.markdown("## System Health")
 
     col_btn1, col_btn2 = st.columns([2, 8])
     with col_btn1:
@@ -645,19 +871,12 @@ def _render_health_tab() -> None:
         st.markdown(f"**Overall status:** {_status_badge(overall)}")
         st.divider()
 
-        hcol1, hcol2, hcol3, hcol4 = st.columns(4)
-        with hcol1:
-            groq_s = health.get("groq", "unknown")
-            st.markdown(f"**Groq LLM**\n\n{_status_badge(groq_s)}")
-        with hcol2:
-            chroma = health.get("chromadb", "unknown")
-            st.markdown(f"**ChromaDB**\n\n{_status_badge(chroma)}")
-        with hcol3:
-            postgres = health.get("postgres", "unknown")
-            st.markdown(f"**PostgreSQL**\n\n{_status_badge(postgres)}")
-        with hcol4:
-            redis_s = health.get("redis", "unknown")
-            st.markdown(f"**Redis**\n\n{_status_badge(redis_s)}")
+        for column, (field, label) in zip(st.columns(len(HEALTH_PANELS)), HEALTH_PANELS, strict=False):
+            with column:
+                st.markdown(f"**{label}**\n\n{_status_badge(health.get(field, 'unknown'))}")
+
+        for field, label in HEALTH_IDENTITY:
+            st.markdown(f"**{label}:** `{health.get(field, 'unknown')}`")
 
         # LangSmith status row
         ls_key = os.getenv("LANGSMITH_API_KEY", "")
@@ -770,10 +989,55 @@ def _render_health_tab() -> None:
 # Tab 6: Eval Dashboard
 # ---------------------------------------------------------------------------
 
-def _render_eval_tab() -> None:
-    """Render the Eval & Observability dashboard tab."""
-    st.markdown("### Evaluation & Observability")
+LEGACY_EVAL_NOTE = (
+    "Not Phase-2 evidence. These panels query the running API for live RAGAS scores, feedback counts and an "
+    "ad-hoc retrieval check on an auto-generated golden set. They are unvalidated measurements, separate from "
+    "the accepted Phase-2 results above, and are not to be cited as evidence. RAGAS retirement is proposed "
+    "(W9 decisions) and awaits a governed decision; until then the panels are operator-only, and nothing in "
+    "them runs until its button is pressed."
+)
 
+
+def _legacy_diagnostics_unlocked() -> bool:
+    """Operator-only (owner ruling): an operator key is configured and was entered in this session. The API
+    enforces the same key on /eval/* (mao/api/routes/evaluation.py); this only decides what the page offers."""
+    return operator_pages_enabled() and bool(st.session_state.get("_operator_unlocked"))
+
+
+def _legacy_eval_headers() -> dict[str, str]:
+    """The operator key for /eval/*, sent only from a session the operator has unlocked."""
+    if not _legacy_diagnostics_unlocked():
+        return {}
+    from mao.api.operator_access import OPERATOR_KEY_HEADER
+
+    return {OPERATOR_KEY_HEADER: os.getenv(OPERATOR_KEY_ENV, "").strip()}
+
+
+def _render_eval_tab() -> None:
+    """Render the Eval & Observability tab: the accepted Phase-2 evaluation sections, read only from the
+    verified bundle (no API, model or database call), then the legacy live diagnostics, operator-only."""
+    _public_notices()
+    st.markdown("## Test results" if on_public_space() else "## Evaluation & Observability")
+    st.caption(public_page.EVALS_SCOPE)
+    render_evals()
+
+    if on_public_space() and not _legacy_diagnostics_unlocked():
+        return  # nothing here for a visitor
+    st.divider()
+    st.markdown("## Legacy live diagnostics")
+    st.caption(LEGACY_EVAL_NOTE)
+    if not _legacy_diagnostics_unlocked():
+        st.caption("Operator-only. They are not available to public users.")
+        return
+    if st.toggle("Show legacy live diagnostics", value=False, key="_legacy_live_diagnostics"):
+        st.warning("Legacy, unvalidated live diagnostics: not Phase-2 evidence. Any judgement a panel prints "
+                   "below (for example \"good retrieval quality\") is the legacy panel's own heuristic.")
+        _render_legacy_ragas()
+        _render_retrieval_metrics_section()
+
+
+def _render_legacy_ragas() -> None:
+    """Live RAGAS/feedback read-out from the API (legacy; see LEGACY_EVAL_NOTE)."""
     if st.button("🔄 Refresh RAGAS scores", type="secondary"):
         data = _fetch_eval_dashboard()
         if "error" in data:
@@ -817,8 +1081,6 @@ def _render_eval_tab() -> None:
                 st.markdown("**Last 20 turns:**")
                 st.dataframe(df[cols].tail(20), use_container_width=True)
 
-    _render_retrieval_metrics_section()
-
 
 # ---------------------------------------------------------------------------
 # Retrieval metrics helpers
@@ -827,7 +1089,8 @@ def _render_eval_tab() -> None:
 def _fetch_retrieval_metrics(k: int = 5, regenerate: bool = False, samples: int = 50) -> dict:
     params = {"k": k, "regenerate": str(regenerate).lower(), "samples": samples}
     try:
-        resp = requests.get(f"{API_URL}/eval/retrieval", params=params, timeout=300)
+        resp = requests.get(f"{API_URL}/eval/retrieval", params=params, headers=_legacy_eval_headers(),
+                            timeout=300)
         resp.raise_for_status()
         return resp.json()
     except Exception as exc:
@@ -917,39 +1180,89 @@ def _render_retrieval_metrics_section() -> None:
 # Main layout
 # ---------------------------------------------------------------------------
 
+def _render_clinical_app() -> None:
+    st.title("Med MAO")
+    st.markdown(public_page.READABLE_CAPTIONS, unsafe_allow_html=True)
+    st.caption(public_page.ABOUT if on_public_space() else
+               "Multi-Agent Orchestrator — Biomedical AI for Alzheimer's & Stroke Research")
+
+    st.caption(public_page.PRIVACY_NOTICE if on_public_space() else public_page.LOCAL_PRIVACY_NOTICE)
+    st.caption(public_page.REPORT_PROBLEM)
+
+    # P11: a public Space hides System Health (internals and usage figures) and says what the graph is.
+    tabs = [("Chat", _render_chat_tab), ("Graph Explorer", _render_graph_tab),
+            ("Patient Report", _render_report_tab), ("System Health", _render_health_tab),
+            ("Eval Dashboard", _render_eval_tab)]
+    if on_public_space():
+        shown_as = {"Graph Explorer": public_page.GRAPH_TAB_LABEL, "Eval Dashboard": public_page.RESULTS_TAB_LABEL}
+        tabs = [(shown_as.get(label, label), render) for label, render in tabs if label != "System Health"]
+    for tab, (_, render) in zip(st.tabs([label for label, _ in tabs]), tabs, strict=True):
+        with tab:
+            render()
+
+
+# ---------------------------------------------------------------------------
+# Navigation: the clinical app for everyone; the Evaluation Lab and the Run
+# Explorer for operators only (Group-D Join). Request runs carry the doc_ids and
+# ranks a clinical question retrieved, which the runs API already keeps behind
+# the operator key; this UI must not be the way around it. So the operator pages
+# exist only when MAO_OPERATOR_API_KEY is configured, and render only after the
+# operator has entered that key in this session.
+# ---------------------------------------------------------------------------
+
+_APP_DIR = os.path.dirname(os.path.abspath(__file__))
+OPERATOR_KEY_ENV = "MAO_OPERATOR_API_KEY"
+OPERATOR_PAGES: tuple[tuple[str, str, str], ...] = (
+    ("Evaluation Lab", "evallab/lab_app.py", "evaluation-lab"),
+    ("Run Explorer", "run_explorer/run_list.py", "runs"),
+    ("Run detail", "run_explorer/run_detail.py", "run-detail"),
+)
+
+
+def operator_pages_enabled() -> bool:
+    return bool(os.getenv(OPERATOR_KEY_ENV, "").strip())
+
+
+def _operator_unlocked() -> bool:
+    import hmac
+
+    configured = os.getenv(OPERATOR_KEY_ENV, "").strip()
+    if not configured:
+        return False
+    if st.session_state.get("_operator_unlocked"):
+        return True
+    presented = st.sidebar.text_input("Operator key", type="password", key="_operator_key")
+    if presented and hmac.compare_digest(presented.encode("utf-8"), configured.encode("utf-8")):
+        st.session_state["_operator_unlocked"] = True
+        return True
+    st.info("Operator pages need the operator key.")
+    return False
+
+
+def _operator_page(relative_path: str):
+    def page() -> None:
+        import runpy
+
+        if _operator_unlocked():
+            runpy.run_path(os.path.join(_APP_DIR, relative_path), run_name="__main__")
+
+    page.__name__ = "operator_" + relative_path.replace("/", "_").removesuffix(".py")
+    return page
+
+
+def navigation_spec() -> list[tuple[str, str | None, str | None]]:
+    """(title, operator page path, url slug) per page; the clinical app first, operator pages only when enabled."""
+    spec: list[tuple[str, str | None, str | None]] = [("Med MAO", None, None)]
+    if operator_pages_enabled():
+        spec += list(OPERATOR_PAGES)
+    return spec
+
+
 def main() -> None:
-    st.title("MAO Clinical AI")
-    st.caption(
-        "Multi-Agent Orchestrator — Biomedical AI for Alzheimer's & Stroke Research"
-    )
-
-    tab_chat, tab_graph, tab_mri, tab_report, tab_health, tab_eval = st.tabs([
-        "Chat",
-        "Graph Explorer",
-        "MRI Scan",
-        "Patient Report",
-        "System Health",
-        "Eval Dashboard",
-    ])
-
-    with tab_chat:
-        _render_chat_tab()
-
-    with tab_graph:
-        _render_graph_tab()
-
-    with tab_mri:
-        _render_mri_tab()
-
-    with tab_report:
-        _render_report_tab()
-
-    with tab_health:
-        _render_health_tab()
-
-    with tab_eval:
-        _render_eval_tab()
-
+    pages = [st.Page(_render_clinical_app, title=title, default=True) if path is None
+             else st.Page(_operator_page(path), title=title, url_path=slug)
+             for title, path, slug in navigation_spec()]
+    st.navigation(pages).run()
 
 
 if __name__ == "__main__":

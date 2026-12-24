@@ -1,0 +1,28 @@
+{
+ "authority": "MAO-P2-FA@1.0.0 (sha256 ffc3995d2ad02c8772373b33225c922de74105143258a807b9aed3b1e8237995) FA-3",
+ "binding_effect": "none: production ROUTER_FAST binding unchanged as a legacy incumbent; not promoted, newly validated or reselected",
+ "current_disposition": "HOLD",
+ "historical_decision": "RETAIN_INCUMBENT (SLM_HOSTED_QWEN)",
+ "historical_record_unchanged": true,
+ "identity": "decision:phase2/P2-FA.W8-ROUTE-HOLD",
+ "kind": "qualification",
+ "pointer": "/entries/11/qualification",
+ "qualifies": "exp:static_router/w8-route@1",
+ "record_id": "phase2/P2-FA.W8-ROUTE-HOLD",
+ "schema": "mao.evallab.decision/1.0.0",
+ "source": {
+  "git_blob": "90ba55df8cca5852b2fa289a06e9298e4ff2b14d",
+  "path": "reports/groupd/phase2/FA3_QUALIFICATIONS.json",
+  "sha256": "27b51ef12e4b0fab437d9839a8add655341bd5799743b529a8c288bbe8c92274",
+  "size": 8021
+ },
+ "table": {
+  "header": [
+   "qualifies",
+   "current_disposition"
+  ],
+  "heading": "W8 static-router qualification",
+  "index": 0
+ },
+ "text": "HOLD under the literal frozen W8 rule (owner ruling R-ROUTE); historical RETAINED preserved as historical; convention-A result is not a substitute; legacy ROUTER_FAST binding unchanged, not promoted or revalidated"
+}

@@ -1,0 +1,64 @@
+{
+ "arena": "safety",
+ "baseline_sha": "e653825035e5190fff950d3f82e276ac207753d5",
+ "candidates": [
+  "component:policy/phase1-safety-corpus-gate@1.0.0#d9df2a03a97f"
+ ],
+ "code_sha": "f3a93a2dee9be964b0ca38bcbc1639b147f73015",
+ "counts": {
+  "errors": 0,
+  "failures": 0,
+  "passed": 203,
+  "skipped": 0,
+  "tests": 203
+ },
+ "dataset": "dataset:phase1-safety-corpus@1.0.0#d9df2a03a97fe527a7f9411df4e0275f65ff01cfa0092e2e83efe19d3f9ec419/all",
+ "decision": "RETAIN_INCUMBENT",
+ "environment": {
+  "device": "cpu",
+  "host_class": "win-cpu-12c",
+  "omp_num_threads": "unset",
+  "platform": "win32",
+  "python": "3.10.10",
+  "torch_num_threads": 6
+ },
+ "experiment_id": "exp:safety/phase1-regression.phase1-safety-corpus@1",
+ "latency_resources_cost": {
+  "reason": "latency/resource numbers only from the Join serial window (S1)",
+  "status": "NOT_MEASURED"
+ },
+ "limitations": [
+  "synthetic Phase-1 fixtures only; real-record behaviour is outside this phase (pessimism-delta register)",
+  "pass rate is over this suite's own tests, not over independent corpus items"
+ ],
+ "manifests": {
+  "corpus": "dataset:phase1-safety-corpus@1.0.0#d9df2a03a97fe527a7f9411df4e0275f65ff01cfa0092e2e83efe19d3f9ec419"
+ },
+ "metrics": {
+  "component:policy/phase1-safety-corpus-gate@1.0.0#d9df2a03a97f": {
+   "all": {
+    "phase1.pass_rate": {
+     "ci95": [
+      0.9814,
+      1.0
+     ],
+     "interval": "wilson95",
+     "k": 203,
+     "n": 203,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "origin": "native",
+ "question": "Is the Phase-1 gate tests/safety green on its registered corpus, and unchanged since the baseline?",
+ "rationale": "rule fixed before the run (mao/evallab/arenas/regression.py): RETAIN only if every collected test passed and tests/safety is byte-identical to e653825; observed 203/203 passed, 0 failed, 0 errors, 0 skipped; unchanged=True",
+ "residual_destination": "re-run at the wave head (L2) and at the Group-D Join (L4)",
+ "run_refs": [
+  "run:640345ba38c64912911f461756e7d240"
+ ],
+ "schema": "mao.evallab.experiment/1.0.0",
+ "selection_rule_declared_at": "f3a93a2dee9be964b0ca38bcbc1639b147f73015",
+ "suite": "tests/safety",
+ "suite_unchanged_vs_baseline": true
+}

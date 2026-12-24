@@ -1,0 +1,16 @@
+{
+ "schema": "mao.phase2.residual_reconciliation_addendum/1.0.0",
+ "amends": "RESIDUAL_RECONCILIATION.json and addenda 1-3 (append-only; the later addendum governs)",
+ "authority": "reports/groupd/phase2/OWNER_RULING_FINAL_PHASE2_EXIT_DECISIONS.md",
+ "updates": [
+  {"id": "U3-A / ADV20-5", "closing_status": "OPEN - OWNER-APPROVED RE-DEFERRAL (not fixed)", "risk": "LOW", "owner": "trust/privacy engineering lane, control-plane oversight", "destination": "PHASE_3_ENTRY: before any clinical-facing enablement or deployment depending on the affected structured-field behaviour; versioned phase1-privacy-corpus@1.1.0 change or equivalent, regression tests, independent privacy review", "evidence": "reports/groupd/phase2/DISPOSITION_ADV20_5_REDEFERRAL.md"},
+  {"id": "F6D-1", "closing_status": "RESOLVED by the owner-approved ADV20-5 re-deferral (subject to the final FA-6 re-check)", "destination": "CLOSED"},
+  {"id": "F6D-2 / U4-OD", "closing_status": "OD-1 (squash approval of dc93ba7) and OD-2 (reviewed overlap accepted) RECORDED; push NOT authorized", "owner": "owner", "destination": "OWNER_DECISION before any push: target-ref-specific revalidation of remote tip, reachable history and licensing/security exposure", "evidence": "reports/groupd/phase2/u4/DISPOSITION_PUBLICATION_dc93ba7.md"},
+  {"id": "U4-X-1..X-4", "closing_status": "OPEN (not resolved)", "owner": "data/provenance and publication-compliance lane, security/privacy review", "destination": "OWNER_DECISION per the register; separately reviewed plan and owner authorization for any removal or rewrite"},
+  {"id": "U4-X-5", "closing_status": "OPEN: recorded as X-5", "owner": "data/provenance and publication-compliance lane, security/privacy review", "destination": "separate rights-and-exposure check (reports/groupd/phase2/u4/X5_ADDENDUM.md)"},
+  {"id": "F6-6 / F6D-3", "closing_status": "OWNER DECISION RECORDED: external append-only qualification-link option (lab_link_pending, Option 2); historical RETAIN_INCUMBENT record and frozen Lab index preserved; ROUTE = HOLD discoverable through PHASE_2_REVIEW and FA3_QUALIFICATIONS.json", "destination": "CLOSED"},
+  {"id": "GD-R7", "closing_status": "OPEN, owner assigned", "owner": "retrieval/vector-store integrity lane, privacy/security review", "destination": "PHASE_3_ENTRY: before authorizing any new write path to a served vector collection; existing write/mutation restrictions remain in force"},
+  {"id": "F6-9 / F34", "closing_status": "OPEN: undefined reference; not a Phase-2 gate obligation (FA-6 finding stands unless contradictory authority is found)", "owner": "control plane", "destination": "next authorized contract maintenance: identify the source or correct the reference; no meaning is inferred and it is not evidence of any completed test"},
+  {"id": "F6-7", "closing_status": "OPEN: authoritative PROJECT_STATE.md and plan preserved until the final acceptance result; finalization proposals to be prepared after it", "owner": "owner", "destination": "OWNER_DECISION after the final acceptance result"}
+ ]
+}

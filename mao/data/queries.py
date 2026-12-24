@@ -10,13 +10,21 @@ IMPORTANT: These queries are sent to db="pmc" via Entrez esearch.
 - Do NOT include pmc[sb] — PubMed-only filter, returns 0 results in PMC db
 - Do NOT include [dp] or [pt] — PubMed-only field tags
 - Date filtering (2016:2026[pdat]) is appended in _search_pmc() automatically
+
+R5: the group keys ARE the domain labels — they become the manifest `category`
+of every document downloaded under them, and therefore the `domain` tag the
+retriever matches. They are imported from `mao.domains` rather than spelled
+here, and the check at the bottom of this module refuses to import if the two
+ever stop agreeing.
 """
 from __future__ import annotations
 import re
 
+from mao.domains import ALZHEIMERS, DOMAIN_LABELS, GENERAL_HEALTH, STROKE, DomainError
+
 
 SOURCE_GROUPS: dict[str, dict] = {
-    "stroke": {
+    STROKE: {
         "queries": [
             '"acute ischemic stroke" OR "acute ischaemic stroke" OR "ischemic stroke" OR "ischaemic stroke"',
             '("large vessel occlusion" OR LVO OR "middle cerebral artery occlusion" OR "internal carotid artery occlusion") AND ("ischemic stroke" OR "acute ischemic stroke")',
@@ -45,7 +53,7 @@ SOURCE_GROUPS: dict[str, dict] = {
         ],
     },
 
-    "alzheimers": {
+    ALZHEIMERS: {
         "queries": [
             '"Alzheimer disease" OR "Alzheimer\'s disease"',
             '("mild cognitive impairment" OR MCI OR "prodromal Alzheimer" OR "preclinical Alzheimer") AND ("Alzheimer disease" OR dementia)',
@@ -81,7 +89,7 @@ SOURCE_GROUPS: dict[str, dict] = {
         ],
     },
 
-    "general_health": {
+    GENERAL_HEALTH: {
         "queries": [
             '"preventive care" OR "preventive medicine" OR "primary prevention"',
             '("primary care" OR "family medicine" OR "general practice") AND (prevention OR screening OR "risk assessment")',
@@ -113,6 +121,14 @@ SOURCE_GROUPS: dict[str, dict] = {
 }
 
 VALID_CATEGORIES = set(SOURCE_GROUPS.keys())
+
+if VALID_CATEGORIES != DOMAIN_LABELS:  # pragma: no cover - import-time guard
+    raise DomainError(
+        f"acquisition categories {sorted(VALID_CATEGORIES)} are not the declared "
+        f"domains {sorted(DOMAIN_LABELS)}. These two ARE one vocabulary — the "
+        "category a document is downloaded under is the domain tag a query has "
+        "to match — and R5 is what happens when they are allowed to differ."
+    )
 
 
 def normalize_title(title: str) -> str:

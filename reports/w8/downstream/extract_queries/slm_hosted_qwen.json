@@ -1,0 +1,1033 @@
+{
+ "arm": "SLM_HOSTED_QWEN",
+ "dataset": {
+  "held_out": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/held_out",
+  "tuning": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/tuning"
+ },
+ "identity": "model:groq/qwen/qwen3.8-27b@groq-live:verified=2026-09-27",
+ "schema": "mao.w8.downstream_extract_queries/1.0.0",
+ "splits": {
+  "held_out": {
+   "items": [
+    {
+     "calls": 1,
+     "cost_usd": 5.6399999999999995e-05,
+     "floor": null,
+     "input_tokens": 196,
+     "item_id": "AB-A-01",
+     "notes": {
+      "listed": 2,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 45,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       31,
+       43,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       77,
+       81,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 7.5e-05,
+     "floor": null,
+     "input_tokens": 204,
+     "item_id": "AB-A-03",
+     "notes": {
+      "listed": 3,
+      "not_verbatim": 1,
+      "unknown_type": 0
+     },
+     "output_tokens": 74,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       60,
+       96,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       100,
+       119,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 6.975e-05,
+     "floor": null,
+     "input_tokens": 201,
+     "item_id": "AB-A-04",
+     "notes": {
+      "listed": 3,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 66,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       7,
+       19,
+       "DISEASE"
+      ],
+      [
+       34,
+       58,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       75,
+       87,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 7.59e-05,
+     "floor": null,
+     "input_tokens": 202,
+     "item_id": "BDI-D-02",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 76,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       6,
+       24,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       62,
+       74,
+       "PHENOTYPE"
+      ],
+      [
+       99,
+       124,
+       "PHENOTYPE"
+      ],
+      [
+       154,
+       171,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 4.995e-05,
+     "floor": null,
+     "input_tokens": 205,
+     "item_id": "BDI-D-03",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 32,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       97,
+       141,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 7.544999999999999e-05,
+     "floor": null,
+     "input_tokens": 231,
+     "item_id": "BDI-D-04",
+     "notes": {
+      "listed": 3,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 68,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       24,
+       46,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       155,
+       174,
+       "DISEASE"
+      ],
+      [
+       212,
+       246,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 8.159999999999999e-05,
+     "floor": null,
+     "input_tokens": 240,
+     "item_id": "BDI-D-07",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 76,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       13,
+       23,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       128,
+       148,
+       "DISEASE"
+      ],
+      [
+       237,
+       266,
+       "DISEASE"
+      ],
+      [
+       260,
+       266,
+       "DISEASE"
+      ],
+      [
+       344,
+       350,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 6.54e-05,
+     "floor": null,
+     "input_tokens": 200,
+     "item_id": "DPD-A-03",
+     "notes": {
+      "listed": 3,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 59,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       18,
+       28,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       68,
+       87,
+       "DISEASE"
+      ],
+      [
+       128,
+       131,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0001098,
+     "floor": null,
+     "input_tokens": 220,
+     "item_id": "DPD-A-05",
+     "notes": {
+      "listed": 7,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 128,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       0,
+       10,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       35,
+       43,
+       "GENE/PROTEIN"
+      ],
+      [
+       35,
+       53,
+       "GENE/PROTEIN"
+      ],
+      [
+       57,
+       72,
+       "DISEASE"
+      ],
+      [
+       80,
+       88,
+       "GENE/PROTEIN"
+      ],
+      [
+       142,
+       150,
+       "GENE/PROTEIN"
+      ],
+      [
+       177,
+       197,
+       "PHENOTYPE"
+      ],
+      [
+       215,
+       240,
+       "DISEASE"
+      ],
+      [
+       220,
+       240,
+       "PHENOTYPE"
+      ],
+      [
+       244,
+       252,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 8.384999999999999e-05,
+     "floor": null,
+     "input_tokens": 199,
+     "item_id": "DPD-A-07",
+     "notes": {
+      "listed": 5,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 90,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       16,
+       31,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       39,
+       56,
+       "PHENOTYPE"
+      ],
+      [
+       60,
+       67,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       132,
+       141,
+       "PHENOTYPE"
+      ],
+      [
+       145,
+       151,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.00010125,
+     "floor": null,
+     "input_tokens": 223,
+     "item_id": "GPT-B-04",
+     "notes": {
+      "listed": 5,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 113,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       4,
+       20,
+       "GENE/PROTEIN"
+      ],
+      [
+       32,
+       38,
+       "GENE/PROTEIN"
+      ],
+      [
+       73,
+       95,
+       "DISEASE"
+      ],
+      [
+       107,
+       134,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       176,
+       192,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 5.415e-05,
+     "floor": null,
+     "input_tokens": 205,
+     "item_id": "GPT-B-05",
+     "notes": {
+      "listed": 2,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 39,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       16,
+       21,
+       "GENE/PROTEIN"
+      ],
+      [
+       70,
+       78,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 4.965e-05,
+     "floor": null,
+     "input_tokens": 211,
+     "item_id": "GPT-B-06",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 30,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       17,
+       45,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 8.13e-05,
+     "floor": null,
+     "input_tokens": 214,
+     "item_id": "GPT-D-01",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 82,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       78,
+       94,
+       "PHENOTYPE"
+      ],
+      [
+       99,
+       117,
+       "PHENOTYPE"
+      ],
+      [
+       149,
+       179,
+       "GENE/PROTEIN"
+      ],
+      [
+       191,
+       198,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 8.144999999999999e-05,
+     "floor": null,
+     "input_tokens": 211,
+     "item_id": "MDC-A-02",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 83,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       34,
+       56,
+       "DISEASE"
+      ],
+      [
+       124,
+       141,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       167,
+       181,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       182,
+       191,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 7.905e-05,
+     "floor": null,
+     "input_tokens": 211,
+     "item_id": "MDC-A-03",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 79,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       15,
+       57,
+       "DISEASE"
+      ],
+      [
+       72,
+       84,
+       "DISEASE"
+      ],
+      [
+       131,
+       139,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       163,
+       171,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       187,
+       206,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 8.190000000000001e-05,
+     "floor": null,
+     "input_tokens": 230,
+     "item_id": "MDC-A-05",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 79,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       32,
+       45,
+       "DISEASE"
+      ],
+      [
+       50,
+       58,
+       "PHENOTYPE"
+      ],
+      [
+       123,
+       136,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       141,
+       155,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 7.95e-05,
+     "floor": null,
+     "input_tokens": 218,
+     "item_id": "MDC-A-06",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 78,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       0,
+       15,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       44,
+       49,
+       "PHENOTYPE"
+      ],
+      [
+       161,
+       178,
+       "DISEASE"
+      ],
+      [
+       187,
+       208,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 8.069999999999998e-05,
+     "floor": null,
+     "input_tokens": 226,
+     "item_id": "MH-C-02",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 78,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       45,
+       77,
+       "DISEASE"
+      ],
+      [
+       112,
+       137,
+       "DISEASE"
+      ],
+      [
+       157,
+       162,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       188,
+       194,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 9.03e-05,
+     "floor": null,
+     "input_tokens": 214,
+     "item_id": "MH-C-05",
+     "notes": {
+      "listed": 5,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 97,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       38,
+       63,
+       "DISEASE"
+      ],
+      [
+       90,
+       109,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       136,
+       143,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       159,
+       175,
+       "DISEASE"
+      ],
+      [
+       182,
+       219,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 9.405e-05,
+     "floor": null,
+     "input_tokens": 215,
+     "item_id": "MH-C-06",
+     "notes": {
+      "listed": 5,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 103,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       6,
+       23,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       27,
+       52,
+       "DISEASE"
+      ],
+      [
+       107,
+       124,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       191,
+       198,
+       "GENE/PROTEIN"
+      ],
+      [
+       199,
+       216,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 6.735e-05,
+     "floor": null,
+     "input_tokens": 197,
+     "item_id": "MH-C-07",
+     "notes": {
+      "listed": 3,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 63,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       29,
+       55,
+       "GENE/PROTEIN"
+      ],
+      [
+       84,
+       94,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       121,
+       133,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 5.459999999999999e-05,
+     "floor": null,
+     "input_tokens": 200,
+     "item_id": "SYN-B-02",
+     "notes": {
+      "listed": 2,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 41,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       3,
+       23,
+       "DISEASE"
+      ],
+      [
+       67,
+       78,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 6.63e-05,
+     "floor": null,
+     "input_tokens": 202,
+     "item_id": "SYN-B-05",
+     "notes": {
+      "listed": 3,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 60,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       18,
+       21,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       33,
+       42,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       116,
+       138,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 7.59e-05,
+     "floor": null,
+     "input_tokens": 206,
+     "item_id": "SYN-B-06",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 75,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       18,
+       20,
+       "DISEASE"
+      ],
+      [
+       28,
+       50,
+       "DISEASE"
+      ],
+      [
+       63,
+       78,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       89,
+       105,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 8.7e-05,
+     "floor": null,
+     "input_tokens": 208,
+     "item_id": "SYN-B-07",
+     "notes": {
+      "listed": 5,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 93,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       18,
+       23,
+       "DISEASE"
+      ],
+      [
+       28,
+       39,
+       "DISEASE"
+      ],
+      [
+       43,
+       51,
+       "DISEASE"
+      ],
+      [
+       59,
+       80,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       127,
+       143,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    }
+   ],
+   "run_file": "reports/w8/runs/downstream/extract/slm_hosted_qwen/held_out/run_6f7ccacb34637d71a083b4383f1e7ebc.jsonl",
+   "run_ref": "run:run_6f7ccacb34637d71a083b4383f1e7ebc",
+   "totals": {
+    "calls": 26,
+    "cost_usd": 0.0019675499999999998,
+    "input_tokens": 5489,
+    "output_tokens": 1907
+   }
+  }
+ }
+}

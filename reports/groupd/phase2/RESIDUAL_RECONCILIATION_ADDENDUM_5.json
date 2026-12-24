@@ -1,0 +1,18 @@
+{
+ "schema": "mao.phase2.residual_reconciliation_addendum/1.0.0",
+ "amends": "RESIDUAL_RECONCILIATION.json and addenda 1-4 (append-only; the later addendum governs)",
+ "sources": ["reports/groupd/reviews/P2_FA_6_FINAL_RECHECK_dd0a38e.md", "reports/groupd/phase2/PHASE2_FINAL_ACCEPTANCE_RECORD.md"],
+ "note": "F6F-1: restates the Addendum-4 dispositions under the exact original ids so that a mechanical merge by id yields the current status",
+ "updates": [
+  {"id": "U3-A", "closing_status": "SPLIT: AR18-2 FIXED (9721cb6, df588e9); ADV20-5 OPEN - OWNER-APPROVED RE-DEFERRAL (not fixed)", "risk": "LOW (ADV20-5)", "owner": "trust/privacy engineering lane, control-plane oversight", "destination": "PHASE_3_ENTRY", "evidence": "reports/groupd/phase2/DISPOSITION_ADV20_5_REDEFERRAL.md"},
+  {"id": "ADV20-5", "closing_status": "OPEN - OWNER-APPROVED RE-DEFERRAL (not fixed)", "risk": "LOW", "owner": "trust/privacy engineering lane, control-plane oversight", "destination": "PHASE_3_ENTRY: before clinical-facing enablement or deployment depending on the affected structured-field behaviour", "evidence": "reports/groupd/phase2/DISPOSITION_ADV20_5_REDEFERRAL.md"},
+  {"id": "F6D-1", "closing_status": "RESOLVED (owner-approved ADV20-5 re-deferral; FA-6 final re-check check 2 PASS)", "destination": "CLOSED"},
+  {"id": "F6D-2", "closing_status": "RESOLVED for readiness: OD-1 squash approval of dc93ba7 and OD-2 recorded; FA-6 final re-check check 3 PASS", "destination": "CLOSED"},
+  {"id": "U4-OD", "closing_status": "OD-1 (squash approval) and OD-2 (overlap accepted) RECORDED; push NOT authorized", "owner": "owner", "destination": "OWNER_DECISION before any push: separate push authorization plus target-ref-specific revalidation of remote tip, reachable history and licensing/security exposure", "evidence": "reports/groupd/phase2/u4/DISPOSITION_PUBLICATION_dc93ba7.md"},
+  {"id": "F6D-3", "closing_status": "RESOLVED: owner chose the external append-only qualification-link option", "destination": "CLOSED"},
+  {"id": "F6-6", "closing_status": "RESOLVED: external append-only qualification-link option; historical RETAIN_INCUMBENT and frozen Lab index preserved", "destination": "CLOSED", "evidence": "reports/groupd/phase2/lab_link_pending/README.md"},
+  {"id": "F6-9", "closing_status": "OPEN: F34 undefined reference; not a Phase-2 gate obligation", "owner": "control plane", "destination": "next authorized contract maintenance (identify source or correct; no meaning inferred)"},
+  {"id": "F6-7", "closing_status": "OPEN: finalization proposals updated for the acceptance result (local control drafts docs/ai-control/proposals/); not applied", "owner": "owner", "destination": "OWNER_DECISION: finalize PROJECT_STATE.md and the implementation plan"},
+  {"id": "PHASE-2", "closing_status": "ACCEPTED UNDER MAO-P2-FA@1.0.0 (declared successor acceptance route); ORIGINAL P2-PREREQ-W8-REPRO NOT MET; ROUTE HOLD", "destination": "CLOSED", "evidence": "reports/groupd/phase2/PHASE2_FINAL_ACCEPTANCE_RECORD.md"}
+ ]
+}

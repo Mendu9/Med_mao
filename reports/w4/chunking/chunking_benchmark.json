@@ -1,0 +1,2073 @@
+{
+  "baseline_chunker_id": "whole-document@1.0.0",
+  "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": true,
+  "candidate_manifests": [
+    {
+      "chunker_id": "fixed-words@1.0.0/overlap_words=32,window_words=256,word_pattern=nonspace",
+      "items": 15662,
+      "path": "manifests/candidates/chunk.fixed-words.manifest.json",
+      "sha256": "5194e761d0c42b6b9a9729a7ef3952d5ce66064e8fb8c87f0b41b220e8489899"
+    },
+    {
+      "chunker_id": "sentence-pack@1.0.0/long_sentence=word-split,max_words=256,overlap_sentences=1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+      "items": 17233,
+      "path": "manifests/candidates/chunk.sentence-pack.manifest.json",
+      "sha256": "322677514ea7ee2c267f6b33333b6c20bfd741d00c1cd44b8a22e342fbff2a03"
+    },
+    {
+      "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+      "items": 18581,
+      "path": "manifests/candidates/chunk.section-aware.manifest.json",
+      "sha256": "6d32d5e29f69ce82c2e91873becc316d56d9d20fec99834d106a87472a236e44"
+    }
+  ],
+  "chunkers": [
+    {
+      "build_parameters": {
+        "granularity": "whole-document",
+        "normalization": "none; spans index canonical C1 text",
+        "overlap": "none",
+        "parent_child": "none",
+        "section_rules": "none",
+        "sentence_splitter": "none",
+        "span_source": "doc_char_count",
+        "target_words": null,
+        "word_tokenizer": "nonspace: regex \\S+ (the unit str.split() counts)"
+      },
+      "chunker_id": "whole-document@1.0.0",
+      "name": "whole-document",
+      "result_lists": {
+        "lists_below_min_docs": 0,
+        "max_chunks_per_list": 50,
+        "mean_chunks_per_list": 50.0
+      },
+      "runs": [
+        {
+          "c3_checked_lists": 60,
+          "comparison": null,
+          "splits": {
+            "held_out": {
+              "average_precision": {
+                "ci_high": 0.42238899279620445,
+                "ci_low": 0.21848617356602842,
+                "mean": 0.30416139201639586,
+                "metric": "average_precision",
+                "n": 16
+              },
+              "mrr_at_10": {
+                "ci_high": 1.0,
+                "ci_low": 0.796875,
+                "mean": 0.921875,
+                "metric": "mrr_at_10",
+                "n": 16
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.7670630897075714,
+                "ci_low": 0.5610271932302482,
+                "mean": 0.6664371430911792,
+                "metric": "ndcg_at_10",
+                "n": 16
+              },
+              "precision_at_10": {
+                "ci_high": 0.39375000000000004,
+                "ci_low": 0.21875,
+                "mean": 0.3,
+                "metric": "precision_at_10",
+                "n": 16
+              },
+              "recall_at_50": {
+                "ci_high": 0.6498647186147185,
+                "ci_low": 0.47808042903151593,
+                "mean": 0.5586615366835388,
+                "metric": "recall_at_50",
+                "n": 16
+              }
+            },
+            "tuning": {
+              "average_precision": {
+                "ci_high": 0.3466083018953573,
+                "ci_low": 0.22020486236547232,
+                "mean": 0.2798735161201496,
+                "metric": "average_precision",
+                "n": 44
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9772727272727273,
+                "ci_low": 0.8522727272727273,
+                "mean": 0.9204545454545454,
+                "metric": "mrr_at_10",
+                "n": 44
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.7305897030666124,
+                "ci_low": 0.6188446163607462,
+                "mean": 0.6751980755603564,
+                "metric": "ndcg_at_10",
+                "n": 44
+              },
+              "precision_at_10": {
+                "ci_high": 0.3204545454545454,
+                "ci_low": 0.21818181818181817,
+                "mean": 0.2681818181818182,
+                "metric": "precision_at_10",
+                "n": 44
+              },
+              "recall_at_50": {
+                "ci_high": 0.5775741179606091,
+                "ci_low": 0.44657648066195443,
+                "mean": 0.5097639753750133,
+                "metric": "recall_at_50",
+                "n": 44
+              }
+            }
+          },
+          "subset_id": "sorted-id-prefix/44+16@1"
+        },
+        {
+          "c3_checked_lists": 577,
+          "comparison": null,
+          "splits": {
+            "held_out": {
+              "average_precision": {
+                "ci_high": 0.31313103232264394,
+                "ci_low": 0.25541376681154,
+                "mean": 0.28371093865244523,
+                "metric": "average_precision",
+                "n": 157
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9443281771307247,
+                "ci_low": 0.8736275401880497,
+                "mean": 0.9098978869679506,
+                "metric": "mrr_at_10",
+                "n": 157
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.6936593732476839,
+                "ci_low": 0.6328567582825564,
+                "mean": 0.6645823527223689,
+                "metric": "ndcg_at_10",
+                "n": 157
+              },
+              "precision_at_10": {
+                "ci_high": 0.33057324840764335,
+                "ci_low": 0.2751592356687898,
+                "mean": 0.30254777070063693,
+                "metric": "precision_at_10",
+                "n": 157
+              },
+              "recall_at_50": {
+                "ci_high": 0.578215147385375,
+                "ci_low": 0.5127478884425745,
+                "mean": 0.5453778109286289,
+                "metric": "recall_at_50",
+                "n": 157
+              }
+            },
+            "tuning": {
+              "average_precision": {
+                "ci_high": 0.31600746796141316,
+                "ci_low": 0.27364354043525263,
+                "mean": 0.2942266847280767,
+                "metric": "average_precision",
+                "n": 420
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9303968253968253,
+                "ci_low": 0.8878231292517008,
+                "mean": 0.909764739229025,
+                "metric": "mrr_at_10",
+                "n": 420
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.6854862949465869,
+                "ci_low": 0.6461225996281681,
+                "mean": 0.666167405538048,
+                "metric": "ndcg_at_10",
+                "n": 420
+              },
+              "precision_at_10": {
+                "ci_high": 0.3135714285714284,
+                "ci_low": 0.28285714285714275,
+                "mean": 0.2980952380952381,
+                "metric": "precision_at_10",
+                "n": 420
+              },
+              "recall_at_50": {
+                "ci_high": 0.5792761220473742,
+                "ci_low": 0.5370588453401046,
+                "mean": 0.5572388961777026,
+                "metric": "recall_at_50",
+                "n": 420
+              }
+            }
+          },
+          "subset_id": "full"
+        }
+      ],
+      "statistics": {
+        "chunk_words": {
+          "max": 120783,
+          "mean": 5925.498,
+          "min": 234,
+          "p10": 2883,
+          "p50": 5078,
+          "p90": 9054
+        },
+        "chunks_per_doc": {
+          "max": 1,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1
+        },
+        "corpus_chars": 22679628,
+        "docs_without_chunks": 0,
+        "duplicate_text_rate": 0.0,
+        "indexed_chars": 22679628,
+        "n_chunks": 584,
+        "redundancy_ratio": 1.0,
+        "sentence_split_rate": 0.0,
+        "unplaceable_chunks": 0
+      }
+    },
+    {
+      "build_parameters": {
+        "granularity": "fixed-word-window",
+        "normalization": "none; spans index canonical C1 text",
+        "overlap": "32 words between consecutive windows",
+        "parent_child": "none",
+        "section_rules": "none",
+        "sentence_splitter": "none (windows cut at word boundaries)",
+        "span_source": "doc_char_count",
+        "target_words": 256,
+        "word_tokenizer": "nonspace: regex \\S+ (the unit str.split() counts)"
+      },
+      "chunker_id": "fixed-words@1.0.0/overlap_words=32,window_words=256,word_pattern=nonspace",
+      "name": "fixed-words",
+      "result_lists": {
+        "lists_below_min_docs": 0,
+        "max_chunks_per_list": 467,
+        "mean_chunks_per_list": 117.364
+      },
+      "runs": [
+        {
+          "c3_checked_lists": 60,
+          "comparison": {
+            "baseline": "whole-document@1.0.0",
+            "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+            "benchmark_id": "mao-retrieval-benchmark-v1",
+            "candidate": "fixed-words@1.0.0/overlap_words=32,window_words=256,word_pattern=nonspace",
+            "deciding_metrics": [
+              "ndcg_at_10",
+              "recall_at_50"
+            ],
+            "deciding_split": "held_out",
+            "deltas": [
+              {
+                "baseline_mean": 0.6751980755603564,
+                "candidate_mean": 0.6861729369783017,
+                "ci_high": 0.05257776991082139,
+                "ci_low": -0.03184013104546544,
+                "mean_delta": 0.0109748614179453,
+                "metric": "ndcg_at_10",
+                "n": 44,
+                "n_improved": 21,
+                "n_tied": 7,
+                "n_worse": 16,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5097639753750133,
+                "candidate_mean": 0.5573751582616121,
+                "ci_high": 0.09555447505563358,
+                "ci_low": 0.003016256399550095,
+                "mean_delta": 0.047611182886598706,
+                "metric": "recall_at_50",
+                "n": 44,
+                "n_improved": 19,
+                "n_tied": 14,
+                "n_worse": 11,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.9204545454545454,
+                "candidate_mean": 0.9450757575757577,
+                "ci_high": 0.09090909090909091,
+                "ci_low": -0.03787878787878789,
+                "mean_delta": 0.02462121212121212,
+                "metric": "mrr_at_10",
+                "n": 44,
+                "n_improved": 4,
+                "n_tied": 37,
+                "n_worse": 3,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2681818181818182,
+                "candidate_mean": 0.29772727272727273,
+                "ci_high": 0.06363636363636366,
+                "ci_low": -0.004545454545454538,
+                "mean_delta": 0.029545454545454552,
+                "metric": "precision_at_10",
+                "n": 44,
+                "n_improved": 17,
+                "n_tied": 17,
+                "n_worse": 10,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2798735161201496,
+                "candidate_mean": 0.3120835739204819,
+                "ci_high": 0.0512826309772264,
+                "ci_low": 0.013061614276469903,
+                "mean_delta": 0.03221005780033234,
+                "metric": "average_precision",
+                "n": 44,
+                "n_improved": 28,
+                "n_tied": 4,
+                "n_worse": 12,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.6664371430911792,
+                "candidate_mean": 0.672074951657998,
+                "ci_high": 0.07009578662420733,
+                "ci_low": -0.049400859641391785,
+                "mean_delta": 0.005637808566818824,
+                "metric": "ndcg_at_10",
+                "n": 16,
+                "n_improved": 6,
+                "n_tied": 3,
+                "n_worse": 7,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5586615366835388,
+                "candidate_mean": 0.5328151552423993,
+                "ci_high": -0.006873167155425217,
+                "ci_low": -0.047228477167993284,
+                "mean_delta": -0.0258463814411395,
+                "metric": "recall_at_50",
+                "n": 16,
+                "n_improved": 0,
+                "n_tied": 11,
+                "n_worse": 5,
+                "split": "held_out",
+                "verdict": "worse"
+              },
+              {
+                "baseline_mean": 0.921875,
+                "candidate_mean": 0.9583333333333334,
+                "ci_high": 0.1875,
+                "ci_low": -0.09375,
+                "mean_delta": 0.03645833333333333,
+                "metric": "mrr_at_10",
+                "n": 16,
+                "n_improved": 2,
+                "n_tied": 13,
+                "n_worse": 1,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.3,
+                "candidate_mean": 0.24375,
+                "ci_high": -6.938893903907228e-18,
+                "ci_low": -0.1125,
+                "mean_delta": -0.056249999999999994,
+                "metric": "precision_at_10",
+                "n": 16,
+                "n_improved": 3,
+                "n_tied": 5,
+                "n_worse": 8,
+                "split": "held_out",
+                "verdict": "worse"
+              },
+              {
+                "baseline_mean": 0.30416139201639586,
+                "candidate_mean": 0.28615193646438664,
+                "ci_high": 0.004328413438022632,
+                "ci_low": -0.03857409555085598,
+                "mean_delta": -0.018009455552009213,
+                "metric": "average_precision",
+                "n": 16,
+                "n_improved": 5,
+                "n_tied": 1,
+                "n_worse": 10,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              }
+            ],
+            "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+            "protocol": "mao.eval.comparison/1.0.0",
+            "stage": "candidate",
+            "subset_id": "sorted-id-prefix/44+16@1",
+            "verdict": "worse"
+          },
+          "splits": {
+            "held_out": {
+              "average_precision": {
+                "ci_high": 0.40593566491154914,
+                "ci_low": 0.19944791641473925,
+                "mean": 0.28615193646438664,
+                "metric": "average_precision",
+                "n": 16
+              },
+              "mrr_at_10": {
+                "ci_high": 1.0,
+                "ci_low": 0.875,
+                "mean": 0.9583333333333334,
+                "metric": "mrr_at_10",
+                "n": 16
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.7656521203561529,
+                "ci_low": 0.5735963603361532,
+                "mean": 0.672074951657998,
+                "metric": "ndcg_at_10",
+                "n": 16
+              },
+              "precision_at_10": {
+                "ci_high": 0.31875,
+                "ci_low": 0.17500000000000004,
+                "mean": 0.24375,
+                "metric": "precision_at_10",
+                "n": 16
+              },
+              "recall_at_50": {
+                "ci_high": 0.6300925925925926,
+                "ci_low": 0.4418560121181088,
+                "mean": 0.5328151552423993,
+                "metric": "recall_at_50",
+                "n": 16
+              }
+            },
+            "tuning": {
+              "average_precision": {
+                "ci_high": 0.3768761662498026,
+                "ci_low": 0.25088740506763474,
+                "mean": 0.3120835739204819,
+                "metric": "average_precision",
+                "n": 44
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9886363636363636,
+                "ci_low": 0.8901515151515151,
+                "mean": 0.9450757575757577,
+                "metric": "mrr_at_10",
+                "n": 44
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.7393491496848535,
+                "ci_low": 0.626465450163946,
+                "mean": 0.6861729369783017,
+                "metric": "ndcg_at_10",
+                "n": 44
+              },
+              "precision_at_10": {
+                "ci_high": 0.35227272727272724,
+                "ci_low": 0.2431818181818182,
+                "mean": 0.29772727272727273,
+                "metric": "precision_at_10",
+                "n": 44
+              },
+              "recall_at_50": {
+                "ci_high": 0.625071008988037,
+                "ci_low": 0.4879917678977241,
+                "mean": 0.5573751582616121,
+                "metric": "recall_at_50",
+                "n": 44
+              }
+            }
+          },
+          "subset_id": "sorted-id-prefix/44+16@1"
+        },
+        {
+          "c3_checked_lists": 577,
+          "comparison": {
+            "baseline": "whole-document@1.0.0",
+            "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+            "benchmark_id": "mao-retrieval-benchmark-v1",
+            "candidate": "fixed-words@1.0.0/overlap_words=32,window_words=256,word_pattern=nonspace",
+            "deciding_metrics": [
+              "ndcg_at_10",
+              "recall_at_50"
+            ],
+            "deciding_split": "held_out",
+            "deltas": [
+              {
+                "baseline_mean": 0.666167405538048,
+                "candidate_mean": 0.6749157099634314,
+                "ci_high": 0.022422055478293994,
+                "ci_low": -0.004491947289299633,
+                "mean_delta": 0.008748304425383548,
+                "metric": "ndcg_at_10",
+                "n": 420,
+                "n_improved": 207,
+                "n_tied": 56,
+                "n_worse": 157,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5572388961777026,
+                "candidate_mean": 0.5953424524245656,
+                "ci_high": 0.05105049603328501,
+                "ci_low": 0.02551248827665719,
+                "mean_delta": 0.038103556246863075,
+                "metric": "recall_at_50",
+                "n": 420,
+                "n_improved": 184,
+                "n_tied": 137,
+                "n_worse": 99,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.909764739229025,
+                "candidate_mean": 0.9286630763416478,
+                "ci_high": 0.04219387755102041,
+                "ci_low": -0.004158163265306124,
+                "mean_delta": 0.018898337112622825,
+                "metric": "mrr_at_10",
+                "n": 420,
+                "n_improved": 46,
+                "n_tied": 342,
+                "n_worse": 32,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2980952380952381,
+                "candidate_mean": 0.32833333333333337,
+                "ci_high": 0.04190476190476187,
+                "ci_low": 0.01857142857142857,
+                "mean_delta": 0.030238095238095203,
+                "metric": "precision_at_10",
+                "n": 420,
+                "n_improved": 166,
+                "n_tied": 161,
+                "n_worse": 93,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.2942266847280767,
+                "candidate_mean": 0.3208811152600717,
+                "ci_high": 0.034870702471619344,
+                "ci_low": 0.01932287678089735,
+                "mean_delta": 0.026654430531994986,
+                "metric": "average_precision",
+                "n": 420,
+                "n_improved": 252,
+                "n_tied": 26,
+                "n_worse": 142,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.6645823527223689,
+                "candidate_mean": 0.6663694455530473,
+                "ci_high": 0.020508601383590605,
+                "ci_low": -0.016525661811353756,
+                "mean_delta": 0.0017870928306784415,
+                "metric": "ndcg_at_10",
+                "n": 157,
+                "n_improved": 79,
+                "n_tied": 18,
+                "n_worse": 60,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5453778109286289,
+                "candidate_mean": 0.5697112423707852,
+                "ci_high": 0.044364631348454274,
+                "ci_low": 0.004095186189501472,
+                "mean_delta": 0.02433343144215619,
+                "metric": "recall_at_50",
+                "n": 157,
+                "n_improved": 66,
+                "n_tied": 52,
+                "n_worse": 39,
+                "split": "held_out",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.9098978869679506,
+                "candidate_mean": 0.9151349711859266,
+                "ci_high": 0.03817106460418562,
+                "ci_low": -0.02711555959963604,
+                "mean_delta": 0.005237084217975936,
+                "metric": "mrr_at_10",
+                "n": 157,
+                "n_improved": 15,
+                "n_tied": 128,
+                "n_worse": 14,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.30254777070063693,
+                "candidate_mean": 0.31910828025477705,
+                "ci_high": 0.036942675159235654,
+                "ci_low": -0.00318471337579618,
+                "mean_delta": 0.01656050955414013,
+                "metric": "precision_at_10",
+                "n": 157,
+                "n_improved": 60,
+                "n_tied": 54,
+                "n_worse": 43,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.28371093865244523,
+                "candidate_mean": 0.299724682119418,
+                "ci_high": 0.031171099707437425,
+                "ci_low": 0.0026146375717443207,
+                "mean_delta": 0.016013743466972742,
+                "metric": "average_precision",
+                "n": 157,
+                "n_improved": 90,
+                "n_tied": 9,
+                "n_worse": 58,
+                "split": "held_out",
+                "verdict": "better"
+              }
+            ],
+            "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+            "protocol": "mao.eval.comparison/1.0.0",
+            "stage": "candidate",
+            "subset_id": "full",
+            "verdict": "better"
+          },
+          "splits": {
+            "held_out": {
+              "average_precision": {
+                "ci_high": 0.33012658227103714,
+                "ci_low": 0.27177933935593895,
+                "mean": 0.299724682119418,
+                "metric": "average_precision",
+                "n": 157
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9501061571125267,
+                "ci_low": 0.877509857446163,
+                "mean": 0.9151349711859266,
+                "metric": "mrr_at_10",
+                "n": 157
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.699686538384045,
+                "ci_low": 0.6323532316484975,
+                "mean": 0.6663694455530473,
+                "metric": "ndcg_at_10",
+                "n": 157
+              },
+              "precision_at_10": {
+                "ci_high": 0.3445859872611466,
+                "ci_low": 0.29299363057324856,
+                "mean": 0.31910828025477705,
+                "metric": "precision_at_10",
+                "n": 157
+              },
+              "recall_at_50": {
+                "ci_high": 0.601444010087858,
+                "ci_low": 0.5390933615456109,
+                "mean": 0.5697112423707852,
+                "metric": "recall_at_50",
+                "n": 157
+              }
+            },
+            "tuning": {
+              "average_precision": {
+                "ci_high": 0.34272215366251785,
+                "ci_low": 0.3007080108800376,
+                "mean": 0.3208811152600717,
+                "metric": "average_precision",
+                "n": 420
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9474130763416476,
+                "ci_low": 0.9092545351473919,
+                "mean": 0.9286630763416478,
+                "metric": "mrr_at_10",
+                "n": 420
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.694164406755381,
+                "ci_low": 0.6557541437828525,
+                "mean": 0.6749157099634314,
+                "metric": "ndcg_at_10",
+                "n": 420
+              },
+              "precision_at_10": {
+                "ci_high": 0.34500000000000003,
+                "ci_low": 0.3116666666666666,
+                "mean": 0.32833333333333337,
+                "metric": "precision_at_10",
+                "n": 420
+              },
+              "recall_at_50": {
+                "ci_high": 0.6166983031366405,
+                "ci_low": 0.5753688395674059,
+                "mean": 0.5953424524245656,
+                "metric": "recall_at_50",
+                "n": 420
+              }
+            }
+          },
+          "subset_id": "full"
+        }
+      ],
+      "statistics": {
+        "chunk_words": {
+          "max": 256,
+          "mean": 251.755,
+          "min": 33,
+          "p10": 256,
+          "p50": 256,
+          "p90": 256
+        },
+        "chunks_per_doc": {
+          "max": 540,
+          "mean": 26.818493,
+          "median": 23.0,
+          "min": 1
+        },
+        "corpus_chars": 22679628,
+        "docs_without_chunks": 0,
+        "duplicate_text_rate": 0.0,
+        "indexed_chars": 25825824,
+        "n_chunks": 15662,
+        "redundancy_ratio": 1.138723,
+        "sentence_split_rate": 0.929511,
+        "unplaceable_chunks": 0
+      }
+    },
+    {
+      "build_parameters": {
+        "granularity": "sentence-pack",
+        "long_sentence": "word-split: a sentence over target_words is cut into non-overlapping word windows",
+        "normalization": "none; spans index canonical C1 text",
+        "overlap": "1 sentence(s) between consecutive packs",
+        "parent_child": "none",
+        "section_rules": "none",
+        "sentence_splitter": "regex-abbrev-v1",
+        "span_source": "doc_char_count",
+        "target_words": 256,
+        "word_tokenizer": "nonspace: regex \\S+ (the unit str.split() counts)"
+      },
+      "chunker_id": "sentence-pack@1.0.0/long_sentence=word-split,max_words=256,overlap_sentences=1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+      "name": "sentence-pack",
+      "result_lists": {
+        "lists_below_min_docs": 0,
+        "max_chunks_per_list": 542,
+        "mean_chunks_per_list": 118.073
+      },
+      "runs": [
+        {
+          "c3_checked_lists": 60,
+          "comparison": {
+            "baseline": "whole-document@1.0.0",
+            "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+            "benchmark_id": "mao-retrieval-benchmark-v1",
+            "candidate": "sentence-pack@1.0.0/long_sentence=word-split,max_words=256,overlap_sentences=1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+            "deciding_metrics": [
+              "ndcg_at_10",
+              "recall_at_50"
+            ],
+            "deciding_split": "held_out",
+            "deltas": [
+              {
+                "baseline_mean": 0.6751980755603564,
+                "candidate_mean": 0.6681967759666043,
+                "ci_high": 0.04229804966775766,
+                "ci_low": -0.057894922122922285,
+                "mean_delta": -0.00700129959375208,
+                "metric": "ndcg_at_10",
+                "n": 44,
+                "n_improved": 18,
+                "n_tied": 10,
+                "n_worse": 16,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5097639753750133,
+                "candidate_mean": 0.570647222668754,
+                "ci_high": 0.10951740532831952,
+                "ci_low": 0.014292875618580088,
+                "mean_delta": 0.060883247293740735,
+                "metric": "recall_at_50",
+                "n": 44,
+                "n_improved": 19,
+                "n_tied": 15,
+                "n_worse": 10,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.9204545454545454,
+                "candidate_mean": 0.925,
+                "ci_high": 0.07386363636363637,
+                "ci_low": -0.0625,
+                "mean_delta": 0.004545454545454544,
+                "metric": "mrr_at_10",
+                "n": 44,
+                "n_improved": 4,
+                "n_tied": 35,
+                "n_worse": 5,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2681818181818182,
+                "candidate_mean": 0.2863636363636364,
+                "ci_high": 0.052272727272727276,
+                "ci_low": -0.013636363636363629,
+                "mean_delta": 0.018181818181818188,
+                "metric": "precision_at_10",
+                "n": 44,
+                "n_improved": 13,
+                "n_tied": 20,
+                "n_worse": 11,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2798735161201496,
+                "candidate_mean": 0.3088646000527318,
+                "ci_high": 0.04954921708782241,
+                "ci_low": 0.007682718494483807,
+                "mean_delta": 0.028991083932582266,
+                "metric": "average_precision",
+                "n": 44,
+                "n_improved": 30,
+                "n_tied": 3,
+                "n_worse": 11,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.6664371430911792,
+                "candidate_mean": 0.6731857083432767,
+                "ci_high": 0.06851015626485224,
+                "ci_low": -0.040406586892450476,
+                "mean_delta": 0.006748565252097527,
+                "metric": "ndcg_at_10",
+                "n": 16,
+                "n_improved": 6,
+                "n_tied": 3,
+                "n_worse": 7,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5586615366835388,
+                "candidate_mean": 0.534631193471481,
+                "ci_high": 0.03241142663697012,
+                "ci_low": -0.07394767125438584,
+                "mean_delta": -0.024030343212057794,
+                "metric": "recall_at_50",
+                "n": 16,
+                "n_improved": 2,
+                "n_tied": 5,
+                "n_worse": 9,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.921875,
+                "candidate_mean": 0.9270833333333334,
+                "ci_high": 0.171875,
+                "ci_low": -0.14583333333333334,
+                "mean_delta": 0.005208333333333329,
+                "metric": "mrr_at_10",
+                "n": 16,
+                "n_improved": 2,
+                "n_tied": 12,
+                "n_worse": 2,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.3,
+                "candidate_mean": 0.24375,
+                "ci_high": 0.01249999999999999,
+                "ci_low": -0.13124999999999998,
+                "mean_delta": -0.05624999999999998,
+                "metric": "precision_at_10",
+                "n": 16,
+                "n_improved": 3,
+                "n_tied": 6,
+                "n_worse": 7,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.30416139201639586,
+                "candidate_mean": 0.29125055295634295,
+                "ci_high": 0.011958021305339777,
+                "ci_low": -0.03696743007585649,
+                "mean_delta": -0.012910839060052876,
+                "metric": "average_precision",
+                "n": 16,
+                "n_improved": 5,
+                "n_tied": 2,
+                "n_worse": 9,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              }
+            ],
+            "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+            "protocol": "mao.eval.comparison/1.0.0",
+            "stage": "candidate",
+            "subset_id": "sorted-id-prefix/44+16@1",
+            "verdict": "inconclusive"
+          },
+          "splits": {
+            "held_out": {
+              "average_precision": {
+                "ci_high": 0.41153162771582225,
+                "ci_low": 0.20030967227623137,
+                "mean": 0.29125055295634295,
+                "metric": "average_precision",
+                "n": 16
+              },
+              "mrr_at_10": {
+                "ci_high": 1.0,
+                "ci_low": 0.8125,
+                "mean": 0.9270833333333334,
+                "metric": "mrr_at_10",
+                "n": 16
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.768107399762145,
+                "ci_low": 0.5690029255280327,
+                "mean": 0.6731857083432767,
+                "metric": "ndcg_at_10",
+                "n": 16
+              },
+              "precision_at_10": {
+                "ci_high": 0.30000000000000004,
+                "ci_low": 0.18750000000000003,
+                "mean": 0.24375,
+                "metric": "precision_at_10",
+                "n": 16
+              },
+              "recall_at_50": {
+                "ci_high": 0.6439348845598846,
+                "ci_low": 0.4368664321789322,
+                "mean": 0.534631193471481,
+                "metric": "recall_at_50",
+                "n": 16
+              }
+            },
+            "tuning": {
+              "average_precision": {
+                "ci_high": 0.3743474872468415,
+                "ci_low": 0.24915117583003354,
+                "mean": 0.3088646000527318,
+                "metric": "average_precision",
+                "n": 44
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9772727272727273,
+                "ci_low": 0.865909090909091,
+                "mean": 0.925,
+                "metric": "mrr_at_10",
+                "n": 44
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.7280392285977096,
+                "ci_low": 0.6046770797029677,
+                "mean": 0.6681967759666043,
+                "metric": "ndcg_at_10",
+                "n": 44
+              },
+              "precision_at_10": {
+                "ci_high": 0.33863636363636346,
+                "ci_low": 0.2386363636363636,
+                "mean": 0.2863636363636364,
+                "metric": "precision_at_10",
+                "n": 44
+              },
+              "recall_at_50": {
+                "ci_high": 0.6395389254982038,
+                "ci_low": 0.4977372025813146,
+                "mean": 0.570647222668754,
+                "metric": "recall_at_50",
+                "n": 44
+              }
+            }
+          },
+          "subset_id": "sorted-id-prefix/44+16@1"
+        },
+        {
+          "c3_checked_lists": 577,
+          "comparison": {
+            "baseline": "whole-document@1.0.0",
+            "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+            "benchmark_id": "mao-retrieval-benchmark-v1",
+            "candidate": "sentence-pack@1.0.0/long_sentence=word-split,max_words=256,overlap_sentences=1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+            "deciding_metrics": [
+              "ndcg_at_10",
+              "recall_at_50"
+            ],
+            "deciding_split": "held_out",
+            "deltas": [
+              {
+                "baseline_mean": 0.666167405538048,
+                "candidate_mean": 0.6680628150533329,
+                "ci_high": 0.01486508386566698,
+                "ci_low": -0.011594300960344283,
+                "mean_delta": 0.0018954095152849768,
+                "metric": "ndcg_at_10",
+                "n": 420,
+                "n_improved": 205,
+                "n_tied": 55,
+                "n_worse": 160,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5572388961777026,
+                "candidate_mean": 0.5985517463745208,
+                "ci_high": 0.055310965590826586,
+                "ci_low": 0.027851227448393,
+                "mean_delta": 0.041312850196818116,
+                "metric": "recall_at_50",
+                "n": 420,
+                "n_improved": 195,
+                "n_tied": 128,
+                "n_worse": 97,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.909764739229025,
+                "candidate_mean": 0.9204591836734695,
+                "ci_high": 0.033385298563869986,
+                "ci_low": -0.012129629629629629,
+                "mean_delta": 0.010694444444444447,
+                "metric": "mrr_at_10",
+                "n": 420,
+                "n_improved": 43,
+                "n_tied": 342,
+                "n_worse": 35,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2980952380952381,
+                "candidate_mean": 0.32309523809523805,
+                "ci_high": 0.03642857142857139,
+                "ci_low": 0.013809523809523787,
+                "mean_delta": 0.02499999999999998,
+                "metric": "precision_at_10",
+                "n": 420,
+                "n_improved": 159,
+                "n_tied": 165,
+                "n_worse": 96,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.2942266847280767,
+                "candidate_mean": 0.32121596040376066,
+                "ci_high": 0.0357282721242107,
+                "ci_low": 0.01875029403072734,
+                "mean_delta": 0.026989275675683894,
+                "metric": "average_precision",
+                "n": 420,
+                "n_improved": 252,
+                "n_tied": 24,
+                "n_worse": 144,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.6645823527223689,
+                "candidate_mean": 0.6697706345560911,
+                "ci_high": 0.025257671835325766,
+                "ci_low": -0.013503658469598598,
+                "mean_delta": 0.005188281833722223,
+                "metric": "ndcg_at_10",
+                "n": 157,
+                "n_improved": 84,
+                "n_tied": 17,
+                "n_worse": 56,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5453778109286289,
+                "candidate_mean": 0.5782792691565399,
+                "ci_high": 0.051842309080825905,
+                "ci_low": 0.013598960221204383,
+                "mean_delta": 0.03290145822791098,
+                "metric": "recall_at_50",
+                "n": 157,
+                "n_improved": 71,
+                "n_tied": 46,
+                "n_worse": 40,
+                "split": "held_out",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.9098978869679506,
+                "candidate_mean": 0.9118895966029723,
+                "ci_high": 0.03757961783439491,
+                "ci_low": -0.03266100495399859,
+                "mean_delta": 0.001991709635021738,
+                "metric": "mrr_at_10",
+                "n": 157,
+                "n_improved": 16,
+                "n_tied": 126,
+                "n_worse": 15,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.30254777070063693,
+                "candidate_mean": 0.3178343949044586,
+                "ci_high": 0.03630573248407643,
+                "ci_low": -0.0038216560509554153,
+                "mean_delta": 0.015286624203821665,
+                "metric": "precision_at_10",
+                "n": 157,
+                "n_improved": 58,
+                "n_tied": 54,
+                "n_worse": 45,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.28371093865244523,
+                "candidate_mean": 0.30204047726080074,
+                "ci_high": 0.034493626327130385,
+                "ci_low": 0.003859823500203546,
+                "mean_delta": 0.018329538608355487,
+                "metric": "average_precision",
+                "n": 157,
+                "n_improved": 91,
+                "n_tied": 9,
+                "n_worse": 57,
+                "split": "held_out",
+                "verdict": "better"
+              }
+            ],
+            "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+            "protocol": "mao.eval.comparison/1.0.0",
+            "stage": "candidate",
+            "subset_id": "full",
+            "verdict": "better"
+          },
+          "splits": {
+            "held_out": {
+              "average_precision": {
+                "ci_high": 0.3331878826954848,
+                "ci_low": 0.27358249074388685,
+                "mean": 0.30204047726080074,
+                "metric": "average_precision",
+                "n": 157
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9447983014861996,
+                "ci_low": 0.8763269639065816,
+                "mean": 0.9118895966029723,
+                "metric": "mrr_at_10",
+                "n": 157
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.7014008129854421,
+                "ci_low": 0.6377719784381881,
+                "mean": 0.6697706345560911,
+                "metric": "ndcg_at_10",
+                "n": 157
+              },
+              "precision_at_10": {
+                "ci_high": 0.34394904458598724,
+                "ci_low": 0.2929936305732486,
+                "mean": 0.3178343949044586,
+                "metric": "precision_at_10",
+                "n": 157
+              },
+              "recall_at_50": {
+                "ci_high": 0.6112270691361222,
+                "ci_low": 0.5466166230045847,
+                "mean": 0.5782792691565399,
+                "metric": "recall_at_50",
+                "n": 157
+              }
+            },
+            "tuning": {
+              "average_precision": {
+                "ci_high": 0.3431269840226699,
+                "ci_low": 0.3011429160926879,
+                "mean": 0.32121596040376066,
+                "metric": "average_precision",
+                "n": 420
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9407294028722601,
+                "ci_low": 0.8994444444444443,
+                "mean": 0.9204591836734695,
+                "metric": "mrr_at_10",
+                "n": 420
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.6887505729823071,
+                "ci_low": 0.6477960990778223,
+                "mean": 0.6680628150533329,
+                "metric": "ndcg_at_10",
+                "n": 420
+              },
+              "precision_at_10": {
+                "ci_high": 0.33904761904761915,
+                "ci_low": 0.3073809523809527,
+                "mean": 0.32309523809523805,
+                "metric": "precision_at_10",
+                "n": 420
+              },
+              "recall_at_50": {
+                "ci_high": 0.6198514713378339,
+                "ci_low": 0.5788877918654397,
+                "mean": 0.5985517463745208,
+                "metric": "recall_at_50",
+                "n": 420
+              }
+            }
+          },
+          "subset_id": "full"
+        }
+      ],
+      "statistics": {
+        "chunk_words": {
+          "max": 256,
+          "mean": 227.171,
+          "min": 1,
+          "p10": 195,
+          "p50": 241,
+          "p90": 254
+        },
+        "chunks_per_doc": {
+          "max": 586,
+          "mean": 29.508562,
+          "median": 25.0,
+          "min": 1
+        },
+        "corpus_chars": 22679628,
+        "docs_without_chunks": 0,
+        "duplicate_text_rate": 0.000232,
+        "indexed_chars": 25635997,
+        "n_chunks": 17233,
+        "redundancy_ratio": 1.130354,
+        "sentence_split_rate": 0.028492,
+        "unplaceable_chunks": 0
+      }
+    },
+    {
+      "build_parameters": {
+        "granularity": "section-aware sentence-pack",
+        "long_sentence": "word-split: a sentence over target_words is cut into non-overlapping word windows",
+        "min_section_words": 20,
+        "normalization": "none; spans index canonical C1 text",
+        "overlap": "1 sentence(s), never across a section",
+        "parent_child": "each chunk records its section span as parent_span (the trimmed section, which contains the chunk) and the section label in ChunkRef.section",
+        "section_rules": "imrad-dotted-v1",
+        "sentence_splitter": "regex-abbrev-v1",
+        "span_source": "doc_char_count",
+        "target_words": 256,
+        "word_tokenizer": "nonspace: regex \\S+ (the unit str.split() counts)"
+      },
+      "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+      "name": "section-aware",
+      "result_lists": {
+        "lists_below_min_docs": 0,
+        "max_chunks_per_list": 508,
+        "mean_chunks_per_list": 117.607
+      },
+      "runs": [
+        {
+          "c3_checked_lists": 60,
+          "comparison": {
+            "baseline": "whole-document@1.0.0",
+            "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+            "benchmark_id": "mao-retrieval-benchmark-v1",
+            "candidate": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+            "deciding_metrics": [
+              "ndcg_at_10",
+              "recall_at_50"
+            ],
+            "deciding_split": "held_out",
+            "deltas": [
+              {
+                "baseline_mean": 0.6751980755603564,
+                "candidate_mean": 0.6710923070264445,
+                "ci_high": 0.042287288202290524,
+                "ci_low": -0.051535146758744335,
+                "mean_delta": -0.004105768533911828,
+                "metric": "ndcg_at_10",
+                "n": 44,
+                "n_improved": 17,
+                "n_tied": 9,
+                "n_worse": 18,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5097639753750133,
+                "candidate_mean": 0.5637151383900022,
+                "ci_high": 0.10199361710392853,
+                "ci_low": 0.009304024916673141,
+                "mean_delta": 0.05395116301498886,
+                "metric": "recall_at_50",
+                "n": 44,
+                "n_improved": 19,
+                "n_tied": 15,
+                "n_worse": 10,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.9204545454545454,
+                "candidate_mean": 0.922979797979798,
+                "ci_high": 0.07386363636363637,
+                "ci_low": -0.0662878787878788,
+                "mean_delta": 0.0025252525252525263,
+                "metric": "mrr_at_10",
+                "n": 44,
+                "n_improved": 4,
+                "n_tied": 35,
+                "n_worse": 5,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2681818181818182,
+                "candidate_mean": 0.2818181818181818,
+                "ci_high": 0.052272727272727276,
+                "ci_low": -0.022727272727272724,
+                "mean_delta": 0.01363636363636364,
+                "metric": "precision_at_10",
+                "n": 44,
+                "n_improved": 12,
+                "n_tied": 20,
+                "n_worse": 12,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2798735161201496,
+                "candidate_mean": 0.3022246383056238,
+                "ci_high": 0.04051749172808832,
+                "ci_low": 0.0030896096539339457,
+                "mean_delta": 0.022351122185474196,
+                "metric": "average_precision",
+                "n": 44,
+                "n_improved": 27,
+                "n_tied": 4,
+                "n_worse": 13,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.6664371430911792,
+                "candidate_mean": 0.6619430996607383,
+                "ci_high": 0.05590458480179496,
+                "ci_low": -0.05260581345075638,
+                "mean_delta": -0.004494043430440912,
+                "metric": "ndcg_at_10",
+                "n": 16,
+                "n_improved": 6,
+                "n_tied": 3,
+                "n_worse": 7,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5586615366835388,
+                "candidate_mean": 0.5472481221670387,
+                "ci_high": 0.04241681322677114,
+                "ci_low": -0.06325844854070661,
+                "mean_delta": -0.011413414516500072,
+                "metric": "recall_at_50",
+                "n": 16,
+                "n_improved": 2,
+                "n_tied": 9,
+                "n_worse": 5,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.921875,
+                "candidate_mean": 0.9270833333333334,
+                "ci_high": 0.171875,
+                "ci_low": -0.14583333333333334,
+                "mean_delta": 0.005208333333333329,
+                "metric": "mrr_at_10",
+                "n": 16,
+                "n_improved": 2,
+                "n_tied": 12,
+                "n_worse": 2,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.3,
+                "candidate_mean": 0.23125,
+                "ci_high": -0.018749999999999996,
+                "ci_low": -0.125,
+                "mean_delta": -0.06874999999999998,
+                "metric": "precision_at_10",
+                "n": 16,
+                "n_improved": 2,
+                "n_tied": 5,
+                "n_worse": 9,
+                "split": "held_out",
+                "verdict": "worse"
+              },
+              {
+                "baseline_mean": 0.30416139201639586,
+                "candidate_mean": 0.2903688247519064,
+                "ci_high": 0.014586298843824938,
+                "ci_low": -0.03825763999149576,
+                "mean_delta": -0.013792567264489419,
+                "metric": "average_precision",
+                "n": 16,
+                "n_improved": 6,
+                "n_tied": 1,
+                "n_worse": 9,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              }
+            ],
+            "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+            "protocol": "mao.eval.comparison/1.0.0",
+            "stage": "candidate",
+            "subset_id": "sorted-id-prefix/44+16@1",
+            "verdict": "inconclusive"
+          },
+          "splits": {
+            "held_out": {
+              "average_precision": {
+                "ci_high": 0.4124303879181371,
+                "ci_low": 0.20412372378879162,
+                "mean": 0.2903688247519064,
+                "metric": "average_precision",
+                "n": 16
+              },
+              "mrr_at_10": {
+                "ci_high": 1.0,
+                "ci_low": 0.8125,
+                "mean": 0.9270833333333334,
+                "metric": "mrr_at_10",
+                "n": 16
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.7612990513656214,
+                "ci_low": 0.5578744013204086,
+                "mean": 0.6619430996607383,
+                "metric": "ndcg_at_10",
+                "n": 16
+              },
+              "precision_at_10": {
+                "ci_high": 0.30624999999999997,
+                "ci_low": 0.16250000000000006,
+                "mean": 0.23125,
+                "metric": "precision_at_10",
+                "n": 16
+              },
+              "recall_at_50": {
+                "ci_high": 0.6466104497354496,
+                "ci_low": 0.45350345584172724,
+                "mean": 0.5472481221670387,
+                "metric": "recall_at_50",
+                "n": 16
+              }
+            },
+            "tuning": {
+              "average_precision": {
+                "ci_high": 0.36758724625709294,
+                "ci_low": 0.24278221106347056,
+                "mean": 0.3022246383056238,
+                "metric": "average_precision",
+                "n": 44
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9772727272727273,
+                "ci_low": 0.8598484848484849,
+                "mean": 0.922979797979798,
+                "metric": "mrr_at_10",
+                "n": 44
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.7270586571317652,
+                "ci_low": 0.6113973572185857,
+                "mean": 0.6710923070264445,
+                "metric": "ndcg_at_10",
+                "n": 44
+              },
+              "precision_at_10": {
+                "ci_high": 0.3363636363636362,
+                "ci_low": 0.234090909090909,
+                "mean": 0.2818181818181818,
+                "metric": "precision_at_10",
+                "n": 44
+              },
+              "recall_at_50": {
+                "ci_high": 0.6323942317050822,
+                "ci_low": 0.4905122603715187,
+                "mean": 0.5637151383900022,
+                "metric": "recall_at_50",
+                "n": 44
+              }
+            }
+          },
+          "subset_id": "sorted-id-prefix/44+16@1"
+        },
+        {
+          "c3_checked_lists": 577,
+          "comparison": {
+            "baseline": "whole-document@1.0.0",
+            "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+            "benchmark_id": "mao-retrieval-benchmark-v1",
+            "candidate": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+            "deciding_metrics": [
+              "ndcg_at_10",
+              "recall_at_50"
+            ],
+            "deciding_split": "held_out",
+            "deltas": [
+              {
+                "baseline_mean": 0.666167405538048,
+                "candidate_mean": 0.6598909512870917,
+                "ci_high": 0.006397522352832359,
+                "ci_low": -0.019314551293323688,
+                "mean_delta": -0.0062764542509561256,
+                "metric": "ndcg_at_10",
+                "n": 420,
+                "n_improved": 189,
+                "n_tied": 58,
+                "n_worse": 173,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5572388961777026,
+                "candidate_mean": 0.5918021708601624,
+                "ci_high": 0.04872183360025529,
+                "ci_low": 0.021808083290351252,
+                "mean_delta": 0.034563274682459864,
+                "metric": "recall_at_50",
+                "n": 420,
+                "n_improved": 193,
+                "n_tied": 121,
+                "n_worse": 106,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.909764739229025,
+                "candidate_mean": 0.9083597883597884,
+                "ci_high": 0.01901549508692366,
+                "ci_low": -0.02368008314436887,
+                "mean_delta": -0.0014049508692365832,
+                "metric": "mrr_at_10",
+                "n": 420,
+                "n_improved": 38,
+                "n_tied": 341,
+                "n_worse": 41,
+                "split": "tuning",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.2980952380952381,
+                "candidate_mean": 0.3223809523809524,
+                "ci_high": 0.03619047619047616,
+                "ci_low": 0.012619047619047623,
+                "mean_delta": 0.024285714285714254,
+                "metric": "precision_at_10",
+                "n": 420,
+                "n_improved": 154,
+                "n_tied": 162,
+                "n_worse": 104,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.2942266847280767,
+                "candidate_mean": 0.3151723870763503,
+                "ci_high": 0.02894575838184209,
+                "ci_low": 0.012838552053089656,
+                "mean_delta": 0.0209457023482736,
+                "metric": "average_precision",
+                "n": 420,
+                "n_improved": 235,
+                "n_tied": 25,
+                "n_worse": 160,
+                "split": "tuning",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.6645823527223689,
+                "candidate_mean": 0.6530840013507192,
+                "ci_high": 0.010572566850049077,
+                "ci_low": -0.03405595919028598,
+                "mean_delta": -0.011498351371649658,
+                "metric": "ndcg_at_10",
+                "n": 157,
+                "n_improved": 76,
+                "n_tied": 14,
+                "n_worse": 67,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.5453778109286289,
+                "candidate_mean": 0.5660121291096989,
+                "ci_high": 0.038730604523665994,
+                "ci_low": 0.0016716608392383025,
+                "mean_delta": 0.02063431818107001,
+                "metric": "recall_at_50",
+                "n": 157,
+                "n_improved": 60,
+                "n_tied": 53,
+                "n_worse": 44,
+                "split": "held_out",
+                "verdict": "better"
+              },
+              {
+                "baseline_mean": 0.9098978869679506,
+                "candidate_mean": 0.8804215953897483,
+                "ci_high": 0.010307350116267317,
+                "ci_low": -0.0705287635223941,
+                "mean_delta": -0.029476291578202408,
+                "metric": "mrr_at_10",
+                "n": 157,
+                "n_improved": 15,
+                "n_tied": 119,
+                "n_worse": 23,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.30254777070063693,
+                "candidate_mean": 0.31719745222929935,
+                "ci_high": 0.036942675159235654,
+                "ci_low": -0.006369426751592357,
+                "mean_delta": 0.014649681528662419,
+                "metric": "precision_at_10",
+                "n": 157,
+                "n_improved": 56,
+                "n_tied": 54,
+                "n_worse": 47,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              },
+              {
+                "baseline_mean": 0.28371093865244523,
+                "candidate_mean": 0.2950901870369476,
+                "ci_high": 0.028603952194942585,
+                "ci_low": -0.005314689235426445,
+                "mean_delta": 0.011379248384502374,
+                "metric": "average_precision",
+                "n": 157,
+                "n_improved": 85,
+                "n_tied": 8,
+                "n_worse": 64,
+                "split": "held_out",
+                "verdict": "inconclusive"
+              }
+            ],
+            "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+            "protocol": "mao.eval.comparison/1.0.0",
+            "stage": "candidate",
+            "subset_id": "full",
+            "verdict": "better"
+          },
+          "splits": {
+            "held_out": {
+              "average_precision": {
+                "ci_high": 0.32650371320444993,
+                "ci_low": 0.266174413209265,
+                "mean": 0.2950901870369476,
+                "metric": "average_precision",
+                "n": 157
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9170912951167729,
+                "ci_low": 0.8411055505004547,
+                "mean": 0.8804215953897483,
+                "metric": "mrr_at_10",
+                "n": 157
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.6871943403752129,
+                "ci_low": 0.6183440904857441,
+                "mean": 0.6530840013507192,
+                "metric": "ndcg_at_10",
+                "n": 157
+              },
+              "precision_at_10": {
+                "ci_high": 0.34331210191082795,
+                "ci_low": 0.29299363057324845,
+                "mean": 0.31719745222929935,
+                "metric": "precision_at_10",
+                "n": 157
+              },
+              "recall_at_50": {
+                "ci_high": 0.5975059967374932,
+                "ci_low": 0.5350565481774774,
+                "mean": 0.5660121291096989,
+                "metric": "recall_at_50",
+                "n": 157
+              }
+            },
+            "tuning": {
+              "average_precision": {
+                "ci_high": 0.33744367044006085,
+                "ci_low": 0.2954414837902006,
+                "mean": 0.3151723870763503,
+                "metric": "average_precision",
+                "n": 420
+              },
+              "mrr_at_10": {
+                "ci_high": 0.9306613756613757,
+                "ci_low": 0.8848941798941797,
+                "mean": 0.9083597883597884,
+                "metric": "mrr_at_10",
+                "n": 420
+              },
+              "ndcg_at_10": {
+                "ci_high": 0.6805800440405627,
+                "ci_low": 0.6384910673035259,
+                "mean": 0.6598909512870917,
+                "metric": "ndcg_at_10",
+                "n": 420
+              },
+              "precision_at_10": {
+                "ci_high": 0.33833333333333293,
+                "ci_low": 0.30619047619047585,
+                "mean": 0.3223809523809524,
+                "metric": "precision_at_10",
+                "n": 420
+              },
+              "recall_at_50": {
+                "ci_high": 0.6141270989566058,
+                "ci_low": 0.5719088152498666,
+                "mean": 0.5918021708601624,
+                "metric": "recall_at_50",
+                "n": 420
+              }
+            }
+          },
+          "subset_id": "full"
+        }
+      ],
+      "statistics": {
+        "chunk_words": {
+          "max": 256,
+          "mean": 207.423,
+          "min": 1,
+          "p10": 96,
+          "p50": 236,
+          "p90": 254
+        },
+        "chunks_per_doc": {
+          "max": 586,
+          "mean": 31.816781,
+          "median": 27.0,
+          "min": 3
+        },
+        "corpus_chars": 22679628,
+        "docs_without_chunks": 0,
+        "duplicate_text_rate": 0.000377,
+        "indexed_chars": 25230394,
+        "n_chunks": 18581,
+        "redundancy_ratio": 1.112469,
+        "sentence_split_rate": 0.02917,
+        "unplaceable_chunks": 0
+      }
+    }
+  ],
+  "code_head": "13fb3b35586a6264f71b926ab70f53ca44c55517-dirty",
+  "combined_manifest_checksum": {
+    "after": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+    "before": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52"
+  },
+  "corpus": {
+    "artifact_id": "mao-corpus-source",
+    "documents": 584,
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338"
+  },
+  "deferred": [
+    {
+      "destination": "Wave 5",
+      "metric": "semantic_chunking",
+      "reason": "embedding-similarity boundaries need an embedding model at chunk time (model cost, S3); Wave 5 B1 owns embedding of chunk versions"
+    },
+    {
+      "destination": "Wave 5 (B1 consumes these chunk versions)",
+      "metric": "dense_retrieval_quality",
+      "reason": "needs the candidate chunks embedded and a collection per chunk version (Wave 5 B2 owns collections); no vector store is touched in Wave 4"
+    },
+    {
+      "destination": "Wave 5 (B1)",
+      "metric": "embedding_build_time",
+      "reason": "no embedding is built in Wave 4"
+    },
+    {
+      "destination": "Wave 6 / P2-14",
+      "metric": "reranker_quality",
+      "reason": "Wave 6 owns reranking; a leg-level list is not a reranked list"
+    },
+    {
+      "destination": "Wave 6 / P2-14",
+      "metric": "generation_quality",
+      "reason": "answer-level evaluation needs the full pipeline and a generator"
+    },
+    {
+      "destination": "not measured",
+      "metric": "latency",
+      "reason": "S1: latency only from serial runs on an idle machine; this runs in a parallel worktree"
+    }
+  ],
+  "generated_utc": "2026-09-23T15:46:33+00:00",
+  "headline": [
+    {
+      "chunker": "whole-document",
+      "chunks_per_doc_mean": 1.0,
+      "held_out.ndcg_at_10": 0.6664,
+      "held_out.recall_at_50": 0.5587,
+      "n_chunks": 584,
+      "redundancy_ratio": 1.0,
+      "sentence_split_rate": 0.0,
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "tuning.ndcg_at_10": 0.6752,
+      "tuning.recall_at_50": 0.5098,
+      "verdict_vs_whole_document": "reference"
+    },
+    {
+      "chunker": "whole-document",
+      "chunks_per_doc_mean": 1.0,
+      "held_out.ndcg_at_10": 0.6646,
+      "held_out.recall_at_50": 0.5454,
+      "n_chunks": 584,
+      "redundancy_ratio": 1.0,
+      "sentence_split_rate": 0.0,
+      "subset_id": "full",
+      "tuning.ndcg_at_10": 0.6662,
+      "tuning.recall_at_50": 0.5572,
+      "verdict_vs_whole_document": "reference"
+    },
+    {
+      "chunker": "fixed-words",
+      "chunks_per_doc_mean": 26.818493,
+      "held_out.ndcg_at_10": 0.6721,
+      "held_out.recall_at_50": 0.5328,
+      "n_chunks": 15662,
+      "redundancy_ratio": 1.138723,
+      "sentence_split_rate": 0.929511,
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "tuning.ndcg_at_10": 0.6862,
+      "tuning.recall_at_50": 0.5574,
+      "verdict_vs_whole_document": "worse"
+    },
+    {
+      "chunker": "fixed-words",
+      "chunks_per_doc_mean": 26.818493,
+      "held_out.ndcg_at_10": 0.6664,
+      "held_out.recall_at_50": 0.5697,
+      "n_chunks": 15662,
+      "redundancy_ratio": 1.138723,
+      "sentence_split_rate": 0.929511,
+      "subset_id": "full",
+      "tuning.ndcg_at_10": 0.6749,
+      "tuning.recall_at_50": 0.5953,
+      "verdict_vs_whole_document": "better"
+    },
+    {
+      "chunker": "sentence-pack",
+      "chunks_per_doc_mean": 29.508562,
+      "held_out.ndcg_at_10": 0.6732,
+      "held_out.recall_at_50": 0.5346,
+      "n_chunks": 17233,
+      "redundancy_ratio": 1.130354,
+      "sentence_split_rate": 0.028492,
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "tuning.ndcg_at_10": 0.6682,
+      "tuning.recall_at_50": 0.5706,
+      "verdict_vs_whole_document": "inconclusive"
+    },
+    {
+      "chunker": "sentence-pack",
+      "chunks_per_doc_mean": 29.508562,
+      "held_out.ndcg_at_10": 0.6698,
+      "held_out.recall_at_50": 0.5783,
+      "n_chunks": 17233,
+      "redundancy_ratio": 1.130354,
+      "sentence_split_rate": 0.028492,
+      "subset_id": "full",
+      "tuning.ndcg_at_10": 0.6681,
+      "tuning.recall_at_50": 0.5986,
+      "verdict_vs_whole_document": "better"
+    },
+    {
+      "chunker": "section-aware",
+      "chunks_per_doc_mean": 31.816781,
+      "held_out.ndcg_at_10": 0.6619,
+      "held_out.recall_at_50": 0.5472,
+      "n_chunks": 18581,
+      "redundancy_ratio": 1.112469,
+      "sentence_split_rate": 0.02917,
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "tuning.ndcg_at_10": 0.6711,
+      "tuning.recall_at_50": 0.5637,
+      "verdict_vs_whole_document": "inconclusive"
+    },
+    {
+      "chunker": "section-aware",
+      "chunks_per_doc_mean": 31.816781,
+      "held_out.ndcg_at_10": 0.6531,
+      "held_out.recall_at_50": 0.566,
+      "n_chunks": 18581,
+      "redundancy_ratio": 1.112469,
+      "sentence_split_rate": 0.02917,
+      "subset_id": "full",
+      "tuning.ndcg_at_10": 0.6599,
+      "tuning.recall_at_50": 0.5918,
+      "verdict_vs_whole_document": "better"
+    }
+  ],
+  "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+  "leg": {
+    "cut": "chunks in BM25 order, ties by chunk order (corpus order, then span), until 50 distinct documents or 2000 chunks; converted with mao.eval.comparison.ranking_from_results(require_c2=True)",
+    "implementation": "rank_bm25.BM25Okapi",
+    "params": {
+      "b": 0.75,
+      "epsilon": 0.25,
+      "k1": 1.5
+    },
+    "retriever_id": "sparse.bm25",
+    "score_scale": "bm25_okapi",
+    "tokenizer": "lowercase-whitespace: str.lower().split() (corpus and query)"
+  },
+  "library_versions": {
+    "numpy": "1.26.4",
+    "rank_bm25": "0.2.2"
+  },
+  "metrics": {
+    "primary": [
+      "ndcg_at_10",
+      "recall_at_50"
+    ],
+    "secondary": [
+      "mrr_at_10",
+      "precision_at_10",
+      "average_precision"
+    ]
+  },
+  "protocol": "mao.eval.comparison/1.0.0",
+  "query_text": "raw benchmark query text (BenchmarkQuery.query), tokenized with the incumbent str.lower().split(); no stemming, stopwords or punctuation stripping",
+  "reference_chunk_digest": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+  "reference_digest_matches_shipped": true,
+  "schema": "mao.reports.w4.chunking_benchmark/1.0.0",
+  "stage": "candidate",
+  "subsets": [
+    {
+      "definition": "the first N query_ids of each split in ascending lexicographic order: 44 of 420 tuning and 16 of 157 held_out. query_id is 'c5_' + sha256 of the query's content, so this order is independent of subject, length and corpus position. Reproduce with mao.eval.run_record.QuerySubset.stratified_id_prefix(load_benchmark(...), n_tuning=44, n_held_out=16).",
+      "is_full": false,
+      "n_available": 577,
+      "n_measured": 60,
+      "query_ids": [
+        "c5_022ce5001dc69edc3016b81766fe4079dde4be56f4a2540533636b3c6c2c3a13",
+        "c5_02afef7d6d38b6ef1cffd98720f4b192b2c916831ff23ed478a552ef153589ef",
+        "c5_03a0634d5f55fda0341e91e4cc8335296309b6e29fece079525651310dc56761",
+        "c5_043287d3a36982503133fda09abe95500abab30b1b951f9f51f3628d17e37797",
+        "c5_0568f60732ea54499a0b7957c2cce757e9d417af4bf27cdd2253eddc04c37b4d",
+        "c5_05a3e673a82f33a4ac48737c90bd1475bd447f9d86bcd139d8e2c8fe0a9a8e58",
+        "c5_060b131646d68d3e6d11d98c2f7c334d88bd70d48e3a3cd624f52b835f76d8b4",
+        "c5_065870bd086be9adf58fb81cdea8fabc93abc70f058c76b8e93bf4e46ee1b31e",
+        "c5_06c6512b6005d000ccd997e9cae54a1607458017c90603c795701f6b01519343",
+        "c5_06ea2634cd2597d490350ca9cc50d78c437e7e6ca75016fa85ea0ed4fdcf8f12",
+        "c5_07b89f3f89d0d4da937abb6867116653fd07cd9fcea2d3f943bcaad12fcdf925",
+        "c5_07c6b70688d1d380fa083429aac08c07a727b8489a60b00702e7f3e514a6754b",
+        "c5_07cb2efa425e1734905a0032d344b91a5240eb423d91e1316a684a99bc904201",
+        "c5_07d1c6d1fa24938ba490a8ca6923dc7c2b061c2e0fadbd060814da86cf0859ac",
+        "c5_0880f45b29ec0afb147bc7d80952723527fa0a76518c4a1159b035a6e93f4531",
+        "c5_08dfe0aeccf980372766ace1c878819c37141a0d58c36dc0a82884f1ced5e092",
+        "c5_09187132d90cb9bd492ea656f5c7195dc9bbfe439d63660c0d14b1faa09d72b1",
+        "c5_09ca1d4fb9a1485be7cfa01dbc8279c5bfb3edef7d8f6c7e9b9eecb6d0d153a7",
+        "c5_0a059d8dcb147cf63ed729091a2c01239ebc29f08c149cfe795ba591d402892a",
+        "c5_0a3e20edcec2dc16d2602556cad099fdeb29b2323b5ff52d7744fe13190a4b39",
+        "c5_0a57e4c4da92bd9ba141fd3711e6f6443a69a99a6c2147b7e1abca6fc8918381",
+        "c5_0ac6c0d3c9914e1474741bcbc5632a3040c6f115c7e7f268c94f06b9cce155f6",
+        "c5_0b5c5f50912ecfa0a7ff5c77bf4dceb51d1dcaff3f21da15436815304aa1da03",
+        "c5_0b73878f47af4a5bb4c470cb4be088fc4e669521c4ff8c1d622875d16e0b3aca",
+        "c5_0bce08fb08a8ce9a5f1fde81f5fc55b37cb4cd9072c051893025ce4bf13e06c3",
+        "c5_0cb49541e5d5f146b28be3ddeadb517b438acf4fcd5838e7d5aa5a6f1b942c15",
+        "c5_0db1857ec9458b061639a5257df8e9fc07fe02d41b576bf365433265861b22ba",
+        "c5_0dce13f36d3be84cb2c91472ccbe22c381b5fc0512e2228cfc05a7d86b7f0a93",
+        "c5_0e5dd7e7f780041ffcd10b38c5370ba3d0fb9c001f9f06faa68cb76621e49e7a",
+        "c5_0edbb748faccba64f86f8a38bb0838416abb16e8eb8323a7347c47408af428b6",
+        "c5_0f593e744131398041997f9e138f8abb87bcf990483120f2f9f54b3c9031e7a4",
+        "c5_0f910b3f3c7544a8109eb15776e8ce94bd4edfc4379c4d0b3bce1f3de8c656ad",
+        "c5_0fba73e0c6d06c6b8c21030a818339264382739a392da706ae63c0e9a275b931",
+        "c5_0ff68086c4193225064240ce0f4e57bc7625099301f34f8bdc329970586f7d08",
+        "c5_10259fbb3caf2e395d79fdc6e3817b0291e3b616eda4655d5693db590d8fd493",
+        "c5_10eaef9f486757bc9192a7026e4d20965293b867df8a3427daa5a6eb66b1b1b4",
+        "c5_113874991bdb8b1e15e9b9dee49228d039002d5be313c22c0cf5ae38dd3ad0bc",
+        "c5_11b1617b903dba222c108f5de2e46ffdd94cd4760776319c17eedc41c26bd8dc",
+        "c5_12701a37e864330f0c85267509cb4a79a43fa3bb273f9d5b74b4f73b9ead1a3f",
+        "c5_13915c09c0a3aad7e4645eacc89e39495f11cad15f3709fae7175b3bfd7f3bff",
+        "c5_13cdb374bad3ac622c68fec4102c17204cd91167a1506a41fa83a2cae7f81f84",
+        "c5_13f9ba91c3b51da03fe01abe1e60391107575114ef8f6f2ae6186ece4b74e20e",
+        "c5_143a185ae9b63b896a83114c0200d3fb928e65a71d59dd2056157948dceb3a97",
+        "c5_144195f679eb2ee73c00d8c566c92d4e7eb858953331799c96b6455d57572ef5",
+        "c5_15e1c96ff7484566a776aa77dfb550c8a5a0517c5475efedbe7c2096d0a0c264",
+        "c5_163a1b71a89c3818c98a88db6b0cd2b60c8dd46434f78151eff98e11a800a527",
+        "c5_1693dafbe30139c7468af990d63bf2878d9a1a28694b9b23fdb8104a9181d34b",
+        "c5_171d0b1291b5c33cb9e7e41090128efc804abb81b1a40f14812c899b7d907f16",
+        "c5_1723d30fdd21fc6789097aab8995a66c26f38e628995c00c8bdc126aa5454e0d",
+        "c5_17782d527ded0215dfb2915c8e8bbfdad72c15e084eaffbb4a3256683696c83f",
+        "c5_17b2c196b900f437c23b0567a1d98efd2940966722ba75d8398e0cfa5cb57c67",
+        "c5_181fa77ac1c33531abc919ef216d21ce33ca874f5900f4b07919e350d867487b",
+        "c5_18651aab7cf1db9bdfdfe1dab42ff31708ff9d508e4f81d346a46e6eb192a10c",
+        "c5_187467ed1dd542f8b2ad0e803470e89bf81e90b34ee9d22bffa9bd0c5b980b8a",
+        "c5_189c609619d8fd78fa2f166a4ea7e75bfe80816adbd41c51b3b3bf2e6a030121",
+        "c5_18d6282d11444a2de2b46f0495c3341a265e6aa1739942fbc8e1b65349e88b8f",
+        "c5_1931b73d48a4acf9d52501f767869f1c06c6731933e27d648515cbd9b9e17cb0",
+        "c5_1969fea0ad4d1413338a1e93b8c375d9c1f82a19e290769db42935b45530f4cb",
+        "c5_1af519156f402b2f94706d783e34820a09234771db3b6aa13afa0cda3edbae25",
+        "c5_1dd7c8c92505335832149d91c662802c199751f80d177a2ada8b050c0993cc7f"
+      ],
+      "source_benchmark_id": "mao-retrieval-benchmark-v1",
+      "source_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "subset_id": "sorted-id-prefix/44+16@1"
+    },
+    {
+      "definition": "all 577 queries of mao-retrieval-benchmark-v1, both splits, no sampling",
+      "is_full": true,
+      "n_available": 577,
+      "n_measured": 577,
+      "query_ids": null,
+      "source_benchmark_id": "mao-retrieval-benchmark-v1",
+      "source_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "subset_id": "full"
+    }
+  ],
+  "task": "MAO-P2-W4A A1 (P2-4 chunking) - CANDIDATES, no production default changed"
+}

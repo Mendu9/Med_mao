@@ -1,0 +1,38 @@
+{
+  "cache": "~/.cache/mao/artifacts/w7s1",
+  "exports": {
+    "passages": {
+      "chunk_ids_digest": "6d32d5e29f69ce82c2e91873becc316d56d9d20fec99834d106a87472a236e44",
+      "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+      "file": "passages.jsonl",
+      "rows": 18581,
+      "sha256": "50bc3e4c406b744b61fd1f199b82df177fc74a8be951531177f81b6d384ceae0"
+    },
+    "titles": {
+      "file": "titles.tsv",
+      "rows": 584,
+      "sha256": "3489576313137259332c5a55581a25e0c12b29f642914eb9def125fa2d77ec56"
+    }
+  },
+  "generated_utc": "2026-09-26T08:48:18+00:00",
+  "inputs": {
+    "mondo": {
+      "bytes": 53134854,
+      "file": "mondo-v2026-09-01.obo",
+      "license": "CC-BY-4.0 (https://github.com/monarch-initiative/mondo/blob/master/LICENSE)",
+      "sha256": "50c8367f9bd9978321eedf84d4e2e79cb757efbed514c81effb00b9ad2e49994",
+      "url": "https://github.com/monarch-initiative/mondo/releases/download/v2026-09-01/mondo.obo",
+      "version": "MONDO release v2026-09-01"
+    },
+    "primekg_nodes": {
+      "bytes": 7869553,
+      "file": "primekg_nodes.tab",
+      "license": "CC0 1.0 (Dataverse dataset record, read 2026-09-26)",
+      "md5": "7f9ab4109c54049e819ecd14e15a6038",
+      "sha256": "301644c421b436fb6d5f548954a5d77749d87ff8ecbf27d42f41c07a075a2ad3",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/6180617?format=original",
+      "version": "PrimeKG doi:10.7910/DVN/IXA7BM v2.1, datafile 6180617 (nodes.tab)"
+    }
+  },
+  "schema": "mao.w7s1.inputs/1.0.0"
+}

@@ -1,18 +1,4 @@
-"""
-mao/core/logging_config.py
---------------------------
-Structured JSON logging with per-request trace_id propagation.
-
-Usage:
-    from mao.core.logging_config import configure_logging, set_trace_id, get_trace_id
-
-    configure_logging(level="INFO")      # called once at app startup
-    set_trace_id("req-abc123")           # called once per request in middleware
-    logger.info("processing query")      # emits {"level":"INFO","trace_id":"req-abc123",...}
-
-The trace_id is stored in a contextvars.ContextVar so it propagates through
-asyncio tasks spawned from the request context without manual plumbing.
-"""
+"""Structured logging with per-request trace ID propagation."""
 from __future__ import annotations
 
 import contextvars
@@ -97,3 +83,6 @@ def configure_logging(level: str = "INFO", json_logs: bool | None = None) -> Non
     root.handlers = [h for h in root.handlers if not isinstance(h, logging.StreamHandler)]
     root.addHandler(handler)
     root.setLevel(getattr(logging, level.upper(), logging.INFO))
+    # These log each request's URL at INFO or DEBUG, and a web search's URL is the visitor's question.
+    for name in ("httpx", "httpcore", "urllib3", "primp", "ddgs", "duckduckgo_search"):
+        logging.getLogger(name).setLevel(logging.WARNING)

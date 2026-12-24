@@ -1,0 +1,717 @@
+{
+ "arena": "static_router",
+ "candidates": [
+  "component:rewriter/w8-rewrite-rule@1.0.0#71095756efbc",
+  "component:policy/w8-rewrite-const@1.0.0#c3b2f4c8a0ab",
+  "component:policy/w8-rewrite-random@1.0.0#0ea096aae4a3",
+  "model:hf-local/openbmb/MiniCPM5-1B@87179e5c1f455ef22e6223592d2d61351b525bfc",
+  "model:hf-local/Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "model:groq/qwen/qwen3.8-27b@groq-live:verified=2026-09-27",
+  "model:groq/openai/gpt-oss-20b@groq-live:verified=2026-09-27",
+  "model:groq/openai/gpt-oss-120b@groq-live:verified=2026-09-27",
+  "component:policy/w8-escalate-local-rewrite@1.0.0#cac96e7a2e59",
+  "component:policy/w8-escalate-hosted-rewrite@1.0.0#631605315564"
+ ],
+ "code_sha": "beb0884c475a33405d0595c8fc730f0a73d09e04",
+ "dataset": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/held_out",
+ "decision": "RETAIN_INCUMBENT",
+ "environment": {
+  "device": "cpu",
+  "note": "per-run environment in each RE-1 RunHeader"
+ },
+ "experiment_id": "exp:static_router/w8-rewrite@1",
+ "latency_resources_cost": {
+  "cost_per_query_usd": {
+   "CONST": 0.0,
+   "ESCALATE_HOSTED": 3.842884615384616e-05,
+   "ESCALATE_LOCAL": 9.30576923076923e-06,
+   "LLM": 0.00025342500000000005,
+   "RANDOM": 0.0,
+   "RULE": 0.0,
+   "SLM_HOSTED_OSS20B": 0.00017655288461538462,
+   "SLM_HOSTED_QWEN": 3.842884615384616e-05,
+   "SLM_LOCAL_MINICPM": 0.0,
+   "SLM_LOCAL_QWEN06": 0.0
+  },
+  "latency": "DEFERRED: Join serial measurement window (S1)",
+  "tokens": {
+   "CONST": [
+    0,
+    0
+   ],
+   "ESCALATE_HOSTED": [
+    null,
+    null
+   ],
+   "ESCALATE_LOCAL": [
+    null,
+    null
+   ],
+   "LLM": [
+    5122,
+    7761
+   ],
+   "RANDOM": [
+    0,
+    0
+   ],
+   "RULE": [
+    0,
+    0
+   ],
+   "SLM_HOSTED_OSS20B": [
+    5321,
+    13971
+   ],
+   "SLM_HOSTED_QWEN": [
+    3721,
+    735
+   ],
+   "SLM_LOCAL_MINICPM": [
+    3664,
+    918
+   ],
+   "SLM_LOCAL_QWEN06": [
+    3673,
+    965
+   ]
+  }
+ },
+ "limitations": [
+  "latency not measured in W8 (S1); cost from registry token prices",
+  "benchmark inputs synthetic (ROUTE) or public literature (others); not production traffic",
+  "W7-S1 evalset reused with its limitations; 26 held-out answerable questions"
+ ],
+ "manifests": {
+  "candidate_models": [
+   "manifests/candidates/model.openai--gpt-oss-120b.json",
+   "manifests/candidates/model.openai--gpt-oss-20b.json",
+   "manifests/candidates/model.openbmb--minicpm5-1b.json",
+   "manifests/candidates/model.qwen--qwen3-0.6b.json",
+   "manifests/candidates/model.qwen--qwen3.8-27b.json"
+  ],
+  "gold_digests": "reports/w8/gold/DIGESTS.json",
+  "retrieval_package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0"
+ },
+ "metrics": {
+  "CONST": {
+   "held_out": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "n": 26,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "held_out_downstream": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "hop_recall_at_10": 0.0,
+    "hop_recall_at_10_ci95": [
+     0.0,
+     0.0
+    ],
+    "hop_recall_at_5": 0.0,
+    "hop_recall_at_5_ci95": [
+     0.0,
+     0.0
+    ],
+    "input_tokens": 0,
+    "multihop_success_at_10": 0.0,
+    "multihop_success_at_10_ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.0,
+    "ndcg_at_10_ci95": [
+     0.0,
+     0.0
+    ],
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "n": 26,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "ESCALATE_HOSTED": {
+   "held_out": {
+    "cost_per_query_usd": 3.842884615384616e-05,
+    "escalation_rate": 0.0,
+    "hop_recall_at_10": 0.7692307692307693,
+    "hop_recall_at_10_ci95": [
+     0.6538461538461539,
+     0.8653846153846154
+    ],
+    "hop_recall_at_5": 0.6923076923076923,
+    "hop_recall_at_5_ci95": [
+     0.5576923076923077,
+     0.8076923076923077
+    ],
+    "multihop_success_at_10": 0.5769230769230769,
+    "multihop_success_at_10_ci95": [
+     0.38461538461538464,
+     0.7692307692307693
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.6488962667372208,
+    "ndcg_at_10_ci95": [
+     0.5559538711368958,
+     0.7480880877567849
+    ],
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "unnecessary_escalation_rate": 0.0
+   },
+   "held_out_downstream": {
+    "cost_per_query_usd": 3.842884615384616e-05,
+    "escalation_rate": 0.0,
+    "hop_recall_at_10": 0.7692307692307693,
+    "hop_recall_at_10_ci95": [
+     0.6538461538461539,
+     0.8653846153846154
+    ],
+    "hop_recall_at_5": 0.6923076923076923,
+    "hop_recall_at_5_ci95": [
+     0.5576923076923077,
+     0.8076923076923077
+    ],
+    "multihop_success_at_10": 0.5769230769230769,
+    "multihop_success_at_10_ci95": [
+     0.38461538461538464,
+     0.7692307692307693
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.6488962667372208,
+    "ndcg_at_10_ci95": [
+     0.5559538711368958,
+     0.7480880877567849
+    ],
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "unnecessary_escalation_rate": 0.0
+   }
+  },
+  "ESCALATE_LOCAL": {
+   "held_out": {
+    "cost_per_query_usd": 9.30576923076923e-06,
+    "escalation_rate": 0.038461538461538464,
+    "hop_recall_at_10": 0.7115384615384616,
+    "hop_recall_at_10_ci95": [
+     0.5961538461538461,
+     0.8269230769230769
+    ],
+    "hop_recall_at_5": 0.6153846153846154,
+    "hop_recall_at_5_ci95": [
+     0.4807692307692308,
+     0.75
+    ],
+    "multihop_success_at_10": 0.5,
+    "multihop_success_at_10_ci95": [
+     0.3076923076923077,
+     0.6923076923076923
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.5293092179669299,
+    "ndcg_at_10_ci95": [
+     0.41955157782903735,
+     0.6508360648097489
+    ],
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "unnecessary_escalation_rate": 0.0
+   },
+   "held_out_downstream": {
+    "cost_per_query_usd": 9.30576923076923e-06,
+    "escalation_rate": 0.038461538461538464,
+    "hop_recall_at_10": 0.7115384615384616,
+    "hop_recall_at_10_ci95": [
+     0.5961538461538461,
+     0.8269230769230769
+    ],
+    "hop_recall_at_5": 0.6153846153846154,
+    "hop_recall_at_5_ci95": [
+     0.4807692307692308,
+     0.75
+    ],
+    "multihop_success_at_10": 0.5,
+    "multihop_success_at_10_ci95": [
+     0.3076923076923077,
+     0.6923076923076923
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.5293092179669299,
+    "ndcg_at_10_ci95": [
+     0.41955157782903735,
+     0.6508360648097489
+    ],
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "unnecessary_escalation_rate": 0.0
+   }
+  },
+  "LLM": {
+   "held_out": {
+    "calls": 26,
+    "cost_per_query_usd": 0.00025342500000000005,
+    "cost_usd": 0.006589050000000001,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 5122,
+    "n": 26,
+    "output_tokens": 7761,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "held_out_downstream": {
+    "calls": 26,
+    "cost_per_query_usd": 0.00025342500000000005,
+    "cost_usd": 0.006589050000000001,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "hop_recall_at_10": 0.7115384615384616,
+    "hop_recall_at_10_ci95": [
+     0.5769230769230769,
+     0.8269230769230769
+    ],
+    "hop_recall_at_5": 0.6538461538461539,
+    "hop_recall_at_5_ci95": [
+     0.5192307692307693,
+     0.7884615384615384
+    ],
+    "input_tokens": 5122,
+    "multihop_success_at_10": 0.5,
+    "multihop_success_at_10_ci95": [
+     0.3076923076923077,
+     0.6923076923076923
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.5923037535362017,
+    "ndcg_at_10_ci95": [
+     0.4819812672378021,
+     0.6939285118944822
+    ],
+    "output_tokens": 7761,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "RANDOM": {
+   "held_out": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "n": 26,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "held_out_downstream": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "hop_recall_at_10": 0.09615384615384616,
+    "hop_recall_at_10_ci95": [
+     0.0,
+     0.21153846153846154
+    ],
+    "hop_recall_at_5": 0.038461538461538464,
+    "hop_recall_at_5_ci95": [
+     0.0,
+     0.11538461538461539
+    ],
+    "input_tokens": 0,
+    "multihop_success_at_10": 0.07692307692307693,
+    "multihop_success_at_10_ci95": [
+     0.0,
+     0.19230769230769232
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.047157993190411515,
+    "ndcg_at_10_ci95": [
+     0.0,
+     0.1217351596310141
+    ],
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "n": 26,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "RULE": {
+   "held_out": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "n": 26,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "held_out_downstream": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "hop_recall_at_10": 0.6923076923076923,
+    "hop_recall_at_10_ci95": [
+     0.5576923076923077,
+     0.8269230769230769
+    ],
+    "hop_recall_at_5": 0.5769230769230769,
+    "hop_recall_at_5_ci95": [
+     0.40384615384615385,
+     0.75
+    ],
+    "input_tokens": 0,
+    "multihop_success_at_10": 0.5,
+    "multihop_success_at_10_ci95": [
+     0.3076923076923077,
+     0.6923076923076923
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.5028912051600661,
+    "ndcg_at_10_ci95": [
+     0.3675245410248627,
+     0.6374908271614488
+    ],
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "n": 26,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "SLM_HOSTED_OSS20B": {
+   "held_out": {
+    "calls": 27,
+    "cost_per_query_usd": 0.00017655288461538462,
+    "cost_usd": 0.004590375,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 5321,
+    "n": 26,
+    "output_tokens": 13971,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "held_out_downstream": {
+    "calls": 27,
+    "cost_per_query_usd": 0.00017655288461538462,
+    "cost_usd": 0.004590375,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "hop_recall_at_10": 0.7884615384615384,
+    "hop_recall_at_10_ci95": [
+     0.6730769230769231,
+     0.8846153846153846
+    ],
+    "hop_recall_at_5": 0.6730769230769231,
+    "hop_recall_at_5_ci95": [
+     0.5384615384615384,
+     0.8076923076923077
+    ],
+    "input_tokens": 5321,
+    "multihop_success_at_10": 0.6153846153846154,
+    "multihop_success_at_10_ci95": [
+     0.4230769230769231,
+     0.8076923076923077
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.6511800265020066,
+    "ndcg_at_10_ci95": [
+     0.5424645376553567,
+     0.7521321245153565
+    ],
+    "output_tokens": 13971,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "SLM_HOSTED_QWEN": {
+   "held_out": {
+    "calls": 26,
+    "cost_per_query_usd": 3.842884615384616e-05,
+    "cost_usd": 0.00099915,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 3721,
+    "n": 26,
+    "output_tokens": 735,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "held_out_downstream": {
+    "calls": 26,
+    "cost_per_query_usd": 3.842884615384616e-05,
+    "cost_usd": 0.00099915,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "hop_recall_at_10": 0.7692307692307693,
+    "hop_recall_at_10_ci95": [
+     0.6538461538461539,
+     0.8653846153846154
+    ],
+    "hop_recall_at_5": 0.6923076923076923,
+    "hop_recall_at_5_ci95": [
+     0.5576923076923077,
+     0.8269230769230769
+    ],
+    "input_tokens": 3721,
+    "multihop_success_at_10": 0.5769230769230769,
+    "multihop_success_at_10_ci95": [
+     0.38461538461538464,
+     0.7692307692307693
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.6488962667372208,
+    "ndcg_at_10_ci95": [
+     0.5524039886515338,
+     0.7427822170573598
+    ],
+    "output_tokens": 735,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "SLM_LOCAL_MINICPM": {
+   "held_out": {
+    "calls": 26,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {
+     "not_a_json_object": 1
+    },
+    "fallback_rate": 0.038461538461538464,
+    "floor_decided": 0,
+    "input_tokens": 3664,
+    "n": 26,
+    "output_tokens": 918,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 0.9615384615384616,
+    "truncated": 1
+   },
+   "held_out_downstream": {
+    "calls": 26,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {
+     "not_a_json_object": 1
+    },
+    "fallback_rate": 0.038461538461538464,
+    "floor_decided": 0,
+    "hop_recall_at_10": 0.7115384615384616,
+    "hop_recall_at_10_ci95": [
+     0.5961538461538461,
+     0.8269230769230769
+    ],
+    "hop_recall_at_5": 0.6346153846153846,
+    "hop_recall_at_5_ci95": [
+     0.4807692307692308,
+     0.7884615384615384
+    ],
+    "input_tokens": 3664,
+    "multihop_success_at_10": 0.5,
+    "multihop_success_at_10_ci95": [
+     0.3076923076923077,
+     0.6923076923076923
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.5352636386633158,
+    "ndcg_at_10_ci95": [
+     0.41701487989980895,
+     0.65671708561078
+    ],
+    "output_tokens": 918,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 0.9615384615384616,
+    "truncated": 1
+   },
+   "tuning": {
+    "calls": 26,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 3574,
+    "n": 26,
+    "output_tokens": 838,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "SLM_LOCAL_QWEN06": {
+   "held_out": {
+    "calls": 26,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 3673,
+    "n": 26,
+    "output_tokens": 965,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "held_out_downstream": {
+    "calls": 26,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "hop_recall_at_10": 0.6538461538461539,
+    "hop_recall_at_10_ci95": [
+     0.5192307692307693,
+     0.7884615384615384
+    ],
+    "hop_recall_at_5": 0.5384615384615384,
+    "hop_recall_at_5_ci95": [
+     0.38461538461538464,
+     0.6923076923076923
+    ],
+    "input_tokens": 3673,
+    "multihop_success_at_10": 0.4230769230769231,
+    "multihop_success_at_10_ci95": [
+     0.23076923076923078,
+     0.6153846153846154
+    ],
+    "n": 26,
+    "ndcg_at_10": 0.4799728490936189,
+    "ndcg_at_10_ci95": [
+     0.3477437077782121,
+     0.6150847292898793
+    ],
+    "output_tokens": 965,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "calls": 26,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {
+     "invalid_json": 1
+    },
+    "fallback_rate": 0.038461538461538464,
+    "floor_decided": 0,
+    "input_tokens": 3610,
+    "n": 26,
+    "output_tokens": 1015,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 0.9615384615384616,
+    "truncated": 0
+   }
+  }
+ },
+ "outcome": "RETAINED",
+ "proposal_only": true,
+ "question": "Best static choice for the low-risk REWRITE role under MAO-P2-W8D2@1.0.0",
+ "rationale": "incumbent RULE is eligible and no eligible arm is BETTER on hop_recall_at_10",
+ "residual_destination": "Group-D Join: P2-14 promotion record (any binding change); J3 measurement window (latency tie-breaks, cost-per-time)",
+ "run_refs": [
+  "run:run_f9b84ed2569deb44b844e4e4bf95c4ab",
+  "run:run_d0f22efbb41b8f147f555aed732048de",
+  "run:run_896ad9500328ec961b0b7fe60c58d81a",
+  "run:run_3269af007fe5344045f7171b2daace4f",
+  "run:run_c44ffd32fedb25018e5f7e42aca6d30b",
+  "run:run_b28d9df0c73a05d536bcf04e6912a8c1",
+  "run:run_b60fb8410d62be4e2523dfb7b70fb26b",
+  "run:run_b9b33a376214d1a3d458641b27428fa4",
+  "run:run_776d30b53b0c2d49852ae2bd3fd3f07e",
+  "run:run_8fd0cf08936dca23812de7bb2489ec50",
+  "run:run_ff66782bafc8c10555944d131deef354",
+  "run:run_0f7679d2174e63cb35c6bcff4d47921d",
+  "run:run_9425ffa1bd8d1796e150b2cd4fb77789",
+  "run:run_b60fb8410d62be4e2523dfb7b70fb26b",
+  "run:run_9425ffa1bd8d1796e150b2cd4fb77789",
+  "run:run_ff66782bafc8c10555944d131deef354",
+  "run:run_9425ffa1bd8d1796e150b2cd4fb77789"
+ ],
+ "schema": "mao.evallab.experiment/1.0.0",
+ "selected": "RULE",
+ "selection_rule_declared_at": "292b0da680a4e120f802d1798613738aae334c72"
+}

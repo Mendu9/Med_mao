@@ -1,0 +1,1063 @@
+{
+ "all": {
+  "bridge_in_hop1": {
+   "ci95": [
+    0.3589,
+    0.6655
+   ],
+   "k": 19,
+   "rate": 0.5135
+  },
+  "bridge_in_later_hop": {
+   "ci95": [
+    0.2867,
+    0.5909
+   ],
+   "k": 16,
+   "rate": 0.4324
+  },
+  "bridge_linked": {
+   "ci95": [
+    0.4876,
+    0.7817
+   ],
+   "k": 24,
+   "rate": 0.6486
+  },
+  "n": 37,
+  "path": {
+   "ci95": [
+    0.1336,
+    0.4012
+   ],
+   "k": 9,
+   "rate": 0.2432
+  },
+  "q_linked": {
+   "ci95": [
+    0.7529,
+    0.9571
+   ],
+   "k": 33,
+   "rate": 0.8919
+  },
+  "question_bridge_edge": {
+   "ci95": [
+    0.3345,
+    0.6411
+   ],
+   "k": 18,
+   "rate": 0.4865
+  }
+ },
+ "by_category": {
+  "C-BDI": {
+   "bridge_in_hop1": {
+    "ci95": [
+     0.3589,
+     0.9178
+    ],
+    "k": 5,
+    "rate": 0.7143
+   },
+   "bridge_in_later_hop": {
+    "ci95": [
+     0.3589,
+     0.9178
+    ],
+    "k": 5,
+    "rate": 0.7143
+   },
+   "bridge_linked": {
+    "ci95": [
+     0.4869,
+     0.9743
+    ],
+    "k": 6,
+    "rate": 0.8571
+   },
+   "n": 7,
+   "path": {
+    "ci95": [
+     0.2505,
+     0.8418
+    ],
+    "k": 4,
+    "rate": 0.5714
+   },
+   "q_linked": {
+    "ci95": [
+     0.6457,
+     1.0
+    ],
+    "k": 7,
+    "rate": 1.0
+   },
+   "question_bridge_edge": {
+    "ci95": [
+     0.4869,
+     0.9743
+    ],
+    "k": 6,
+    "rate": 0.8571
+   }
+  },
+  "C-DPD": {
+   "bridge_in_hop1": {
+    "ci95": [
+     0.0224,
+     0.4709
+    ],
+    "k": 1,
+    "rate": 0.125
+   },
+   "bridge_in_later_hop": {
+    "ci95": [
+     0.1368,
+     0.6943
+    ],
+    "k": 3,
+    "rate": 0.375
+   },
+   "bridge_linked": {
+    "ci95": [
+     0.1368,
+     0.6943
+    ],
+    "k": 3,
+    "rate": 0.375
+   },
+   "n": 8,
+   "path": {
+    "ci95": [
+     0.0224,
+     0.4709
+    ],
+    "k": 1,
+    "rate": 0.125
+   },
+   "q_linked": {
+    "ci95": [
+     0.6756,
+     1.0
+    ],
+    "k": 8,
+    "rate": 1.0
+   },
+   "question_bridge_edge": {
+    "ci95": [
+     0.0715,
+     0.5907
+    ],
+    "k": 2,
+    "rate": 0.25
+   }
+  },
+  "C-GPT": {
+   "bridge_in_hop1": {
+    "ci95": [
+     0.2505,
+     0.8418
+    ],
+    "k": 4,
+    "rate": 0.5714
+   },
+   "bridge_in_later_hop": {
+    "ci95": [
+     0.0822,
+     0.6411
+    ],
+    "k": 2,
+    "rate": 0.2857
+   },
+   "bridge_linked": {
+    "ci95": [
+     0.4869,
+     0.9743
+    ],
+    "k": 6,
+    "rate": 0.8571
+   },
+   "n": 7,
+   "path": {
+    "ci95": [
+     0.0257,
+     0.5131
+    ],
+    "k": 1,
+    "rate": 0.1429
+   },
+   "q_linked": {
+    "ci95": [
+     0.3589,
+     0.9178
+    ],
+    "k": 5,
+    "rate": 0.7143
+   },
+   "question_bridge_edge": {
+    "ci95": [
+     0.2505,
+     0.8418
+    ],
+    "k": 4,
+    "rate": 0.5714
+   }
+  },
+  "C-MDC": {
+   "bridge_in_hop1": {
+    "ci95": [
+     0.0822,
+     0.6411
+    ],
+    "k": 2,
+    "rate": 0.2857
+   },
+   "bridge_in_later_hop": {
+    "ci95": [
+     0.0,
+     0.3543
+    ],
+    "k": 0,
+    "rate": 0.0
+   },
+   "bridge_linked": {
+    "ci95": [
+     0.0822,
+     0.6411
+    ],
+    "k": 2,
+    "rate": 0.2857
+   },
+   "n": 7,
+   "path": {
+    "ci95": [
+     0.0,
+     0.3543
+    ],
+    "k": 0,
+    "rate": 0.0
+   },
+   "q_linked": {
+    "ci95": [
+     0.6457,
+     1.0
+    ],
+    "k": 7,
+    "rate": 1.0
+   },
+   "question_bridge_edge": {
+    "ci95": [
+     0.0822,
+     0.6411
+    ],
+    "k": 2,
+    "rate": 0.2857
+   }
+  },
+  "C-MH": {
+   "bridge_in_hop1": {
+    "ci95": [
+     0.5291,
+     0.9776
+    ],
+    "k": 7,
+    "rate": 0.875
+   },
+   "bridge_in_later_hop": {
+    "ci95": [
+     0.4093,
+     0.9285
+    ],
+    "k": 6,
+    "rate": 0.75
+   },
+   "bridge_linked": {
+    "ci95": [
+     0.5291,
+     0.9776
+    ],
+    "k": 7,
+    "rate": 0.875
+   },
+   "n": 8,
+   "path": {
+    "ci95": [
+     0.1368,
+     0.6943
+    ],
+    "k": 3,
+    "rate": 0.375
+   },
+   "q_linked": {
+    "ci95": [
+     0.4093,
+     0.9285
+    ],
+    "k": 6,
+    "rate": 0.75
+   },
+   "question_bridge_edge": {
+    "ci95": [
+     0.2152,
+     0.7848
+    ],
+    "k": 4,
+    "rate": 0.5
+   }
+  }
+ },
+ "by_split": {
+  "held_out": {
+   "bridge_in_hop1": {
+    "ci95": [
+     0.3171,
+     0.7267
+    ],
+    "k": 10,
+    "rate": 0.5263
+   },
+   "bridge_in_later_hop": {
+    "ci95": [
+     0.1915,
+     0.5896
+    ],
+    "k": 7,
+    "rate": 0.3684
+   },
+   "bridge_linked": {
+    "ci95": [
+     0.5121,
+     0.8819
+    ],
+    "k": 14,
+    "rate": 0.7368
+   },
+   "n": 19,
+   "path": {
+    "ci95": [
+     0.0851,
+     0.4333
+    ],
+    "k": 4,
+    "rate": 0.2105
+   },
+   "q_linked": {
+    "ci95": [
+     0.8318,
+     1.0
+    ],
+    "k": 19,
+    "rate": 1.0
+   },
+   "question_bridge_edge": {
+    "ci95": [
+     0.4104,
+     0.8085
+    ],
+    "k": 12,
+    "rate": 0.6316
+   }
+  },
+  "tuning": {
+   "bridge_in_hop1": {
+    "ci95": [
+     0.2903,
+     0.7097
+    ],
+    "k": 9,
+    "rate": 0.5
+   },
+   "bridge_in_later_hop": {
+    "ci95": [
+     0.2903,
+     0.7097
+    ],
+    "k": 9,
+    "rate": 0.5
+   },
+   "bridge_linked": {
+    "ci95": [
+     0.3372,
+     0.7544
+    ],
+    "k": 10,
+    "rate": 0.5556
+   },
+   "n": 18,
+   "path": {
+    "ci95": [
+     0.125,
+     0.5087
+    ],
+    "k": 5,
+    "rate": 0.2778
+   },
+   "q_linked": {
+    "ci95": [
+     0.5478,
+     0.91
+    ],
+    "k": 14,
+    "rate": 0.7778
+   },
+   "question_bridge_edge": {
+    "ci95": [
+     0.1628,
+     0.5625
+    ],
+    "k": 6,
+    "rate": 0.3333
+   }
+  }
+ },
+ "evalset_sha256": "435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811",
+ "funnel": [
+  "q_linked",
+  "bridge_linked",
+  "bridge_in_hop1",
+  "bridge_in_later_hop",
+  "question_bridge_edge",
+  "path"
+ ],
+ "graph_identity": "a2525dcdc3f114fffdef6d71aaba16fff8a0e9aba4e7747302d6ce34b30e503a",
+ "questions": {
+  "BDI-B-01": {
+   "bridge": "cardioembolic stroke",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-BDI",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "MONDO:0005098"
+   ],
+   "split": "tuning"
+  },
+  "BDI-D-01": {
+   "bridge": "mild cognitive impairment (MCI)",
+   "bridge_ids": [
+    "HPO:100543",
+    "HPO:12825"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-BDI",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0000001",
+    "NCBI:10413",
+    "NCBI:2247"
+   ],
+   "split": "tuning"
+  },
+  "BDI-D-02": {
+   "bridge": "mild cognitive impairment (MCI)",
+   "bridge_ids": [
+    "HPO:100543",
+    "HPO:12825"
+   ],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-BDI",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0000001"
+   ],
+   "split": "held_out"
+  },
+  "BDI-D-03": {
+   "bridge": "Parkinson's disease",
+   "bridge_ids": [
+    "MONDO:0005180"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-BDI",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0000001"
+   ],
+   "split": "held_out"
+  },
+  "BDI-D-04": {
+   "bridge": "Down syndrome Alzheimer's disease (DSAD)",
+   "bridge_ids": [
+    "MONDO:0004975",
+    "MONDO:0008608"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": false,
+   "bridge_linked": true,
+   "category": "C-BDI",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0004975"
+   ],
+   "split": "held_out"
+  },
+  "BDI-D-06": {
+   "bridge": "heart failure",
+   "bridge_ids": [
+    "MONDO:0005252"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-BDI",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "HPO:11010",
+    "MONDO:0000001"
+   ],
+   "split": "tuning"
+  },
+  "BDI-D-07": {
+   "bridge": "atrial fibrillation",
+   "bridge_ids": [
+    "MONDO:0004981"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-BDI",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "HPO:31796",
+    "MONDO:0000001",
+    "MONDO:0005098"
+   ],
+   "split": "held_out"
+  },
+  "DPD-A-01": {
+   "bridge": "NLRP3 inflammasome",
+   "bridge_ids": [
+    "NCBI:114548"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-DPD",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0000001"
+   ],
+   "split": "tuning"
+  },
+  "DPD-A-02": {
+   "bridge": "microglial activation",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-DPD",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "DrugBank:DB01017",
+    "MONDO:0004975"
+   ],
+   "split": "tuning"
+  },
+  "DPD-A-03": {
+   "bridge": "monoamine oxidase-B (MAO-B)",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-DPD",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "DrugBank:DB01037"
+   ],
+   "split": "held_out"
+  },
+  "DPD-A-04": {
+   "bridge": "interleukin-1β (IL-1β)",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-DPD",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "DrugBank:DB06168",
+    "MONDO:0004975"
+   ],
+   "split": "tuning"
+  },
+  "DPD-A-05": {
+   "bridge": "TNF-α",
+   "bridge_ids": [
+    "NCBI:7124"
+   ],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-DPD",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "DrugBank:DB00005",
+    "HPO:100543",
+    "HPO:12824",
+    "HPO:12825",
+    "HPO:30646",
+    "MONDO:0001627",
+    "MONDO:1060198"
+   ],
+   "split": "held_out"
+  },
+  "DPD-A-06": {
+   "bridge": "homocysteine",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-DPD",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "DrugBank:DB00158",
+    "MONDO:0004975"
+   ],
+   "split": "tuning"
+  },
+  "DPD-A-07": {
+   "bridge": "endothelial function / endothelial dysfunction",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-DPD",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "DrugBank:DB04540"
+   ],
+   "split": "held_out"
+  },
+  "DPD-A-08": {
+   "bridge": "β-secretase (BACE1)",
+   "bridge_ids": [
+    "NCBI:23621"
+   ],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-DPD",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0004975",
+    "MONDO:0019065"
+   ],
+   "split": "tuning"
+  },
+  "GPT-B-03": {
+   "bridge": "mild cognitive impairment",
+   "bridge_ids": [
+    "HPO:100543",
+    "HPO:12825"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": false,
+   "bridge_linked": true,
+   "category": "C-GPT",
+   "path": false,
+   "q_linked": false,
+   "question_bridge_edge": false,
+   "question_ids": [],
+   "split": "tuning"
+  },
+  "GPT-B-04": {
+   "bridge": "fatty liver disease",
+   "bridge_ids": [
+    "MONDO:0004790"
+   ],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": true,
+   "category": "C-GPT",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "NCBI:80339",
+    "REACTOME:R-HSA-1430728"
+   ],
+   "split": "held_out"
+  },
+  "GPT-B-05": {
+   "bridge": "Alzheimer's disease",
+   "bridge_ids": [
+    "MONDO:0004975"
+   ],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": true,
+   "category": "C-GPT",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0001627",
+    "NCBI:54209"
+   ],
+   "split": "held_out"
+  },
+  "GPT-B-06": {
+   "bridge": "obesity",
+   "bridge_ids": [
+    "MONDO:0011122"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": false,
+   "bridge_linked": true,
+   "category": "C-GPT",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0000001"
+   ],
+   "split": "held_out"
+  },
+  "GPT-B-08": {
+   "bridge": "homocysteine",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-GPT",
+   "path": false,
+   "q_linked": false,
+   "question_bridge_edge": false,
+   "question_ids": [],
+   "split": "tuning"
+  },
+  "GPT-D-01": {
+   "bridge": "mild cognitive impairment (MCI)",
+   "bridge_ids": [
+    "HPO:100543",
+    "HPO:12825"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-GPT",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "HPO:12825",
+    "MONDO:0000001",
+    "NCBI:217"
+   ],
+   "split": "held_out"
+  },
+  "GPT-D-02": {
+   "bridge": "non-alcoholic fatty liver disease (NAFLD/MAFLD)",
+   "bridge_ids": [
+    "MONDO:0013209"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-GPT",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0000001",
+    "NCBI:80339"
+   ],
+   "split": "tuning"
+  },
+  "MDC-A-01": {
+   "bridge": "glycoprotein IIb/IIIa inhibition",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-MDC",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "GO:70527",
+    "MONDO:0021137"
+   ],
+   "split": "tuning"
+  },
+  "MDC-A-02": {
+   "bridge": "aspirin",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-MDC",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "HPO:32322",
+    "MONDO:0004995"
+   ],
+   "split": "held_out"
+  },
+  "MDC-A-03": {
+   "bridge": "levodopa (L-DOPA)",
+   "bridge_ids": [
+    "DrugBank:DB01235"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": false,
+   "bridge_linked": true,
+   "category": "C-MDC",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "DrugBank:DB00988",
+    "HPO:100315",
+    "HPO:100543",
+    "HPO:12825",
+    "HPO:1300"
+   ],
+   "split": "held_out"
+  },
+  "MDC-A-05": {
+   "bridge": "second-generation antipsychotic (quetiapine)",
+   "bridge_ids": [
+    "DrugBank:DB01224"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": false,
+   "bridge_linked": true,
+   "category": "C-MDC",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "MONDO:0007488",
+    "MONDO:0013600"
+   ],
+   "split": "held_out"
+  },
+  "MDC-A-06": {
+   "bridge": "anticholinergic side effects",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-MDC",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "DrugBank:DB01075",
+    "HPO:31914",
+    "MONDO:0007488"
+   ],
+   "split": "held_out"
+  },
+  "MDC-A-07": {
+   "bridge": "vitamin K antagonists",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-MDC",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "DrugBank:DB00682"
+   ],
+   "split": "tuning"
+  },
+  "MDC-A-08": {
+   "bridge": "beta-blockers",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-MDC",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "MONDO:0005015",
+    "MONDO:0006920"
+   ],
+   "split": "tuning"
+  },
+  "MH-C-01": {
+   "bridge": "Huntington's disease",
+   "bridge_ids": [
+    "MONDO:0007739"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-MH",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "MONDO:0035345"
+   ],
+   "split": "tuning"
+  },
+  "MH-C-02": {
+   "bridge": "REM sleep behaviour disorder (RBD)",
+   "bridge_ids": [],
+   "bridge_in_hop1": false,
+   "bridge_in_later_hop": false,
+   "bridge_linked": false,
+   "category": "C-MH",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": false,
+   "question_ids": [
+    "HPO:25234",
+    "MONDO:0005559",
+    "MONDO:0021178",
+    "MONDO:0700005"
+   ],
+   "split": "held_out"
+  },
+  "MH-C-03": {
+   "bridge": "tirofiban",
+   "bridge_ids": [
+    "DrugBank:DB00775"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-MH",
+   "path": false,
+   "q_linked": false,
+   "question_bridge_edge": false,
+   "question_ids": [],
+   "split": "tuning"
+  },
+  "MH-C-04": {
+   "bridge": "exenatide",
+   "bridge_ids": [
+    "DrugBank:DB01276"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-MH",
+   "path": false,
+   "q_linked": false,
+   "question_bridge_edge": false,
+   "question_ids": [],
+   "split": "tuning"
+  },
+  "MH-C-05": {
+   "bridge": "rivaroxaban",
+   "bridge_ids": [
+    "DrugBank:DB06228"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": false,
+   "bridge_linked": true,
+   "category": "C-MH",
+   "path": false,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "HPO:31796",
+    "MONDO:0005098"
+   ],
+   "split": "held_out"
+  },
+  "MH-C-06": {
+   "bridge": "clopidogrel",
+   "bridge_ids": [
+    "DrugBank:DB00758"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-MH",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "NCBI:1557"
+   ],
+   "split": "held_out"
+  },
+  "MH-C-07": {
+   "bridge": "PCSK9",
+   "bridge_ids": [
+    "NCBI:255738"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-MH",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "DrugBank:DB14901"
+   ],
+   "split": "held_out"
+  },
+  "MH-C-08": {
+   "bridge": "tirzepatide",
+   "bridge_ids": [
+    "DrugBank:DB15171"
+   ],
+   "bridge_in_hop1": true,
+   "bridge_in_later_hop": true,
+   "bridge_linked": true,
+   "category": "C-MH",
+   "path": true,
+   "q_linked": true,
+   "question_bridge_edge": true,
+   "question_ids": [
+    "DrugBank:DB13928",
+    "HPO:1824",
+    "MONDO:0005148",
+    "NCBI:2695"
+   ],
+   "split": "tuning"
+  }
+ }
+}

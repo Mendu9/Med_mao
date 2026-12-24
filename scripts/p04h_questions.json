@@ -1,0 +1,15 @@
+{
+  "purpose": "P04H: ten new public questions, written before any run on them and without looking up what the corpus holds, scored once. No patient data.",
+  "questions": [
+    "Does smoking increase the risk of stroke?",
+    "Is diabetes associated with worse outcomes after ischemic stroke?",
+    "Does cognitive training improve memory in older adults?",
+    "Is chronic kidney disease associated with cardiovascular death?",
+    "Does donepezil improve cognition in Alzheimer's disease?",
+    "Does prolonged cardiac monitoring after stroke detect more atrial fibrillation?",
+    "Does alcohol consumption affect the risk of dementia?",
+    "Are statins associated with muscle side effects?",
+    "Does carotid endarterectomy prevent stroke in symptomatic carotid stenosis?",
+    "Is the Mediterranean diet associated with a lower risk of cardiovascular disease?"
+  ]
+}

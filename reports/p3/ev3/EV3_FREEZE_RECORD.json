@@ -1,0 +1,51 @@
+{
+ "schema": "mao.p3.dataset_freeze/1",
+ "dataset": "ev3-applicability@0.1.0",
+ "status": "FROZEN",
+ "frozen_at": "2026-10-28",
+ "authority": "MAO-P3-EVAL@0.1.1 (a8a9f923...74e9) under owner ruling 'Applicability 0.1.4 ratification and F4-3 integration' s.1; reports/p3/RATIFICATION_RECORD_APPLICABILITY_0_1_4.json",
+ "contract": {
+  "id": "MAO-P3-APPLICABILITY@0.1.4",
+  "sha256": "12d44e203e83cef9e55bafacf227d0d22f8d7a0fd24e4ba8a9a748ef63fc1884",
+  "O1": "A (outcome not assessed; RC_OUTCOME_* reserved; S4 withdrawn)",
+  "O2": "N=10, reference_year=2026"
+ },
+ "files": {
+  "reports/p3/ev3/ev3_applicability_gold.json": {"sha256": "10526ac7d680048a82521726e4ba3baed3c3a8ca1da557d066c9cff4517ba932", "blob_at": "71a982f"},
+  "reports/p3/ev3/related_terms.json": {"sha256": "93cc072b69ca0aa2c546af59223eaf23282577fbad32c23842b797b67c6997e6", "blob_at": "71a982f"}
+ },
+ "canonical_json": "UTF-8, sort_keys=True, separators (',', ':'), allow_nan=False (E12)",
+ "counts": {
+  "counted_total": 361,
+  "minimum": 355,
+  "single_factor": {"S0": 25, "S1a": 25, "S1b": 25, "S2": 25, "S3": 25, "S5": 25, "S6": 25, "S7": 25, "S9": 25},
+  "missing_input_sides": {"S8a-P": 25, "S8a-C": 25, "S8b-P": 25, "S8b-C": 25},
+  "precedence_probes": {"P1": 6, "P2": 6, "P3": 6, "P4": 6, "P5": 6, "P6": 6},
+  "S10_subtotal": 36,
+  "note": "the gold's counts_per_stratum lists 'S10' as a subtotal of S10-P1..P6; it is not added again"
+ },
+ "adversarial": {
+  "count": 14,
+  "counted_in_minimum": false,
+  "scoring": "scored at the same 100% exact-match floor and reported separately from the 355-minimum result (review finding 2)"
+ },
+ "floor": "100% exact match per pair: overall_applicability, relevance, every directness value, exact reason-code set",
+ "roles": {
+  "author": "independent EV-3 gold author (subagent; read only the contract texts and the case/completeness class definitions)",
+  "reviewer": "independent EV-3 gold reviewer (separate subagent; own derivation, 0/375 mismatches)",
+  "implementer": "none yet; must be neither of the above"
+ },
+ "review": "reports/p3/ev3/EV3_GOLD_REVIEW.md (APPROVE WITH NON-BLOCKERS)",
+ "tooling": {
+  "generator": "scripts/ev3/build_gold.py (deterministic)",
+  "check": "scripts/ev3/check_constructibility.py",
+  "tests": "tests/ev3/test_ev3_gold_constructible.py"
+ },
+ "owner_questions_before_implementation": [
+  "Q1 which case fields an exclusion is matched against (A2 rank 3, E10)",
+  "Q2 'indirect' on multi-element sets: every element or any element (E2)",
+  "Q5 drug-name extraction from medications_and_doses (E1, A3)"
+ ],
+ "change_rule": "never edited after the freeze; any change is ev3-applicability@0.1.1 with its own review and freeze",
+ "not_a_claim": "rule-conformance data only; no clinical validation"
+}

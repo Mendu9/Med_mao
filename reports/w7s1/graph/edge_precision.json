@@ -1,0 +1,246 @@
+{
+ "by_type": {
+  "biological_process~biological_process": {
+   "ci95": [
+    0.0,
+    0.5615
+   ],
+   "entity_errors": 1,
+   "n": 3,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 2
+  },
+  "biological_process~disease": {
+   "ci95": [
+    0.2077,
+    0.9385
+   ],
+   "entity_errors": 0,
+   "n": 3,
+   "precision": 0.6667,
+   "supported": 2,
+   "unrelated": 1
+  },
+  "biological_process~drug": {
+   "ci95": [
+    0.0615,
+    0.7923
+   ],
+   "entity_errors": 0,
+   "n": 3,
+   "precision": 0.3333,
+   "supported": 1,
+   "unrelated": 2
+  },
+  "biological_process~gene": {
+   "ci95": [
+    0.0615,
+    0.7923
+   ],
+   "entity_errors": 0,
+   "n": 3,
+   "precision": 0.3333,
+   "supported": 1,
+   "unrelated": 2
+  },
+  "biological_process~pathway": {
+   "ci95": [
+    0.0615,
+    0.7923
+   ],
+   "entity_errors": 0,
+   "n": 3,
+   "precision": 0.3333,
+   "supported": 1,
+   "unrelated": 2
+  },
+  "biological_process~phenotype": {
+   "ci95": [
+    0.0,
+    0.5615
+   ],
+   "entity_errors": 3,
+   "n": 3,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 0
+  },
+  "disease~disease": {
+   "ci95": [
+    0.0922,
+    0.3342
+   ],
+   "entity_errors": 14,
+   "n": 38,
+   "precision": 0.1842,
+   "supported": 7,
+   "unrelated": 17
+  },
+  "disease~drug": {
+   "ci95": [
+    0.4526,
+    0.9368
+   ],
+   "entity_errors": 0,
+   "n": 9,
+   "precision": 0.7778,
+   "supported": 7,
+   "unrelated": 2
+  },
+  "disease~gene": {
+   "ci95": [
+    0.0,
+    0.2588
+   ],
+   "entity_errors": 8,
+   "n": 11,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 3
+  },
+  "disease~pathway": {
+   "ci95": [
+    0.0615,
+    0.7923
+   ],
+   "entity_errors": 1,
+   "n": 3,
+   "precision": 0.3333,
+   "supported": 1,
+   "unrelated": 1
+  },
+  "disease~phenotype": {
+   "ci95": [
+    0.0,
+    0.0989
+   ],
+   "entity_errors": 23,
+   "n": 35,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 12
+  },
+  "drug~drug": {
+   "ci95": [
+    0.0,
+    0.3543
+   ],
+   "entity_errors": 1,
+   "n": 7,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 6
+  },
+  "drug~gene": {
+   "ci95": [
+    0.0456,
+    0.6994
+   ],
+   "entity_errors": 2,
+   "n": 4,
+   "precision": 0.25,
+   "supported": 1,
+   "unrelated": 1
+  },
+  "drug~pathway": {
+   "ci95": [
+    0.4385,
+    1.0
+   ],
+   "entity_errors": 0,
+   "n": 3,
+   "precision": 1.0,
+   "supported": 3,
+   "unrelated": 0
+  },
+  "drug~phenotype": {
+   "ci95": [
+    0.0,
+    0.4345
+   ],
+   "entity_errors": 3,
+   "n": 5,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 2
+  },
+  "gene~gene": {
+   "ci95": [
+    0.0,
+    0.2775
+   ],
+   "entity_errors": 3,
+   "n": 10,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 7
+  },
+  "gene~pathway": {
+   "ci95": [
+    0.0,
+    0.5615
+   ],
+   "entity_errors": 1,
+   "n": 3,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 2
+  },
+  "gene~phenotype": {
+   "ci95": [
+    0.0,
+    0.3543
+   ],
+   "entity_errors": 7,
+   "n": 7,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 0
+  },
+  "pathway~pathway": {
+   "ci95": [
+    0.0615,
+    0.7923
+   ],
+   "entity_errors": 1,
+   "n": 3,
+   "precision": 0.3333,
+   "supported": 1,
+   "unrelated": 1
+  },
+  "pathway~phenotype": {
+   "ci95": [
+    0.0,
+    0.5615
+   ],
+   "entity_errors": 3,
+   "n": 3,
+   "precision": 0.0,
+   "supported": 0,
+   "unrelated": 0
+  },
+  "phenotype~phenotype": {
+   "ci95": [
+    0.0162,
+    0.3774
+   ],
+   "entity_errors": 7,
+   "n": 11,
+   "precision": 0.0909,
+   "supported": 1,
+   "unrelated": 3
+  }
+ },
+ "overall": {
+  "ci95": [
+   0.1066,
+   0.2147
+  ],
+  "entity_errors": 78,
+  "n": 170,
+  "precision": 0.1529,
+  "supported": 26,
+  "unrelated": 66
+ }
+}

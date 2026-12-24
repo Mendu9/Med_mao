@@ -1,0 +1,142 @@
+{
+ "arenas": [
+  "privacy"
+ ],
+ "categories": {},
+ "dataset_id": "phase1-privacy-corpus",
+ "digest_rule": "pins-v1: sha256 over the canonical JSON of the source pins sorted by path",
+ "identity": "dataset:phase1-privacy-corpus@1.0.0#1f779019b6cad59c798bfde4079e72e25bdfed1d58cc2a3d04760d83dc813de8",
+ "kind": "adversarial",
+ "licence": "repository-internal synthetic test fixtures",
+ "limitations": [
+  "the corpus is inline in the test modules, so its digest covers test code: any edit of these Phase-1 tests is a new dataset version and is itself a gate change",
+  "synthetic fixtures; measurement on real records is outside this phase (pessimism-delta register)"
+ ],
+ "provenance": "Phase-1 adversarial corpus exercised by the Phase-1 CI gate (tests/trust); registered by reference (resolution R3): files neither moved, copied nor edited",
+ "schema": "mao.evallab.dataset/1.0.0",
+ "sha256": "1f779019b6cad59c798bfde4079e72e25bdfed1d58cc2a3d04760d83dc813de8",
+ "sources": [
+  {
+   "git_blob": "590e684ec7af8ec35eb6db383a279c104315fb3a",
+   "path": "tests/core/pdf_layout_generator.py",
+   "sha256": "0748efc7bf4afc2af09fa6c36b066d80dba8da72741e3835b475881e90f840f6",
+   "size": 25667
+  },
+  {
+   "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "path": "tests/trust/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "git_blob": "2b46f9f7a95b0d815493436ff8f329842a8c8c37",
+   "path": "tests/trust/holdout.py",
+   "sha256": "61a4998f6110ec7d86237885bb49d623c89dbcf3c1cbf56e768a9f34449aa69f",
+   "size": 20890
+  },
+  {
+   "git_blob": "d0cca8aaae4b24d8a83b35b92220212d461b66f0",
+   "path": "tests/trust/recorders.py",
+   "sha256": "0cecbd72db38d98ac84ba675dbee1e46a2281b6bc1e08ce563c4d664f94201fb",
+   "size": 4827
+  },
+  {
+   "git_blob": "32a00ee9cb24ff0f36eac514b37a1937e361b8ef",
+   "path": "tests/trust/test_backstop_is_stricter_than_the_scrubber.py",
+   "sha256": "9981f1dd77f51f8cde82ab7c346d0e89c91f2cf4196df8bd5f7a835d10cb44bf",
+   "size": 3309
+  },
+  {
+   "git_blob": "55185e7bccdbede8344f8ec8f06a3fe8b516dd88",
+   "path": "tests/trust/test_canonical_identifier_forms.py",
+   "sha256": "048fbc5df2dc3d1f4601dd0c21964e667902a5aa1a219b8b8598d29cc3f1c520",
+   "size": 9770
+  },
+  {
+   "git_blob": "b5b53d5297ee584d4d22f713600ded1349a48201",
+   "path": "tests/trust/test_clinical_loss_is_accounted.py",
+   "sha256": "262b359d1397e713aa01213f1d983373a29a9c023e7614df79313cf9af9fec4c",
+   "size": 21490
+  },
+  {
+   "git_blob": "42dbcf3c617fb25477a48d354da75177624eee78",
+   "path": "tests/trust/test_egress_policy.py",
+   "sha256": "18863c8f68823a3d823118aee188117a1d2a8a823a46a0d143a6845a67635537",
+   "size": 20175
+  },
+  {
+   "git_blob": "516fb23e03da9ca752f53ae160c19f079f1054cd",
+   "path": "tests/trust/test_events_and_notices_agree.py",
+   "sha256": "65ddb838c63a2f88d65285317c99de8cd7b5683a313eef2b9fbc977082a7f989",
+   "size": 23612
+  },
+  {
+   "git_blob": "2d41cefb6762086ecbd58989e00c171ee96dc11a",
+   "path": "tests/trust/test_every_sink_is_authorised.py",
+   "sha256": "ec48d400d6da7cb0b276040f97c5cf348171d46ac88baafb34aedae20f49ede1",
+   "size": 26913
+  },
+  {
+   "git_blob": "e12b14051a703fa371c5808e724444bd08849222",
+   "path": "tests/trust/test_handoff_coverage_is_measured.py",
+   "sha256": "948318f708f9f3420ebee3f2777755bb7344faaef7e937d2da0cb0345b2d0d0d",
+   "size": 24009
+  },
+  {
+   "git_blob": "5bed1b36a838913c66cb7053bb35d21c8ba655f0",
+   "path": "tests/trust/test_holdout_deidentification.py",
+   "sha256": "35e202597af5bb49e60c97734eb80194e35a6d5aedd4d09e1b37d610a44a12c3",
+   "size": 28495
+  },
+  {
+   "git_blob": "610f3db80fbf02be588ffcc25cec2014d804a812",
+   "path": "tests/trust/test_no_egress_defaults.py",
+   "sha256": "91504f5455a05ab56a57a7a28b0c64712690b4863a462cda93d9f9ef9e5c137e",
+   "size": 2887
+  },
+  {
+   "git_blob": "b4bb4dd131028d706806997a190a111c131c9f28",
+   "path": "tests/trust/test_predecessor_reproductions.py",
+   "sha256": "db113efc74621dd2413d2211d3d8a4715e87d51e4c529e6187b54bbf959ae55d",
+   "size": 20101
+  },
+  {
+   "git_blob": "70f6436a5d7046a8cfadfcf617d21a108bec854d",
+   "path": "tests/trust/test_presentation_syntax_is_not_an_exclusion.py",
+   "sha256": "cf30d1673b1e3dd5208202b616f0ba5c68d0bf59813791667b2622590bb27410",
+   "size": 23171
+  },
+  {
+   "git_blob": "c5703f3bbbad57f4013972d7bc998269800a6607",
+   "path": "tests/trust/test_refusal_integrity.py",
+   "sha256": "0c78cb13c52344e4abbc55978ff47d0c0eb0d3e2cfe7b631ceee49f741028485",
+   "size": 18286
+  },
+  {
+   "git_blob": "f140304db6fa189b65fa5f965131ee29ea19ec14",
+   "path": "tests/trust/test_residue_crosses_no_real_boundary.py",
+   "sha256": "e9214cc27ea75eb6e6e993993135a9b4f5631b67e139f041b32c0d044b851bbf",
+   "size": 21232
+  },
+  {
+   "git_blob": "619262cc7f48f09335f34e2b214a4cfc7fd8c65a",
+   "path": "tests/trust/test_resupply_advice_is_honoured.py",
+   "sha256": "7c8a7adca4ddbb9a92c0811a79cba3debfdbc554ea16dcfaa7b4722c795bca87",
+   "size": 8189
+  },
+  {
+   "git_blob": "5d3aba794d856a38abf7c911e8c230ab59157058",
+   "path": "tests/trust/test_structured_identifiers_still_redact.py",
+   "sha256": "cc515d06116c5ed0c1fba119f309e73372d6f36c1d7180dd71d35eb40cdd7712",
+   "size": 27708
+  },
+  {
+   "git_blob": "15fff5068a1e024357f1f344c440b24eaf549733",
+   "path": "tests/trust/test_the_account_measures_the_shipped_projection.py",
+   "sha256": "a5e11b1d64a1074e4c3c225e911420a07a9c5c50847fbc6106eaf4cbcebf1e4c",
+   "size": 50673
+  }
+ ],
+ "splits": {},
+ "version": "1.0.0"
+}

@@ -1,0 +1,246 @@
+{
+ "append_only": true,
+ "authority": "MAO-P2-FA@1.0.0 FA-3; owner ruling 'Successor Acceptance' 2026-10-20 section 5",
+ "edits_historical_records": false,
+ "entries": [
+  {
+   "facts": {
+    "reasons": [
+     "model pass: not run"
+    ]
+   },
+   "id": "Q-01",
+   "kind": "not_measurable",
+   "qualification": "Not re-measured in the fresh campaign; historical value stands only as historical and is not used as current evidence",
+   "subject": "cell:EVIDENCE:LLM:held_out"
+  },
+  {
+   "facts": {
+    "reasons": [
+     "model pass: not run"
+    ]
+   },
+   "id": "Q-02",
+   "kind": "not_measurable",
+   "qualification": "Not re-measured in the fresh campaign; historical value stands only as historical and is not used as current evidence",
+   "subject": "cell:EVIDENCE:SLM_HOSTED_OSS20B:held_out"
+  },
+  {
+   "facts": {
+    "agreement": 0.3226,
+    "historical_primary": 0.5725190839694656,
+    "tost_interval": [
+     -0.0317,
+     0.1235
+    ],
+    "tost_point_difference": 0.0351
+   },
+   "id": "Q-03",
+   "kind": "not_reproduced",
+   "qualification": "Single historical run; not reproduced on 2026-10-20 under protocol 1.2.8; historical value is not current evidence",
+   "subject": "cell:EXTRACT:LLM:held_out"
+  },
+  {
+   "facts": {
+    "agreement": 0.5161,
+    "historical_primary": 0.32972972972972975,
+    "tost_interval": [
+     -0.1825,
+     0.0896
+    ],
+    "tost_point_difference": -0.0457
+   },
+   "id": "Q-04",
+   "kind": "not_reproduced",
+   "qualification": "Single historical run; not reproduced on 2026-10-20 under protocol 1.2.8; historical value is not current evidence",
+   "subject": "cell:EXTRACT:SLM_HOSTED_OSS20B:held_out"
+  },
+  {
+   "facts": {
+    "agreement": 0.9032,
+    "historical_primary": 0.5937961595273265,
+    "tost_interval": [
+     0.0,
+     0.0053
+    ],
+    "tost_point_difference": 0.0021
+   },
+   "id": "Q-05",
+   "kind": "not_reproduced",
+   "qualification": "Single historical run; not reproduced on 2026-10-20 under protocol 1.2.8; historical value is not current evidence",
+   "subject": "cell:EXTRACT:SLM_HOSTED_QWEN:held_out"
+  },
+  {
+   "facts": {
+    "agreement": 0.0769,
+    "historical_primary": 0.7115384615384616,
+    "tost_interval": [
+     -0.0769,
+     0.0769
+    ],
+    "tost_point_difference": 0.0
+   },
+   "id": "Q-06",
+   "kind": "not_reproduced",
+   "qualification": "Single historical run; not reproduced on 2026-10-20 under protocol 1.2.8; historical value is not current evidence",
+   "subject": "cell:REWRITE:LLM:held_out"
+  },
+  {
+   "facts": {
+    "agreement": 0.1154,
+    "historical_primary": 0.7884615384615384,
+    "tost_interval": [
+     -0.0385,
+     0.1154
+    ],
+    "tost_point_difference": 0.0385
+   },
+   "id": "Q-07",
+   "kind": "not_reproduced",
+   "qualification": "Single historical run; not reproduced on 2026-10-20 under protocol 1.2.8; historical value is not current evidence",
+   "subject": "cell:REWRITE:SLM_HOSTED_OSS20B:held_out"
+  },
+  {
+   "facts": {
+    "agreement": 0.9821,
+    "historical_primary": 0.9207578605604921,
+    "tost_interval": [
+     -0.0403,
+     0.0
+    ],
+    "tost_point_difference": -0.0172
+   },
+   "id": "Q-08",
+   "kind": "not_reproduced",
+   "qualification": "Single historical run; not reproduced on 2026-10-20 under protocol 1.2.8; historical value is not current evidence",
+   "subject": "cell:ROUTE:LLM:held_out"
+  },
+  {
+   "facts": {
+    "reasons": [
+     "level 1 in cell:ROUTE:SLM_HOSTED_OSS20B:held_out: authentication, authentication, authentication",
+     "model pass: incomplete (last pass failed: authentication, authentication, authentication)"
+    ]
+   },
+   "id": "Q-09",
+   "kind": "not_measurable",
+   "qualification": "Not re-measured in the fresh campaign; historical value stands only as historical and is not used as current evidence",
+   "subject": "cell:ROUTE:SLM_HOSTED_OSS20B:held_out"
+  },
+  {
+   "facts": {
+    "agreement": 0.9859,
+    "historical_primary": 0.9888888888888889,
+    "tost_interval": [
+     0.0,
+     0.0319
+    ],
+    "tost_point_difference": 0.0111
+   },
+   "id": "Q-10",
+   "kind": "not_reproduced",
+   "qualification": "Single historical run; not reproduced on 2026-10-20 under protocol 1.2.8; historical value is not current evidence",
+   "subject": "cell:VERIFY:SLM_HOSTED_OSS20B:held_out"
+  },
+  {
+   "facts": {
+    "fresh_oss20b": 0.8269,
+    "rule": 0.6923
+   },
+   "id": "Q-11",
+   "kind": "marginal_decision",
+   "qualification": "Retention is marginal: SLM_HOSTED_OSS20B vs RULE has a CI lower bound of exactly 0.000 in both the historical and the fresh draw; not cited as robust",
+   "subject": "REWRITE decision (RULE retained)"
+  },
+  {
+   "facts": {},
+   "id": "Q-12",
+   "kind": "owner_disposition",
+   "qualification": "HOLD under the literal frozen W8 rule (owner ruling R-ROUTE); historical RETAINED preserved as historical; convention-A result is not a substitute; legacy ROUTER_FAST binding unchanged, not promoted or revalidated",
+   "subject": "ROUTE decision"
+  },
+  {
+   "facts": {
+    "known_shifts": {}
+   },
+   "id": "Q-13",
+   "kind": "escalation_composition",
+   "qualification": "Composition embeds LLM (gpt-oss-120b) outputs, which are not reproducible on long-output roles; composition values are single-run observations",
+   "subject": "ESCALATE_HOSTED / ESCALATE_LOCAL (ROUTE)"
+  },
+  {
+   "facts": {
+    "known_shifts": {
+     "REWRITE ESCALATE_LOCAL": [
+      0.7115,
+      0.6923
+     ]
+    }
+   },
+   "id": "Q-14",
+   "kind": "escalation_composition",
+   "qualification": "Composition embeds LLM (gpt-oss-120b) outputs, which are not reproducible on long-output roles; composition values are single-run observations",
+   "subject": "ESCALATE_HOSTED / ESCALATE_LOCAL (REWRITE)"
+  },
+  {
+   "facts": {
+    "known_shifts": {
+     "EXTRACT ESCALATE_LOCAL": [
+      0.3175,
+      0.3728
+     ]
+    }
+   },
+   "id": "Q-15",
+   "kind": "escalation_composition",
+   "qualification": "Composition embeds LLM (gpt-oss-120b) outputs, which are not reproducible on long-output roles; composition values are single-run observations",
+   "subject": "ESCALATE_HOSTED / ESCALATE_LOCAL (EXTRACT)"
+  },
+  {
+   "facts": {
+    "known_shifts": {}
+   },
+   "id": "Q-16",
+   "kind": "escalation_composition",
+   "qualification": "Composition embeds LLM (gpt-oss-120b) outputs, which are not reproducible on long-output roles; composition values are single-run observations",
+   "subject": "ESCALATE_HOSTED / ESCALATE_LOCAL (EVIDENCE)"
+  },
+  {
+   "facts": {
+    "known_shifts": {}
+   },
+   "id": "Q-17",
+   "kind": "escalation_composition",
+   "qualification": "Composition embeds LLM (gpt-oss-120b) outputs, which are not reproducible on long-output roles; composition values are single-run observations",
+   "subject": "ESCALATE_HOSTED / ESCALATE_LOCAL (VERIFY)"
+  },
+  {
+   "facts": {},
+   "id": "Q-18",
+   "kind": "production_variability",
+   "qualification": "Metric-stable, not output-stable: EXTRACT:SLM_HOSTED_QWEN agreement 0.903 (3/31 items differ) with TOST-equivalent metric",
+   "subject": "production EXTRACTION_FAST (qwen/qwen3.8-27b)"
+  },
+  {
+   "facts": {},
+   "id": "Q-19",
+   "kind": "no_claim",
+   "qualification": "Outputs for identical inputs differ on long-output tasks; W8 measured no synthesis role; no claim of output stability or clinical synthesis quality (owner ruling R-NOCLAIM)",
+   "subject": "production GENERAL/CLINICAL/RESEARCH_SYNTHESIS (openai/gpt-oss-120b)"
+  },
+  {
+   "facts": {},
+   "id": "Q-20",
+   "kind": "no_claim",
+   "qualification": "Run-to-run stability unmeasured; not a W8 arm; no claim of judge reliability or stability (owner ruling R-NOCLAIM)",
+   "subject": "production SAFETY_JUDGE (openai/gpt-oss-safeguard-20b)"
+  }
+ ],
+ "evidence": {
+  "assessment": "reports/groupd/reviews/P2_W8_IA_1_independent_assessment.md",
+  "reassessment_v2": "reports/groupd/w8_reproduction/REASSESSMENT_v2_E2_at_entry_1870.json",
+  "review": "reports/groupd/reviews/P2_FA_REV_1.md",
+  "robustness": "reports/groupd/phase2/w8_decision_robustness.json"
+ },
+ "schema": "mao.phase2.fa3_qualifications/1.0.0"
+}

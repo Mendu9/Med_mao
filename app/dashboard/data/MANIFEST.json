@@ -1,0 +1,46 @@
+{
+ "allowlist": [
+  "evidence.json"
+ ],
+ "files": {
+  "evidence.json": {
+   "bytes": 168693,
+   "sha256": "580985418ef4021e3a0553a4d583800c71f125a3ef35e91435069ba15abccac7"
+  }
+ },
+ "schema": "mao.dashboard.bundle-manifest/1",
+ "screen": {
+  "findings": 0,
+  "max_string": 600,
+  "protected_shingles": 1317316,
+  "rules": [
+   "email",
+   "windows path",
+   "unc path",
+   "home path",
+   "control-plane path",
+   "groq key",
+   "hf token",
+   "openai-style key",
+   "github token",
+   "aws key",
+   "jwt",
+   "slack token",
+   "private key",
+   "credential assignment",
+   "env file",
+   "bearer"
+  ],
+  "shingle_words": 8,
+  "strings": 6011,
+  "subtracted_published_shingles": 0
+ },
+ "source": {
+  "builder": "app/dashboard/build.py@2",
+  "commit": "2fe411bf2c25348d242ff74a8d6a46171fbf869b",
+  "date": "2026-12-23",
+  "public_lineage": "dc93ba7767e61f6e7852c6aa5593dee936abad41",
+  "public_repo_url": "https://github.com/Mendu9/Med_mao",
+  "tree": "3dd40eba8563664f26733dc4ac12e6d149c77100"
+ }
+}

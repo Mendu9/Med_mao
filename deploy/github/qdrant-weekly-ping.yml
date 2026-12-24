@@ -1,0 +1,22 @@
+# The weekly read-only Qdrant ping (deploy/QDRANT_RECOVERY.md, owner OD-P11-5, 2026-12-13).
+# NOT INSTALLED: GitHub runs only files under .github/workflows/. Copy it there only with the owner's GitHub GO,
+# after adding the repository secrets QDRANT_URL and QDRANT_READ_KEY (a read-only Qdrant key made for this alone).
+name: qdrant-weekly-ping
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the collection's point count (read only)
+        env:
+          QDRANT_URL: ${{ secrets.QDRANT_URL }}
+          QDRANT_READ_KEY: ${{ secrets.QDRANT_READ_KEY }}
+        run: |
+          count=$(curl -fsS --max-time 30 -X GET -H "api-key: $QDRANT_READ_KEY" \
+            "$QDRANT_URL/collections/mao_knowledge__hx_73380376ef0e" | jq -r '.result.points_count')
+          test "$count" = "584" || { echo "points_count=$count, expected 584"; exit 1; }

@@ -1,19 +1,20 @@
-"""
-mao/core/llm.py — LLM chat helper used by all agents.
-Primary backend: Groq. Ollama calls are preserved but commented out.
-LangSmith tracing: enabled automatically when LANGSMITH_API_KEY is set.
-"""
+"""LLM chat helper shared by all agents."""
 from __future__ import annotations
 import json
 import logging
 import os
-from collections.abc import Iterator
-from typing import TypeVar
+from collections.abc import Callable, Generator
+from datetime import datetime, timezone
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from pydantic import BaseModel
 from groq import Groq
+from groq.resources.chat.completions import CompletionsWithRawResponse
 from mao.core.config import cfg, TOKEN_BUDGET
 from mao.core.groq_usage import tracker as _usage_tracker
+
+if TYPE_CHECKING:
+    from mao.providers.serving import ServingMetadata
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -60,10 +61,14 @@ _async_groq_client = None   # type: ignore[assignment]  # AsyncGroq | None
 
 
 def _get_groq_client() -> Groq:
-    """Return the shared sync Groq client, initialising it on first call."""
+    """Return the shared sync Groq client, initialising it on first call.
+
+    `max_retries=0`: the SDK retries twice by default, underneath `with_groq_retry`, so one call could
+    become twelve requests and wait where the request deadline could not see it.
+    """
     global _groq_client
     if _groq_client is None:
-        _groq_client = Groq(api_key=cfg.groq_api_key)
+        _groq_client = Groq(api_key=cfg.groq_api_key, max_retries=0)
     return _groq_client
 
 
@@ -72,36 +77,126 @@ def _get_async_groq_client():
     global _async_groq_client
     if _async_groq_client is None:
         from groq import AsyncGroq
-        _async_groq_client = AsyncGroq(api_key=cfg.groq_api_key)
+        _async_groq_client = AsyncGroq(api_key=cfg.groq_api_key, max_retries=0)
     return _async_groq_client
 
 
-@_traceable(name="groq_chat", run_type="llm")
-def chat(
+def serving_metadata(source: object, *, requested_model: str, headers: Any = None,
+                     usage_reported: bool = True) -> ServingMetadata:
+    """Who served a completion or a stream chunk, from the fields the SDK object carries. Never raises.
+
+    A field that is absent or not a `str` counts as unreported, and only allowlisted headers are kept: the
+    result is part of a traced return value.
+    """
+    from mao.providers.serving import ServingMetadata, keep_headers
+
+    def text(holder: object, name: str) -> str:
+        value = getattr(holder, name, None)
+        return value if isinstance(value, str) else ""
+
+    try:
+        created = getattr(source, "created", None)
+        return ServingMetadata(
+            requested_model=requested_model,
+            returned_model=text(source, "model"),
+            system_fingerprint=text(source, "system_fingerprint"),
+            request_id=text(getattr(source, "x_groq", None), "id") or text(source, "id"),
+            headers=keep_headers(headers) if headers is not None else {},
+            created_at=datetime.fromtimestamp(created, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            if type(created) is int else "",
+            usage_reported=usage_reported,
+        )
+    except Exception as exc:  # noqa: BLE001 - describing a call must never fail it
+        logger.warning("serving metadata could not be read (non-fatal): %s", type(exc).__name__)
+        return ServingMetadata(requested_model=requested_model, usage_reported=usage_reported)
+
+
+def _create_with_headers(client: Any, **kwargs: Any) -> tuple[Any, Any]:
+    """One chat completion and its response headers, or None for the headers when the client has no raw API."""
+    completions = client.chat.completions
+    raw_api = getattr(completions, "with_raw_response", None)
+    if raw_api is None:
+        return completions.create(**kwargs), None
+    if isinstance(raw_api, CompletionsWithRawResponse):
+        # The SDK caches this wrapper on the shared client, bound to the `create` of its first use, so a `create`
+        # replaced later (the SDK-seam privacy probes do that) would be silently bypassed. Wrap it afresh.
+        raw_api = CompletionsWithRawResponse(completions)
+    raw = raw_api.create(**kwargs)
+    if not hasattr(raw, "parse"):  # `create` is intercepted below the raw wrapper and returned a completion
+        return raw, None
+    return raw.parse(), raw.headers
+
+
+def chat_with_usage(
     messages: list[dict],
     *,
     temperature: float = 0.7,
     max_tokens: int = 1024,
     model: str | None = None,
-) -> str:
-    """Call Groq chat. Returns content string."""
+) -> tuple[str, int, int, bool]:
+    """Call Groq chat. Returns (content, input_tokens, output_tokens, truncated).
+
+    `chat_with_serving` without the serving metadata, and with no trace span of
+    its own: the span is made there.
+    """
+    return chat_with_serving(
+        messages, temperature=temperature, max_tokens=max_tokens, model=model
+    )[:4]
+
+
+@_traceable(name="groq_chat", run_type="llm")
+def chat_with_serving(
+    messages: list[dict],
+    *,
+    temperature: float = 0.7,
+    max_tokens: int = 1024,
+    model: str | None = None,
+) -> tuple[str, int, int, bool, ServingMetadata]:
+    """Call Groq chat. Returns (content, input_tokens, output_tokens, truncated, serving).
+
+    `chat()` discarded the usage the API already returns, so every
+    `Completion` the gateway built reported zero tokens and zero cost, and the
+    trace fields that exist to record what a request cost were structurally
+    empty. The counts are free — they arrive on the same response.
+
+    `truncated` is `finish_reason == "length"`. Only `message.content` is read,
+    and on a reasoning model the analysis channel is billed to the same ceiling,
+    so an under-budgeted call returns HTTP 200 with an empty string. Without
+    this flag that is indistinguishable from a model that chose to say nothing —
+    which is exactly how Wave 6 blocker 3 stayed invisible.
+    """
     from mao.core.retry import with_groq_retry
     try:
         client = _get_groq_client()
-        resp = with_groq_retry(lambda: client.chat.completions.create(
+        resp, headers = with_groq_retry(lambda: _create_with_headers(
+            client,
             model=model or cfg.groq_model,
             messages=messages,
             temperature=temperature,
             max_tokens=max_tokens,
         ))
         usage = resp.usage
+        input_tokens = output_tokens = 0
         if usage:
+            input_tokens = usage.prompt_tokens or 0
+            output_tokens = usage.completion_tokens or 0
             _usage_tracker.record(
                 model=model or cfg.groq_model,
-                input_tokens=usage.prompt_tokens or 0,
-                output_tokens=usage.completion_tokens or 0,
+                input_tokens=input_tokens,
+                output_tokens=output_tokens,
             )
-        return resp.choices[0].message.content or ""
+        choice = resp.choices[0]
+        return (
+            choice.message.content or "",
+            input_tokens,
+            output_tokens,
+            choice.finish_reason == "length",
+            serving_metadata(
+                resp, requested_model=model or cfg.groq_model, headers=headers,
+                # The zeros above stay the caller's answer; a record must not present them as measured.
+                usage_reported=bool(usage) and None not in (usage.prompt_tokens, usage.completion_tokens),
+            ),
+        )
         # OLLAMA: resp = ollama.chat(
         # OLLAMA:     model=model or cfg.groq_model,
         # OLLAMA:     messages=messages,
@@ -111,6 +206,24 @@ def chat(
     except Exception as exc:
         logger.error("Groq LLM call failed: %s", exc)
         raise
+
+
+def chat(
+    messages: list[dict],
+    *,
+    temperature: float = 0.7,
+    max_tokens: int = 1024,
+    model: str | None = None,
+) -> str:
+    """Call Groq chat. Returns content string.
+
+    Kept for the non-agent callers (health probe, ingestion helpers). Agents go
+    through `mao.providers.gateway`, which needs the usage counts.
+    """
+    text, _, _, _ = chat_with_usage(
+        messages, temperature=temperature, max_tokens=max_tokens, model=model
+    )
+    return text
 
 
 async def achat(
@@ -148,11 +261,13 @@ def chat_stream(
     model: str | None = None,
     temperature: float = 0.7,
     max_tokens: int = 2048,
-) -> Iterator[str]:
+    on_first_chunk: Callable[[Any], None] | None = None,
+) -> Generator[str, None, None]:
     """Streaming version — yields token strings one at a time.
 
     Uses Groq's stream=True API. Each yielded value is a non-empty delta
-    string. Callers should iterate and buffer as needed.
+    string. Callers should iterate and buffer as needed. `on_first_chunk` is
+    called once, with the SDK's first chunk, before anything is yielded.
     """
     client = _get_groq_client()
     stream = client.chat.completions.create(
@@ -163,6 +278,9 @@ def chat_stream(
         stream=True,
     )
     for chunk in stream:
+        if on_first_chunk is not None:
+            on_first_chunk(chunk)
+            on_first_chunk = None
         delta = chunk.choices[0].delta.content
         if delta:
             yield delta
@@ -206,7 +324,7 @@ def chat_structured(
         try:
             return schema.model_validate({})
         except Exception:
-            raise exc
+            raise exc from None
 
 
 def chat_with_budget(

@@ -1,0 +1,29 @@
+{
+  "manifest_id": "mao-sparse-v1-candidate-biomedical-stop-k1-2-b-0.9",
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "index_kind": "sparse",
+  "chunker_id": "whole-document@1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "file": "documents.parquet",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "build_parameters": {
+    "k1": 2.0,
+    "b": 0.9,
+    "tokenizer_id": "biomedical-stop@1.0.0",
+    "implementation": "rank_bm25.BM25Okapi"
+  },
+  "output": {
+    "kind": "file",
+    "name": "corpus_v1_sparse.json",
+    "integrity": "content_digest",
+    "sha256": "80a8dd69c7e8345fa3af2590a52518a2269b9930e9758d6e76b4fee4a8630922",
+    "bytes": 23101042,
+    "items": 584,
+    "observed_utc": "2026-09-18T03:30:24+00:00"
+  },
+  "notes": "The BM25 index itself is rebuilt in process on every start (audit C6), so the artifact that can be pinned is the derived corpus it is built from. Given the corpus and these parameters the index is a pure function of them."
+}

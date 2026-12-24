@@ -1,4 +1,4 @@
-"""Builds and persists a NetworkX MultiDiGraph of biomedical entities extracted via scispaCy NER co-occurrence."""
+"""Builds and loads the biomedical knowledge graph from ingested documents."""
 
 from __future__ import annotations
 
@@ -386,6 +386,61 @@ def save_graph(G: nx.MultiDiGraph, path: Path | None = None) -> None:
     logger.info("Graph saved to %s", target)
 
 
+def verify_graph_index_manifest(
+    G: "nx.MultiDiGraph", location: Path, *, manifest: Any = None
+) -> None:
+    """Check a loaded graph against ``graph.manifest.json`` (C6).
+
+    The graph is the awkward one of C6's four. It is *accreted*, not derived —
+    four ingesters each ``load_graph()`` then ``save_graph()`` — and it is not a
+    function of the pinned corpus alone, because ``kg_loader`` merges PrimeKG and
+    AlzKB into it. So its manifest declares ``point_in_time_observation`` and a
+    checksum drift is a loud WARNING rather than a refusal: refusing would break
+    an artifact that is mutable by design, and calling accretion "corruption"
+    would train readers to ignore the message.
+
+    What IS refused is the declared identity. Every edge type present in the
+    graph must be one the manifest declares. That does not drift with accretion,
+    so an undeclared edge type means the graph was built by something the manifest
+    does not describe, and a graph leg expanding along an edge nobody declared is
+    how an unreviewed relation reaches an answer.
+    """
+    from mao.artifacts.index_manifest import (
+        IndexManifestError,
+        shipped_index_manifest,
+
+        verify_file_output,
+    )
+
+    pinned = shipped_index_manifest("graph") if manifest is None else manifest
+    observed = sorted({
+        str(data.get("edge_type"))
+        for _, _, data in G.edges(data=True)
+        if data.get("edge_type") is not None
+    })
+    if observed:
+        declared = [str(value) for value in pinned.build_parameters.get("edge_types", [])]
+        undeclared = sorted(set(observed) - set(declared))
+        if undeclared:
+            raise IndexManifestError(
+                f"{pinned.manifest_id}: the graph at {location} carries edge type(s) "
+                f"{undeclared}, which {pinned.manifest_id} does not declare (it declares "
+                f"{declared}). Refusing a graph built by something the manifest does not "
+                "describe: the graph leg expands along these edges, so an undeclared "
+                "relation reaches an answer unreviewed. Remedy: declare the edge type in "
+                "manifests/graph.manifest.json, or rebuild the graph without it."
+            )
+        # A declared type that is ABSENT is fine — not every ingester has run —
+        # so this is a subset check, not equality. Only the undeclared direction
+        # is a defect.
+
+    # Records the drift; never refuses. See the docstring.
+    try:
+        verify_file_output(pinned, location)
+    except IndexManifestError as exc:  # missing file, or a genuinely broken manifest
+        logger.warning("graph manifest check skipped: %s", exc)
+
+
 def load_graph(path: Path | None = None) -> nx.MultiDiGraph:
     """
     Load graph from disk, caching in memory after the first load.
@@ -430,6 +485,9 @@ def load_graph(path: Path | None = None) -> nx.MultiDiGraph:
         G = nx.MultiDiGraph(G)
     logger.info("Graph loaded: %d nodes, %d edges", G.number_of_nodes(), G.number_of_edges())
 
+    if path is None:
+        verify_graph_index_manifest(G, target)
+
     # Strip any non-biomedical nodes that crept in from earlier en_core_web_sm builds
     clean_graph(G)
 
@@ -473,8 +531,13 @@ def expand_via_graph(
             return G.successors(node)
         return G.neighbors(node)  # type: ignore[attr-defined]
 
+    # W4-J1-1: the frontier is a LIST, walked in seed order and then in discovery
+    # order. It used to be a set, whose iteration order is salted per process by
+    # PYTHONHASHSEED; with the `max_nodes` cut that decided which neighbours made
+    # it, so the fused candidate tail changed from one process to the next.
+    # `visited` is a set for membership only - its order is never read.
     visited: set[str] = set(seed_entities)
-    frontier: set[str] = set(seed_entities) & set(G.nodes())
+    frontier: list[str] = [s for s in dict.fromkeys(seed_entities) if s in G]
     expanded: list[str] = []
     actual_hops = 0
     # Cap neighbors per hub node: dense graphs can have nodes with 10K+ successors;
@@ -482,7 +545,7 @@ def expand_via_graph(
     _MAX_NEIGHBORS_PER_NODE = 50
 
     for _ in range(effective_hops):
-        next_frontier: set[str] = set()
+        next_frontier: list[str] = []
         for node in frontier:
             neighbor_count = 0
             for neighbour in _neighbours(node):
@@ -491,7 +554,7 @@ def expand_via_graph(
                 neighbor_count += 1
                 if neighbour not in visited:
                     visited.add(neighbour)
-                    next_frontier.add(neighbour)
+                    next_frontier.append(neighbour)
                     expanded.append(neighbour)
                     if len(expanded) >= max_nodes:
                         logger.debug(

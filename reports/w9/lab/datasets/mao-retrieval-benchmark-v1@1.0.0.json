@@ -1,0 +1,38 @@
+{
+ "arenas": [
+  "retrieval",
+  "chunking",
+  "embeddings",
+  "sparse",
+  "fusion",
+  "reranking",
+  "vector",
+  "performance"
+ ],
+ "categories": {},
+ "dataset_id": "mao-retrieval-benchmark-v1",
+ "digest_rule": "BenchmarkSet.fingerprint (mao.eval.benchmark_contract): re-derived by from_json_obj and checked equal to the recorded fingerprint and to the promoted package's components.benchmark.fingerprint",
+ "identity": "dataset:mao-retrieval-benchmark-v1@1.0.0#06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+ "kind": "benchmark",
+ "licence": "project-internal derived benchmark over Corpus V1 (corpus licences: manifests/corpus.manifest.json)",
+ "limitations": [
+  "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+  "title-derived, positive qrels only (W5-B1-1); shown beside, never subtracted from, the independent sets (regression history rule)"
+ ],
+ "provenance": "mao.eval.benchmark_generation/1.0.0 over corpus revision 5a74767a457d2c07fdb116d0070f3ffe65d84338 (declared_corpus_derivation)",
+ "schema": "mao.evallab.dataset/1.0.0",
+ "sha256": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+ "sources": [
+  {
+   "git_blob": "0138a16e03e4c88b13ec7f78a0a8772f8b279408",
+   "path": "mao/data/benchmark_v1.json",
+   "sha256": "53791ca9bd6417189c004d03f98d3c3f014e69ea0473c592534f742460aec9c1",
+   "size": 733860
+  }
+ ],
+ "splits": {
+  "held_out": 157,
+  "tuning": 420
+ },
+ "version": "1.0.0"
+}

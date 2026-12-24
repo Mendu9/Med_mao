@@ -6,6 +6,8 @@ Each test mocks retrieve() at the function level and checks that key medical
 terms appear in the RankedChunk results. Uses .text attribute (not .get()).
 """
 import pytest
+
+from mao.domains import ALZHEIMERS
 from unittest.mock import patch
 from mao.rag.reranker import RankedChunk
 
@@ -48,7 +50,7 @@ def _make_ranked_chunks(keywords: list[str], query: str) -> list[RankedChunk]:
         RankedChunk(
             text=fake_text,
             score=0.9,
-            metadata={"source": "test.pdf", "domain": "alzheimer", "entities": ""},
+            metadata={"source": "test.pdf", "domain": ALZHEIMERS, "entities": ""},
         )
     ]
 
@@ -63,7 +65,7 @@ def test_golden_query(query: str, keywords: list[str]) -> None:
     # RankedChunk is a dataclass: access .text not .get("text").
     with patch("mao.rag.retriever.retrieve", return_value=expected_chunks):
         from mao.rag.retriever import retrieve
-        results = retrieve(query=query, domain="alzheimer", top_k=3)
+        results = retrieve(query=query, domain=ALZHEIMERS, top_k=3)
 
     assert results, f"No results for: {query}"
     combined = " ".join(r.text for r in results).lower()

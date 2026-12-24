@@ -1,0 +1,125 @@
+{
+  "combined_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+  "components": {
+    "benchmark": {
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "known_bias": "title-derived, positive qrels only (W5-B1-1); P2-14 gold set pending"
+    },
+    "chunking": {
+      "chunk_ids_digest": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+      "chunker_id": "whole-document@1.0.0",
+      "manifest_id": "mao-chunk-v1"
+    },
+    "corpus": {
+      "artifact_id": "mao-corpus-source",
+      "documents_sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290",
+      "manifest": "manifests/corpus.manifest.json",
+      "manifest_sha256_lf": "8c43c05dc38d96eac864a6e9e1bb85c0d278fbf978011acd9d1d13af40f96ddd",
+      "repo": "ArunMendu/mao-corpus-source",
+      "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338"
+    },
+    "dense": {
+      "artifact": "dx_e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+      "build_environment": {
+        "batch_size": 32,
+        "device": "cpu",
+        "numpy": "1.26.4",
+        "omp_num_threads": "10",
+        "sentence_transformers": "5.4.1",
+        "torch": "2.9.1+cpu",
+        "torch_num_threads": 10,
+        "transformers": "4.57.1"
+      },
+      "build_environment_note": "W5-J2-1: not part of the identity; bytes reproduce only under it; serving equality is verified at 1e-6",
+      "chunker_id": "whole-document@1.0.0",
+      "collection_contract": "mao.rag.vector_topology.hybrid/1.0.0",
+      "identity": "e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+      "manifest_id": "mao-vector-v1",
+      "model_id": "NeuML/pubmedbert-base-embeddings",
+      "model_revision": "b79526d6ef3645e0df4530322e266f24c829f5ef",
+      "search": {
+        "mode": "exact"
+      },
+      "vectors_sha256": "90138fd225d0f8990508fa15aa8f591b3a771936d9e0bd6976f4031aed345434"
+    },
+    "fusion": {
+      "candidate_lists_sha256": "a03356c63b67eac82305354108b86f27f721e4e86eb73dfc9a00835757e7bdb7",
+      "config": {
+        "chunker_id": "whole-document@1.0.0",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+          "sparse": "qdrant-native-sparse|modifier=IDF|lowercase-whitespace@1.0.0|client-tf k1=1.5 b=0.75|scripts.run_native_sparse_benchmark (W5 B2)"
+        },
+        "method": "native_dbsf",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "5bf836d1441d09e92ceeeede4e1aed859ab4fa4c51f703448df20877b3478ba3",
+      "execution": "server-side (Qdrant Query API FusionQuery DBSF); proven equivalent on the cluster: reports/w7/promotion/server_equivalence.json",
+      "source": "manifests/candidates/fusion.candidate.json"
+    },
+    "graph": null,
+    "ontology": {
+      "manifest_id": "manifests/ontology.manifest.json",
+      "manifest_sha256_lf": "640aba8a67cc2654114df409e6e067f2a554320966800320ad75447e64c807b2",
+      "query_expansion": "mao.rag.retrieval.graph._expand_query"
+    },
+    "reranker": null,
+    "rollback": {
+      "collection": "mao_knowledge",
+      "previous": "legacy-incumbent @ 7ff76b6 (RRF k60 1:1 depth 20, graph expansion, bge-reranker-v2-m3 @953dc6f6), served from mao_knowledge",
+      "procedure": "(a) alias: python -m scripts.promote_retrieval_package drill shows the request path refuses when the alias leaves the package collection; (b) full: revert the promotion merge on phase/2-integration - retrieve() then runs the incumbent against mao_knowledge (untouched)"
+    },
+    "serving": {
+      "alias": "mao_retrieval",
+      "collection": "mao_knowledge__hx_73380376ef0e",
+      "top_k": "cfg.reranker_top_k (unchanged)",
+      "top_n": 100
+    },
+    "sparse": {
+      "b": 0.75,
+      "chunker_id": "whole-document@1.0.0",
+      "hybrid_identity": {
+        "avgdl": 5925.498287671233,
+        "b": 0.75,
+        "dense_identity": "e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+        "k1": 1.5,
+        "modifier": "idf",
+        "schema": "mao.rag.hybrid_index/1.0.0",
+        "tf_formula": "bm25-saturation tf*(k1+1)/(tf+k1*(1-b+b*dl/avgdl)); idf applied by the server (Modifier.IDF)",
+        "tokenizer_id": "lowercase-whitespace@1.0.0",
+        "vocabulary_sha256": "f76498f1b7fb8df7592607bb44f90048ec6e291186f081f18688590712550416",
+        "vocabulary_size": 166365
+      },
+      "hybrid_identity_digest": "73380376ef0e15aa6c3e54ec55e218170f5654c7ebca6d543d00075a2047790c",
+      "implementation": "qdrant-native-sparse (Modifier.IDF) over client-side BM25 tf (mao.rag.hybrid_index), vocabulary derived from the mao-sparse-v1 corpus",
+      "k1": 1.5,
+      "manifest_id": "mao-sparse-v1",
+      "output_sha256": "80a8dd69c7e8345fa3af2590a52518a2269b9930e9758d6e76b4fee4a8630922",
+      "tokenizer_id": "lowercase-whitespace@1.0.0",
+      "vocabulary_sha256": "f76498f1b7fb8df7592607bb44f90048ec6e291186f081f18688590712550416"
+    }
+  },
+  "evidence": {
+    "decision": "reports/w7/DECISIONS.md",
+    "fusion_stage": "reports/w7/eval/fusion_stage.json",
+    "incumbent_remeasured": "reports/w7/incumbent/",
+    "replay": "reports/w7/promotion/hybrid_replay.json",
+    "rerank_stage": "reports/w7/eval/rerank_stage.json",
+    "server_equivalence": "reports/w7/promotion/server_equivalence.json"
+  },
+  "package_digest": "b00a8ef71ab0de664b2aab0c49f6d9e6d0ee3e8fdb7986207d55429f62f5af25",
+  "package_id": "mao-retrieval",
+  "schema": "mao.rag.retrieval_package/1.0.0",
+  "status": "promoted (Wave 7 / D1 / P2-12, MAO-P2-W7D1@1.0.0)",
+  "version": "1.0.0"
+}

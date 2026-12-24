@@ -1,0 +1,857 @@
+{
+ "purpose": "Owner rulings on the eighth run, 2026-12-18, point 2: the population gate. Each condition or population a question names must be named, with its synonyms, in a shown study's title or conclusion; a study naming a conflicting subtype is dropped. The conditions and populations are the concept vocabulary's (mao/data/concept_vocabulary.json); this file adds the subtypes and populations the vocabulary lacks, the extra names of some vocabulary concepts, which narrower concepts name a broader one, and the conflicting subtypes. Review of ebbad1b..85d07cd (HIGH-2): sibling subtypes, each dropping a study that names it without the one asked (an ischaemic stroke against a haemorrhage; type 1 against type 2 diabetes), and bipolar disorder against depression. Owner rulings on the ninth-round stop (2026-12-18), (a): age_conflicts names, for each age group, the age groups a study restricted to one of which does not meet it; a study with no age restriction meets it. Review of 9f2c8e3..6363441 (HIGH-2): more names of children and adolescents, and middle-aged adults as an age group. Owner ruling on the ninth run (2026-12-19): adults as an age group and more names of older people; qualifiers, by category, each met by a study naming it or naming no conflicting one and dropped by one naming a conflicting one without it (qualifier_conflicts); a negated qualifier, condition or medicine drops the study (populations.py). Review of a6d8c08..4b1c8d66: qualifier_patterns (generic forms: any '-naive', failed, loss of response, mild, moderate and severe, any surgery), more groups (treated, subacute, ward, primary and specialist care, the emergency department, before menopause) and more names.",
+ "source": "Curated by hand from the owner's examples (dialysis, atrial flutter, after heart surgery, reduced ejection fraction, chronic migraine, minor stroke, pregnancy; preserved vs reduced EF, episodic vs chronic migraine, VTE vs AF, flutter vs fibrillation, large-vessel vs minor stroke) and the clinical names of each, tuned on the stored dev benchmark only.",
+ "concepts": {
+  "chronic migraine": {
+   "kind": "condition",
+   "names": [
+    "chronic migraine",
+    "chronic migraines",
+    "chronic migraineurs"
+   ]
+  },
+  "episodic migraine": {
+   "kind": "condition",
+   "names": [
+    "episodic migraine",
+    "episodic migraines",
+    "episodic migraineurs",
+    "high-frequency episodic migraine",
+    "low-frequency episodic migraine"
+   ]
+  },
+  "atrial flutter": {
+   "kind": "condition",
+   "names": [
+    "atrial flutter",
+    "atrial flutters",
+    "auricular flutter",
+    "AFL"
+   ]
+  },
+  "preserved ejection fraction": {
+   "kind": "condition",
+   "names": [
+    "heart failure with preserved ejection fraction",
+    "hfpef",
+    "diastolic heart failure",
+    "heart failure with preserved left ventricular ejection fraction"
+   ]
+  },
+  "mildly reduced ejection fraction": {
+   "kind": "condition",
+   "names": [
+    "heart failure with mildly reduced ejection fraction",
+    "hfmref",
+    "heart failure with mid-range ejection fraction",
+    "mildly reduced ejection fraction",
+    "mid-range ejection fraction",
+    "midrange ejection fraction",
+    "mildly reduced lvef"
+   ]
+  },
+  "non-reduced ejection fraction": {
+   "kind": "condition",
+   "names": [
+    "preserved ejection fraction",
+    "normal ejection fraction",
+    "preserved left ventricular ejection fraction",
+    "preserved lvef",
+    "preserved ef",
+    "normal lvef",
+    "without reduced ejection fraction",
+    "non-reduced ejection fraction",
+    "nonreduced ejection fraction"
+   ]
+  },
+  "large-vessel stroke": {
+   "kind": "condition",
+   "names": [
+    "large-vessel ischemic stroke",
+    "large vessel ischemic stroke",
+    "large-vessel stroke",
+    "large vessel stroke",
+    "large vessel occlusion",
+    "large-vessel occlusion",
+    "lvo",
+    "large artery occlusion",
+    "large-artery occlusion",
+    "large core",
+    "large infarct",
+    "moderate to severe stroke",
+    "moderate-to-severe stroke",
+    "severe stroke",
+    "severe ischemic stroke"
+   ]
+  },
+  "dialysis": {
+   "kind": "population",
+   "names": [
+    "dialysis",
+    "on dialysis",
+    "hemodialysis",
+    "haemodialysis",
+    "peritoneal dialysis",
+    "dialysis patients",
+    "dialysis-dependent",
+    "end-stage renal disease",
+    "end-stage kidney disease",
+    "end stage renal disease",
+    "end stage kidney disease",
+    "esrd",
+    "eskd",
+    "kidney failure",
+    "renal replacement therapy"
+   ]
+  },
+  "after heart surgery": {
+   "kind": "population",
+   "names": [
+    "heart surgery",
+    "cardiac surgery",
+    "open-heart surgery",
+    "open heart surgery",
+    "cardiothoracic surgery",
+    "coronary artery bypass",
+    "coronary artery bypass grafting",
+    "coronary artery bypass graft",
+    "cabg",
+    "valve surgery",
+    "valve replacement",
+    "postoperative atrial fibrillation",
+    "post-operative atrial fibrillation",
+    "poaf",
+    "after cardiac surgery",
+    "after heart surgery",
+    "postcardiac surgery",
+    "post-cardiac surgery"
+   ]
+  },
+  "type 1 diabetes": {
+   "kind": "condition",
+   "names": [
+    "type 1 diabetes",
+    "type 1 diabetes mellitus",
+    "t1d",
+    "t1dm",
+    "type i diabetes",
+    "juvenile diabetes",
+    "insulin-dependent diabetes mellitus",
+    "iddm"
+   ]
+  },
+  "bipolar disorder": {
+   "kind": "condition",
+   "names": [
+    "bipolar disorder",
+    "bipolar disorders",
+    "bipolar depression",
+    "bipolar affective disorder",
+    "manic depression",
+    "manic-depressive illness",
+    "bipolar i disorder",
+    "bipolar ii disorder"
+   ]
+  },
+  "middle-aged adults": {
+   "kind": "population",
+   "names": [
+    "middle-aged",
+    "middle aged",
+    "midlife",
+    "mid-life",
+    "middle-aged adults",
+    "middle-aged people",
+    "middle-aged patients"
+   ]
+  },
+  "adults": {
+   "kind": "population",
+   "names": [
+    "adults",
+    "adult",
+    "adult patients",
+    "adult population",
+    "adult women",
+    "adult men"
+   ]
+  }
+ },
+ "extra_names": {
+  "heart failure with reduced ejection fraction": [
+   "reduced left ventricular ejection fraction",
+   "reduced lvef",
+   "left ventricular systolic dysfunction",
+   "lv systolic dysfunction",
+   "lvsd"
+  ],
+  "atrial fibrillation": [
+   "postoperative atrial fibrillation",
+   "post-operative atrial fibrillation",
+   "poaf"
+  ],
+  "minor stroke": [
+   "minor ischaemic stroke",
+   "mild ischemic stroke",
+   "mild ischaemic stroke",
+   "minor strokes",
+   "mild strokes",
+   "minor ischemic strokes"
+  ],
+  "myocardial infarction": [
+   "acute coronary syndrome",
+   "acute coronary syndromes",
+   "ACS",
+   "coronary events"
+  ],
+  "children": [
+   "infants",
+   "infant",
+   "neonates",
+   "neonate",
+   "neonatal",
+   "newborns",
+   "newborn",
+   "babies",
+   "baby",
+   "toddlers",
+   "toddler",
+   "preschool",
+   "preschoolers",
+   "school-age children",
+   "schoolchildren"
+  ],
+  "adolescents": [
+   "youth",
+   "youths",
+   "adolescence",
+   "teen"
+  ],
+  "young adults": [
+   "young women",
+   "young men",
+   "younger women",
+   "younger men"
+  ],
+  "older people": [
+   "older women",
+   "older men",
+   "elderly women",
+   "elderly men",
+   "aged 65 or older",
+   "aged 65 and older",
+   "aged 65 years or older",
+   "aged 65 years and older",
+   "65 years or older",
+   "65 years and older",
+   "aged 75 or older",
+   "aged 75 years or older",
+   "75 years or older",
+   "75 years and older",
+   "over 65",
+   "over 75",
+   "advanced age"
+  ]
+ },
+ "narrower": {
+  "stroke": [
+   "ischaemic stroke",
+   "minor stroke",
+   "large-vessel stroke",
+   "intracerebral haemorrhage",
+   "embolic stroke of undetermined source"
+  ],
+  "ischaemic stroke": [
+   "minor stroke",
+   "large-vessel stroke",
+   "embolic stroke of undetermined source"
+  ],
+  "migraine": [
+   "chronic migraine",
+   "episodic migraine"
+  ],
+  "heart failure": [
+   "heart failure with reduced ejection fraction",
+   "preserved ejection fraction"
+  ],
+  "dementia": [
+   "alzheimer disease"
+  ],
+  "epilepsy": [
+   "focal epilepsy"
+  ],
+  "coronary heart disease": [
+   "myocardial infarction"
+  ],
+  "cardiovascular disease": [
+   "myocardial infarction",
+   "coronary heart disease",
+   "heart failure"
+  ],
+  "heart disease": [
+   "coronary heart disease",
+   "heart failure",
+   "myocardial infarction",
+   "cardiovascular disease"
+  ],
+  "vascular disease": [
+   "coronary heart disease",
+   "cardiovascular disease"
+  ],
+  "headache": [
+   "migraine"
+  ]
+ },
+ "conflicts": [
+  [
+   "heart failure with reduced ejection fraction",
+   "preserved ejection fraction",
+   "mildly reduced ejection fraction",
+   "non-reduced ejection fraction"
+  ],
+  [
+   "chronic migraine",
+   "episodic migraine"
+  ],
+  [
+   "atrial fibrillation",
+   "atrial flutter",
+   "venous thromboembolism"
+  ],
+  [
+   "minor stroke",
+   "large-vessel stroke"
+  ],
+  [
+   "depression",
+   "bipolar disorder"
+  ]
+ ],
+ "siblings": [
+  [
+   "ischaemic stroke",
+   "intracerebral haemorrhage",
+   "subarachnoid haemorrhage"
+  ],
+  [
+   "type 2 diabetes",
+   "type 1 diabetes"
+  ]
+ ],
+ "age_conflicts": {
+  "older people": [
+   "children",
+   "adolescents",
+   "young adults",
+   "middle-aged adults"
+  ],
+  "very old people": [
+   "children",
+   "adolescents",
+   "young adults",
+   "middle-aged adults"
+  ],
+  "children": [
+   "older people",
+   "very old people",
+   "young adults",
+   "middle-aged adults",
+   "adults"
+  ],
+  "adolescents": [
+   "older people",
+   "very old people",
+   "middle-aged adults",
+   "adults"
+  ],
+  "young adults": [
+   "older people",
+   "very old people",
+   "children"
+  ],
+  "middle-aged adults": [
+   "children",
+   "adolescents",
+   "very old people"
+  ],
+  "adults": [
+   "children",
+   "adolescents"
+  ]
+ },
+ "qualifiers": {
+  "treatment history": {
+   "treatment naive": [
+    "first treatment",
+    "first line",
+    "first line treatment",
+    "first line therapy",
+    "initial treatment",
+    "initial therapy",
+    "initial monotherapy",
+    "first choice",
+    "first drug",
+    "treatment naive",
+    "drug naive",
+    "de novo",
+    "newly diagnosed",
+    "untreated",
+    "previously untreated",
+    "starting treatment",
+    "early untreated",
+    "new to treatment",
+    "first episode",
+    "first ever",
+    "never treated",
+    "not previously treated"
+   ],
+   "add on": [
+    "add on",
+    "adding",
+    "added to",
+    "adjunct",
+    "adjunctive",
+    "on top of",
+    "in addition to",
+    "preexisting",
+    "pre existing",
+    "already on",
+    "already taking",
+    "already receiving",
+    "background therapy"
+   ],
+   "refractory": [
+    "refractory",
+    "treatment resistant",
+    "drug resistant",
+    "resistant to",
+    "pharmacoresistant",
+    "intractable",
+    "treatment failure",
+    "after failure of",
+    "inadequately controlled",
+    "uncontrolled",
+    "does not respond",
+    "do not respond",
+    "not responded",
+    "has not responded",
+    "have not responded",
+    "not responding",
+    "non responders",
+    "previously treated",
+    "second line",
+    "third line"
+   ],
+   "treated": [
+    "treated hypertension",
+    "treated epilepsy",
+    "treated diabetes",
+    "treated parkinson",
+    "treated patients",
+    "on treatment",
+    "receiving treatment",
+    "already treated"
+   ]
+  },
+  "stage and severity": {
+   "early stage": [
+    "early stage",
+    "early disease",
+    "early symptomatic",
+    "prodromal",
+    "mild to moderate",
+    "early alzheimer",
+    "early parkinson",
+    "early dementia",
+    "mild alzheimer",
+    "mild dementia",
+    "mild parkinson"
+   ],
+   "advanced stage": [
+    "advanced stage",
+    "late stage",
+    "moderate to severe",
+    "severe alzheimer",
+    "severe dementia",
+    "severe parkinson",
+    "advanced disease",
+    "with motor fluctuations",
+    "with wearing off",
+    "with on off fluctuations"
+   ],
+   "acute phase": [
+    "acute phase",
+    "hyperacute",
+    "hyperacute phase",
+    "acute setting",
+    "acute stage",
+    "acute stroke",
+    "acute ischemic stroke",
+    "acute ischaemic stroke",
+    "hyperacute stroke",
+    "early after stroke",
+    "within 24 hours",
+    "early rehabilitation",
+    "very early"
+   ],
+   "chronic phase": [
+    "chronic phase",
+    "chronic stage",
+    "chronic poststroke",
+    "chronic post stroke",
+    "chronic stroke",
+    "chronic aphasia",
+    "chronic hemiparesis",
+    "months after stroke",
+    "years after stroke",
+    "long term stroke survivors"
+   ],
+   "subacute phase": [
+    "subacute",
+    "sub acute",
+    "subacute stroke",
+    "subacute phase"
+   ]
+  },
+  "setting": {
+   "inpatient": [
+    "inpatient",
+    "inpatients",
+    "hospitalised",
+    "hospitalized",
+    "in hospital",
+    "admitted to hospital",
+    "hospital inpatients"
+   ],
+   "intensive care": [
+    "intensive care",
+    "icu",
+    "critically ill",
+    "critical care",
+    "intensive care unit"
+   ],
+   "outpatient": [
+    "outpatient",
+    "outpatients",
+    "ambulatory patients",
+    "ambulatory adults",
+    "community dwelling",
+    "at home",
+    "home based"
+   ],
+   "perioperative": [
+    "postoperative",
+    "post operative",
+    "perioperative",
+    "peri operative",
+    "after surgery",
+    "post surgical",
+    "surgical patients",
+    "undergoing surgery"
+   ],
+   "ward": [
+    "general ward",
+    "ward patients",
+    "medical ward",
+    "on ward",
+    "acute ward",
+    "general wards"
+   ],
+   "primary care": [
+    "primary care",
+    "general practice",
+    "family practice",
+    "general practitioners",
+    "family physicians"
+   ],
+   "specialist care": [
+    "specialist clinic",
+    "specialist clinics",
+    "tertiary care",
+    "secondary care",
+    "specialist care",
+    "hospital clinic",
+    "hospital clinics"
+   ],
+   "emergency department": [
+    "emergency department",
+    "emergency departments",
+    "emergency room",
+    "accident and emergency",
+    "prehospital",
+    "pre hospital",
+    "ambulance"
+   ]
+  },
+  "pregnancy and breastfeeding": {
+   "pregnancy": [
+    "pregnancy",
+    "pregnant",
+    "pregnancies",
+    "during pregnancy",
+    "antenatal",
+    "prenatal exposure",
+    "in utero"
+   ],
+   "breastfeeding": [
+    "breastfeeding",
+    "breast feeding",
+    "breastfed",
+    "lactating",
+    "lactation",
+    "breast milk",
+    "nursing mothers",
+    "while breastfeeding"
+   ],
+   "postpartum": [
+    "postpartum",
+    "post partum",
+    "after delivery",
+    "after childbirth"
+   ],
+   "after menopause": [
+    "postmenopausal",
+    "post menopausal",
+    "after menopause"
+   ],
+   "before menopause": [
+    "premenopausal",
+    "pre menopausal",
+    "before menopause",
+    "before the menopause"
+   ]
+  },
+  "sex": {
+   "women": [
+    "women",
+    "woman",
+    "female patients",
+    "females",
+    "girls",
+    "female",
+    "female participants",
+    "female nurses",
+    "mothers"
+   ],
+   "men": [
+    "men",
+    "man",
+    "male patients",
+    "males",
+    "boys",
+    "male",
+    "male participants",
+    "fathers"
+   ]
+  },
+  "kidney or liver impairment": {
+   "kidney impairment": [
+    "kidney impairment",
+    "renal impairment",
+    "impaired renal function",
+    "impaired kidney function",
+    "reduced kidney function",
+    "reduced renal function",
+    "renal insufficiency",
+    "renal dysfunction",
+    "kidney dysfunction",
+    "chronic kidney disease",
+    "ckd",
+    "dialysis",
+    "haemodialysis",
+    "hemodialysis",
+    "end stage renal disease",
+    "end stage kidney disease",
+    "kidney failure"
+   ],
+   "normal kidney function": [
+    "normal renal function",
+    "normal kidney function",
+    "preserved renal function",
+    "preserved kidney function"
+   ],
+   "liver impairment": [
+    "hepatic impairment",
+    "liver impairment",
+    "liver disease",
+    "cirrhosis",
+    "hepatic dysfunction",
+    "liver dysfunction",
+    "liver failure"
+   ],
+   "normal liver function": [
+    "normal hepatic function",
+    "normal liver function"
+   ]
+  }
+ },
+ "qualifier_conflicts": {
+  "treatment history": [
+   [
+    "treatment naive",
+    "add on"
+   ],
+   [
+    "treatment naive",
+    "refractory"
+   ],
+   [
+    "treatment naive",
+    "treated"
+   ],
+   [
+    "treatment naive",
+    "advanced stage"
+   ]
+  ],
+  "stage and severity": [
+   [
+    "early stage",
+    "advanced stage"
+   ],
+   [
+    "acute phase",
+    "chronic phase"
+   ],
+   [
+    "acute phase",
+    "subacute phase"
+   ],
+   [
+    "subacute phase",
+    "chronic phase"
+   ],
+   [
+    "mild",
+    "moderate"
+   ],
+   [
+    "mild",
+    "severe"
+   ],
+   [
+    "moderate",
+    "severe"
+   ]
+  ],
+  "setting": [
+   [
+    "inpatient",
+    "outpatient"
+   ],
+   [
+    "intensive care",
+    "outpatient"
+   ],
+   [
+    "intensive care",
+    "ward"
+   ],
+   [
+    "perioperative",
+    "outpatient"
+   ],
+   [
+    "emergency department",
+    "outpatient"
+   ],
+   [
+    "emergency department",
+    "primary care"
+   ],
+   [
+    "primary care",
+    "specialist care"
+   ],
+   [
+    "primary care",
+    "inpatient"
+   ],
+   [
+    "primary care",
+    "intensive care"
+   ],
+   [
+    "perioperative",
+    "primary care"
+   ],
+   [
+    "intensive care",
+    "primary care"
+   ]
+  ],
+  "pregnancy and breastfeeding": [
+   [
+    "pregnancy",
+    "breastfeeding"
+   ],
+   [
+    "pregnancy",
+    "postpartum"
+   ],
+   [
+    "pregnancy",
+    "after menopause"
+   ],
+   [
+    "breastfeeding",
+    "after menopause"
+   ],
+   [
+    "before menopause",
+    "after menopause"
+   ]
+  ],
+  "sex": [
+   [
+    "women",
+    "men"
+   ]
+  ],
+  "kidney or liver impairment": [
+   [
+    "kidney impairment",
+    "normal kidney function"
+   ],
+   [
+    "liver impairment",
+    "normal liver function"
+   ]
+  ]
+ },
+ "qualifier_patterns": {
+  "treatment naive": [
+   "\\b\\w+ naive\\b",
+   "\\bnaive to\\b"
+  ],
+  "refractory": [
+   "\\bfailed\\b",
+   "\\bfailure of\\b",
+   "\\bfailing (?!heart)",
+   "\\bloss of response\\b",
+   "\\binadequate response\\b",
+   "\\bpoor response\\b",
+   "\\bnon response\\b",
+   "\\btreatment experienced\\b",
+   "\\bexperienced patients\\b",
+   "\\bresistant\\b",
+   "\\bdid not respond\\b"
+  ],
+  "advanced stage": [
+   "\\badvanced\\b(?! age)"
+  ],
+  "mild": [
+   "\\bmild(?:ly)?\\b(?! (?:intensity|adverse|side))"
+  ],
+  "moderate": [
+   "\\bmoderate(?:ly)?\\b(?! intensity)"
+  ],
+  "severe": [
+   "\\bsevere(?:ly)?\\b(?! (?:adverse|side|bleeding|bleeds|hypoglyc\\w*|haemorrhage|hemorrhage|events?|complications?|infections?))"
+  ],
+  "perioperative": [
+   "\\b(?:after|following|undergoing|post|before)\\s+(?:\\w+\\s+){0,2}surgery\\b",
+   "\\bsurgical patients\\b"
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "arena": "retrieval",
+ "candidate_by_rule": false,
+ "candidates": [
+  "component:package/mao-retrieval@1.0.0#b00a8ef71ab0",
+  "component:policy/domain-scoping@1.0.0#20995bc972aa"
+ ],
+ "code_sha": "f31d20ef7d2a96781cc5b0dc95b00897119e4f89",
+ "dataset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d/held_out",
+ "decision": "NOT_MEASURABLE",
+ "environment": {
+  "device": "cpu",
+  "host_class": "win-cpu-12c",
+  "omp_num_threads": "unset",
+  "platform": "win32",
+  "python": "3.10.10",
+  "torch_num_threads": 6
+ },
+ "experiment_id": "exp:retrieval/w9.r-chunk-domain-scoping@1",
+ "latency_resources_cost": {
+  "destination": "Group-D Join serial measurement window (S1)",
+  "reason": "latency/resource/cost numbers only from the Join serial window (S1)",
+  "status": "NOT_MEASURED"
+ },
+ "limitations": [
+  "no question-domain labels exist in w9-evalset@1.0.0"
+ ],
+ "manifests": {
+  "evalset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d",
+  "package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0"
+ },
+ "metrics": {
+  "none": {
+   "held_out": {}
+  }
+ },
+ "origin": "native",
+ "question": "Does domain scoping change retrieval quality (W7-R3)?",
+ "rationale": "W9 questions carry no domain label and none can be derived without a domain classifier equivalent to the retired soft boost; the corpus manifest gives document-level acquisition metadata only. Measuring scoping would first need labelled question domains.",
+ "residual": "R_CHUNK/W7-R3",
+ "residual_destination": "backlog: a domain-labelled evaluation subset (control plane to prioritise)",
+ "rule_inputs": {
+  "rule": "not measurable"
+ },
+ "rule_outcome": {
+  "candidate": false,
+  "decision": "NOT_MEASURABLE",
+  "reason": "W9 questions carry no domain label and none can be derived without a domain classifier equivalent to the retired soft boost; the corpus manifest gives document-level acquisition metadata only. Measuring scoping would first need labelled question domains."
+ },
+ "run_refs": [
+  "run:765ff36311ba49aab26cf442127b9d26"
+ ],
+ "schema": "mao.evallab.experiment/1.0.0",
+ "selection_rule_declared_at": "6eff252371ef20a67b8e6c720f6e7a1e5561ff74"
+}

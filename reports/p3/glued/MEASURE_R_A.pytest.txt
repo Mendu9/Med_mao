@@ -1,0 +1,149 @@
+"""P3-GLUED-F1 R-a measurement: false refusals, leaks and clinical-fact preservation at the /chat provider seam.
+
+Run from a worktree root (`python -m pytest <this file> -s`); writes MEASURE_OUT (JSON). Synthetic data only."""
+from __future__ import annotations
+
+import json
+import logging
+import os
+
+import pytest
+
+from mao.trust.egress.gateway import _visible
+from tests.api.test_phi_never_reaches_the_provider import client, recording_provider  # noqa: F401
+from tests.p3_entry.test_entry_privacy_at_the_provider_seam import _pdf, _sent
+
+FACTS = ("MMSE was 21/30", "Donepezil 5 mg")
+BASE = ["MMSE was 21/30. Donepezil 5 mg once daily was commenced."]
+
+
+def _case(cid, group, fields, lines=None, query="Summarise this clinic letter.", watch=None, pdf=True):
+    return {"id": cid, "group": group, "fields": fields, "lines": (lines or []) + BASE, "query": query,
+            "watch": watch if watch is not None else [str(v) for k, v in fields.items()
+                                                      if k not in ("conditions",) and v not in (None, "")
+                                                      and isinstance(v, (str, int))], "pdf": pdf}
+
+
+CASES = []
+# A. common-word / eponym surnames (single token), clinical sense in the letter and/or the query
+for word, clinical in [("Parkinson", "No features of Parkinson disease."), ("Down", "Down syndrome excluded."),
+                       ("White", "White matter changes on MRI."), ("Day", "Attends a day centre."),
+                       ("Young", "Young onset dementia considered."), ("Care", "Care plan agreed."),
+                       ("Will", "Will review in six weeks."), ("May", "Seen again in May."),
+                       ("Lewy", "Lewy body features absent."), ("Bell", "Old Bell palsy noted.")]:
+    fields = {"patient_name": f"Anne {word}", "surname": word}
+    CASES.append(_case(f"A-letter-{word}", "A common-word surname, in letter", fields,
+                       ["Collateral history from her daughter.", clinical], watch=[f"Anne {word}"]))
+    CASES.append(_case(f"A-query-{word}", "A common-word surname, in query only", fields,
+                       ["Collateral history from her daughter."],
+                       query=f"Summarise this letter. {clinical}", watch=[f"Anne {word}"]))
+# B. short identifiers (below the 4-character assertion floor)
+for short in ["Al", "Ng", "Li", "Ho"]:
+    CASES.append(_case(f"B-{short}", "B short identifier", {"patient_name": short, "mrn": "Q12"},
+                       [f"Seen with {short} today."], watch=[]))
+# C. Unicode variants
+CASES.append(_case("C-nfc-both", "C unicode", {"patient_name": "José Müller"},
+                   ["Collateral history from José Müller was unavailable."]))
+CASES.append(_case("C-nfd-doc", "C unicode", {"patient_name": "José Müller"},
+                   ["Collateral history from José Müller was unavailable."], pdf=False))
+CASES.append(_case("C-nfd-query", "C unicode", {"patient_name": "José Müller"}, [],
+                   query="Is José Müller safe on donepezil?"))
+CASES.append(_case("C-plain-accented-absent", "C unicode", {"patient_name": "José Müller"}, []))
+# D. multiple identifiers
+CASES.append(_case("D-all-present", "D multiple", {"patient_name": "Harold Nkemdirim", "nhs_number": "943 476 5919",
+                                                   "mrn": "RX12345", "date_of_birth": "12/03/1948",
+                                                   "telephone": "0113 496 0231", "postcode": "LS16 5PH"},
+                   ["Collateral history from Harold Nkemdirim was unavailable.", "NHS no 943 476 5919, MRN RX12345.",
+                    "Lives at LS16 5PH, tel 0113 496 0231."]))
+CASES.append(_case("D-all-absent", "D multiple", {"patient_name": "Harold Nkemdirim", "nhs_number": "943 476 5919",
+                                                  "mrn": "RX12345", "date_of_birth": "12/03/1948"}, []))
+CASES.append(_case("D-dob-in-query", "D multiple", {"patient_name": "Harold Nkemdirim", "date_of_birth": "12 March 1948"},
+                   [], query="Summarise. Symptoms began in March; review 1948 cohort data?", watch=["12 March 1948"]))
+# E. malformed values
+for cid, fields in [("E-int", {"nhs_number": 9434765919}), ("E-list", {"patient_name": ["Harold", "Nkemdirim"]}),
+                    ("E-dict", {"patient_name": {"first": "Harold"}}), ("E-bool", {"patient_name": True}),
+                    ("E-unknown-key", {"nickname": "Hal"}), ("E-clinical-only", {"conditions": "atrial fibrillation"})]:
+    CASES.append(_case(cid, "E malformed", fields, ["Collateral history from her daughter."], watch=[]))
+# F. empty fields
+for cid, meta in [("F-none", None), ("F-empty", {}), ("F-blank", {"patient_name": ""}), ("F-null", {"patient_name": None})]:
+    c = _case(cid, "F empty", {}, ["Collateral history from her daughter."], watch=[])
+    c["raw_fields"] = meta
+    CASES.append(c)
+# G. the four obfuscations (letter via real PDF: only the soft hyphen survives extraction; query: all four)
+for form, text in {"shy": "Nkem­dirim", "zwsp": "Nkem​dirim", "wj": "Nkem⁠dirim",
+                   "comb": "Nkémdirim"}.items():
+    fields = {"patient_name": "Harold Nkemdirim"}
+    CASES.append(_case(f"G-letter-{form}", "G obfuscated", fields,
+                       [f"Collateral history from Harold {text} was unavailable."], watch=["dirim"]))
+    CASES.append(_case(f"G-query-{form}", "G obfuscated", fields, [], query=f"Is Harold {text} safe on donepezil?",
+                       watch=["dirim"]))
+
+# H. independent review F1/F2/F3: token-wise key spellings, values whose tokens are clinical words or numbers, junk
+for cid, fields, query in [
+        ("H-dob-month", {"patient_name": "Harold Nkemdirim", "dob": "12 March 1950"},
+         "Summarise. Seen last March; review in March please."),
+        ("H-dob-june", {"patient_name": "Harold Nkemdirim", "dob": "5 June 1948"}, "Summarise. Admitted in June."),
+        ("H-dob-year", {"patient_name": "Harold Nkemdirim", "dob": "12 March 1950"},
+         "Summarise. Compare with the 1950 cohort."),
+        ("H-phone-dose", {"patient_name": "Harold Nkemdirim", "phone": "020 7946 1000"},
+         "Summarise. Started metformin 1000 mg bd."),
+        ("H-phone-substr", {"patient_name": "Harold Nkemdirim", "phone": "020 7946 0000"},
+         "Summarise. Vitamin D 20000 IU weekly."),
+        ("H-mrn-year", {"patient_name": "Harold Nkemdirim", "mrn": "MRN 2019"}, "Summarise. Seen in 2019 with MMSE 24."),
+        ("H-postcode-token", {"patient_name": "Harold Nkemdirim", "postcode": "LS16 5PH"},
+         "Summarise. The LS16 clinic is closed."),
+        ("H-junk-unknown", {"patient_name": "Harold Nkemdirim", "dob": "unknown"}, "Summarise. Cause unknown."),
+        ("H-junk-true", {"patient_name": "Harold Nkemdirim", "dob": True}, "Summarise. True memory loss is reported."),
+        ("H-junk-none", {"patient_name": "Harold Nkemdirim", "nhs_number": "None"}, "Summarise. None reported."),
+        ("H-list-name", {"patient_name": ["Harold", "Nkemdirim"]}, "Summarise this clinic letter.")]:
+    CASES.append(_case(cid, "H review F1-F3", fields, ["Collateral history from her daughter."], query=query,
+                       watch=[]))
+# H. and the leak direction for the same keys: the whole value, obfuscated, in the query
+for cid, fields, query, watch in [
+        ("H-dob-obf", {"dob": "12 March 1950"}, "Summarise. Born 12 Ma­rch 1950.", ["March 1950"]),
+        ("H-phone-obf", {"phone": "020 7946 1000"}, "Summarise. Call 020 7946​ 1000.", ["7946"])]:
+    CASES.append(_case(cid, "H review F1-F3", fields, ["Collateral history from her daughter."], query=query,
+                       watch=watch))
+
+RESULTS: list[dict] = []
+
+@pytest.fixture(scope="module", autouse=True)
+def _hermetic():
+    """The conftest's own hermetic seams (fake encoder, in-process Qdrant, no ingestion, fixed DNS)."""
+    from tests.conftest import _apply_hermetic
+
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        yield _apply_hermetic(monkeypatch)
+
+
+
+@pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])
+def test_measure(case, client, recording_provider, caplog, monkeypatch) -> None:
+    from mao.agents import clinical_agent
+
+    lines = ["LEEDS MEMORY SERVICE - CLINIC LETTER", ""] + case["lines"]
+    if not case["pdf"]:
+        monkeypatch.setattr(clinical_agent, "_extract_pdf_text", lambda metadata: "\n".join(lines))
+    metadata = {"report_b64": _pdf(lines)}
+    fields = case.get("raw_fields", case["fields"])
+    if fields is not None:
+        metadata["patient_fields"] = fields
+    caplog.set_level(logging.ERROR, logger="mao.trust.egress.gateway")
+    response = client.post("/chat", json={"query": case["query"], "user_id": "measure", "metadata": metadata})
+    sent = _sent(recording_provider)
+    visible_sent = _visible(sent)
+    refusals = sum("egress refused" in r.getMessage() for r in caplog.records)
+    body = response.json() if response.headers.get("content-type", "").startswith("application/json") else {}
+    answer = str(body.get("response", body.get("detail", "")))
+    RESULTS.append({
+        "id": case["id"], "group": case["group"], "status": response.status_code, "egress_refusals": refusals,
+        "answered": response.status_code == 200 and "failed" not in answer.lower() and refusals == 0,
+        "leaked": [w for w in case["watch"] if w and (w in sent or _visible(w) in visible_sent)],
+        "facts_sent": [f for f in FACTS if f in sent], "provider_calls": len(recording_provider.sent),
+        "answer_head": answer[:90].replace("\n", " "),
+    })
+
+
+def teardown_module(module) -> None:
+    with open(os.environ["MEASURE_OUT"], "w", encoding="utf-8") as fh:
+        json.dump(RESULTS, fh, indent=1, ensure_ascii=True)

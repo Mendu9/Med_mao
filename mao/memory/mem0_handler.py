@@ -1,22 +1,4 @@
-"""
-mao/memory/mem0_handler.py
---------------------------
-Mem0 wrapper that every agent node calls before and after its LLM call.
-
-Pattern (MANDATORY in every agent):
-  1. BEFORE LLM: memories = await search_memories(query, user_id)
-  2. Inject into system prompt under "What you know about this user:"
-  3. AFTER LLM:  await save_memory(user_query, llm_response, user_id)
-
-Why Mem0 instead of custom memory:
-  - Automatic compression and deduplication — no bespoke logic needed
-  - Production-tested open-source library
-  - Pluggable vector store (we use ChromaDB to keep infra homogeneous)
-
-Integration points:
-  - Called by EVERY agent node in agents/
-  - Config from mao/core/config.py
-"""
+"""Per-user persistent memory — stores and retrieves conversation history."""
 
 from __future__ import annotations
 
@@ -35,22 +17,54 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 def _build_mem0_config() -> dict[str, Any]:
-    """Mem0 backed by ChromaDB (vectors) + Groq (LLM) + sentence-transformers (embed)."""
-    return {
-        "vector_store": {
+    """Mem0 vector store: Qdrant when VECTOR_BACKEND=qdrant, ChromaDB otherwise."""
+    if cfg.vector_backend == "qdrant" and cfg.qdrant_url and cfg.qdrant_api_key:
+        vector_store: dict[str, Any] = {
+            "provider": "qdrant",
+            "config": {
+                "url": cfg.qdrant_url,
+                "api_key": cfg.qdrant_api_key,
+                "collection_name": "mao_memory",
+                "embedding_model_dims": cfg.embed_dim,
+            },
+        }
+    else:
+        vector_store = {
             "provider": "chroma",
             "config": {
                 "host": cfg.chroma_host,
                 "port": cfg.chroma_port,
                 "collection_name": "mao_memory",
             },
-        },
+        }
+    return {
+        "vector_store": vector_store,
         "embedder": {
             "provider": "huggingface",
             "config": {
                 "model": cfg.embed_model,
             },
         },
+        # This block is REQUIRED FOR CONSTRUCTION and is never called.
+        #
+        # `mao.providers.gateway` must own every model call (Phase 1 scope item
+        # 3), and mem0 used to break that: it built its own Groq client from the
+        # raw key and invoked it for "fact extraction" on every write — outside
+        # usage accounting, role resolution, the retry budget, and every test
+        # that asserts on the gateway. Measured live, that call returned HTTP
+        # 413 on every single request, so it was also buying nothing.
+        #
+        # The bypass is closed AT THE CALL SITE instead: `add(..., infer=False)`
+        # stores the turn verbatim and makes no model call at all. Deleting this
+        # config block outright looked cleaner and was worse — `Memory.from_config`
+        # constructs the LLM EAGERLY, so with no block mem0 fell back to its
+        # OpenAI default, raised for a missing `OPENAI_API_KEY`, and latched
+        # `_mem0_disabled = True`, killing the memory subsystem entirely.
+        #
+        # So the client is constructed and never invoked. `tests/memory/` asserts
+        # that no model call is made. Recovering LLM-derived memory, if it is
+        # wanted, belongs with the durable learning data plane in Phase 5 (D2),
+        # routed through the gateway.
         "llm": {
             "provider": "groq",
             "config": {
@@ -167,9 +181,11 @@ def save_memory(
             {"role": "assistant", "content": truncated_response},
         ]
         try:
-            client.add(messages, user_id=user_id)
+            client.add(messages, user_id=user_id, infer=False)
         except TypeError:
-            client.add(messages, filters={"user_id": user_id})  # type: ignore[call-arg]
+            client.add(  # type: ignore[call-arg]
+                messages, filters={"user_id": user_id}, infer=False
+            )
         logger.debug("Memory saved for user=%s", user_id)
 
     except Exception as exc:  # noqa: BLE001

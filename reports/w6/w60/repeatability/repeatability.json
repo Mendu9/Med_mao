@@ -1,0 +1,43 @@
+{
+  "before_fix": "W4 J1 (reports/w4/graph/ablation_noise_hashseed12345): 2/60 identical fusion lists",
+  "collection": "mao_knowledge - LEGACY_INCUMBENT / READ_ONLY / NON_PROMOTABLE; read-only queries",
+  "comparison": {
+    "divergent_query_ids": [],
+    "identical_lists": 60,
+    "n_queries": 60,
+    "rankings_sha256": {
+      "0": "413d1e3d9a7e217dac099e11ab65c9ca8730e9d6a274f36af1458cc1a4aee7e9",
+      "1": "413d1e3d9a7e217dac099e11ab65c9ca8730e9d6a274f36af1458cc1a4aee7e9",
+      "12345": "413d1e3d9a7e217dac099e11ab65c9ca8730e9d6a274f36af1458cc1a4aee7e9"
+    },
+    "repeatable": true,
+    "same_query_sets": true,
+    "seeds": [
+      "0",
+      "1",
+      "12345"
+    ]
+  },
+  "generated_utc": "2026-09-25T06:31:11+00:00",
+  "git_sha": "b22d387d7de99057ca563727937b1b9ad1d07e3a-dirty",
+  "runs": {
+    "0": {
+      "PYTHONHASHSEED": "0",
+      "ablation_record": "reports/w6/w60/repeatability/hashseed_0/ablation.json",
+      "ablation_record_sha256": "6f681a6bae548377636adda433705151c9048ceb56969f2c7954bd7b674ab50a"
+    },
+    "1": {
+      "PYTHONHASHSEED": "1",
+      "ablation_record": "reports/w6/w60/repeatability/hashseed_1/ablation.json",
+      "ablation_record_sha256": "24f60f54e5b7e3477fc454785b183d04e548e2dee7ce92476c7fea636e2a44ad"
+    },
+    "12345": {
+      "PYTHONHASHSEED": "12345",
+      "ablation_record": "reports/w6/w60/repeatability/hashseed_12345/ablation.json",
+      "ablation_record_sha256": "b2b26d3d56cb13c0b298b970d2d70e99b7cb4c77b868863c6c9681961909162c"
+    }
+  },
+  "schema": "mao.reports.w6.fusion_repeatability/1.0.0",
+  "subset": "44+16",
+  "what": "production retrieve() fusion observation, incumbent arm, reranker never loaded, one fresh process per PYTHONHASHSEED"
+}

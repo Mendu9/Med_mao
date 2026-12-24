@@ -1,22 +1,26 @@
-"""Tool agent: ReAct-style loop over DuckDuckGo search, Wikipedia API, and safe calculator (numexpr)."""
+"""Tool agent: a ReAct loop over the capabilities declared in `mao.tools`.
+
+The tool implementations and the dispatch table used to live here, which meant
+nothing outside this module could discover what tools existed, what they cost,
+or whether they were read-only. They are now declared ToolSpecs in the registry
+and this module only drives the loop.
+"""
 
 from __future__ import annotations
 
 import json
 import logging
-import re
+import time
 from typing import Any
 
-import numexpr
-import requests
-from mao.core import llm as groq_llm
-import wikipediaapi
-
-from mao.core.web_search import web_search as _web_search_provider
-
-from mao.core.config import cfg
+from mao import tools
 from mao.core.state import MAOState
-from mao.memory.mem0_handler import build_system_prompt, save_memory, search_memories
+from mao.memory.mem0_handler import build_system_prompt
+from mao.prompts import get_prompt
+from mao.providers import gateway
+from mao.trust.classes import TrustClass
+from mao.trust.egress.policy import EgressPurpose
+from mao.providers.registry import ModelRole
 
 logger = logging.getLogger(__name__)
 
@@ -26,24 +30,20 @@ _MAX_TOOL_CALLS = 3
 # Tool definitions (described to the LLM in the system prompt)
 # ---------------------------------------------------------------------------
 
-_TOOLS_DESCRIPTION = """\
-You have access to these tools. To call a tool, respond ONLY with JSON:
-{"tool": "<tool_name>", "input": "<tool_input>"}
+def _tools_description() -> str:
+    """The tool block for the system prompt, derived from the registry.
 
-Available tools:
-  web_search(query)     - Search the web for current information. Input: search query string.
-  wikipedia(topic)      - Get a Wikipedia summary for a topic. Input: topic name string.
-  calculator(expression)- Evaluate a math expression. Input: valid math expression (e.g. "15 * 0.15").
-
-After receiving tool output, you may call another tool OR provide a final answer.
-For a final answer respond with: {"tool": "final_answer", "input": "<your answer>"}
-"""
-
-_TOOL_AGENT_SYSTEM = """\
-You are a helpful assistant that uses tools to answer questions accurately.
-Never guess when a tool can give you the real answer.
-Always verify numbers with the calculator tool before stating them.
-"""
+    Hand-maintaining this list next to the dispatch table is how a prompt ends
+    up advertising a tool that no longer exists, or hiding one that does.
+    """
+    return (
+        "You have access to these tools. To call a tool, respond ONLY with JSON:\n"
+        '{"tool": "<tool_name>", "input": "<tool_input>"}\n\n'
+        "Available tools:\n"
+        f"{tools.registry().describe_for_prompt()}\n\n"
+        "After receiving tool output, you may call another tool OR provide a final answer.\n"
+        'For a final answer respond with: {"tool": "final_answer", "input": "<your answer>"}\n'
+    )
 
 
 def tool_node(state: MAOState) -> MAOState:
@@ -51,15 +51,11 @@ def tool_node(state: MAOState) -> MAOState:
     LangGraph node: ReAct tool-calling loop using mistral.
     """
     user_query: str = state["user_query"]
-    user_id: str    = state["user_id"]
     memory_context: str = state.get("memory_context", "")
 
-    if not memory_context:
-        memory_context = search_memories(user_query, user_id)
-        state["memory_context"] = memory_context
 
     system_prompt = build_system_prompt(
-        f"{_TOOL_AGENT_SYSTEM}\n\n{_TOOLS_DESCRIPTION}",
+        f'{get_prompt("tool.react").template}\n\n{_tools_description()}',
         memory_context,
     )
 
@@ -69,9 +65,10 @@ def tool_node(state: MAOState) -> MAOState:
     ]
 
     tool_trace: list[dict[str, Any]] = []
+    tool_calls: list[dict[str, Any]] = []
     final_answer = ""
 
-    for turn in range(_MAX_TOOL_CALLS + 1):
+    for _turn in range(_MAX_TOOL_CALLS + 1):
         llm_response = _call_llm(messages)
         parsed = _parse_tool_call(llm_response)
 
@@ -88,9 +85,30 @@ def tool_node(state: MAOState) -> MAOState:
             break
 
         # Execute tool
-        tool_output = _dispatch_tool(tool_name, tool_input)
+        started = time.perf_counter()
+        tool_output = tools.registry().invoke(tool_name, tool_input)
+        latency_ms = (time.perf_counter() - started) * 1000
         tool_trace.append({"tool": tool_name, "input": tool_input, "output": tool_output})
-        logger.debug("Tool %s(%r) → %s", tool_name, tool_input, tool_output[:200])
+
+        # A content-free record for the trace, alongside the ReAct transcript.
+        # `TraceSchema.tool_calls` was declared and populated by nothing, so the
+        # trace could not say which capability a request actually used. The two
+        # lists are deliberately separate: the transcript carries tool output
+        # because the model needs it, and traces are content-free by contract.
+        #
+        # `invoke` reports failures as its return value rather than raising —
+        # that is the ReAct contract — so success is inferred from the error
+        # shape it documents, not from the absence of an exception.
+        failed = tool_output.startswith((f"{tool_name} error:", "Unknown tool:"))
+        tool_calls.append(
+            {
+                "tool_id": tool_name,
+                "latency_ms": round(latency_ms, 2),
+                "ok": not failed,
+                "error": tool_output[:200] if failed else "",
+            }
+        )
+        logger.debug("Tool %s returned %d characters", tool_name, len(tool_output))
 
         # Inject tool result back into conversation
         messages.append({"role": "assistant", "content": llm_response})
@@ -102,76 +120,11 @@ def tool_node(state: MAOState) -> MAOState:
     if not final_answer:
         final_answer = "I was unable to find a complete answer with the available tools."
 
-    save_memory(user_query, final_answer, user_id)
 
     state["response"]   = final_answer
     state["agent_used"] = "tool"
-    state["metadata"]   = {"tool_trace": tool_trace}
+    state["metadata"]   = {"tool_trace": tool_trace, "tool_calls": tool_calls}
     return state
-
-
-# ---------------------------------------------------------------------------
-# Tool implementations
-# ---------------------------------------------------------------------------
-
-def _web_search(query: str) -> str:
-    """Web search — returns top 5 results as formatted text via multi-provider fallback."""
-    results = _web_search_provider(query, num_results=5)
-    if not results:
-        return "No web results found."
-    lines = []
-    for r in results:
-        title = r.get("title", "")
-        body  = r.get("body", "")[:300]
-        href  = r.get("href", "")
-        lines.append(f"- {title}\n  {body}\n  URL: {href}")
-    return "\n\n".join(lines)
-
-
-def _wikipedia_lookup(topic: str) -> str:
-    """Fetch Wikipedia summary for a topic (English)."""
-    try:
-        wiki = wikipediaapi.Wikipedia(
-            language="en",
-            user_agent="MAO-Agent/1.0 (https://github.com/mao-project)",
-        )
-        page = wiki.page(topic)
-        if not page.exists():
-            return f"No Wikipedia page found for '{topic}'."
-        # Return first 1500 chars of summary
-        return page.summary[:1500]
-    except Exception as exc:  # noqa: BLE001
-        logger.error("Wikipedia lookup failed: %s", exc)
-        return f"Wikipedia error: {exc}"
-
-
-def _calculator(expression: str) -> str:
-    """
-    Safe math evaluation via numexpr.
-
-    numexpr supports basic arithmetic, trig, log — no arbitrary Python execution.
-    Intentionally NOT using eval() — that would be a security vulnerability.
-    """
-    try:
-        # Strip any markdown code fences
-        clean_expr = re.sub(r"```.*?```", "", expression, flags=re.DOTALL).strip()
-        result = numexpr.evaluate(clean_expr)
-        return str(float(result))
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Calculator error for '%s': %s", expression, exc)
-        return f"Calculator error: {exc}"
-
-
-def _dispatch_tool(tool_name: str, tool_input: str) -> str:
-    dispatch: dict[str, Any] = {
-        "web_search":  _web_search,
-        "wikipedia":   _wikipedia_lookup,
-        "calculator":  _calculator,
-    }
-    fn = dispatch.get(tool_name)
-    if fn is None:
-        return f"Unknown tool: {tool_name}"
-    return fn(tool_input)
 
 
 # ---------------------------------------------------------------------------
@@ -180,11 +133,14 @@ def _dispatch_tool(tool_name: str, tool_input: str) -> str:
 
 def _call_llm(messages: list[dict[str, str]]) -> str:
     try:
-        return groq_llm.chat(
+        return gateway.complete(
+            role=ModelRole.GENERAL_SYNTHESIS,
             messages=messages,
             temperature=0.0,
+            purpose=EgressPurpose.GENERAL_SYNTHESIS,
+            trust_class=TrustClass.SAFE_DERIVED_TEXT,
             max_tokens=512,
-        ).strip()
+        ).text.strip()
     except Exception as exc:  # noqa: BLE001
         logger.error("Tool agent LLM call failed: %s", exc)
         return '{"tool": "final_answer", "input": "LLM error, cannot complete request."}'

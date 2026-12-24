@@ -1,0 +1,58 @@
+{
+  "build_parameters": {
+    "build_environment": {
+      "batch_size": 32,
+      "device": "cpu",
+      "numpy": "1.26.4",
+      "omp_num_threads": "10",
+      "sentence_transformers": "5.4.1",
+      "torch": "2.9.1+cpu",
+      "torch_num_threads": 10,
+      "transformers": "4.57.1"
+    },
+    "chunk_digest": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+    "chunks_sha256": "e548969b4289e613791e9a9eb9ad4a01cd080c8fa99a2fa5350008a8449bf71d",
+    "collection_schema": "a replay of the artifact per mao.rag.vector_topology (Wave 5 B2)",
+    "dense_index_identity": "2545d55148039326307d4dbeb34cd7b1efe13717cfe85f4f446a389480a7f948",
+    "dense_index_schema": "mao.rag.dense_index/1.0.0",
+    "distance": "cosine",
+    "document_format": "{text}",
+    "dtype": "float32",
+    "embedding_spec": "bge-base",
+    "max_seq_length": 512,
+    "pooling": "cls",
+    "query_format": "Represent this sentence for searching relevant passages: {text}",
+    "query_model_id": "BAAI/bge-base-en-v1.5",
+    "query_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "query_weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7",
+    "weights_sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7"
+  },
+  "chunker_id": "whole-document@1.0.0",
+  "index_kind": "vector",
+  "manifest_id": "mao-vector-candidate-bge-base-whole-document-v1",
+  "model": {
+    "dimension": 768,
+    "model_id": "BAAI/bge-base-en-v1.5",
+    "normalization": "cosine-normalised",
+    "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+  },
+  "notes": "P2-5 CANDIDATE dense index (Wave 5). Not read by any loader: shipped manifests load by fixed filename from manifests/. The file lives in the artifact cache under its identity directory and is re-verified (identity, both content digests, C2 ids, unit norms) on every load by mao.rag.dense_index. Rebuild with scripts/run_dense_benchmark.py under the recorded build_environment. Promotion is P2-12.",
+  "output": {
+    "bytes": 1794176,
+    "integrity": "content_digest",
+    "items": 584,
+    "kind": "file",
+    "name": "mao-dense/dx_2545d55148039326307d4dbeb34cd7b1efe13717cfe85f4f446a389480a7f948/vectors.f32.npy",
+    "observed_utc": "2026-09-24T12:33:37+00:00",
+    "sha256": "5d7f68a369c520515487f8273a81f95617a94926e318c8a53714041f84b4c769"
+  },
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "file": "documents.parquet",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "status": "candidate"
+}

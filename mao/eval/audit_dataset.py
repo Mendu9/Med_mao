@@ -6,6 +6,16 @@ Audit the golden dataset against the live ChromaDB collection.
 Run:
     python -m mao.eval.audit_dataset
     python -m mao.eval.audit_dataset --dataset mao/data/golden_dataset.json
+
+RETIRE-marked (audit 3.1) and imported by nothing, so it is on no measured path.
+It is kept honest rather than left alone for one reason (audit §7.1): it used to
+hardcode the literal ``"mao_knowledge"`` and its own ``localhost:8000``, so once
+per-worktree collection suffixes exist it would quietly audit the UNSUFFIXED
+collection — reporting coverage for a corpus no worktree serves, with no error
+to say so. It now resolves its target through
+:mod:`mao.rag.vector_store`, which is the single backend->collection mapping,
+and REFUSES outright when the configured backend is not ChromaDB rather than
+auditing a store nothing writes.
 """
 from __future__ import annotations
 
@@ -19,15 +29,10 @@ from collections import Counter
 import chromadb
 from chromadb.config import Settings
 
+from mao.core.config import cfg
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
-
-# ---------------------------------------------------------------------------
-# Config
-# ---------------------------------------------------------------------------
-CHROMA_HOST = "localhost"
-CHROMA_PORT = 8000
-CHROMA_COLLECTION = "mao_knowledge"  # cfg.chroma_collection default
 
 GOLDEN_DATASET_PATH = Path(__file__).resolve().parents[1] / "data" / "golden_dataset.json"
 
@@ -80,29 +85,40 @@ def audit(dataset_path: Path = GOLDEN_DATASET_PATH) -> None:
         logger.info("No metadata-like questions found.")
 
     # ------------------------------------------------------------------
-    # 3. Connect to ChromaDB
+    # 3. Connect to ChromaDB — at the target the product actually addresses
     # ------------------------------------------------------------------
-    logger.info(
-        "Connecting to ChromaDB at %s:%s, collection=%s",
-        CHROMA_HOST,
-        CHROMA_PORT,
-        CHROMA_COLLECTION,
-    )
+    from mao.rag.vector_store import CHROMADB, describe_target, resolve_backend
+
+    configured = resolve_backend()
+    if configured != CHROMADB:
+        logger.error(
+            "VECTOR_BACKEND names %r, and this audit reads ChromaDB only. Auditing "
+            "Chroma while retrieval reads %r would report coverage for a corpus "
+            "nothing serves. Refusing rather than reporting a number about the "
+            "wrong database.",
+            configured,
+            configured,
+        )
+        return
+
+    target = describe_target(CHROMADB)
+    collection_name = target.collection
+    logger.info("Connecting to %s", target)
     client = chromadb.HttpClient(
-        host=CHROMA_HOST,
-        port=CHROMA_PORT,
+        host=cfg.chroma_host,
+        port=cfg.chroma_port,
         settings=Settings(anonymized_telemetry=False),
     )
 
     try:
-        collection = client.get_collection(name=CHROMA_COLLECTION)
+        collection = client.get_collection(name=collection_name)
     except Exception as exc:
-        logger.error("Failed to get collection '%s': %s", CHROMA_COLLECTION, exc)
+        logger.error("Failed to get collection '%s': %s", collection_name, exc)
         logger.error("Is ChromaDB running? Try: docker compose up chromadb")
         return
 
     chroma_count = collection.count()
-    logger.info("ChromaDB collection '%s' has %d documents.", CHROMA_COLLECTION, chroma_count)
+    logger.info("ChromaDB collection '%s' has %d documents.", collection_name, chroma_count)
 
     # ------------------------------------------------------------------
     # 4. For each entry check if relevant_chunk_ids[0] exists in ChromaDB
@@ -171,7 +187,7 @@ def audit(dataset_path: Path = GOLDEN_DATASET_PATH) -> None:
     print("=" * 70)
     print(f"  Dataset path       : {dataset_path}")
     print(f"  Total samples      : {total}")
-    print(f"  ChromaDB collection: {CHROMA_COLLECTION}")
+    print(f"  ChromaDB collection: {collection_name}")
     print(f"  ChromaDB doc count : {chroma_count}")
     print()
     print("--- Chunk ID Coverage ---")
@@ -191,7 +207,7 @@ def audit(dataset_path: Path = GOLDEN_DATASET_PATH) -> None:
     print(f"  MISMATCH : {text_mismatch}")
     print(f"  NO TEXT  : {text_missing}  (chunk found but document empty)")
     if mismatch_details:
-        print(f"\n  Mismatch details (first 5):")
+        print("\n  Mismatch details (first 5):")
         for d in mismatch_details[:5]:
             print(f"    chunk_id : {d['chunk_id']}")
             print(f"    question : {d['question']}")

@@ -1,0 +1,149 @@
+{
+ "affected_roles": {
+  "EXTRACT": "downstream is secondary; selection uses M8A mention F1",
+  "REWRITE": "HOLD (primary metric is downstream hop_recall_at_10)"
+ },
+ "amendments": [
+  {
+   "authority": "E-W8-4 owner ruling (Option 1): provenance-preserving amendment of the E-W8-2 Join condition",
+   "changed_input": "scripts/w8_select.py",
+   "date": "2026-10-03",
+   "decision_output_identical": "reports/w8/static_baseline.json decision object before (sha256 0ae18bfe...) and after E-W8-3 is identical incl. every bootstrap comparison and all five role outcomes",
+   "id": "E-W8-4/A1",
+   "new_sha256": "bd64a356016f30870dd7fef88bd96f96b4b25d1326694bac30e820888aed71a0",
+   "not_changed": [
+    "scorer scripts/w8_downstream.py",
+    "benchmark/gold data",
+    "package pins",
+    "thresholds",
+    "selection rule",
+    "any measured result"
+   ],
+   "old_sha256": "788a57b2ce46c72cdbf01e3003dc8384215038776a2cfef051092f302b4f1d97",
+   "references": {
+    "join_condition": "E-W8-2",
+    "repair": "E-W8-3",
+    "repair_authorization": "E-W8-3 owner ruling: one narrowly scoped successor repair (original ordinary repair budget remains exhausted 2/2)",
+    "repair_commit": "05c0093"
+   },
+   "unchanged_inputs_verified": {
+    "external_cache": 15,
+    "tracked": 54
+   }
+  }
+ ],
+ "cache_inputs_sha256": {
+  "<cache>/w8/raw/rewrite/const/held_out.jsonl": "eccaa9bd1722daff65772fd494babe39f07ecafc572bac77334abdfcd404a041",
+  "<cache>/w8/raw/rewrite/const/tuning.jsonl": "f4bffe038eb4a6a2a7a78c6d6a6850fb0dbe8acf398ee9b6cb6a9f1a83a1e857",
+  "<cache>/w8/raw/rewrite/llm/held_out.jsonl": "aac0f3833e993cfba351fe28956ebb49d24e6e0863d31521c0a2621234b9c7ca",
+  "<cache>/w8/raw/rewrite/random/held_out.jsonl": "ff26e889c3a9936ad6f7f541ed276f9b1a32bb98e2d7f61e4f7072647de912f1",
+  "<cache>/w8/raw/rewrite/random/tuning.jsonl": "f3dbb35a962c30142ca7c783fafc65a0c7075acf153e0d5a850e582b5f11eb8f",
+  "<cache>/w8/raw/rewrite/rule/held_out.jsonl": "e17cebd0ecb27cc338b1aef231c8ff9a9708eebbbb6defb0df35fa6777280f87",
+  "<cache>/w8/raw/rewrite/rule/tuning.jsonl": "6197ec3692b9ac45ff021622556366005da7ec60c956162ccd6f7defbead27f2",
+  "<cache>/w8/raw/rewrite/slm_hosted_oss20b/held_out.jsonl": "10689da81fd949441470d9b2935137e848c0f2d0071a57cc45c5d7f1f76e470f",
+  "<cache>/w8/raw/rewrite/slm_hosted_qwen/held_out.jsonl": "ce626a3148c3c7583c15afb6501f7602091ae74455848b022b6b783a482aaabc",
+  "<cache>/w8/raw/rewrite/slm_local_minicpm/held_out.jsonl": "4fce9644b4dc8b7f1795a9274dc95bd0e5e89226ac4813e4c36e92862e749ce1",
+  "<cache>/w8/raw/rewrite/slm_local_minicpm/tuning.jsonl": "70b1a8d07b56270e7c27f672180c376f019e5dcdb54f9e6bd36efbc51a2bad37",
+  "<cache>/w8/raw/rewrite/slm_local_qwen06/held_out.jsonl": "82ab765a10cddc19fd79e5abd40e2110d79785c0665abbd38dfee4cc9aa69600",
+  "<cache>/w8/raw/rewrite/slm_local_qwen06/tuning.jsonl": "7eaf2c2a5968634d7e1a6028e288c0f320c5c00f7684ba1e07a357ca005edfcc",
+  "<w7s1 cache>/mondo-v2026-09-01.obo": "50c8367f9bd9978321eedf84d4e2e79cb757efbed514c81effb00b9ad2e49994",
+  "<w7s1 cache>/primekg_nodes.tab": "301644c421b436fb6d5f548954a5d77749d87ff8ecbf27d42f41c07a075a2ad3"
+ },
+ "classification": "JOIN_CONDITION",
+ "expected_package_state": {
+  "alias": "mao_retrieval",
+  "alias_target": "mao_knowledge__hx_73380376ef0e",
+  "combined_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+  "package_digest": "b00a8ef71ab0de664b2aab0c49f6d9e6d0ee3e8fdb7986207d55429f62f5af25",
+  "promoted_policy_is_none": true
+ },
+ "inputs_commit": "b5c8559ce4f768231a38052d13ae947861c2be89",
+ "observed_package_state_in_w8": {
+  "alias": "mao_retrieval",
+  "alias_target": "mao_knowledge__hx_73380376ef0e",
+  "collection": "mao_knowledge__hx_73380376ef0e",
+  "combined_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+  "package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0",
+  "package_digest": "b00a8ef71ab0de664b2aab0c49f6d9e6d0ee3e8fdb7986207d55429f62f5af25",
+  "promoted_policy_is_none": true
+ },
+ "original_record": {
+  "commit": "6f51b21",
+  "note": "the E-W8-2 freeze as first recorded; preserved in Git history"
+ },
+ "procedure": {
+  "commands": [
+   "python -m scripts.w8_join_condition verify",
+   "python -m scripts.w8_downstream score",
+   "python -m scripts.w8_select"
+  ],
+  "on_failure": "keep REWRITE on HOLD and escalate; never weaken the criterion, retune, or add a candidate",
+  "outputs": [
+   "reports/w8/downstream/rewrite.json",
+   "reports/w8/downstream/extract.json",
+   "reports/w8/static_baseline.json",
+   "reports/w8/experiments/*"
+  ],
+  "where": "primary checkout (unsuffixed workspace), Group-D Join serial measurement window"
+ },
+ "ruling": "E-W8-2 owner ruling 2026-10-02: accept downstream scoring as a Group-D Join condition; do not bypass R-52 or create/mutate a worktree Qdrant collection; execution-environment deferral, not a contract or success-criteria change",
+ "schema": "mao.w8.join_condition/1.0.0",
+ "status": "NOT_MEASURABLE_IN_W8_WORKTREE",
+ "tracked_inputs_sha256_of_committed_blob": {
+  "manifests/chunk.manifest.json": "72f7e879feea13cd9db250d677d202c14d702760c3d2fc8368438bab2aca8d59",
+  "manifests/corpus.manifest.json": "8c43c05dc38d96eac864a6e9e1bb85c0d278fbf978011acd9d1d13af40f96ddd",
+  "manifests/graph.manifest.json": "23a0f6d1bed8255ca98c1bd7827ddaac5fef73bac8117e8c823e4372c5520efe",
+  "manifests/index.manifest.json": "e9fdbc94f67efadcc5569d85e456ab260003f246b13e7ef30a4638332f12b96a",
+  "manifests/ontology.manifest.json": "640aba8a67cc2654114df409e6e067f2a554320966800320ad75447e64c807b2",
+  "manifests/retrieval_package.manifest.json": "ce3f5a5fc0837965ae33346ac25266eade0ab58da637c411cb067b92acb6de4e",
+  "manifests/sparse.manifest.json": "6b32d1ce64b0e4ecca81df5d4da056392a3b30bb0efd802981ae1c2cbfcc1c9e",
+  "mao/benchmarks/static_router/gold.py": "43a9cf853e3c36c94c574ab172dcfca5e9d615a81f49890314dba156e0b9e98a",
+  "mao/benchmarks/static_router/harness.py": "e74a21c5fa7175e071ff435ac63a77f6f80244eeda3ae60cfebcb93171e3d732",
+  "mao/benchmarks/static_router/metrics.py": "ecaa472180598d9554a8c24b113b98019378872825faccb927905a04d17a4327",
+  "mao/benchmarks/static_router/parsing.py": "0f6cb24c4b935453cafafb0cc4f273643cfa30b86fd65751b27406e493f771f2",
+  "mao/benchmarks/static_router/selection.py": "0867516cf2798e1db9d834742f7981fc54649a80827f991499cb471e15dab4a0",
+  "mao/benchmarks/static_router/spec.py": "bd985b26a6fbe1807da8786a9e7f941b289639fe58250feb3f9f800b59c7326d",
+  "mao/rag/graph_w7s1/extract.py": "084f1ee77ac87458394aa0659cb85a5bb51e25e999c3b8a4258433115ff4bfde",
+  "mao/rag/graph_w7s1/lexicon.py": "f18e4e58b1f5bc655e75e53c269c1f4ab979f3a9ad2013535d544e13949cca35",
+  "mao/rag/retrieval/graph.py": "0d4c37575149707f6309aacae8f07fecb2c5607a754f992fccc5e908cbffd1d4",
+  "mao/rag/retrieval/hybrid.py": "cff63e35d9b614278432c2c3448d35d5ef96d205179b689ee5a10a0de69aeb20",
+  "mao/rag/retrieval/pipeline.py": "d544f891de6ea34441d4403bd53e826dd7d3a6092227577cc041129bd23f818b",
+  "mao/rag/retrieval_package.py": "85e9a330575f268d6ea4bb6de7ecf31a7f10518486f5017868f821bf3ae13af5",
+  "reports/w7s1/evalset/evalset.json": "552484115c00385ebf365876d245f3351342ece821afc1b3558b88467ff728c4",
+  "reports/w7s1/judgments/judgments.jsonl": "7d0e6c3467f4e2543f7784ec1fd56096a713515e5e89d34160c09fad9c7fe3a3",
+  "reports/w8/arms/extract/clf.json": "07accf443164556185d5bafcfa0f7ab2bc44205429d51b62735a86d3a5882891",
+  "reports/w8/arms/extract/const.json": "6f0e031a0114410de8738a3ab872f6d2bd00cced3bb310e33ce915ac5c15b2c8",
+  "reports/w8/arms/extract/escalate_hosted.json": "9d10b332c5399fbed387bd51a132006cfbf4aab1dfbf3cb429cd2f7f371d22c8",
+  "reports/w8/arms/extract/escalate_local.json": "0d2aa94da776317cc9b5bfaf76968ce30b1b6fc6ab351f82f695d62e516af623",
+  "reports/w8/arms/extract/llm.json": "47165642a742de807d6e8f22e2a21b9ed38612ec17c96defd7e3704dc67f0d47",
+  "reports/w8/arms/extract/random.json": "ef338ee8d493e7acbf6f21bdfde9f935bf5789d89930036914073dad2f1a92d6",
+  "reports/w8/arms/extract/rule.json": "c1fc56b385287d4034daeecafbd9a15f65928791f1683d2a683b18ad4ec2b3a4",
+  "reports/w8/arms/extract/slm_hosted_oss20b.json": "fb29a8191eb44fedbbb8fa3584a184ff0b42e168a625778c0fec43fcab43a786",
+  "reports/w8/arms/extract/slm_hosted_qwen.json": "0ddf1e5a4291b18b534468c00d5490fd99f101ac75a48045830b20603655ca24",
+  "reports/w8/arms/extract/slm_local_minicpm.json": "fc43dc88b26c062cb4624aae8a732055be1cc5551062b584e1e7ea8669d3567c",
+  "reports/w8/arms/extract/slm_local_qwen06.json": "b8a5b3219f822a88bc92c96756438f462b67e7c5a2aca354557a738ee40e1c15",
+  "reports/w8/arms/rewrite/clf.json": "a8cc30771e4631e773a63695dee2963b6d42598623a20dfa7e942e748a9c18c3",
+  "reports/w8/arms/rewrite/const.json": "00bfaf7e98d6371e823bba737f424620d257a379b5139caccfde1207a3644cff",
+  "reports/w8/arms/rewrite/llm.json": "2de7becb236a00922233c78adaf9ce20fddd8651f2fee99abdf75a806edb7ebc",
+  "reports/w8/arms/rewrite/random.json": "4cb0ba701931afc9128cbb91acef18fdb073609816fc22a391da00be768c7cae",
+  "reports/w8/arms/rewrite/rule.json": "9b8f9f7be656d58804b000c4e122a12fc43490a5a96014c7fdaf87493af661b3",
+  "reports/w8/arms/rewrite/slm_hosted_oss20b.json": "36ebd353ff4a173b6b2ba49ec0a0cd5d58779090390429989684d151bcfd0c69",
+  "reports/w8/arms/rewrite/slm_hosted_qwen.json": "677021b26d20edceaa29df5e11e316d07c1d7cb51e94b6520621c159693b3db0",
+  "reports/w8/arms/rewrite/slm_local_minicpm.json": "a7421311cb413ae8d7071047564c4467f2ea0b72a83e2d7be0d40b8252daa2a5",
+  "reports/w8/arms/rewrite/slm_local_qwen06.json": "f2193c7c4b73009426fb92c0fc862f404ae5ec771bf71ef15a2d18706499a65d",
+  "reports/w8/downstream/extract_queries/clf.json": "60ff22da6f01d8886329378fb3131aa49169ddc60df7611f95618439c4867167",
+  "reports/w8/downstream/extract_queries/const.json": "64335c97c000e9f8e05c6ec1f9b4fc7bd2f498f2db597205bace130f9bf31b41",
+  "reports/w8/downstream/extract_queries/llm.json": "2f6c60676b0b7b580508a9aa7c4a188219345438c206d6f59a8f00f831c059d8",
+  "reports/w8/downstream/extract_queries/random.json": "75d51a1fcf254828bc408cc75aa3d9efd81b4fbe53e891ce6ccfeeb1fb30c1c9",
+  "reports/w8/downstream/extract_queries/rule.json": "ce0acde4f2ceb5be2c9b98ab5c85cf09bb7dc926646357ad301d09f83ad18fe3",
+  "reports/w8/downstream/extract_queries/slm_hosted_oss20b.json": "68155164f8abd19b3c11f3a2b066d3e28ebe82eedfe5692fa67aae51e49c97b6",
+  "reports/w8/downstream/extract_queries/slm_hosted_qwen.json": "159f246365d72d5a143f131c82438f0a845e97b580965e29d4299d204aa9dd53",
+  "reports/w8/downstream/extract_queries/slm_local_minicpm.json": "d251773b60c7b9f74e8248a5fa1b522c5f576c7eb6e680a6471d1620a738f689",
+  "reports/w8/downstream/extract_queries/slm_local_qwen06.json": "9f8fd2e76a63b56362341df3fa8195a94a74c1a76292ab6644b82089946fa460",
+  "scripts/w7s1_common.py": "02ed5e5dc44a260e97635066f96e439ee7dea1c8587a95ef99f40ec28b94ff85",
+  "scripts/w7s1_evalset.py": "4f834c51f4490c237eb192bc22f16209052b1a722b81fed4faf64d5fff0f422f",
+  "scripts/w7s1_graph.py": "8fe445771b997d81bd0ceab2177e781d9b8f44019499680df837a696a0089ef6",
+  "scripts/w8_downstream.py": "854e49dd4a95002da4c96c47d9b6e0db1c6b2eafe5cad6a8af4a9d78d03ebfbe",
+  "scripts/w8_select.py": "bd64a356016f30870dd7fef88bd96f96b4b25d1326694bac30e820888aed71a0"
+ }
+}

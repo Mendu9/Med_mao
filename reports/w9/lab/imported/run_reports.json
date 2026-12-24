@@ -1,0 +1,1431 @@
+[
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "5379b443e61a861e0dc967106dced23cd4a6c36b",
+   "path": "reports/baseline.checkpoint.jsonl",
+   "sha256": "b2e409044d50b8062135af8a5a7140d600e2bf09909a01cfef2ad9aca13711a0",
+   "size": 47942
+  }
+ },
+ {
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "benchmark_fingerprint",
+   "benchmark_id",
+   "known_bias",
+   "notes",
+   "provenance",
+   "provenance_branch",
+   "schema",
+   "stages",
+   "subset"
+  ],
+  "report_schema": "mao.eval.run_record/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "31d4733c596bd00095b86b8443851d4e7014f3e3",
+   "path": "reports/baseline.json",
+   "sha256": "9cc9bb81d69f132b739e5d8bae7fb332e480951794d291334217cbf874d829d2",
+   "size": 68429
+  }
+ },
+ {
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": true,
+  "generated_utc": "2026-09-23T15:46:33+00:00",
+  "git_sha": "13fb3b35586a6264f71b926ab70f53ca44c55517-dirty",
+  "keys": [
+   "baseline_chunker_id",
+   "benchmark_fingerprint",
+   "benchmark_id",
+   "bias_exposed",
+   "candidate_manifests",
+   "chunkers",
+   "code_head",
+   "combined_manifest_checksum",
+   "corpus",
+   "deferred",
+   "generated_utc",
+   "headline",
+   "known_bias",
+   "leg",
+   "library_versions",
+   "metrics",
+   "protocol",
+   "query_text",
+   "reference_chunk_digest",
+   "reference_digest_matches_shipped",
+   "schema",
+   "stage",
+   "subsets",
+   "task"
+  ],
+  "report_schema": "mao.reports.w4.chunking_benchmark/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "4e8d8cef4188bd852484f340c7e5840c7823743c",
+   "path": "reports/w4/chunking/chunking_benchmark.json",
+   "sha256": "337256fb4318893edf4619c56784cf8dcdbf65ab745a80f0e7c848380f5fa501",
+   "size": 84286
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-23T16:21:44+00:00",
+  "git_sha": null,
+  "keys": [
+   "arm_fingerprint",
+   "arms",
+   "benchmark",
+   "comparisons",
+   "generated_utc",
+   "known_bias",
+   "notes",
+   "provenance",
+   "reproduction_check",
+   "results",
+   "schema",
+   "subset"
+  ],
+  "report_schema": "mao.eval.fusion_ablation/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "aec6ab81d07a410c23e2f525418236cafd823c93",
+   "path": "reports/w4/graph/ablation/ablation.json",
+   "sha256": "637bde0821de0df224fd6ed3421811b8383a825d77b9a5173ce751baece865a5",
+   "size": 204159
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-23T16:50:34+00:00",
+  "git_sha": null,
+  "keys": [
+   "arm_fingerprint",
+   "arms",
+   "benchmark",
+   "comparisons",
+   "generated_utc",
+   "known_bias",
+   "notes",
+   "provenance",
+   "reproduction_check",
+   "results",
+   "schema",
+   "subset"
+  ],
+  "report_schema": "mao.eval.fusion_ablation/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "fe01d3f48f0fc3677f66089f19b5fb3031357e59",
+   "path": "reports/w4/graph/ablation_noise_hashseed12345/ablation.json",
+   "sha256": "f000a4dbeadb2282571f09600aff4508311b02efec9ddc23f44786f6f5b83f6d",
+   "size": 87008
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T16:31:33+00:00",
+  "git_sha": null,
+  "keys": [
+   "audit",
+   "edge_provenance_schema",
+   "generated_utc",
+   "input",
+   "load_time_view",
+   "notes",
+   "schema"
+  ],
+  "report_schema": "mao.graph.provenance_audit/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "67fad546fe40280070c73fde1d17dceabf3afb60",
+   "path": "reports/w4/graph/graph_provenance_audit.json",
+   "sha256": "41c54d6bacee9d260c222bd1f0a733e53df0c29ecaa4c4156acddfe2480fc4cc",
+   "size": 5421
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-23T15:55:49+00:00",
+  "git_sha": null,
+  "keys": [
+   "arms",
+   "benchmark",
+   "caveats",
+   "code_sha",
+   "comparisons",
+   "corpus",
+   "generated_utc",
+   "headline",
+   "manifests",
+   "not_taken",
+   "protocol",
+   "query_form",
+   "retriever_id",
+   "schema",
+   "selection",
+   "stage",
+   "stopwords_digest",
+   "task",
+   "tie_break",
+   "tokenizers",
+   "top_k"
+  ],
+  "report_schema": "mao.reports.w4.sparse_benchmark/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "26eb3728d5f1a4f5c4a022ee013f7f6e90b03b47",
+   "path": "reports/w4/sparse/sparse_benchmark.json",
+   "sha256": "b593e281942cd0d69591f6e8c529b13ff1caa59bc6c3e21963eeef84c9e66a34",
+   "size": 67433
+  }
+ },
+ {
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": true,
+  "generated_utc": "2026-09-24T12:33:37+00:00",
+  "git_sha": "3e82bae32b3e6d12b42c73ed30b5811f6e76add0-dirty",
+  "keys": [
+   "artifact_root",
+   "benchmark_fingerprint",
+   "benchmark_id",
+   "bias_exposed",
+   "build_environment",
+   "candidate_manifests",
+   "cells",
+   "code_head",
+   "combined_manifest_checksum",
+   "comparisons",
+   "corpus",
+   "generated_utc",
+   "headline",
+   "hf_cache",
+   "incumbent_whole_document_chunk_digest_matches_shipped",
+   "known_bias",
+   "leg",
+   "limitations",
+   "metrics",
+   "plan",
+   "protocol",
+   "registry",
+   "schema",
+   "stage",
+   "subsets",
+   "task"
+  ],
+  "report_schema": "mao.reports.w5.dense_benchmark/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "51c303896a6d82c33eba780c2b76d9037ed54974",
+   "path": "reports/w5/dense/dense_benchmark.json",
+   "sha256": "998fe65ac44f5314dfd2fdb55b3ceb6135bd74cf67e29867df9c01c6f2181ae3",
+   "size": 155359
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-24T13:26:22+00:00",
+  "git_sha": null,
+  "keys": [
+   "encoders",
+   "generated_utc",
+   "host",
+   "s1",
+   "sample",
+   "schema",
+   "threads"
+  ],
+  "report_schema": "mao.reports.w5.dense_resource_probe/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "a6b1f16c5c17d61f4a5058ca8e6f4b8f47e61d39",
+   "path": "reports/w5/dense/resource_probe.json",
+   "sha256": "cc7885b02c6656e1a4dfb7cdeb906393eadd43fd372a76d100446b055906d865",
+   "size": 1964
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-24T13:16:03+00:00",
+  "git_sha": null,
+  "keys": [
+   "ann_vs_exact",
+   "artifact",
+   "backend",
+   "collection",
+   "first_replay",
+   "generated_utc",
+   "index_state_at_ann",
+   "schema",
+   "second_replay",
+   "second_replay_is_noop",
+   "served_collection_after",
+   "served_collection_before",
+   "served_collection_unchanged"
+  ],
+  "report_schema": "mao.reports.w5.replay/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "14802b27d7407bc9d4c0c67f06b5b472efdf0920",
+   "path": "reports/w5/j2/replay_accepted.json",
+   "sha256": "4772dbb3bca92761bb2b54a08c5ce9e735c67bb7c51937558d2b0a12750c39c9",
+   "size": 5619
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-24T13:19:27+00:00",
+  "git_sha": null,
+  "keys": [
+   "ann_vs_exact",
+   "artifact",
+   "backend",
+   "collection",
+   "first_replay",
+   "generated_utc",
+   "index_state_at_ann",
+   "schema",
+   "second_replay",
+   "second_replay_is_noop",
+   "served_collection_after",
+   "served_collection_before",
+   "served_collection_unchanged"
+  ],
+  "report_schema": "mao.reports.w5.replay/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "572aa24e226a9117785db74ba72fdef3745f61bf",
+   "path": "reports/w5/j2/replay_ann_section_aware.json",
+   "sha256": "42c882fd67092018f9e4a20b2e8f1d689808ea28745e401fb87b59a327f4a16e",
+   "size": 6803
+  }
+ },
+ {
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": true,
+  "generated_utc": "2026-09-24T06:04:34+00:00",
+  "git_sha": null,
+  "keys": [
+   "arms",
+   "backend",
+   "benchmark_fingerprint",
+   "benchmark_id",
+   "bias_exposed",
+   "chunker_id",
+   "corpus",
+   "deferred",
+   "designed_difference",
+   "documents",
+   "generated_utc",
+   "known_bias",
+   "library_versions",
+   "protocol",
+   "queries",
+   "ranking_agreement",
+   "runs",
+   "schema",
+   "task",
+   "vocabulary"
+  ],
+  "report_schema": "mao.reports.w5.native_sparse_benchmark/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "fe1a5704d6b2e358cb2c49e41407c9e06e23d0bb",
+   "path": "reports/w5/vector/native_sparse_benchmark.json",
+   "sha256": "12173e785ea0cc0a95e5d85cfbe7fe1e599bb488d3e5a46da681e6c8b18010e7",
+   "size": 16781
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-24T12:42:43+00:00",
+  "git_sha": null,
+  "keys": [
+   "admitted_documents_absent",
+   "c2_chunk_id_points",
+   "collection",
+   "declared",
+   "distinct_documents",
+   "documents_in_pinned_corpus",
+   "findings",
+   "generated_utc",
+   "matches_declared_identity",
+   "observed_config",
+   "payload_key_coverage",
+   "points",
+   "points_in_pinned_corpus",
+   "schema",
+   "target",
+   "task",
+   "top_documents_by_points",
+   "topology_vs_contract",
+   "workspace"
+  ],
+  "report_schema": "mao.reports.w5.collection_audit/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "88415eb3eda4736227b0b8514385b7332232e041",
+   "path": "reports/w5/vector/served_collection_audit.json",
+   "sha256": "7eab28cb4b008947e864db09adcab56d4504dc557b6405ab4741a680547c26b0",
+   "size": 2737
+  }
+ },
+ {
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": true,
+  "generated_utc": "2026-09-25T08:41:01+00:00",
+  "git_sha": "dd1802f15762d92afc7a67250e9ef961a17cbd8f",
+  "keys": [
+   "PYTHONHASHSEED",
+   "arms",
+   "benchmark_fingerprint",
+   "benchmark_id",
+   "bias_exposed",
+   "common_identity",
+   "comparisons",
+   "families",
+   "generated_utc",
+   "git_sha",
+   "graph",
+   "known_bias",
+   "latency",
+   "leg_lists_sha256",
+   "native",
+   "protocol",
+   "query_expansion",
+   "schema",
+   "selection",
+   "sensitivity",
+   "stage",
+   "subsets",
+   "task"
+  ],
+  "report_schema": "mao.reports.w6.fusion_benchmark/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "918c59c88a5e70667563537f6bffdf88ce3ed368",
+   "path": "reports/w6/fusion/fusion_benchmark.json",
+   "sha256": "cbfc164af93b6a9b983f36ebbe7c292c937cde86fc4b6c94e9e56656ed323f49",
+   "size": 270293
+  }
+ },
+ {
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": true,
+  "generated_utc": "2026-09-25T13:06:24+00:00",
+  "git_sha": "055ed80287116eb0ecf2893a5cbb648d4c349e58-dirty",
+  "keys": [
+   "arms",
+   "benchmark_fingerprint",
+   "benchmark_id",
+   "bias_exposed",
+   "bound",
+   "comparisons",
+   "frozen_fusion",
+   "generated_utc",
+   "git_sha",
+   "known_bias",
+   "latency_source",
+   "protocol",
+   "registry",
+   "schema",
+   "scores_sha256",
+   "selection",
+   "stages",
+   "task"
+  ],
+  "report_schema": "mao.reports.w6.rerank_benchmark/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "d0333e0ca208212a560e6b40c2cb28d0a7942246",
+   "path": "reports/w6/rerank/rerank_benchmark.json",
+   "sha256": "86f4e4133e8854971221791392f47421c176e3f681b8a7b7b7c19b1eba1384f4",
+   "size": 157631
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T12:57:38+00:00",
+  "git_sha": "055ed80287116eb0ecf2893a5cbb648d4c349e58-dirty",
+  "keys": [
+   "S1",
+   "candidates",
+   "cost_note",
+   "device",
+   "generated_utc",
+   "git_sha",
+   "schema",
+   "specs"
+  ],
+  "report_schema": "mao.reports.w6.rerank_resource_probe/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "da93e357b875d24dafda11b17667fa8cc9a7630f",
+   "path": "reports/w6/rerank/resource_probe.json",
+   "sha256": "5ac983fd12b53c6421c5c4a0dbdb20f4fda41ee4d4e048943404e6e1482a8f1b",
+   "size": 5035
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T06:37:22+00:00",
+  "git_sha": "b22d387d7de99057ca563727937b1b9ad1d07e3a-dirty",
+  "keys": [
+   "PYTHONHASHSEED",
+   "access",
+   "collections",
+   "depths",
+   "encoder",
+   "generated_utc",
+   "git_sha",
+   "hnsw_ef_grid",
+   "latency",
+   "queries",
+   "query_form",
+   "recall_floor",
+   "schema",
+   "threads"
+  ],
+  "report_schema": "mao.reports.w6.ann_depth/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "0300e117db47cb57dd93ca970cc2c21be13b4d64",
+   "path": "reports/w6/w60/ann_depth.json",
+   "sha256": "86d76d5a13314278f0dfe7da7b5f7d683ef66a04abef4b8645a608f2c9fcbcd5",
+   "size": 6354
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T06:31:14+00:00",
+  "git_sha": null,
+  "keys": [
+   "arm_fingerprint",
+   "arms",
+   "benchmark",
+   "comparisons",
+   "generated_utc",
+   "known_bias",
+   "notes",
+   "provenance",
+   "reproduction_check",
+   "results",
+   "schema",
+   "subset"
+  ],
+  "report_schema": "mao.eval.fusion_ablation/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "8304f30f19935515b4aa18fe41ba2e369455698b",
+   "path": "reports/w6/w60/repeatability/hashseed_0/ablation.json",
+   "sha256": "6f681a6bae548377636adda433705151c9048ceb56969f2c7954bd7b674ab50a",
+   "size": 44356
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T06:37:46+00:00",
+  "git_sha": null,
+  "keys": [
+   "arm_fingerprint",
+   "arms",
+   "benchmark",
+   "comparisons",
+   "generated_utc",
+   "known_bias",
+   "notes",
+   "provenance",
+   "reproduction_check",
+   "results",
+   "schema",
+   "subset"
+  ],
+  "report_schema": "mao.eval.fusion_ablation/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "3c2192ea6be5c5444cc8cd7ad83933cda1b3e118",
+   "path": "reports/w6/w60/repeatability/hashseed_1/ablation.json",
+   "sha256": "24f60f54e5b7e3477fc454785b183d04e548e2dee7ce92476c7fea636e2a44ad",
+   "size": 44375
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T06:44:06+00:00",
+  "git_sha": null,
+  "keys": [
+   "arm_fingerprint",
+   "arms",
+   "benchmark",
+   "comparisons",
+   "generated_utc",
+   "known_bias",
+   "notes",
+   "provenance",
+   "reproduction_check",
+   "results",
+   "schema",
+   "subset"
+  ],
+  "report_schema": "mao.eval.fusion_ablation/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "c2b73ba81aab713a2cf86af1d9af9e0990f281eb",
+   "path": "reports/w6/w60/repeatability/hashseed_12345/ablation.json",
+   "sha256": "b2b26d3d56cb13c0b298b970d2d70e99b7cb4c77b868863c6c9681961909162c",
+   "size": 44379
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T06:31:11+00:00",
+  "git_sha": "b22d387d7de99057ca563727937b1b9ad1d07e3a-dirty",
+  "keys": [
+   "before_fix",
+   "collection",
+   "comparison",
+   "generated_utc",
+   "git_sha",
+   "runs",
+   "schema",
+   "subset",
+   "what"
+  ],
+  "report_schema": "mao.reports.w6.fusion_repeatability/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "69693bf7fd555c30bdb288640ec3405408c792c3",
+   "path": "reports/w6/w60/repeatability/repeatability.json",
+   "sha256": "9d15d1db34a25e854790387ec10a52d5692f4fd899d7068b7a42b5c5bbee6ded",
+   "size": 1720
+  }
+ },
+ {
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": true,
+  "generated_utc": "2026-09-25T17:28:07+00:00",
+  "git_sha": "b20d9b20ad80768b1636d34adec4767b648956f4-dirty",
+  "keys": [
+   "PYTHONHASHSEED",
+   "arms",
+   "benchmark_fingerprint",
+   "benchmark_id",
+   "bias_exposed",
+   "generated_utc",
+   "git_sha",
+   "graph",
+   "identities",
+   "known_bias",
+   "latency",
+   "protocol",
+   "query_expansion",
+   "reference_comparisons",
+   "rule_chunk",
+   "rule_fusion",
+   "schema",
+   "selected_fusion",
+   "stage",
+   "subsets",
+   "task",
+   "w6_reproduction"
+  ],
+  "report_schema": "mao.reports.w7.package_evaluation/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "c5a82c718eb38ffb99b6e8a1786bada4a2d3c9d9",
+   "path": "reports/w7/eval/fusion_stage.json",
+   "sha256": "c16691254522cf897d8bae4097a51e034b4750f1c5e2ec9faa2971c79e41c71e",
+   "size": 143309
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-26T00:13:11+00:00",
+  "git_sha": null,
+  "keys": [
+   "comparisons",
+   "components",
+   "cost_S1",
+   "generated_utc",
+   "known_bias",
+   "requirement",
+   "schema",
+   "selected_fusion"
+  ],
+  "report_schema": "mao.reports.w7.pareto/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "9a5eb912f22fb4344ca036bed7ad32fe0f321acf",
+   "path": "reports/w7/eval/pareto.json",
+   "sha256": "b68e8543b75ef2c8af764ac202cea738b1ba4395d2aa6d4e9a1ab6e6c03d9832",
+   "size": 21024
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T18:04:45+00:00",
+  "git_sha": null,
+  "keys": [
+   "arms",
+   "bound",
+   "comparisons",
+   "decision",
+   "generated_utc",
+   "latency_missing_for",
+   "latency_source",
+   "schema",
+   "scores_sha256",
+   "selected_fusion",
+   "stage",
+   "top_n",
+   "uncertainty"
+  ],
+  "report_schema": "mao.reports.w7.package_evaluation/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "4ec8aef86c51b132f9fdb9bb73f06636ce85cc6f",
+   "path": "reports/w7/eval/rerank_stage.json",
+   "sha256": "f167ad39a49a2d6fd0f7613c8523ab16638212dad75939337fd58e37cafacfee",
+   "size": 47001
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T18:49:02+00:00",
+  "git_sha": "6d0a1c657b59fa2aec96534deafeb98fe197b021-dirty",
+  "keys": [
+   "S1",
+   "fallback",
+   "generated_utc",
+   "git_sha",
+   "host",
+   "rerankers",
+   "schema",
+   "selected_fusion",
+   "top_n"
+  ],
+  "report_schema": "mao.reports.w7.resource_probe/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "b6606adf1579aeb9ba2d5c720bf4d8bdb0f0cbab",
+   "path": "reports/w7/eval/resource_probe.json",
+   "sha256": "96feed4c8fb5776812f60fcbbe3edce048f587a3d352d3163a05da5fb8166efd",
+   "size": 1972
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T18:49:05+00:00",
+  "git_sha": null,
+  "keys": [
+   "arm_fingerprint",
+   "arms",
+   "benchmark",
+   "comparisons",
+   "generated_utc",
+   "known_bias",
+   "notes",
+   "provenance",
+   "reproduction_check",
+   "results",
+   "schema",
+   "subset"
+  ],
+  "report_schema": "mao.eval.fusion_ablation/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "807655479632f5ce00f65bea241a778e6a6abe83",
+   "path": "reports/w7/incumbent/fusion/ablation.json",
+   "sha256": "f922e59039e55348da98ff663280514433fbe4c9f34375e30476ee71567753a3",
+   "size": 348373
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "collection_read",
+   "requested"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "ff0da9692134d7e54bfab13ac744e782288251e9",
+   "path": "reports/w7/incumbent/fusion/collection.json",
+   "sha256": "f0b6471a02291edea6c083b50e9b94baa1629203cb2018a7dcb0b773ea373b66",
+   "size": 107
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T22:43:33+00:00",
+  "git_sha": "6d0a1c657b59fa2aec96534deafeb98fe197b021-dirty",
+  "keys": [
+   "collection",
+   "generated_utc",
+   "git_sha",
+   "latency_note",
+   "queries",
+   "reranker",
+   "schema",
+   "subset",
+   "threads",
+   "top_k",
+   "top_n"
+  ],
+  "report_schema": "mao.reports.w7.incumbent_rerank/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "090d8eeaa917b3455cbd22d98e3c001e97c1d905",
+   "path": "reports/w7/incumbent/rerank/incumbent_rerank.json",
+   "sha256": "4ee73f9ff50ff6551e82856b7ca251a48411d423e6d3fd5d7c55d646f88ea9a4",
+   "size": 103817
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-26T02:53:15+00:00",
+  "git_sha": null,
+  "keys": [
+   "alias",
+   "collection",
+   "generated_utc",
+   "legacy",
+   "legacy_unchanged",
+   "package",
+   "package_digest",
+   "previous_target",
+   "schema",
+   "verification_before_switch"
+  ],
+  "report_schema": "mao.reports.w7.alias/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "9839f01540ab2405c9e525f460c86ff8340f24ab",
+   "path": "reports/w7/promotion/alias.json",
+   "sha256": "a685f7ed5384e0e969f475a7045ccdf4e86ce870b47066e824a1c42771a14277",
+   "size": 2613
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-26T02:01:49+00:00",
+  "git_sha": null,
+  "keys": [
+   "collection",
+   "dense_artifact",
+   "generated_utc",
+   "hybrid_identity",
+   "hybrid_identity_digest",
+   "legacy",
+   "legacy_unchanged",
+   "replay",
+   "schema"
+  ],
+  "report_schema": "mao.reports.w7.hybrid_replay/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "c2903bba1911e825911a552dd610ae70d0c7ddb3",
+   "path": "reports/w7/promotion/hybrid_replay.json",
+   "sha256": "53d6b39b6f178c5e6510d9624b9459c5aa9e4fc79fce08c8b45ab8cfac32b06c",
+   "size": 3363
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-26T02:58:50+00:00",
+  "git_sha": "5c82d0240b266e622a068b16500e021f9025767d-dirty",
+  "keys": [
+   "comparisons",
+   "generated_utc",
+   "git_sha",
+   "identical_document_rankings",
+   "identical_top10",
+   "latency_ms",
+   "note",
+   "package",
+   "package_digest",
+   "queries",
+   "reproduced",
+   "schema",
+   "threads"
+  ],
+  "report_schema": "mao.reports.w7.request_path_reproduction/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "f9d1d5711306c59f87d956ccccd9c72b43d7f080",
+   "path": "reports/w7/promotion/request_path_reproduction.json",
+   "sha256": "e35265feeacac399beec2106f0c0a540cf1ca6f1ab787d771e3311de81b4214f",
+   "size": 11847
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "baseline",
+   "contract",
+   "evalset_sha256",
+   "final_package",
+   "judging",
+   "owner_decisions",
+   "rows",
+   "schema"
+  ],
+  "report_schema": "mao.w7s1.retrieval_decision_matrix/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "884e448ad57ac79f67eee0a2472844ec0c9854dc",
+   "path": "reports/w7/promotion/retrieval_decision_matrix.json",
+   "sha256": "0768f501cbd6a3450ce59ff17dce2f364ffe10df4d72dc30d13221e8d2068a81",
+   "size": 31432
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-26T04:41:01+00:00",
+  "git_sha": "d034603d32ac24539495d97aa21bc76e9d79587f",
+  "keys": [
+   "decoy",
+   "full_rollback",
+   "generated_utc",
+   "git_sha",
+   "package",
+   "package_digest",
+   "passed",
+   "schema",
+   "scope",
+   "steps"
+  ],
+  "report_schema": "mao.reports.w7.rollback_drill/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "7d0a8f852bb9331f7a238845814b4ca7f458dcbb",
+   "path": "reports/w7/promotion/rollback_drill.json",
+   "sha256": "9b8a256d343e1e87295e9bb4a38187667afcd346418417c1e9d822927edf1541",
+   "size": 1222
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-26T02:08:38+00:00",
+  "git_sha": null,
+  "keys": [
+   "collection",
+   "comparisons",
+   "depth",
+   "equivalent",
+   "generated_utc",
+   "identical_lists",
+   "identical_top10_documents",
+   "local_lists_sha256",
+   "max_abs_score_diff_on_shared_items",
+   "note",
+   "queries",
+   "residual",
+   "schema",
+   "server_lists_sha256"
+  ],
+  "report_schema": "mao.reports.w7.server_equivalence/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "69f9bb2e8d919f8c0109310ff1232f298415d0f4",
+   "path": "reports/w7/promotion/server_equivalence.json",
+   "sha256": "becc6eef123d354bce0859605471b24bfbe63ec17e73aa864d73d99924b388d6",
+   "size": 11632
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T16:51:25+00:00",
+  "git_sha": null,
+  "keys": [
+   "admitted_documents",
+   "artifact",
+   "census",
+   "collection",
+   "generated_utc",
+   "requirement",
+   "schema",
+   "verification",
+   "verified",
+   "writes"
+  ],
+  "report_schema": "mao.reports.w7.replay_verification/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "d2c4c8572e3a1fca6474a0c294473d7ce368f58c",
+   "path": "reports/w7/replay/9b2c6e5ac067/replay_verification.json",
+   "sha256": "28fb36f6af5a300dea39fdd16d61a827d4e9da5aeb732c7053829cb9cf383850",
+   "size": 3365
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": "2026-09-25T16:51:34+00:00",
+  "git_sha": null,
+  "keys": [
+   "admitted_documents",
+   "artifact",
+   "census",
+   "collection",
+   "generated_utc",
+   "requirement",
+   "schema",
+   "verification",
+   "verified",
+   "writes"
+  ],
+  "report_schema": "mao.reports.w7.replay_verification/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "33364f2bb294be0e1a736171618d6d689be2522c",
+   "path": "reports/w7/replay/e9e0f4cda01f/replay_verification.json",
+   "sha256": "daa04bf5d5487a559230041168252a9dc199c17b013b747a39571b19817f3884",
+   "size": 3185
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "by_category_all_splits",
+   "deciding",
+   "evalset_sha256",
+   "graph_identity",
+   "held_out_vs_A",
+   "judged_pairs",
+   "n",
+   "primary",
+   "schema",
+   "seed_linking",
+   "selected_weights",
+   "summary",
+   "unique_relevant_added_over_A"
+  ],
+  "report_schema": "mao.w7s1.ablation_scores/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "8c624a926b3e92a8c42996b3ccb976b5056f07ef",
+   "path": "reports/w7s1/ablation/ablation_scores.json",
+   "sha256": "a0bf7595e7de0665163b63a3cb6858a991b85aea67de32caacf58d9270afe6e3",
+   "size": 16337
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "S1",
+   "added_p50_ms_over_A",
+   "n",
+   "note",
+   "p50_ms",
+   "p95_ms"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "ed193146ba38cd954d427f2372e596256de1f597",
+   "path": "reports/w7s1/ablation/latency.json",
+   "sha256": "be68f5cbc16c1dd0dd5bee4fbb47a920f52326f54de73b59b2056e47b27a461f",
+   "size": 564
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "PYTHONHASHSEED",
+   "evalset_sha256",
+   "graph_identity",
+   "package",
+   "package_digest",
+   "questions",
+   "schema",
+   "selected_weights"
+  ],
+  "report_schema": "mao.w7s1.ablation_lists/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "efb345169339cd058c67e5c358e096624f22393e",
+   "path": "reports/w7s1/ablation/lists.json",
+   "sha256": "86b37e837ce6e098ae666929b4237e0ff66855a108d7c1a72dbf25f670fd2ae9",
+   "size": 30008545
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "evalset_sha256",
+   "passage_export_sha256",
+   "questions",
+   "schema",
+   "split_rule"
+  ],
+  "report_schema": "mao.w7s1.evalset/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "68e269c1b951326c786d0416b621497de0588362",
+   "path": "reports/w7s1/evalset/evalset.json",
+   "sha256": "552484115c00385ebf365876d245f3351342ece821afc1b3558b88467ff728c4",
+   "size": 127859
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "by_type",
+   "overall"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "fdf7812a2d7a52c3ab929dfdefc74f177830b7b2",
+   "path": "reports/w7s1/graph/edge_precision.json",
+   "sha256": "f4359ad868211d653cf261e1690d2cfc6095b272a4f230fb87836f57e413ecfd",
+   "size": 3626
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "edges",
+   "graph_identity",
+   "seed"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "8d4098a7a8150981a0beafb6098fe4a156142b7d",
+   "path": "reports/w7s1/graph/edge_sample.json",
+   "sha256": "348b28db60d6622b4d9a025164216d60d6abedaa0659846d4f9a3a14dcb2c744",
+   "size": 186080
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "agreement",
+   "by_gold_type_overlap_typed",
+   "exact",
+   "graph_identity",
+   "linking",
+   "overlap",
+   "passages",
+   "typed_exact",
+   "unplaced_gold_mentions"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "81d2d00ba3b0e80b1559726ab6087bbd536b2766",
+   "path": "reports/w7s1/graph/ner_linking_evaluation.json",
+   "sha256": "d19961a96f749ab554dfd7cc18467ae3319890d536edcdfe6d5bdcfc2a2cb799",
+   "size": 1609
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "all",
+   "by_category",
+   "by_split",
+   "evalset_sha256",
+   "funnel",
+   "graph_identity",
+   "questions"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "eb35d51cdee8db7fc9cdafeb1bfa3ca44fa0c080",
+   "path": "reports/w7s1/graph/path_coverage.json",
+   "sha256": "7581f043e6df1dc571dd5dd23a052d50528e02d5145d855205905f171ef4e77b",
+   "size": 19084
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "builds",
+   "byte_identical",
+   "method",
+   "provenance_check_all_edges",
+   "schema"
+  ],
+  "report_schema": "mao.w7s1.graph_rebuild/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "13ae5c32ccbb8dde0f457169e718221b23a66217",
+   "path": "reports/w7s1/graph/rebuild_and_provenance.json",
+   "sha256": "28af787cddc08d078d736e2d835fcf89d6c279888443d668affe38e664d124b5",
+   "size": 1433
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "double_judged_pairs",
+   "hop_support_kappa",
+   "owner_relevant_rate",
+   "pair_relevance_agreement",
+   "pair_relevance_kappa",
+   "round",
+   "rule"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "d02d846807c82b48899bd1c1199b2cde013d4d9a",
+   "path": "reports/w7s1/judgments/agreement_r1.json",
+   "sha256": "91cf8d928179a76a627eb9fc42d6f72bed01428827e8a42ea5efefbc8f885048",
+   "size": 267
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "double_judged_pairs",
+   "hop_support_kappa",
+   "owner_relevant_rate",
+   "pair_relevance_agreement",
+   "pair_relevance_kappa",
+   "round",
+   "rule"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "3afda311be54671383719d80004896a74b3db402",
+   "path": "reports/w7s1/judgments/agreement_r2.json",
+   "sha256": "4737285bc7ee26726ebd293d5cfaf15b510624dd1e495caddbcd9dcef8a241c7",
+   "size": 265
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "aggregation",
+   "best_passage",
+   "questions",
+   "schema",
+   "spec",
+   "top_n"
+  ],
+  "report_schema": "mao.w7s1.rerank_lists/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "dafbacdb58c5a4a4106612a8c0039b2424f400cc",
+   "path": "reports/w7s1/rerank/lists.json",
+   "sha256": "f5cfa69423a6b6a87e135cc51e6e4c64f724266eefe01531006e1b7fb93e1d7b",
+   "size": 112568
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "all_answerable_means",
+   "answer_bearing_passage_located",
+   "cost",
+   "held_out",
+   "history",
+   "licence",
+   "schema",
+   "spec",
+   "top_n"
+  ],
+  "report_schema": "mao.w7s1.rerank_diagnostic/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "b0620fdad3d0f1ed228738169c8628a8a7d05ad0",
+   "path": "reports/w7s1/rerank/rerank_diagnostic.json",
+   "sha256": "f776f8d4407dfc66adcac8cf8883272ecd8053f2185594c4a152a4835fbd89d0",
+   "size": 2267
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "escalation",
+   "held_out",
+   "policies_considered",
+   "policies_meeting_bound",
+   "rule",
+   "runners_up",
+   "schema",
+   "selected",
+   "tuning"
+  ],
+  "report_schema": "mao.w7s1.sufficiency_calibration/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "f0206ab29f0aa9bdda215007699e097153f2de72",
+   "path": "reports/w7s1/sufficiency/calibration.json",
+   "sha256": "aeebada1ce4d841b8b5174133b96e7e68b9827b90fa594f1e5ac569a3ecbef79",
+   "size": 3700
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "all",
+   "external_relevant_available",
+   "held_out",
+   "tuning",
+   "web_latency_ms"
+  ],
+  "report_schema": null,
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "0b21caa613bfe00c3fe384b4e8db64673848e489",
+   "path": "reports/w7s1/sufficiency/coverage.json",
+   "sha256": "25b51ce5593b8d5ff5a547fc2c2f373b1cb5302574debd8dc5d0533887b366ea",
+   "size": 2054
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "evalset_sha256",
+   "label_rule",
+   "package",
+   "questions",
+   "schema",
+   "threads"
+  ],
+  "report_schema": "mao.w7s1.sufficiency_served/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "980c19e6d469ccbb329c19fb3a5a972ae4b1c12a",
+   "path": "reports/w7s1/sufficiency/served.json",
+   "sha256": "dac5a2bcac434ec3c3a1ed5eeefb8b2bbcf1d92a06f06ab3bb6acc333aa21a77",
+   "size": 26579
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "auc",
+   "note",
+   "schema"
+  ],
+  "report_schema": "mao.w7s1.signal_auc/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "6d6d1344403c09825094ec19ed45a8aea101a3db",
+   "path": "reports/w7s1/sufficiency/signal_auc.json",
+   "sha256": "a1f84b8bf84a6d283e7b70e1aff6951ad6ee3b984e744523e09d4e19c7073f6a",
+   "size": 460
+  }
+ },
+ {
+  "benchmark_id": null,
+  "bias_exposed": null,
+  "generated_utc": null,
+  "git_sha": null,
+  "keys": [
+   "note",
+   "questions",
+   "schema",
+   "taken_utc"
+  ],
+  "report_schema": "mao.w7s1.web_snapshot/1.0.0",
+  "schema": "mao.evallab.imported_source/1.0.0",
+  "source": {
+   "git_blob": "67be76e1c966932c4c4a59b1243004a1aa7ffe94",
+   "path": "reports/w7s1/sufficiency/web_snapshot.json",
+   "sha256": "ca0f254016bfafc8507939957b3a12f5ae1aa6a49335d707c16a74d2754c12b8",
+   "size": 114118
+  }
+ }
+]

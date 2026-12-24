@@ -1,0 +1,34 @@
+{
+  "build_parameters": {
+    "granularity": "fixed-word-window",
+    "normalization": "none; spans index canonical C1 text",
+    "overlap": "32 words between consecutive windows",
+    "parent_child": "none",
+    "section_rules": "none",
+    "sentence_splitter": "none (windows cut at word boundaries)",
+    "span_source": "doc_char_count",
+    "target_words": 256,
+    "word_tokenizer": "nonspace: regex \\S+ (the unit str.split() counts)"
+  },
+  "chunker_id": "fixed-words@1.0.0/overlap_words=32,window_words=256,word_pattern=nonspace",
+  "index_kind": "chunk",
+  "manifest_id": "mao-chunk-candidate-fixed-words-v1",
+  "notes": "P2-4 CANDIDATE chunking (Wave 4). Not read by any loader: shipped manifests load by fixed filename from manifests/, so this file does not change combined_manifest_checksum(). The digest is over the sorted C2 chunk ids of Corpus V1 at the pinned source; re-derive with scripts/run_chunking_benchmark.py. Promotion is P2-12.",
+  "output": {
+    "integrity": "content_digest",
+    "items": 15662,
+    "kind": "derivation",
+    "name": "chunk_ids",
+    "observed_utc": "2026-09-23T15:46:33+00:00",
+    "sha256": "5194e761d0c42b6b9a9729a7ef3952d5ce66064e8fb8c87f0b41b220e8489899"
+  },
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "file": "documents.parquet",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "status": "candidate"
+}

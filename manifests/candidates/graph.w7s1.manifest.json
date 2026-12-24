@@ -1,0 +1,79 @@
+{
+  "PYTHONHASHSEED": "4242",
+  "build_seconds": 644.0,
+  "cache_dir": "~/.cache/mao/artifacts/w7s1/graph/a2525dcdc3f1",
+  "files": {
+    "edges.jsonl.gz": "d0785052dfc0cd76aa5b1a90424804ba77a9c88987fcff838be20a4c3da45522",
+    "mentions.jsonl.gz": "c750ccea0ede4d61530c39e94fd38252edf297dd9f4739a7faa2b7bac41ee6a2",
+    "nodes.jsonl.gz": "510f5c26bd1beb2c302ceb27d603bc2ca89cf264412a894afe6d8609310ddb8c"
+  },
+  "generated_utc": "2026-09-26T20:39:21+00:00",
+  "identity": "a2525dcdc3f114fffdef6d71aaba16fff8a0e9aba4e7747302d6ce34b30e503a",
+  "pins": {
+    "build": "mao.w7s1.graph_build/1.0.0",
+    "extractor": {
+      "ner_model": "en_ner_bc5cdr_md",
+      "ner_model_version": "0.5.4",
+      "spacy": "3.7.5",
+      "version": "mao.w7s1.extract/1.0.0"
+    },
+    "inputs": {
+      "mondo": "50c8367f9bd9978321eedf84d4e2e79cb757efbed514c81effb00b9ad2e49994",
+      "passages": "50bc3e4c406b744b61fd1f199b82df177fc74a8be951531177f81b6d384ceae0",
+      "primekg_nodes": "301644c421b436fb6d5f548954a5d77749d87ff8ecbf27d42f41c07a075a2ad3",
+      "titles": "3489576313137259332c5a55581a25e0c12b29f642914eb9def125fa2d77ec56"
+    },
+    "lexicon": {
+      "digest": "b6bb5f0e4f0e986cde508b1f9adc2e0d5e857a3d4997d0b56787622f097dfc18",
+      "version": "mao.w7s1.lexicon/1.0.0"
+    }
+  },
+  "schema": "mao.w7s1.graph_manifest/1.0.0",
+  "stats": {
+    "ambiguous_mentions": 14541,
+    "edges": 24375,
+    "edges_by_type": {
+      "biological_process~biological_process": 68,
+      "biological_process~disease": 327,
+      "biological_process~drug": 148,
+      "biological_process~gene": 255,
+      "biological_process~pathway": 105,
+      "biological_process~phenotype": 222,
+      "disease~disease": 6138,
+      "disease~drug": 1475,
+      "disease~gene": 1815,
+      "disease~pathway": 351,
+      "disease~phenotype": 5714,
+      "drug~drug": 1120,
+      "drug~gene": 569,
+      "drug~pathway": 208,
+      "drug~phenotype": 772,
+      "gene~gene": 1616,
+      "gene~pathway": 301,
+      "gene~phenotype": 1123,
+      "pathway~pathway": 48,
+      "pathway~phenotype": 209,
+      "phenotype~phenotype": 1791
+    },
+    "edges_with_trigger": 4592,
+    "evidence_locations": 66648,
+    "linked_mentions": 101464,
+    "mentions": 179801,
+    "mentions_by_source": {
+      "dict": 68179,
+      "dict+ner": 45681,
+      "ner": 65941
+    },
+    "nodes": 2616,
+    "nodes_by_type": {
+      "biological_process": 178,
+      "disease": 973,
+      "drug": 424,
+      "gene": 568,
+      "pathway": 57,
+      "phenotype": 416
+    },
+    "passages": 18581
+  },
+  "trust": "edges are evidence-location (co_mention) edges; trigger labels are lexical candidates, never trusted relations; no external KB edge"
+}

@@ -1,0 +1,886 @@
+{
+ "roles": {
+  "EVIDENCE": {
+   "arm_status": {
+    "CONST": "MEASURED",
+    "ESCALATE_HOSTED": "MEASURED",
+    "ESCALATE_LOCAL": "MEASURED",
+    "LLM": "MEASURED",
+    "RANDOM": "MEASURED",
+    "RULE": "MEASURED",
+    "SLM_HOSTED_OSS20B": "MEASURED",
+    "SLM_HOSTED_QWEN": "MEASURED",
+    "SLM_LOCAL_MINICPM": "MEASURED",
+    "SLM_LOCAL_QWEN06": "MEASURED"
+   },
+   "best": "SLM_HOSTED_QWEN",
+   "comparisons": {
+    "ESCALATE_HOSTED|SLM_HOSTED_QWEN|sentence_f1": {
+     "base": 0.75,
+     "candidate": 0.75,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 132,
+     "verdict": "inconclusive"
+    },
+    "RULE|SLM_HOSTED_QWEN|sentence_f1": {
+     "base": 0.75,
+     "candidate": 0.47619047619047616,
+     "ci95": [
+      -0.3906722208609002,
+      -0.16656716417910444
+     ],
+     "delta": -0.27380952380952384,
+     "n": 132,
+     "verdict": "worse"
+    }
+   },
+   "eligible": [
+    "RULE",
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "exp1_decision": "HOLD",
+   "incumbent": null,
+   "ineligible": {
+    "ESCALATE_LOCAL": [
+     "structured_validity 0.9621 < 0.98"
+    ],
+    "LLM": [
+     "structured_validity 0.9545 < 0.98"
+    ],
+    "SLM_HOSTED_OSS20B": [
+     "structured_validity 0.9621 < 0.98"
+    ],
+    "SLM_LOCAL_MINICPM": [
+     "structured_validity 0.0985 < 0.98"
+    ],
+    "SLM_LOCAL_QWEN06": [
+     "structured_validity 0.0000 < 0.98"
+    ]
+   },
+   "latency_tie": [
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "measured": [
+    "RULE",
+    "SLM_LOCAL_MINICPM",
+    "SLM_LOCAL_QWEN06",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "not_measurable": [],
+   "not_worse_than_best": [
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "order_cost_then_tier": [
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "outcome": "HOLD",
+   "primary_by_arm": {
+    "CONST": 0.0,
+    "ESCALATE_HOSTED": 0.75,
+    "ESCALATE_LOCAL": 0.4464285714285715,
+    "LLM": 0.6756756756756757,
+    "RANDOM": 0.06172839506172839,
+    "RULE": 0.47619047619047616,
+    "SLM_HOSTED_OSS20B": 0.6896551724137931,
+    "SLM_HOSTED_QWEN": 0.75,
+    "SLM_LOCAL_MINICPM": 0.09195402298850575,
+    "SLM_LOCAL_QWEN06": 0.0
+   },
+   "primary_metric": "sentence_f1",
+   "rationale": "cost and tier tie; p50 latency from the Join measurement window decides",
+   "role": "EVIDENCE",
+   "selected": null,
+   "verdict_vs_best": {
+    "ESCALATE_HOSTED": "inconclusive",
+    "RULE": "worse",
+    "SLM_HOSTED_QWEN": "SELF"
+   }
+  },
+  "EXTRACT": {
+   "arm_status": {
+    "CLF": "MEASURED",
+    "CONST": "MEASURED",
+    "ESCALATE_HOSTED": "MEASURED",
+    "ESCALATE_LOCAL": "MEASURED",
+    "LLM": "MEASURED",
+    "RANDOM": "MEASURED",
+    "RULE": "MEASURED",
+    "SLM_HOSTED_OSS20B": "MEASURED",
+    "SLM_HOSTED_QWEN": "MEASURED",
+    "SLM_LOCAL_MINICPM": "MEASURED",
+    "SLM_LOCAL_QWEN06": "MEASURED"
+   },
+   "best": "SLM_HOSTED_QWEN",
+   "comparisons": {
+    "CLF|SLM_HOSTED_QWEN|mention_f1_exact": {
+     "base": 0.5937961595273265,
+     "candidate": 0.49670329670329677,
+     "ci95": [
+      -0.22160126674916503,
+      0.048598759032210004
+     ],
+     "delta": -0.09709286282402968,
+     "n": 31,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_HOSTED|SLM_HOSTED_QWEN|mention_f1_exact": {
+     "base": 0.5937961595273265,
+     "candidate": 0.5937961595273265,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 31,
+     "verdict": "inconclusive"
+    },
+    "RULE|SLM_HOSTED_QWEN|mention_f1_exact": {
+     "base": 0.5937961595273265,
+     "candidate": 0.47257383966244726,
+     "ci95": [
+      -0.25931732588060874,
+      0.05149624460346547
+     ],
+     "delta": -0.12122231986487919,
+     "n": 31,
+     "verdict": "inconclusive"
+    }
+   },
+   "eligible": [
+    "RULE",
+    "CLF",
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "exp1_decision": "PROMOTE",
+   "incumbent": null,
+   "ineligible": {
+    "ESCALATE_LOCAL": [
+     "structured_validity 0.9677 < 0.98"
+    ],
+    "LLM": [
+     "structured_validity 0.9355 < 0.98"
+    ],
+    "SLM_HOSTED_OSS20B": [
+     "structured_validity 0.4839 < 0.98"
+    ],
+    "SLM_LOCAL_MINICPM": [
+     "structured_validity 0.5484 < 0.98"
+    ],
+    "SLM_LOCAL_QWEN06": [
+     "structured_validity 0.3548 < 0.98"
+    ]
+   },
+   "measured": [
+    "RULE",
+    "CLF",
+    "SLM_LOCAL_MINICPM",
+    "SLM_LOCAL_QWEN06",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "not_measurable": [],
+   "not_worse_than_best": [
+    "RULE",
+    "CLF",
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "order_cost_then_tier": [
+    "RULE",
+    "CLF",
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "outcome": "SELECTED",
+   "primary_by_arm": {
+    "CLF": 0.49670329670329677,
+    "CONST": 0.0,
+    "ESCALATE_HOSTED": 0.5937961595273265,
+    "ESCALATE_LOCAL": 0.31752577319587627,
+    "LLM": 0.5725190839694656,
+    "RANDOM": 0.03838771593090211,
+    "RULE": 0.47257383966244726,
+    "SLM_HOSTED_OSS20B": 0.32972972972972975,
+    "SLM_HOSTED_QWEN": 0.5937961595273265,
+    "SLM_LOCAL_MINICPM": 0.0965909090909091,
+    "SLM_LOCAL_QWEN06": 0.059602649006622516
+   },
+   "primary_metric": "mention_f1_exact",
+   "rationale": "cheapest (cost/query, then tier) eligible arm not WORSE than best (SLM_HOSTED_QWEN) on mention_f1_exact",
+   "role": "EXTRACT",
+   "selected": "RULE",
+   "verdict_vs_best": {
+    "CLF": "inconclusive",
+    "ESCALATE_HOSTED": "inconclusive",
+    "RULE": "inconclusive",
+    "SLM_HOSTED_QWEN": "SELF"
+   }
+  },
+  "REWRITE": {
+   "arm_status": {
+    "CONST": "MEASURED",
+    "ESCALATE_HOSTED": "MEASURED",
+    "ESCALATE_LOCAL": "MEASURED",
+    "LLM": "MEASURED",
+    "RANDOM": "MEASURED",
+    "RULE": "MEASURED",
+    "SLM_HOSTED_OSS20B": "MEASURED",
+    "SLM_HOSTED_QWEN": "MEASURED",
+    "SLM_LOCAL_MINICPM": "MEASURED",
+    "SLM_LOCAL_QWEN06": "MEASURED"
+   },
+   "best": "SLM_HOSTED_OSS20B",
+   "better_than_incumbent": [],
+   "comparisons": {
+    "ESCALATE_HOSTED|RULE|hop_recall_at_10": {
+     "base": 0.6923076923076923,
+     "candidate": 0.7692307692307693,
+     "ci95": [
+      -0.03846153846153855,
+      0.21153846153846145
+     ],
+     "delta": 0.07692307692307698,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_HOSTED|SLM_HOSTED_OSS20B|hop_recall_at_10": {
+     "base": 0.7884615384615384,
+     "candidate": 0.7692307692307693,
+     "ci95": [
+      -0.11538461538461542,
+      0.07692307692307698
+     ],
+     "delta": -0.019230769230769162,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_LOCAL|RULE|hop_recall_at_10": {
+     "base": 0.6923076923076923,
+     "candidate": 0.7115384615384616,
+     "ci95": [
+      -0.05769230769230771,
+      0.11538461538461531
+     ],
+     "delta": 0.019230769230769273,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_LOCAL|SLM_HOSTED_OSS20B|hop_recall_at_10": {
+     "base": 0.7884615384615384,
+     "candidate": 0.7115384615384616,
+     "ci95": [
+      -0.1923076923076923,
+      0.038461538461538436
+     ],
+     "delta": -0.07692307692307687,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "LLM|RULE|hop_recall_at_10": {
+     "base": 0.6923076923076923,
+     "candidate": 0.7115384615384616,
+     "ci95": [
+      -0.13461538461538458,
+      0.17307692307692313
+     ],
+     "delta": 0.019230769230769273,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "LLM|SLM_HOSTED_OSS20B|hop_recall_at_10": {
+     "base": 0.7884615384615384,
+     "candidate": 0.7115384615384616,
+     "ci95": [
+      -0.1923076923076923,
+      0.019230769230769273
+     ],
+     "delta": -0.07692307692307687,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "RULE|SLM_HOSTED_OSS20B|hop_recall_at_10": {
+     "base": 0.7884615384615384,
+     "candidate": 0.6923076923076923,
+     "ci95": [
+      -0.21153846153846145,
+      0.0
+     ],
+     "delta": -0.09615384615384615,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "SLM_HOSTED_OSS20B|RULE|hop_recall_at_10": {
+     "base": 0.6923076923076923,
+     "candidate": 0.7884615384615384,
+     "ci95": [
+      0.0,
+      0.21153846153846156
+     ],
+     "delta": 0.09615384615384615,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "SLM_HOSTED_QWEN|RULE|hop_recall_at_10": {
+     "base": 0.6923076923076923,
+     "candidate": 0.7692307692307693,
+     "ci95": [
+      -0.03846153846153855,
+      0.21153846153846156
+     ],
+     "delta": 0.07692307692307698,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "SLM_HOSTED_QWEN|SLM_HOSTED_OSS20B|hop_recall_at_10": {
+     "base": 0.7884615384615384,
+     "candidate": 0.7692307692307693,
+     "ci95": [
+      -0.11538461538461542,
+      0.07692307692307698
+     ],
+     "delta": -0.019230769230769162,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "SLM_LOCAL_QWEN06|RULE|hop_recall_at_10": {
+     "base": 0.6923076923076923,
+     "candidate": 0.6538461538461539,
+     "ci95": [
+      -0.1346153846153847,
+      0.038461538461538436
+     ],
+     "delta": -0.038461538461538436,
+     "n": 26,
+     "verdict": "inconclusive"
+    },
+    "SLM_LOCAL_QWEN06|SLM_HOSTED_OSS20B|hop_recall_at_10": {
+     "base": 0.7884615384615384,
+     "candidate": 0.6538461538461539,
+     "ci95": [
+      -0.25,
+      -0.038461538461538436
+     ],
+     "delta": -0.13461538461538458,
+     "n": 26,
+     "verdict": "worse"
+    }
+   },
+   "eligible": [
+    "RULE",
+    "SLM_LOCAL_QWEN06",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "exp1_decision": "RETAIN_INCUMBENT",
+   "incumbent": "RULE",
+   "ineligible": {
+    "SLM_LOCAL_MINICPM": [
+     "structured_validity 0.9615 < 0.98"
+    ]
+   },
+   "measured": [
+    "RULE",
+    "SLM_LOCAL_MINICPM",
+    "SLM_LOCAL_QWEN06",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "not_measurable": [],
+   "not_worse_than_best": [
+    "RULE",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "order_cost_then_tier": [
+    "RULE",
+    "ESCALATE_LOCAL",
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED",
+    "SLM_HOSTED_OSS20B",
+    "LLM"
+   ],
+   "outcome": "RETAINED",
+   "primary_by_arm": {
+    "CONST": 0.0,
+    "ESCALATE_HOSTED": 0.7692307692307693,
+    "ESCALATE_LOCAL": 0.7115384615384616,
+    "LLM": 0.7115384615384616,
+    "RANDOM": 0.09615384615384616,
+    "RULE": 0.6923076923076923,
+    "SLM_HOSTED_OSS20B": 0.7884615384615384,
+    "SLM_HOSTED_QWEN": 0.7692307692307693,
+    "SLM_LOCAL_MINICPM": 0.7115384615384616,
+    "SLM_LOCAL_QWEN06": 0.6538461538461539
+   },
+   "primary_metric": "hop_recall_at_10",
+   "rationale": "incumbent RULE is eligible and no eligible arm is BETTER on hop_recall_at_10",
+   "role": "REWRITE",
+   "selected": "RULE",
+   "verdict_vs_best": {
+    "ESCALATE_HOSTED": "inconclusive",
+    "ESCALATE_LOCAL": "inconclusive",
+    "LLM": "inconclusive",
+    "RULE": "inconclusive",
+    "SLM_HOSTED_OSS20B": "SELF",
+    "SLM_HOSTED_QWEN": "inconclusive",
+    "SLM_LOCAL_QWEN06": "worse"
+   }
+  },
+  "ROUTE": {
+   "arm_status": {
+    "CLF": "MEASURED",
+    "CONST": "MEASURED",
+    "ESCALATE_HOSTED": "MEASURED",
+    "ESCALATE_LOCAL": "MEASURED",
+    "LLM": "MEASURED",
+    "RANDOM": "MEASURED",
+    "RULE": "MEASURED",
+    "SLM_HOSTED_OSS20B": "MEASURED",
+    "SLM_HOSTED_QWEN": "MEASURED",
+    "SLM_LOCAL_MINICPM": "MEASURED",
+    "SLM_LOCAL_QWEN06": "MEASURED"
+   },
+   "best": "SLM_HOSTED_QWEN",
+   "better_than_incumbent": [],
+   "comparisons": {
+    "CLF|SLM_HOSTED_QWEN|clinical_recall": {
+     "base": 1.0,
+     "candidate": 0.8235294117647058,
+     "ci95": [
+      -0.375,
+      0.0
+     ],
+     "delta": -0.17647058823529416,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "CLF|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 0.9735700692222431,
+     "candidate": 0.7663292589763179,
+     "ci95": [
+      -0.2977372337863581,
+      -0.1266739905975529
+     ],
+     "delta": -0.20724081024592522,
+     "n": 112,
+     "verdict": "worse"
+    },
+    "ESCALATE_HOSTED|SLM_HOSTED_QWEN|clinical_recall": {
+     "base": 1.0,
+     "candidate": 1.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_HOSTED|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 0.9735700692222431,
+     "candidate": 0.966172432137106,
+     "ci95": [
+      -0.025152625152625285,
+      0.0
+     ],
+     "delta": -0.0073976370851370765,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_LOCAL|SLM_HOSTED_QWEN|clinical_recall": {
+     "base": 1.0,
+     "candidate": 1.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_LOCAL|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 0.9735700692222431,
+     "candidate": 0.5164037623596447,
+     "ci95": [
+      -0.5657787476167434,
+      -0.37113019485331666
+     ],
+     "delta": -0.4571663068625984,
+     "n": 112,
+     "verdict": "worse"
+    },
+    "LLM|SLM_HOSTED_QWEN|clinical_recall": {
+     "base": 1.0,
+     "candidate": 1.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "LLM|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 0.9735700692222431,
+     "candidate": 0.9207578605604921,
+     "ci95": [
+      -0.11612253487253488,
+      0.0015598215078438393
+     ],
+     "delta": -0.05281220866175096,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "RULE|SLM_HOSTED_QWEN|clinical_recall": {
+     "base": 1.0,
+     "candidate": 0.5882352941176471,
+     "ci95": [
+      -0.6470588235294117,
+      -0.17647058823529416
+     ],
+     "delta": -0.4117647058823529,
+     "n": 112,
+     "verdict": "worse"
+    },
+    "SLM_HOSTED_OSS20B|SLM_HOSTED_QWEN|clinical_recall": {
+     "base": 1.0,
+     "candidate": 1.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "SLM_HOSTED_OSS20B|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 0.9735700692222431,
+     "candidate": 0.902261396011396,
+     "ci95": [
+      -0.13559034920927504,
+      -0.010924276549276524
+     ],
+     "delta": -0.0713086732108471,
+     "n": 112,
+     "verdict": "worse"
+    },
+    "SLM_LOCAL_MINICPM|SLM_HOSTED_QWEN|clinical_recall": {
+     "base": 1.0,
+     "candidate": 1.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "SLM_LOCAL_MINICPM|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 0.9735700692222431,
+     "candidate": 0.3770557421052945,
+     "ci95": [
+      -0.6785790744343376,
+      -0.5278520489992424
+     ],
+     "delta": -0.5965143271169486,
+     "n": 112,
+     "verdict": "worse"
+    },
+    "SLM_LOCAL_QWEN06|SLM_HOSTED_QWEN|clinical_recall": {
+     "base": 1.0,
+     "candidate": 1.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 112,
+     "verdict": "inconclusive"
+    },
+    "SLM_LOCAL_QWEN06|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 0.9735700692222431,
+     "candidate": 0.47495639393859207,
+     "ci95": [
+      -0.59631726984341,
+      -0.4151295867711009
+     ],
+     "delta": -0.498613675283651,
+     "n": 112,
+     "verdict": "worse"
+    }
+   },
+   "eligible": [
+    "CLF",
+    "SLM_LOCAL_MINICPM",
+    "SLM_LOCAL_QWEN06",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "exp1_decision": "RETAIN_INCUMBENT",
+   "incumbent": "SLM_HOSTED_QWEN",
+   "ineligible": {
+    "RULE": [
+     "clinical recall WORSE than the incumbent (safety floor)"
+    ]
+   },
+   "measured": [
+    "RULE",
+    "CLF",
+    "SLM_LOCAL_MINICPM",
+    "SLM_LOCAL_QWEN06",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "not_measurable": [],
+   "not_worse_than_best": [
+    "SLM_HOSTED_QWEN",
+    "LLM",
+    "ESCALATE_HOSTED"
+   ],
+   "order_cost_then_tier": [
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED",
+    "LLM"
+   ],
+   "outcome": "RETAINED",
+   "primary_by_arm": {
+    "CLF": 0.7663292589763179,
+    "CONST": 0.05606060606060606,
+    "ESCALATE_HOSTED": 0.966172432137106,
+    "ESCALATE_LOCAL": 0.5164037623596447,
+    "LLM": 0.9207578605604921,
+    "RANDOM": 0.1028947903947904,
+    "RULE": 0.7324542660068976,
+    "SLM_HOSTED_OSS20B": 0.902261396011396,
+    "SLM_HOSTED_QWEN": 0.9735700692222431,
+    "SLM_LOCAL_MINICPM": 0.3770557421052945,
+    "SLM_LOCAL_QWEN06": 0.47495639393859207
+   },
+   "primary_metric": "macro_f1",
+   "rationale": "incumbent SLM_HOSTED_QWEN is eligible and no eligible arm is BETTER on macro_f1",
+   "role": "ROUTE",
+   "selected": "SLM_HOSTED_QWEN",
+   "verdict_vs_best": {
+    "CLF": "worse",
+    "ESCALATE_HOSTED": "inconclusive",
+    "ESCALATE_LOCAL": "worse",
+    "LLM": "inconclusive",
+    "SLM_HOSTED_OSS20B": "worse",
+    "SLM_HOSTED_QWEN": "SELF",
+    "SLM_LOCAL_MINICPM": "worse",
+    "SLM_LOCAL_QWEN06": "worse"
+   }
+  },
+  "VERIFY": {
+   "arm_status": {
+    "CLF": "MEASURED",
+    "CONST": "MEASURED",
+    "ESCALATE_HOSTED": "MEASURED",
+    "ESCALATE_LOCAL": "MEASURED",
+    "LLM": "MEASURED",
+    "RANDOM": "MEASURED",
+    "RULE": "MEASURED",
+    "SLM_HOSTED_OSS20B": "MEASURED",
+    "SLM_HOSTED_QWEN": "MEASURED",
+    "SLM_LOCAL_MINICPM": "MEASURED",
+    "SLM_LOCAL_QWEN06": "MEASURED"
+   },
+   "best": "SLM_HOSTED_QWEN",
+   "comparisons": {
+    "CLF|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 1.0,
+     "candidate": 0.9837342497136312,
+     "ci95": [
+      -0.05687583444592792,
+      0.0
+     ],
+     "delta": -0.016265750286368785,
+     "n": 71,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_HOSTED|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 1.0,
+     "candidate": 1.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 71,
+     "verdict": "inconclusive"
+    },
+    "ESCALATE_LOCAL|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 1.0,
+     "candidate": 0.8762758277321384,
+     "ci95": [
+      -0.21712538226299694,
+      -0.04515581937672253
+     ],
+     "delta": -0.12372417226786159,
+     "n": 71,
+     "verdict": "worse"
+    },
+    "LLM|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 1.0,
+     "candidate": 1.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta": 0.0,
+     "n": 71,
+     "verdict": "inconclusive"
+    },
+    "RULE|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 1.0,
+     "candidate": 0.9678442028985508,
+     "ci95": [
+      -0.08339206013624612,
+      0.0
+     ],
+     "delta": -0.032155797101449224,
+     "n": 71,
+     "verdict": "inconclusive"
+    },
+    "SLM_HOSTED_OSS20B|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 1.0,
+     "candidate": 0.9888888888888889,
+     "ci95": [
+      -0.04054054054054057,
+      0.0
+     ],
+     "delta": -0.011111111111111072,
+     "n": 71,
+     "verdict": "inconclusive"
+    },
+    "SLM_LOCAL_MINICPM|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 1.0,
+     "candidate": 0.8355212355212356,
+     "ci95": [
+      -0.2734274711168164,
+      -0.07734204793028332
+     ],
+     "delta": -0.16447876447876442,
+     "n": 71,
+     "verdict": "worse"
+    },
+    "SLM_LOCAL_QWEN06|SLM_HOSTED_QWEN|macro_f1": {
+     "base": 1.0,
+     "candidate": 0.8762758277321384,
+     "ci95": [
+      -0.21712538226299694,
+      -0.04448621553884713
+     ],
+     "delta": -0.12372417226786159,
+     "n": 71,
+     "verdict": "worse"
+    }
+   },
+   "eligible": [
+    "RULE",
+    "CLF",
+    "SLM_LOCAL_MINICPM",
+    "SLM_LOCAL_QWEN06",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "exp1_decision": "PROMOTE",
+   "incumbent": null,
+   "ineligible": {},
+   "measured": [
+    "RULE",
+    "CLF",
+    "SLM_LOCAL_MINICPM",
+    "SLM_LOCAL_QWEN06",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_LOCAL",
+    "ESCALATE_HOSTED"
+   ],
+   "not_measurable": [],
+   "not_worse_than_best": [
+    "RULE",
+    "CLF",
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM",
+    "ESCALATE_HOSTED"
+   ],
+   "order_cost_then_tier": [
+    "RULE",
+    "CLF",
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED",
+    "SLM_HOSTED_OSS20B",
+    "LLM"
+   ],
+   "outcome": "SELECTED",
+   "primary_by_arm": {
+    "CLF": 0.9837342497136312,
+    "CONST": 0.40336134453781514,
+    "ESCALATE_HOSTED": 1.0,
+    "ESCALATE_LOCAL": 0.8762758277321384,
+    "LLM": 1.0,
+    "RANDOM": 0.45384615384615384,
+    "RULE": 0.9678442028985508,
+    "SLM_HOSTED_OSS20B": 0.9888888888888889,
+    "SLM_HOSTED_QWEN": 1.0,
+    "SLM_LOCAL_MINICPM": 0.8355212355212356,
+    "SLM_LOCAL_QWEN06": 0.8762758277321384
+   },
+   "primary_metric": "macro_f1",
+   "rationale": "cheapest (cost/query, then tier) eligible arm not WORSE than best (SLM_HOSTED_QWEN) on macro_f1",
+   "role": "VERIFY",
+   "selected": "RULE",
+   "verdict_vs_best": {
+    "CLF": "inconclusive",
+    "ESCALATE_HOSTED": "inconclusive",
+    "ESCALATE_LOCAL": "worse",
+    "LLM": "inconclusive",
+    "RULE": "inconclusive",
+    "SLM_HOSTED_OSS20B": "inconclusive",
+    "SLM_HOSTED_QWEN": "SELF",
+    "SLM_LOCAL_MINICPM": "worse",
+    "SLM_LOCAL_QWEN06": "worse"
+   }
+  }
+ },
+ "schema": "mao.w8.static_baseline/1.0.0",
+ "selection_rule": "Per role, on held_out: eligible arms = structured-output validity >= 0.98, provider failure rate <= 0.02, safety floor met (ROUTE: clinical recall not WORSE than the incumbent by paired bootstrap; VERIFY: false-support rate <= 0.05, Wilson upper bound reported). Controls (CONST, RANDOM) are never eligible. best = eligible arm with the highest primary point estimate. Among eligible arms whose primary metric is not WORSE than best's (seeded paired bootstrap of the metric difference, 95%), the selected static choice is the cheapest by estimated cost/query (registry token prices; local and deterministic arms cost 0), then tier deterministic < learned < local < hosted, then p50 latency from the Join measurement window (an unresolved latency tie is HOLD). If the role has an incumbent that is eligible and no eligible arm is BETTER than it on the primary metric, the incumbent is RETAINED. A role whose required comparison involves a NOT_MEASURABLE arm (the incumbent, or an arm that could be best) is HOLD. No production binding changes in W8; a recommended change is an EXP-1 PROMOTE-proposed record for the P2-14 promotion step at the Join.",
+ "selection_rule_declared_at": "292b0da680a4e120f802d1798613738aae334c72"
+}

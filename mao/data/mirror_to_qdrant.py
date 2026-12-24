@@ -1,11 +1,32 @@
 """
 mao/data/mirror_to_qdrant.py
 -----------------------------
-One-time (and re-runnable) script that copies all vectors + metadata from
-local ChromaDB into Qdrant Cloud.
+A ONE-WAY MIGRATION for pre-existing ChromaDB data. **Not** a synchronisation
+step, and **not** on the steady-state path.
 
-No re-embedding — reads the raw 768-dim float vectors already stored in
-ChromaDB and uploads them directly to Qdrant.
+Read this before wiring it into anything (standing ruling R-5)
+--------------------------------------------------------------
+Audit blocker B4 was "the write path and the read path are different
+databases": all ingestion wrote ChromaDB while ``cfg.vector_backend`` defaulted
+to Qdrant, and this module was the bridge between them — with zero importers and
+zero tests. The fix chosen was **not** to automate this bridge. Ingestion now
+writes the CONFIGURED backend directly, through
+:func:`mao.rag.vector_store.write_chunks`.
+
+This module is retained for exactly one job: moving a Chroma collection that was
+populated *before* that change into Qdrant, once, on an operator's explicit
+command. Nothing imports it and nothing should. Calling it on a schedule, or
+from an ingestion run, re-creates B4 — two databases and a step that has to keep
+them equal — which is the defect, not the fix.
+
+It shares :func:`mao.rag.vector_store.point_id_for`,
+:func:`mao.rag.vector_store.ensure_qdrant_collection` and the ``PAYLOAD_*`` key
+contract with the steady-state writer, so a migrated chunk and a freshly
+ingested chunk land on the *same* point with the *same* payload keys instead of
+duplicating each other.
+
+No re-embedding — reads the raw float vectors already stored in ChromaDB and
+uploads them directly to Qdrant.
 
 Usage:
     python -m mao.data.mirror_to_qdrant
@@ -18,10 +39,21 @@ Requirements:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import logging
 import time
 from typing import Any
+
+from mao.rag.vector_store import (
+    CHROMADB,
+    PAYLOAD_CHUNK_ID,
+    PAYLOAD_DOC_ID,
+    PAYLOAD_SOURCE,
+    PAYLOAD_TEXT,
+    QDRANT,
+    collection_name,
+    ensure_qdrant_collection,
+    point_id_for,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -34,13 +66,14 @@ def _get_chroma_collection():
     from chromadb.config import Settings
     from mao.core.config import cfg
 
+    name = collection_name(CHROMADB)
     client = chromadb.HttpClient(
         host=cfg.chroma_host,
         port=cfg.chroma_port,
         settings=Settings(anonymized_telemetry=False),
     )
-    col = client.get_collection(cfg.chroma_collection)
-    logger.info("ChromaDB '%s': %d documents", cfg.chroma_collection, col.count())
+    col = client.get_collection(name)
+    logger.info("ChromaDB '%s': %d documents", name, col.count())
     return col
 
 
@@ -58,31 +91,15 @@ def _get_qdrant_client():
     return client
 
 
-def _ensure_qdrant_collection(client: Any, name: str, dim: int) -> None:
-    from qdrant_client.models import Distance, VectorParams
-
-    existing = [c.name for c in client.get_collections().collections]
-    if name in existing:
-        info = client.get_collection(name)
-        existing_dim = info.config.params.vectors.size
-        if existing_dim != dim:
-            raise ValueError(
-                f"Qdrant collection '{name}' exists with dim={existing_dim}, "
-                f"but ChromaDB uses dim={dim}. Delete the Qdrant collection first."
-            )
-        count = client.count(name).count
-        logger.info("Qdrant '%s' already exists: %d points", name, count)
-    else:
-        client.create_collection(
-            collection_name=name,
-            vectors_config=VectorParams(size=dim, distance=Distance.COSINE),
-        )
-        logger.info("Created Qdrant collection '%s' (dim=%d, cosine)", name, dim)
-
-
 def _chroma_id_to_qdrant_id(chroma_id: str) -> int:
-    """Hash a ChromaDB string ID into a 63-bit positive integer for Qdrant."""
-    return int(hashlib.md5(chroma_id.encode()).hexdigest(), 16) % (2**63)
+    """Hash a ChromaDB string ID into a 63-bit positive integer for Qdrant.
+
+    Delegates to :func:`mao.rag.vector_store.point_id_for`, which is what the
+    steady-state writer uses. If these two ever derived different point ids, a
+    migrated corpus and a freshly ingested one would double every chunk — the
+    same class of undetected divergence as B4, one level down.
+    """
+    return point_id_for(chroma_id)
 
 
 def _safe_list(val: Any) -> list:
@@ -118,10 +135,18 @@ def _build_points(
         meta = meta_list[i] if i < len(meta_list) else None
         meta = meta if isinstance(meta, dict) else {}
         payload: dict[str, Any] = {
-            "chunk_id": chroma_id,
-            "text": doc_list[i] if i < len(doc_list) else "",
+            PAYLOAD_CHUNK_ID: chroma_id,
+            PAYLOAD_TEXT: doc_list[i] if i < len(doc_list) else "",
             **{k: v for k, v in meta.items() if isinstance(v, (str, int, float, bool))},
         }
+        # The same three keys the steady-state writer guarantees, so a migrated
+        # point and an ingested point are read back identically. The stored
+        # metadata wins where it has them; `chunk_id` is forced back to the
+        # Chroma id because that id IS the chunk id for pre-existing data.
+        payload[PAYLOAD_CHUNK_ID] = chroma_id
+        source = payload.get(PAYLOAD_SOURCE) or chroma_id
+        payload[PAYLOAD_SOURCE] = source
+        payload[PAYLOAD_DOC_ID] = payload.get(PAYLOAD_DOC_ID) or source
         points.append(PointStruct(
             id=_chroma_id_to_qdrant_id(chroma_id),
             vector=vec_floats,
@@ -131,9 +156,12 @@ def _build_points(
 
 
 def mirror(batch_size: int = _DEFAULT_BATCH, dry_run: bool = False) -> int:
-    """Mirror all ChromaDB vectors to Qdrant. Returns total points upserted."""
-    from mao.core.config import cfg
+    """Migrate all ChromaDB vectors into Qdrant once. Returns points upserted.
 
+    One-way and explicitly invoked. See the module docstring: this does not run
+    as part of ingestion and must not be scheduled.
+    """
+    target = collection_name(QDRANT)
     col = _get_chroma_collection()
     total_docs = col.count()
 
@@ -151,7 +179,7 @@ def mirror(batch_size: int = _DEFAULT_BATCH, dry_run: bool = False) -> int:
     dim = len(embs[0])
     logger.info("Vector dimension: %d", dim)
 
-    _ensure_qdrant_collection(qdrant, cfg.qdrant_collection, dim)
+    ensure_qdrant_collection(qdrant, target, dim)
 
     total_upserted = 0
     offset = 0
@@ -174,7 +202,7 @@ def mirror(batch_size: int = _DEFAULT_BATCH, dry_run: bool = False) -> int:
         )
 
         if points:
-            qdrant.upsert(collection_name=cfg.qdrant_collection, points=points)
+            qdrant.upsert(collection_name=target, points=points)
             total_upserted += len(points)
 
         logger.info(
@@ -191,15 +219,22 @@ def mirror(batch_size: int = _DEFAULT_BATCH, dry_run: bool = False) -> int:
         time.sleep(0.05)
 
     logger.info(
-        "Mirror complete: %d points in Qdrant '%s'",
+        "Migration complete: %d points in Qdrant '%s'. This was a one-way copy of "
+        "pre-existing Chroma data; steady-state writes go to the configured backend.",
         total_upserted,
-        cfg.qdrant_collection,
+        target,
     )
     return total_upserted
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Mirror ChromaDB vectors to Qdrant Cloud")
+    parser = argparse.ArgumentParser(
+        description=(
+            "ONE-WAY migration of pre-existing ChromaDB vectors into Qdrant Cloud. "
+            "Not a sync step: steady-state ingestion writes the configured backend "
+            "directly via mao.rag.vector_store."
+        )
+    )
     parser.add_argument("--batch-size", type=int, default=_DEFAULT_BATCH,
                         help=f"Vectors per batch (default: {_DEFAULT_BATCH})")
     parser.add_argument("--dry-run", action="store_true",
@@ -209,8 +244,9 @@ def main() -> None:
     args = parser.parse_args()
 
     from mao.core.config import cfg
-    print(f"\nSource : ChromaDB {cfg.chroma_host}:{cfg.chroma_port} / {cfg.chroma_collection}")
-    print(f"Target : Qdrant   {cfg.qdrant_url} / {cfg.qdrant_collection}")
+    print("\nONE-WAY MIGRATION of pre-existing Chroma data. This is not a sync step.")
+    print(f"Source : ChromaDB {cfg.chroma_host}:{cfg.chroma_port} / {collection_name(CHROMADB)}")
+    print(f"Target : Qdrant   {cfg.qdrant_url} / {collection_name(QDRANT)}")
     print(f"Batch  : {args.batch_size} | Dry run: {args.dry_run}\n")
 
     if not args.dry_run and not args.yes:

@@ -1,0 +1,91 @@
+{
+ "join_head": "bd4de2b08f09b82be695969076f7979a5f7ae735",
+ "residuals": [
+  {
+   "class": "PHASE-2 FINAL-GATE PREREQUISITE (mandatory; MAO-P2-GD-S1)",
+   "destination": "independent review + owner ratification of the protocol, then the run, a complete coverage report and an independent assessment before Phase-2 final acceptance",
+   "id": "GD-R1",
+   "source": "E-GD-2 / GD-R1",
+   "what": "33 W8 model cells FRESH_REEXECUTION_PENDING; protocol 1.2.1 PROPOSED (1.1.0 not ratified: text gaps)"
+  },
+  {
+   "class": "RESOLVED (owner ruling GD-R2)",
+   "id": "GD-R2",
+   "source": "J4 gd_evallab_links_runs",
+   "what": "4 W9 runs resolved by Join provenance-repair records from pinned W9 evidence; W9 files unchanged; the control/diagnostic record exp:retrieval/w9.control-lists@1 holds no metric, comparison or decision"
+  },
+  {
+   "class": "RESOLVED (owner ruling GD-R3)",
+   "id": "GD-R3",
+   "source": "L0 mypy zero-new",
+   "what": "three import-untyped ignores in W8 arms.py; mypy 60 = baseline, 0 new"
+  },
+  {
+   "class": "ACCEPTED LIMITATION (residual ruling)",
+   "id": "GD-R4",
+   "source": "identity table",
+   "what": "W8 reuses version 1.0.0 for fitted (M8A) and unfitted (downstream) EXTRACT RULE/CLF arms; the full identities (#digest) differ and collide with nothing; frozen identifiers not rewritten"
+  },
+  {
+   "class": "DEFERRED -> P2-14 governed change",
+   "id": "GD-R5",
+   "source": "W9",
+   "what": "RAGAS retirement"
+  },
+  {
+   "class": "DEFERRED -> blind judging round if re-opened",
+   "id": "GD-R6",
+   "source": "BM25 fused",
+   "what": "63 candidate top-10 documents unjudged (42 W9 held-out + 21 W7-S1; counted not relevant) - constrains interpretation of the REJECT; earlier Join text said 62 (corrected)"
+  },
+  {
+   "class": "DEFERRED -> control-plane owner assignment",
+   "id": "GD-R7",
+   "source": "E-W10-1 / E-W10-2",
+   "what": "dense.py replay guard and mirror_to_qdrant.py write guard (unowned paths)"
+  },
+  {
+   "class": "DEFERRED -> P2-15 successor",
+   "id": "GD-R8",
+   "source": "W10-R1",
+   "what": "alias re-check failure at TTL raises; graphrag_agent degrades to fallback"
+  },
+  {
+   "class": "DEFERRED -> P2-15 successor",
+   "id": "GD-R9",
+   "source": "W10-R2",
+   "what": "explorer listing O(n) (38.6 s at 5,000 runs); request-run sink on by default without retention"
+  },
+  {
+   "class": "DEFERRED -> owner assignment",
+   "id": "GD-R10",
+   "source": "L3 N1",
+   "what": "graphrag_agent thread pool does not copy the run recorder for multi-sub-query retrieval"
+  },
+  {
+   "class": "NON_BLOCKING",
+   "id": "GD-R11",
+   "source": "L3 N3",
+   "what": "JC-2 hosted p50 4.2-5.2 s includes 429 backoff: not a model-latency figure"
+  },
+  {
+   "class": "NON_BLOCKING",
+   "id": "GD-R12",
+   "source": "L3 N8",
+   "what": "w10_overhead.json calls the 1-qps amortisation an upper bound (it is not); emission benchmark smaller than real requests"
+  },
+  {
+   "class": "NON_BLOCKING",
+   "id": "GD-R13",
+   "source": "L3 N7",
+   "what": "refused/errored requests emit no run; trace_to_run records SUCCEEDED for every emitted request run"
+  },
+  {
+   "class": "ACCEPTED AS QUALIFIED EVIDENCE (residual ruling)",
+   "id": "GD-R14",
+   "source": "L3 re-check",
+   "what": "the two W8 latency runs record dirty=true at 1651fa9; code identity is established (the measuring script and all mao/benchmarks + mao/providers code are identical to the declaration fd5dd05); they are qualified JC-2 evidence, not clean-tree model-latency benchmarks"
+  }
+ ],
+ "schema": "mao.groupd.residual_register/1.1.0"
+}

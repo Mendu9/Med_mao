@@ -3,9 +3,11 @@ Tests for mao/eval/retrieval_metrics.py — pure math functions only.
 No ChromaDB, no Groq, no DB required.
 """
 import pytest
+from mao.eval.benchmark_contract import BenchmarkError, MissingGroundTruthError
 from mao.eval.retrieval_metrics import (
     aggregate_retrieval_metrics,
     compute_retrieval_metrics,
+    unjudged_entries,
     _is_specific_question,
     _soft_match_hit,
 )
@@ -49,16 +51,86 @@ def test_no_relevant_in_top_k():
     assert result["reciprocal_rank"] == 0.0
 
 
-def test_empty_relevant_ids():
+def test_empty_relevant_ids_raises_instead_of_scoring_zero():
+    """W3.3 / audit B3 — REWRITTEN, not deleted.
+
+    This test used to pin the old behaviour: empty `relevant_ids` returned 0.0
+    for every metric. That is the blocker. An unjudged query scored exactly like
+    a query every configuration failed, so a bake-off ranked every configuration
+    identically at zero and the tie read as a result. The plan requires the
+    behaviour to change, so the test that pinned the old behaviour is re-pointed
+    at the new one — with the same inputs, asserting the raise.
+    """
+    with pytest.raises(MissingGroundTruthError, match="no relevant_ids"):
+        compute_retrieval_metrics(
+            retrieved_ids=["chunk_a", "chunk_b"],
+            relevant_ids=[],
+            k=2,
+        )
+
+
+def test_the_raise_is_not_a_generic_value_error_the_caller_would_swallow():
+    """The route distinguishes "no ground truth" (422) from "the eval broke"
+    (500). It can only do that if the two are different types."""
+    with pytest.raises(BenchmarkError):
+        compute_retrieval_metrics(retrieved_ids=["chunk_a"], relevant_ids=[], k=1)
+    assert issubclass(MissingGroundTruthError, BenchmarkError)
+
+
+def test_a_judged_query_that_retrieved_nothing_relevant_still_scores_zero():
+    """The distinction only means something if a real failure is still a zero."""
     result = compute_retrieval_metrics(
-        retrieved_ids=["chunk_a", "chunk_b"],
-        relevant_ids=[],
+        retrieved_ids=["chunk_x", "chunk_y"],
+        relevant_ids=["chunk_a"],
         k=2,
     )
-    assert result["precision_at_k"] == 0.0
     assert result["recall_at_k"] == 0.0
-    assert result["f1_at_k"] == 0.0
     assert result["reciprocal_rank"] == 0.0
+
+
+# ---------------------------------------------------------------------------
+# unjudged_entries — the blast-radius guard run_retrieval_eval uses
+# ---------------------------------------------------------------------------
+
+def test_unjudged_entries_finds_an_entry_with_no_judgments():
+    dataset = [
+        {"question": "a", "relevant_chunk_ids": ["c1"]},
+        {"question": "b", "relevant_chunk_ids": []},
+        {"question": "c"},
+    ]
+    assert unjudged_entries(dataset) == [1, 2]
+
+
+def test_unjudged_entries_is_empty_when_every_entry_is_judged():
+    dataset = [{"question": "a", "relevant_chunk_ids": ["c1"]}]
+    assert unjudged_entries(dataset) == []
+
+
+def test_run_retrieval_eval_refuses_an_unjudged_dataset(monkeypatch):
+    """The blast radius of the raise, checked at the function that loops over it.
+
+    `run_retrieval_eval` must not spend a retrieval budget and then report an
+    aggregate built from queries nobody judged — it refuses up front, before the
+    first `retrieve()` call, and names how many entries are unjudged.
+    """
+    from mao.eval import retrieval_metrics
+
+    retrieved = []
+
+    def _never(*args, **kwargs):
+        retrieved.append(args)
+        raise AssertionError("retrieval must not run against an unjudged dataset")
+
+    monkeypatch.setattr(
+        retrieval_metrics,
+        "load_golden_dataset",
+        lambda: [{"question": "q", "relevant_chunk_ids": []}],
+    )
+    monkeypatch.setattr("mao.rag.retriever.retrieve", _never)
+
+    with pytest.raises(MissingGroundTruthError, match="no\\s+relevant_chunk_ids"):
+        retrieval_metrics.run_retrieval_eval(k=5)
+    assert retrieved == []
 
 
 def test_empty_retrieved_ids():

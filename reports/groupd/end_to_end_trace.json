@@ -1,0 +1,123 @@
+{
+ "checkout": "fresh detached git worktree of HEAD (clean), removed after the run",
+ "clean": true,
+ "criterion": "gd_end_to_end_trace",
+ "head": "a707dc04d9b7b7752363fcb13576d1b45926e8b6",
+ "ok": true,
+ "schema": "mao.groupd.end_to_end_trace/1.0.0",
+ "traces": [
+  {
+   "experiment": "exp:sparse/groupd.r-chunk-bm25-fused@1",
+   "lab_decision": "REJECT",
+   "ok": true,
+   "reproduced": {
+    "comparisons_identical": true,
+    "recorded": "REJECT",
+    "rule_outcome": "REJECT"
+   },
+   "runs": [
+    {
+     "canonical": "run_97fb07925bcb4407bb4a8f4f4f0d01e4",
+     "code_dirty": false,
+     "code_sha": "8f880abe1331f71b2615d1c88c0b9a941184e20b",
+     "code_sha_in_history": true,
+     "file": "reports/groupd/runs/run_97fb07925bcb4407bb4a8f4f4f0d01e4.jsonl",
+     "identities": {
+      "dataset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d/held_out"
+     },
+     "profile": "mao.observability.run_event_compat/1.0.0",
+     "run_ref": "run:run_97fb07925bcb4407bb4a8f4f4f0d01e4",
+     "sha256": "37c8ba620cc62a50ee2c75ae1c3d57988070d9fd330507c2fef517b107976806"
+    }
+   ],
+   "versions": {
+    "candidate": "component:sparse/bm25-biomedical-stop-fused@1.0.0#d54c87e48308",
+    "config": "bstop|k1=2.0|b=0.75",
+    "dataset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d/held_out",
+    "incumbent": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0",
+    "incumbent_is_promoted_package": true,
+    "lists_incumbent_reproduced_w9_A": "222/222"
+   }
+  },
+  {
+   "experiment": "exp:static_router/w8-rewrite@1",
+   "lab_decision": "RETAIN_INCUMBENT",
+   "n_runs": 17,
+   "ok": true,
+   "reproduced": {
+    "outcome": "RETAINED",
+    "recorded": "RETAINED",
+    "selected": "RULE"
+   },
+   "runs": [
+    {
+     "canonical": "run_f9b84ed2569deb44b844e4e4bf95c4ab",
+     "code_dirty": false,
+     "code_sha": "758b1ad034d8fae3d2e855f9dfbfdb5ccf448d93",
+     "code_sha_in_history": true,
+     "file": "reports/w8/runs/rewrite/rule/held_out/run_f9b84ed2569deb44b844e4e4bf95c4ab.jsonl",
+     "identities": {
+      "component_or_model": "component:rewriter/w8-rewrite-rule@1.0.0#71095756efbc",
+      "dataset": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/held_out"
+     },
+     "profile": "mao.observability.run_event_compat/1.0.0",
+     "run_ref": "run:run_f9b84ed2569deb44b844e4e4bf95c4ab",
+     "sha256": "860a1b205d48f40a17a60e1ee2c8f40ed3937776fbbe8404394758e2b57e690b"
+    },
+    {
+     "canonical": "run_d0f22efbb41b8f147f555aed732048de",
+     "code_dirty": false,
+     "code_sha": "758b1ad034d8fae3d2e855f9dfbfdb5ccf448d93",
+     "code_sha_in_history": true,
+     "file": "reports/w8/runs/rewrite/rule/tuning/run_d0f22efbb41b8f147f555aed732048de.jsonl",
+     "identities": {
+      "component_or_model": "component:rewriter/w8-rewrite-rule@1.0.0#71095756efbc",
+      "dataset": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/tuning"
+     },
+     "profile": "mao.observability.run_event_compat/1.0.0",
+     "run_ref": "run:run_d0f22efbb41b8f147f555aed732048de",
+     "sha256": "e2a3585d0b620320aa430d90ea1bf63bc9893b00425e2be566cdc1e870176db5"
+    },
+    {
+     "canonical": "run_896ad9500328ec961b0b7fe60c58d81a",
+     "code_dirty": false,
+     "code_sha": "758b1ad034d8fae3d2e855f9dfbfdb5ccf448d93",
+     "code_sha_in_history": true,
+     "file": "reports/w8/runs/rewrite/const/held_out/run_896ad9500328ec961b0b7fe60c58d81a.jsonl",
+     "identities": {
+      "component_or_model": "component:policy/w8-rewrite-const@1.0.0#c3b2f4c8a0ab",
+      "dataset": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/held_out"
+     },
+     "profile": "mao.observability.run_event_compat/1.0.0",
+     "run_ref": "run:run_896ad9500328ec961b0b7fe60c58d81a",
+     "sha256": "c0b360a8020bdeceb5d51d2c31e720fc83e9604dd00b321ab4b4fdd4da719ca6"
+    }
+   ],
+   "versions": {
+    "candidates": [
+     "component:rewriter/w8-rewrite-rule@1.0.0#71095756efbc",
+     "component:policy/w8-rewrite-const@1.0.0#c3b2f4c8a0ab",
+     "component:policy/w8-rewrite-random@1.0.0#0ea096aae4a3",
+     "model:hf-local/openbmb/MiniCPM5-1B@87179e5c1f455ef22e6223592d2d61351b525bfc",
+     "model:hf-local/Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+     "model:groq/qwen/qwen3.8-27b@groq-live:verified=2026-09-27",
+     "model:groq/openai/gpt-oss-20b@groq-live:verified=2026-09-27",
+     "model:groq/openai/gpt-oss-120b@groq-live:verified=2026-09-27",
+     "component:policy/w8-escalate-local-rewrite@1.0.0#cac96e7a2e59",
+     "component:policy/w8-escalate-hosted-rewrite@1.0.0#631605315564"
+    ],
+    "dataset": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/held_out",
+    "join_condition": "reports/groupd/jc1_record.json",
+    "manifests": {
+     "candidate_model.model.openai--gpt-oss-120b.json": "0215e02e0caf39cac1bfeeaa887712462133a2bb371a44e67bb46581a2c51ea5",
+     "candidate_model.model.openai--gpt-oss-20b.json": "42c82e087e5dfa60b836a80af28e7dbbb8a6895eb011e56117ed4605ebce2639",
+     "candidate_model.model.openbmb--minicpm5-1b.json": "b7c5fdb2d32c42a33aca8a3842e73eda1ef0f9698840de24c4ceb12de7789e2d",
+     "candidate_model.model.qwen--qwen3-0.6b.json": "cca22481fd5ac3b6221ce37d9cc0a35859864a627f432995386e28f376b220c3",
+     "candidate_model.model.qwen--qwen3.8-27b.json": "36e0d8407bcf1aa7c827eb364fe84798a2ea9c81ad36b3c0ce260c2df18d916c",
+     "gold_digests": "aade781d05079defb32fd7c2a505fdd394af0d755eb6db76c4466faf29b0f474",
+     "retrieval_package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0"
+    }
+   }
+  }
+ ]
+}

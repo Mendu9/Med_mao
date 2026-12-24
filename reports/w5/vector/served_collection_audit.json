@@ -1,0 +1,112 @@
+{
+  "admitted_documents_absent": 0,
+  "c2_chunk_id_points": 0,
+  "collection": "mao_knowledge",
+  "declared": {
+    "chunk_items": 584,
+    "chunker_id": "whole-document@1.0.0",
+    "corpus_revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "dimension": 768,
+    "documents_admitted": 584,
+    "manifest_id": "mao-vector-v1",
+    "model_id": "NeuML/pubmedbert-base-embeddings",
+    "model_revision": "b79526d6ef3645e0df4530322e266f24c829f5ef"
+  },
+  "distinct_documents": 943,
+  "documents_in_pinned_corpus": 584,
+  "findings": [
+    "154584 of 154584 points carry no C2 chunk id; the manifest declares chunker 'whole-document@1.0.0', whose ids are all C2",
+    "359 of 943 distinct documents are not in the pinned corpus (5a74767a457d); 53133 points"
+  ],
+  "generated_utc": "2026-09-24T12:42:43+00:00",
+  "matches_declared_identity": false,
+  "observed_config": {
+    "datatype": null,
+    "distance": "Cosine",
+    "full_scan_threshold": 10000,
+    "hnsw_ef_construct": 100,
+    "hnsw_m": 16,
+    "on_disk_payload": true,
+    "payload_schema": {
+      "domain": "keyword",
+      "entities": "text"
+    },
+    "points": 154584,
+    "quantization": null,
+    "replication_factor": 1,
+    "shard_number": 1,
+    "sparse_vectors": null,
+    "vector_size": 768
+  },
+  "payload_key_coverage": {
+    "authors": 0.921221,
+    "chunk_id": 1.0,
+    "chunk_index": 1.0,
+    "doc_id": 0.002161,
+    "doc_type": 0.997839,
+    "doi": 0.921221,
+    "domain": 0.997839,
+    "entities": 1.0,
+    "journal": 0.921221,
+    "license": 0.921221,
+    "pmc_url": 0.921221,
+    "section": 0.997839,
+    "source": 1.0,
+    "title": 1.0,
+    "word_count": 0.997839,
+    "year": 0.921221
+  },
+  "points": 154584,
+  "points_in_pinned_corpus": 101451,
+  "schema": "mao.reports.w5.collection_audit/1.0.0",
+  "target": "qdrant:mao_knowledge",
+  "task": "MAO-P2-W5B B2 served-collection audit (read-only; no write, no vectors fetched)",
+  "top_documents_by_points": [
+    [
+      "PMC13111897",
+      3227
+    ],
+    [
+      "PMC13036985",
+      3174
+    ],
+    [
+      "PMC12151630",
+      1298
+    ],
+    [
+      "fmed-11-1474043.pdf",
+      1148
+    ],
+    [
+      "PMC12971116",
+      946
+    ],
+    [
+      "PMC6818723",
+      938
+    ],
+    [
+      "AD_diagnosis_therapeutics_current_trends_2024.pdf",
+      766
+    ],
+    [
+      "PMC9607788",
+      677
+    ],
+    [
+      "nihms960157.pdf",
+      667
+    ],
+    [
+      "PMC11133400",
+      647
+    ]
+  ],
+  "topology_vs_contract": {
+    "mismatches": [],
+    "note": "payload indexes differ by design: the served collection indexes entities/domain (legacy payload), a replay indexes doc_id/index_identity",
+    "unreported": []
+  },
+  "workspace": "primary[unsuffixed] via git-dir at <repo>"
+}

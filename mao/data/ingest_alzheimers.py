@@ -1,4 +1,11 @@
-"""Ingests Alzheimer's research PDFs into ChromaDB and the shared NetworkX entity graph."""
+"""Ingests Alzheimer's research PDFs into the configured vector backend and the
+shared NetworkX entity graph.
+
+W3.4 (B4): this module no longer opens a ChromaDB client of its own. It writes
+through `mao.rag.vector_store.write_chunks`, which resolves the backend and the
+collection from the same functions `mao.rag.retrieval.dense` reads them from, so
+an ingestion run and a query can no longer address different databases.
+"""
 
 from __future__ import annotations
 
@@ -7,13 +14,11 @@ import logging
 from pathlib import Path
 from typing import Any
 
-import chromadb
-from chromadb.config import Settings
 from tqdm import tqdm
 
-from mao.core.config import cfg
-from mao.rag.embedder import embed_texts
+from mao.domains import ALZHEIMERS
 from mao.rag.graph_builder import build_graph_from_documents, extract_entities, load_graph, save_graph
+from mao.rag.vector_store import describe_target, write_chunks
 
 logger = logging.getLogger(__name__)
 
@@ -54,7 +59,8 @@ def ingest_alzheimers_pdfs(
     skip_triples: bool = False,
 ) -> int:
     """
-    Ingest all PDFs in *data_dir* into ChromaDB and extend the entity graph.
+    Ingest all PDFs in *data_dir* into the configured vector backend and extend
+    the entity graph.
 
     Args:
         data_dir:     Directory containing .pdf files. Defaults to ad/rag/data/.
@@ -92,7 +98,7 @@ def ingest_alzheimers_pdfs(
         logger.error("pypdf not installed. Run: pip install pypdf")
         return 0
 
-    collection = _get_chroma_collection()
+    logger.info("Alzheimer's ingestion writing to %s", describe_target())
     graph = load_graph()  # Extend the existing entity graph
 
     ingested = 0
@@ -120,7 +126,7 @@ def ingest_alzheimers_pdfs(
                 doc_id=source_name,
                 metadata={
                     "source": source_name,
-                    "domain": "alzheimer",
+                    "domain": ALZHEIMERS,
                     "title": pdf_path.stem,
                     "doc_type": "research_paper",
                 },
@@ -131,7 +137,7 @@ def ingest_alzheimers_pdfs(
                 text,
                 source=source_name,
                 title=pdf_path.stem,
-                domain="alzheimer",
+                domain=ALZHEIMERS,
                 chunk_size=chunk_size,
                 overlap=chunk_overlap,
             )
@@ -140,8 +146,9 @@ def ingest_alzheimers_pdfs(
             continue
 
         # ------------------------------------------------------------------
-        # Enrich each chunk with comma-separated NER entities
-        # ChromaDB requires metadata values to be str/int/float/bool — never list
+        # Enrich each chunk with comma-separated NER entities.
+        # `vector_store.payload_for` coerces metadata to a Chroma-legal scalar,
+        # but a joined string is the shape the entity payload index expects.
         # ------------------------------------------------------------------
         for chunk in chunks:
             try:
@@ -151,7 +158,9 @@ def ingest_alzheimers_pdfs(
                 logger.debug("Entity extraction failed for chunk %s: %s", chunk.get("chunk_id"), exc)
                 chunk["entities"] = ""
 
-        _upsert_chunks(collection, chunks)
+        # batch_size=1 preserves this module's per-chunk embedding, which bounds
+        # embedder memory on the large PDF chunks and isolates a bad chunk.
+        write_chunks(chunks, batch_size=1)
         all_docs.extend(chunks)
         ingested += 1
         logger.info("Ingested: %s (%d chunks)", source_name, len(chunks))
@@ -282,7 +291,7 @@ def _chunk_text(
     text: str,
     source: str,
     title: str,
-    domain: str = "alzheimer",
+    domain: str = ALZHEIMERS,
     chunk_size: int = _CHUNK_SIZE,
     overlap: int = _CHUNK_OVERLAP,
 ) -> list[dict[str, Any]]:
@@ -300,38 +309,6 @@ def _chunk_text(
             "domain": domain,
         })
     return result
-
-
-def _upsert_chunks(collection: chromadb.Collection, chunks: list[dict]) -> None:
-    """Embed and upsert chunks into ChromaDB one at a time to avoid OOM on large batches."""
-    for i, chunk in enumerate(chunks):
-        try:
-            embedding = embed_texts([chunk["text"]])[0]
-            metadata = {k: v for k, v in chunk.items() if k != "text"}
-            # ChromaDB metadata values must be str/int/float/bool
-            metadata = {k: (str(v) if not isinstance(v, (str, int, float, bool)) else v)
-                        for k, v in metadata.items()}
-            collection.upsert(
-                ids=[chunk["chunk_id"]],
-                documents=[chunk["text"]],
-                metadatas=[metadata],
-                embeddings=[embedding],
-            )
-        except Exception as exc:
-            logger.error("ChromaDB upsert failed for chunk %d (%s): %s", i, chunk.get("chunk_id"), exc)
-
-
-def _get_chroma_collection() -> chromadb.Collection:
-    """Return the shared MAO ChromaDB collection, creating it if needed."""
-    client = chromadb.HttpClient(
-        host=cfg.chroma_host,
-        port=cfg.chroma_port,
-        settings=Settings(anonymized_telemetry=False),
-    )
-    return client.get_or_create_collection(
-        name=cfg.chroma_collection,
-        metadata={"hnsw:space": "cosine"},
-    )
 
 
 # ---------------------------------------------------------------------------
@@ -370,7 +347,7 @@ if __name__ == "__main__":
         chunk_size=args.chunk_size,
         chunk_overlap=args.chunk_overlap,
     )
-    print(f"\nIngestion complete: {n} PDF files processed into ChromaDB.")
+    print(f"\nIngestion complete: {n} PDF files processed into {describe_target()}.")
     print("Query example:")
     print('  curl -X POST http://localhost:8080/chat \\')
     print('    -H "Content-Type: application/json" \\')

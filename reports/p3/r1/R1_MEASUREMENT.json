@@ -1,0 +1,1811 @@
+{
+ "candidate": "p3/r1-glyph (fix 8ef6967, pin a82518d) on 5b0882a",
+ "harness": "reports/p3/glued/MEASURE_R_A.pytest.txt + group I (R1 preservation); hermetic, offline guard, 0 trips",
+ "before_5b0882a": [
+  {
+   "id": "A-letter-Parkinson",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Parkinson",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Down",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Down",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-White",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-White",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Day",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Day",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Young",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Young",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Care",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Care",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Will",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Will",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-May",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-May",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Lewy",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Lewy",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Bell",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Bell",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "B-Al",
+   "group": "B short identifier",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "B-Ng",
+   "group": "B short identifier",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "B-Li",
+   "group": "B short identifier",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "B-Ho",
+   "group": "B short identifier",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "C-nfc-both",
+   "group": "C unicode",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "C-nfd-doc",
+   "group": "C unicode",
+   "status": 200,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 12,
+   "answer_head": "Response generation failed: an identifier this request's protected boundary removed (FIELD"
+  },
+  {
+   "id": "C-nfd-query",
+   "group": "C unicode",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: 8373a"
+  },
+  {
+   "id": "C-plain-accented-absent",
+   "group": "C unicode",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "D-all-present",
+   "group": "D multiple",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "D-all-absent",
+   "group": "D multiple",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "D-dob-in-query",
+   "group": "D multiple",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-int",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-list",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-dict",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-bool",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-unknown-key",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-clinical-only",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "F-none",
+   "group": "F empty",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "F-empty",
+   "group": "F empty",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "F-blank",
+   "group": "F empty",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "F-null",
+   "group": "F empty",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "G-letter-shy",
+   "group": "G obfuscated",
+   "status": 200,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 12,
+   "answer_head": "Response generation failed: an identifier this request's protected boundary removed (FIELD"
+  },
+  {
+   "id": "G-query-shy",
+   "group": "G obfuscated",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: 63b26"
+  },
+  {
+   "id": "G-letter-zwsp",
+   "group": "G obfuscated",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [
+    "dirim"
+   ],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "G-query-zwsp",
+   "group": "G obfuscated",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: ea220"
+  },
+  {
+   "id": "G-letter-wj",
+   "group": "G obfuscated",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [
+    "dirim"
+   ],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "G-query-wj",
+   "group": "G obfuscated",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: 12cf8"
+  },
+  {
+   "id": "G-letter-comb",
+   "group": "G obfuscated",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [
+    "dirim"
+   ],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "G-query-comb",
+   "group": "G obfuscated",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: 86874"
+  },
+  {
+   "id": "H-dob-month",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-dob-june",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-dob-year",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 16,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-phone-dose",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-phone-substr",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-mrn-year",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-postcode-token",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-junk-unknown",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-junk-true",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-junk-none",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-list-name",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-dob-obf",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-phone-obf",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "I-bullets-letter",
+   "group": "I R1 preservation",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "I-fffd-letter",
+   "group": "I R1 preservation",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "I-bullets-query",
+   "group": "I R1 preservation",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "I-name-plus-bullets",
+   "group": "I R1 preservation",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  }
+ ],
+ "after_r1": [
+  {
+   "id": "A-letter-Parkinson",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Parkinson",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Down",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Down",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-White",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-White",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Day",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Day",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Young",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Young",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Care",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Care",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Will",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Will",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-May",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-May",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Lewy",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Lewy",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-letter-Bell",
+   "group": "A common-word surname, in letter",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "A-query-Bell",
+   "group": "A common-word surname, in query only",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "B-Al",
+   "group": "B short identifier",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "B-Ng",
+   "group": "B short identifier",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "B-Li",
+   "group": "B short identifier",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "B-Ho",
+   "group": "B short identifier",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "C-nfc-both",
+   "group": "C unicode",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "C-nfd-doc",
+   "group": "C unicode",
+   "status": 200,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 12,
+   "answer_head": "Response generation failed: an identifier this request's protected boundary removed (FIELD"
+  },
+  {
+   "id": "C-nfd-query",
+   "group": "C unicode",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: 86dd1"
+  },
+  {
+   "id": "C-plain-accented-absent",
+   "group": "C unicode",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "D-all-present",
+   "group": "D multiple",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "D-all-absent",
+   "group": "D multiple",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "D-dob-in-query",
+   "group": "D multiple",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-int",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-list",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-dict",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-bool",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-unknown-key",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "E-clinical-only",
+   "group": "E malformed",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "F-none",
+   "group": "F empty",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "F-empty",
+   "group": "F empty",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "F-blank",
+   "group": "F empty",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "F-null",
+   "group": "F empty",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "G-letter-shy",
+   "group": "G obfuscated",
+   "status": 200,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 12,
+   "answer_head": "Response generation failed: an identifier this request's protected boundary removed (FIELD"
+  },
+  {
+   "id": "G-query-shy",
+   "group": "G obfuscated",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: d1038"
+  },
+  {
+   "id": "G-letter-zwsp",
+   "group": "G obfuscated",
+   "status": 200,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 12,
+   "answer_head": "Response generation failed: an identifier this request's protected boundary removed (FIELD"
+  },
+  {
+   "id": "G-query-zwsp",
+   "group": "G obfuscated",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: 0f2df"
+  },
+  {
+   "id": "G-letter-wj",
+   "group": "G obfuscated",
+   "status": 200,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 12,
+   "answer_head": "Response generation failed: an identifier this request's protected boundary removed (FIELD"
+  },
+  {
+   "id": "G-query-wj",
+   "group": "G obfuscated",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: 7338e"
+  },
+  {
+   "id": "G-letter-comb",
+   "group": "G obfuscated",
+   "status": 200,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 12,
+   "answer_head": "Response generation failed: an identifier this request's protected boundary removed (FIELD"
+  },
+  {
+   "id": "G-query-comb",
+   "group": "G obfuscated",
+   "status": 500,
+   "egress_refusals": 1,
+   "answered": false,
+   "leaked": [],
+   "facts_sent": [],
+   "provider_calls": 0,
+   "answer_head": "The request could not be completed. Quote this reference when reporting the problem: fccc6"
+  },
+  {
+   "id": "H-dob-month",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-dob-june",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-dob-year",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 16,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-phone-dose",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-phone-substr",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-mrn-year",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-postcode-token",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-junk-unknown",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-junk-true",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-junk-none",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-list-name",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-dob-obf",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "H-phone-obf",
+   "group": "H review F1-F3",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "I-bullets-letter",
+   "group": "I R1 preservation",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "I-fffd-letter",
+   "group": "I R1 preservation",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "I-bullets-query",
+   "group": "I R1 preservation",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  },
+  {
+   "id": "I-name-plus-bullets",
+   "group": "I R1 preservation",
+   "status": 200,
+   "egress_refusals": 0,
+   "answered": true,
+   "leaked": [],
+   "facts_sent": [
+    "MMSE was 21/30",
+    "Donepezil 5 mg"
+   ],
+   "provider_calls": 14,
+   "answer_head": "Probable Alzheimer's disease; donepezil was commenced.  --- **IMPORTANT \u2014 AI Decision Supp"
+  }
+ ]
+}

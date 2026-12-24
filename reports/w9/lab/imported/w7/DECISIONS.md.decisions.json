@@ -1,0 +1,1652 @@
+[
+ {
+  "cells": {
+   "Component": "Corpus",
+   "Decision": "KEEP",
+   "Identity": "Corpus V1, `ArunMendu/mao-corpus-source@5a74767a`, 584 documents (0 of the 316 R7 exclusions)"
+  },
+  "decision_class": "RETAIN_INCUMBENT",
+  "decision_verbatim": "KEEP",
+  "identity": "decision:w7/DECISIONS.t00.r00",
+  "kind": "decision",
+  "line": 13,
+  "record_id": "w7/DECISIONS.t00.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Chunking",
+   "Decision": "KEEP",
+   "Identity": "`whole-document@1.0.0` (chunk-id digest `95b9e619…`); section-aware DEFERRED (RULE-CHUNK)"
+  },
+  "decision_class": "RETAIN_INCUMBENT",
+  "decision_verbatim": "KEEP",
+  "identity": "decision:w7/DECISIONS.t00.r01",
+  "kind": "decision",
+  "line": 14,
+  "record_id": "w7/DECISIONS.t00.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Embedding",
+   "Decision": "KEEP",
+   "Identity": "`NeuML/pubmedbert-base-embeddings@b79526d6`, artifact `dx_e9e0f4cd…` (vectors `90138fd2…`)"
+  },
+  "decision_class": "RETAIN_INCUMBENT",
+  "decision_verbatim": "KEEP",
+  "identity": "decision:w7/DECISIONS.t00.r02",
+  "kind": "decision",
+  "line": 15,
+  "record_id": "w7/DECISIONS.t00.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Sparse leg",
+   "Decision": "PROMOTE",
+   "Identity": "Qdrant-native sparse (`Modifier.IDF`) over client-side BM25 tf, `lowercase-whitespace@1.0.0`, k1 1.5, b 0.75, derived from `mao-sparse-v1`; `rank_bm25` leg RETIRED from the request path"
+  },
+  "decision_class": "PROMOTE",
+  "decision_verbatim": "PROMOTE",
+  "identity": "decision:w7/DECISIONS.t00.r03",
+  "kind": "decision",
+  "line": 16,
+  "record_id": "w7/DECISIONS.t00.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Vector store / topology",
+   "Decision": "KEEP Qdrant; PROMOTE hybrid contract",
+   "Identity": "one named dense + one named sparse vector per point, 584 points (exhaustive search), served through alias `mao_retrieval`"
+  },
+  "decision_class": "RETAIN_INCUMBENT",
+  "decision_verbatim": "KEEP Qdrant; PROMOTE hybrid contract",
+  "identity": "decision:w7/DECISIONS.t00.r04",
+  "kind": "decision",
+  "line": 17,
+  "record_id": "w7/DECISIONS.t00.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Fusion",
+   "Decision": "PROMOTE",
+   "Identity": "Qdrant-native DBSF, each leg read to depth 100 (the frozen W6 candidate, config `5bf836d1…`) — proven on the cluster (P7)"
+  },
+  "decision_class": "PROMOTE",
+  "decision_verbatim": "PROMOTE",
+  "identity": "decision:w7/DECISIONS.t00.r05",
+  "kind": "decision",
+  "line": 18,
+  "record_id": "w7/DECISIONS.t00.r05",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Reranker",
+   "Decision": "RETIRE (none)",
+   "Identity": "deterministic no-reranker fallback = fusion order cut to `top_k`; `bge-reranker-v2-m3` leaves the request path"
+  },
+  "decision_class": "VERBATIM_ONLY",
+  "decision_verbatim": "RETIRE (none)",
+  "identity": "decision:w7/DECISIONS.t00.r06",
+  "kind": "decision",
+  "line": 19,
+  "record_id": "w7/DECISIONS.t00.r06",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Ontology / entity normalisation",
+   "Decision": "KEEP expansion; RETIRE NER from the path",
+   "Identity": "fast-path synonym query expansion (`_expand_query`) exactly as measured; NER only fed the graph"
+  },
+  "decision_class": "RETAIN_INCUMBENT",
+  "decision_verbatim": "KEEP expansion; RETIRE NER from the path",
+  "identity": "decision:w7/DECISIONS.t00.r07",
+  "kind": "decision",
+  "line": 20,
+  "record_id": "w7/DECISIONS.t00.r07",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Graph / GraphRAG",
+   "Decision": "RETIRE from the request path; DEFER rebuild",
+   "Identity": "no measured value (W4 J1), edge provenance lost (W4-A3-1), no entity payload on any C2 replay (W5-B2-1)"
+  },
+  "decision_class": "REJECT",
+  "decision_verbatim": "RETIRE from the request path; DEFER rebuild",
+  "identity": "decision:w7/DECISIONS.t00.r08",
+  "kind": "decision",
+  "line": 21,
+  "record_id": "w7/DECISIONS.t00.r08",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Component": "Registries / manifests",
+   "Decision": "PROMOTE",
+   "Identity": "`RetrievalStrategyRegistry` + `manifests/retrieval_package.manifest.json`; C6 manifests unchanged (combined checksum `bc697902…`)"
+  },
+  "decision_class": "PROMOTE",
+  "decision_verbatim": "PROMOTE",
+  "identity": "decision:w7/DECISIONS.t00.r09",
+  "kind": "decision",
+  "line": 22,
+  "record_id": "w7/DECISIONS.t00.r09",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Component",
+    "Decision",
+    "Identity"
+   ],
+   "heading": "Promoted package — `mao-retrieval@1.0.0`",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "44+16 held-out": "0.706 / 0.509",
+   "Package": "P-INC incumbent (RRF k60 1:1, depth 20; artifact, no graph)",
+   "full held-out": "0.685 / 0.490"
+  },
+  "identity": "decision:w7/DECISIONS.t01.r00",
+  "kind": "evidence",
+  "line": 28,
+  "record_id": "w7/DECISIONS.t01.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Package",
+    "full held-out",
+    "44+16 held-out"
+   ],
+   "heading": "Held-out evidence (full set n=157 / 44+16@1 n=16): nDCG@10 / Recall@50, fusion stage",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "44+16 held-out": "**0.741 / 0.645**",
+   "Package": "**P-WD promoted: native DBSF, depth 100**",
+   "full held-out": "**0.720 / 0.595**"
+  },
+  "identity": "decision:w7/DECISIONS.t01.r01",
+  "kind": "evidence",
+  "line": 29,
+  "record_id": "w7/DECISIONS.t01.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Package",
+    "full held-out",
+    "44+16 held-out"
+   ],
+   "heading": "Held-out evidence (full set n=157 / 44+16@1 n=16): nDCG@10 / Recall@50, fusion stage",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "44+16 held-out": "0.705 / 0.622",
+   "Package": "S_wd simplest client-side (RRF k30 1:1, depth 100)",
+   "full held-out": "0.690 / 0.598"
+  },
+  "identity": "decision:w7/DECISIONS.t01.r02",
+  "kind": "evidence",
+  "line": 30,
+  "record_id": "w7/DECISIONS.t01.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Package",
+    "full held-out",
+    "44+16 held-out"
+   ],
+   "heading": "Held-out evidence (full set n=157 / 44+16@1 n=16): nDCG@10 / Recall@50, fusion stage",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "44+16 held-out": "0.687 / 0.610",
+   "Package": "S_ch section-aware (z-score 0.5:0.5, 400 chunks/leg)",
+   "full held-out": "0.693 / 0.594"
+  },
+  "identity": "decision:w7/DECISIONS.t01.r03",
+  "kind": "evidence",
+  "line": 31,
+  "record_id": "w7/DECISIONS.t01.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Package",
+    "full held-out",
+    "44+16 held-out"
+   ],
+   "heading": "Held-out evidence (full set n=157 / 44+16@1 n=16): nDCG@10 / Recall@50, fusion stage",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "44+16, n=16": "−0.105 [−0.192, −0.028]",
+   "full, n=157": "not run (W6 A1 bound)",
+   "reranker (held-out nDCG@10 vs no reranker)": "bge-reranker-v2-m3 (served incumbent)"
+  },
+  "identity": "decision:w7/DECISIONS.t02.r00",
+  "kind": "evidence",
+  "line": 52,
+  "record_id": "w7/DECISIONS.t02.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "reranker (held-out nDCG@10 vs no reranker)",
+    "full, n=157",
+    "44+16, n=16"
+   ],
+   "heading": "Held-out evidence (full set n=157 / 44+16@1 n=16): nDCG@10 / Recall@50, fusion stage",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "44+16, n=16": "−0.076 [−0.132, −0.026]",
+   "full, n=157": "−0.052 [−0.077, −0.027]",
+   "reranker (held-out nDCG@10 vs no reranker)": "MedCPT cross-encoder"
+  },
+  "identity": "decision:w7/DECISIONS.t02.r01",
+  "kind": "evidence",
+  "line": 53,
+  "record_id": "w7/DECISIONS.t02.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "reranker (held-out nDCG@10 vs no reranker)",
+    "full, n=157",
+    "44+16, n=16"
+   ],
+   "heading": "Held-out evidence (full set n=157 / 44+16@1 n=16): nDCG@10 / Recall@50, fusion stage",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "44+16, n=16": "−0.194 [−0.294, −0.094]",
+   "full, n=157": "−0.102 [−0.134, −0.073]",
+   "reranker (held-out nDCG@10 vs no reranker)": "MiniLM-L6"
+  },
+  "identity": "decision:w7/DECISIONS.t02.r02",
+  "kind": "evidence",
+  "line": 54,
+  "record_id": "w7/DECISIONS.t02.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "reranker (held-out nDCG@10 vs no reranker)",
+    "full, n=157",
+    "44+16, n=16"
+   ],
+   "heading": "Held-out evidence (full set n=157 / 44+16@1 n=16): nDCG@10 / Recall@50, fusion stage",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "44+16, n=16": "−0.262 [−0.427, −0.124]",
+   "full, n=157": "−0.120 [−0.154, −0.086]",
+   "reranker (held-out nDCG@10 vs no reranker)": "ettin-reranker-32m (W7 freshness challenger)"
+  },
+  "identity": "decision:w7/DECISIONS.t02.r03",
+  "kind": "evidence",
+  "line": 55,
+  "record_id": "w7/DECISIONS.t02.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "reranker (held-out nDCG@10 vs no reranker)",
+    "full, n=157",
+    "44+16, n=16"
+   ],
+   "heading": "Held-out evidence (full set n=157 / 44+16@1 n=16): nDCG@10 / Recall@50, fusion stage",
+   "index": 2
+  }
+ },
+ {
+  "cells": {
+   "Package (44+16@1 unless noted)": "P-INC incumbent, re-measured on the verified replay (production path, graph, bge)",
+   "S1 cost per query": "p50 141 s, p95 169 s end to end (fusion alone p50 9.5 s, 2.8 GB RSS; bge 3.0 GB)",
+   "components": "9 (dense, BM25, RRF, NER, graph, entity search, boosts, cross-encoder, MMR)",
+   "fusion nDCG@10 / R@50 (full held-out)": "0.685 / 0.525",
+   "served nDCG@10 (top_k 5)": "0.550"
+  },
+  "identity": "decision:w7/DECISIONS.t03.r00",
+  "kind": "evidence",
+  "line": 84,
+  "record_id": "w7/DECISIONS.t03.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Package (44+16@1 unless noted)",
+    "served nDCG@10 (top_k 5)",
+    "fusion nDCG@10 / R@50 (full held-out)",
+    "S1 cost per query",
+    "components"
+   ],
+   "heading": "Pareto",
+   "index": 3
+  }
+ },
+ {
+  "cells": {
+   "Package (44+16@1 unless noted)": "**P-WD promoted (native DBSF, no reranker)**",
+   "S1 cost per query": "**p50 0.54 s, p95 0.72 s** end to end on the served path, full set (`promotion/request_path_reproduction.json`)",
+   "components": "2",
+   "fusion nDCG@10 / R@50 (full held-out)": "**0.720 / 0.595**",
+   "served nDCG@10 (top_k 5)": "**0.708**"
+  },
+  "identity": "decision:w7/DECISIONS.t03.r01",
+  "kind": "evidence",
+  "line": 85,
+  "record_id": "w7/DECISIONS.t03.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Package (44+16@1 unless noted)",
+    "served nDCG@10 (top_k 5)",
+    "fusion nDCG@10 / R@50 (full held-out)",
+    "S1 cost per query",
+    "components"
+   ],
+   "heading": "Pareto",
+   "index": 3
+  }
+ },
+ {
+  "cells": {
+   "Package (44+16@1 unless noted)": "P-WD + best reranker (MedCPT, licence unverified)",
+   "S1 cost per query": "+8.7 s",
+   "components": "3",
+   "fusion nDCG@10 / R@50 (full held-out)": "—",
+   "served nDCG@10 (top_k 5)": "worse (−0.076 nDCG@10)"
+  },
+  "identity": "decision:w7/DECISIONS.t03.r02",
+  "kind": "evidence",
+  "line": 86,
+  "record_id": "w7/DECISIONS.t03.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Package (44+16@1 unless noted)",
+    "served nDCG@10 (top_k 5)",
+    "fusion nDCG@10 / R@50 (full held-out)",
+    "S1 cost per query",
+    "components"
+   ],
+   "heading": "Pareto",
+   "index": 3
+  }
+ },
+ {
+  "cells": {
+   "Package (44+16@1 unless noted)": "P-CH section-aware",
+   "S1 cost per query": "18,581 points, `hnsw_ef` 512",
+   "components": "2",
+   "fusion nDCG@10 / R@50 (full held-out)": "0.693 / 0.594",
+   "served nDCG@10 (top_k 5)": "not promoted (RULE-CHUNK)"
+  },
+  "identity": "decision:w7/DECISIONS.t03.r03",
+  "kind": "evidence",
+  "line": 87,
+  "record_id": "w7/DECISIONS.t03.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Package (44+16@1 unless noted)",
+    "served nDCG@10 (top_k 5)",
+    "fusion nDCG@10 / R@50 (full held-out)",
+    "S1 cost per query",
+    "components"
+   ],
+   "heading": "Pareto",
+   "index": 3
+  }
+ },
+ {
+  "cells": {
+   "Evidence": "`promotion/hybrid_replay.json`",
+   "Result": "created, 584 points, all 584 rows verified: dense exact (max diff 0.0), sparse within 2.4e-7, 0 payload mismatches, every point carries hybrid identity `73380376…`",
+   "Step": "Hybrid replay"
+  },
+  "identity": "decision:w7/DECISIONS.t04.r00",
+  "kind": "evidence",
+  "line": 113,
+  "record_id": "w7/DECISIONS.t04.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Step",
+    "Result",
+    "Evidence"
+   ],
+   "heading": "P7 — promotion (primary checkout, cluster `mao_knowledge__hx_73380376ef0e`)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "Evidence": "`promotion/server_equivalence.json`",
+   "Result": "cluster DBSF lists == local-mode lists on **577/577** queries (digest `a03356c6…` both sides; max score diff 2.5e-6)",
+   "Step": "Server equivalence (W6-C1-1)"
+  },
+  "identity": "decision:w7/DECISIONS.t04.r01",
+  "kind": "evidence",
+  "line": 114,
+  "record_id": "w7/DECISIONS.t04.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Step",
+    "Result",
+    "Evidence"
+   ],
+   "heading": "P7 — promotion (primary checkout, cluster `mao_knowledge__hx_73380376ef0e`)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "Evidence": "`manifests/retrieval_package.manifest.json`",
+   "Result": "`mao-retrieval@1.0.0`, digest `b00a8ef7…`, fusion `5bf836d1…` (the frozen W6 candidate), verified against the shipped C6 manifests",
+   "Step": "Package manifest"
+  },
+  "identity": "decision:w7/DECISIONS.t04.r02",
+  "kind": "evidence",
+  "line": 115,
+  "record_id": "w7/DECISIONS.t04.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Step",
+    "Result",
+    "Evidence"
+   ],
+   "heading": "P7 — promotion (primary checkout, cluster `mao_knowledge__hx_73380376ef0e`)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "Evidence": "`promotion/alias.json`",
+   "Result": "`mao_retrieval` → `mao_knowledge__hx_73380376ef0e` after a full re-verification; no previous target",
+   "Step": "Alias"
+  },
+  "identity": "decision:w7/DECISIONS.t04.r03",
+  "kind": "evidence",
+  "line": 116,
+  "record_id": "w7/DECISIONS.t04.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Step",
+    "Result",
+    "Evidence"
+   ],
+   "heading": "P7 — promotion (primary checkout, cluster `mao_knowledge__hx_73380376ef0e`)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "Evidence": "`promotion/request_path_reproduction.json`",
+   "Result": "production `retrieve()` over the alias: identical document rankings on **577/577** queries; served p50 0.54 s / p95 0.72 s",
+   "Step": "Request path reproduces"
+  },
+  "identity": "decision:w7/DECISIONS.t04.r04",
+  "kind": "evidence",
+  "line": 117,
+  "record_id": "w7/DECISIONS.t04.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Step",
+    "Result",
+    "Evidence"
+   ],
+   "heading": "P7 — promotion (primary checkout, cluster `mao_knowledge__hx_73380376ef0e`)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "Evidence": "`promotion/rollback_drill.json`",
+   "Result": "alias moved to another verified replay → the request path refuses (`PackageServingError`); alias restored → it serves",
+   "Step": "Rollback drill"
+  },
+  "identity": "decision:w7/DECISIONS.t04.r05",
+  "kind": "evidence",
+  "line": 118,
+  "record_id": "w7/DECISIONS.t04.r05",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Step",
+    "Result",
+    "Evidence"
+   ],
+   "heading": "P7 — promotion (primary checkout, cluster `mao_knowledge__hx_73380376ef0e`)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "Evidence": "each record's `legacy` block",
+   "Result": "`mao_knowledge` point count and config identical before and after every step (154,584 points); never written",
+   "Step": "Legacy"
+  },
+  "identity": "decision:w7/DECISIONS.t04.r06",
+  "kind": "evidence",
+  "line": 119,
+  "record_id": "w7/DECISIONS.t04.r06",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "Step",
+    "Result",
+    "Evidence"
+   ],
+   "heading": "P7 — promotion (primary checkout, cluster `mao_knowledge__hx_73380376ef0e`)",
+   "index": 4
+  }
+ },
+ {
+  "cells": {
+   "destination": "P2-14 (gold set) → chunking re-decision; Phase 3 evidence selection",
+   "id": "W7-R1",
+   "severity": "MEDIUM",
+   "what": "the promoted retrieved unit is a whole document; passage-level evidence (a chunked identity) was measured and not promoted on this title-query set (RULE-CHUNK), but clinician questions may need passages"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r00",
+  "kind": "residual",
+  "line": 158,
+  "record_id": "w7/DECISIONS.t05.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "P2-14",
+   "id": "W7-R2",
+   "severity": "MEDIUM",
+   "what": "reranker removal rests on bias-exposed evidence (title queries, 512-token whole-document reads); re-measure MedCPT/ettin/bge on passages and an independent gold set"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r01",
+  "kind": "residual",
+  "line": 159,
+  "record_id": "w7/DECISIONS.t05.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "P2-14 (measure domain scoping) / backlog",
+   "id": "W7-R3",
+   "severity": "LOW",
+   "what": "legacy domain soft-boost is gone from the request path (never measured; C2 replays carry no `domain` payload)"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r02",
+  "kind": "residual",
+  "line": 160,
+  "record_id": "w7/DECISIONS.t05.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "control plane (W5-R5, R7)",
+   "id": "W7-R4",
+   "severity": "LOW",
+   "what": "`mao_knowledge` (legacy, out-of-corpus documents) and 8 candidate/worktree collections remain on the cluster; nothing deleted"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r03",
+  "kind": "residual",
+  "line": 161,
+  "record_id": "w7/DECISIONS.t05.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "**control plane decision** (accept + disclose, or require a calibrated sufficiency signal first, P2-14)",
+   "id": "W7-R6",
+   "severity": "HIGH",
+   "what": "G7-2: literature fallback (PubMed + web) now runs on every GraphRAG query — an egress-frequency change the contract routes to escalation"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r04",
+  "kind": "residual",
+  "line": 162,
+  "record_id": "w7/DECISIONS.t05.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "control plane (drop the two indexes = a cluster write; ratify the breach record)",
+   "id": "W7-R7",
+   "severity": "LOW",
+   "what": "G7-1: the E7 incumbent re-measurement left payload indexes `entities`/`domain` on the W5 replay `mao_knowledge__dx_e9e0f4cda01f` through the legacy dense client (no point/vector/payload value changed; not the served collection). This breached E7's `must_not_touch: any shared collection (writes)`; it is recorded here as that breach (amendment A3 covers only RULE-GRAPH's request-path intent, not this). The client now refuses to index identity-addressed replays"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r05",
+  "kind": "residual",
+  "line": 163,
+  "record_id": "w7/DECISIONS.t05.r05",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "control plane / Phase-2 deployment work, before any deployment tracks this code",
+   "id": "W7-R8",
+   "severity": "MEDIUM",
+   "what": "G7-6: no deployment path provisions the verified sparse corpus or checks the alias; agents swallow the typed refusal into \"no KB evidence\""
+  },
+  "identity": "decision:w7/DECISIONS.t05.r06",
+  "kind": "residual",
+  "line": 164,
+  "record_id": "w7/DECISIONS.t05.r06",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "backlog / P2-15 hardening (refuse writes that resolve through an alias)",
+   "id": "W7-R9",
+   "severity": "LOW",
+   "what": "G7-9 / G7D-4: the ingestion write path does not refuse an alias or identity-addressed target (convention only; `QDRANT_COLLECTION` stays `mao_knowledge`), and the legacy client's replay guard matches on the collection name, so `QDRANT_COLLECTION=mao_retrieval` would let it index the served replay through the alias"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r07",
+  "kind": "residual",
+  "line": 165,
+  "record_id": "w7/DECISIONS.t05.r07",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "P2-15 (re-check the alias on failure or on a TTL); operationally: restart after any alias move",
+   "id": "W7-R10",
+   "severity": "LOW",
+   "what": "G7D-1: a running process caches its serving check; after the alias moves it keeps querying whatever the alias resolves to with the old package's vocabulary until restarted (a dense-only target makes the query fail and return no KB evidence)"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r08",
+  "kind": "residual",
+  "line": 166,
+  "record_id": "w7/DECISIONS.t05.r08",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "P2-15 (run records carry the thread count) / backlog",
+   "id": "W7-R5",
+   "severity": "LOW",
+   "what": "served rankings reproduce the evaluated package exactly at the measured 4 threads (577/577); at 12 threads one query swaps ranks 100/101 (DBSF score gap 3e-8) from thread-dependent float rounding in the query embedding; no metric effect"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r09",
+  "kind": "residual",
+  "line": 167,
+  "record_id": "w7/DECISIONS.t05.r09",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "P2-14 if it becomes a candidate",
+   "id": "W6-C2-2",
+   "severity": "LOW",
+   "what": "MedCPT licence still unverified; not promotable (moot for W7)"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r10",
+  "kind": "residual",
+  "line": 168,
+  "record_id": "w7/DECISIONS.t05.r10",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "P2-14",
+   "id": "W4-A2-1",
+   "severity": "LOW",
+   "what": "tuned biomedical-stop BM25 not promoted (grid boundary, no multiplicity correction)"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r11",
+  "kind": "residual",
+  "line": 169,
+  "record_id": "w7/DECISIONS.t05.r11",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "GraphRAG rebuild (P2-11 follow-up) / P2-14 multi-hop evaluation",
+   "id": "W4-A3-1, W4-A3-2",
+   "severity": "MEDIUM/LOW",
+   "what": "graph edge provenance and ontology-expansion defects; GraphRAG is off the request path"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r12",
+  "kind": "residual",
+  "line": 170,
+  "record_id": "w7/DECISIONS.t05.r12",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "destination": "control plane (history rewrite needs explicit approval)",
+   "id": "R7",
+   "severity": "—",
+   "what": "published-history exposure of 316 source files; the promoted index holds none of them"
+  },
+  "identity": "decision:w7/DECISIONS.t05.r13",
+  "kind": "residual",
+  "line": 171,
+  "record_id": "w7/DECISIONS.t05.r13",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "severity",
+    "what",
+    "destination"
+   ],
+   "heading": "Residuals",
+   "index": 5
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED — the served index is a verified replay of the accepted artifact, switched by alias; 0 non-C2 points, 0 out-of-corpus documents; incumbent re-measured on it",
+   "id": "W5-R2 / P2-12-REQ-W5-1"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r00",
+  "kind": "disposition",
+  "line": 177,
+  "record_id": "w7/DECISIONS.t06.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED by the **package manifest**, not the index manifest: `dense.identity` (covers model, revision, weights, pooling, formatting, chunk set) and `dense.vectors_sha256` pin the content; `index.manifest.json` stays model-level and unchanged (combined checksum `bc697902…`). The package's C6 cross-check covers model id/revision/chunker; the identity is re-derived from the artifact by the promotion step, not at request time",
+   "id": "W5-R3"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r01",
+  "kind": "disposition",
+  "line": 178,
+  "record_id": "w7/DECISIONS.t06.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED by record — build environment is not part of the identity; it is recorded in the package (`dense.build_environment`); serving equality verified at 1e-6",
+   "id": "W5-J2-1"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r02",
+  "kind": "disposition",
+  "line": 179,
+  "record_id": "w7/DECISIONS.t06.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED — entity search is off the request path (RULE-GRAPH)",
+   "id": "W5-B2-1"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r03",
+  "kind": "disposition",
+  "line": 180,
+  "record_id": "w7/DECISIONS.t06.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED (moot) — no non-incumbent encoder promoted; `embed_query` unchanged",
+   "id": "W5-B1-2"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r04",
+  "kind": "disposition",
+  "line": 181,
+  "record_id": "w7/DECISIONS.t06.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED — cluster DBSF == local-mode lists 577/577 (`promotion/server_equivalence.json`)",
+   "id": "W6-C1-1"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r05",
+  "kind": "disposition",
+  "line": 182,
+  "record_id": "w7/DECISIONS.t06.r05",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED — the simpler RRF k30 is WORSE (RULE-FUSION)",
+   "id": "W6-C1-2"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r06",
+  "kind": "disposition",
+  "line": 183,
+  "record_id": "w7/DECISIONS.t06.r06",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "DECIDED with stated uncertainty — no reranker; re-measure → W7-R2 (P2-14)",
+   "id": "W6-C2-1"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r07",
+  "kind": "disposition",
+  "line": 184,
+  "record_id": "w7/DECISIONS.t06.r07",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "DEFERRED — MedCPT licence unverified, not a candidate (P2-14 if it becomes one)",
+   "id": "W6-C2-2"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r08",
+  "kind": "disposition",
+  "line": 185,
+  "record_id": "w7/DECISIONS.t06.r08",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "DEFERRED → P2-14 (incumbent reranker on the full set; hard negatives)",
+   "id": "W6-C2-3, W5-B1-1"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r09",
+  "kind": "disposition",
+  "line": 186,
+  "record_id": "w7/DECISIONS.t06.r09",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED — release note above",
+   "id": "W6-W60-1"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r10",
+  "kind": "disposition",
+  "line": 187,
+  "record_id": "w7/DECISIONS.t06.r10",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED — `reports/baseline.json` superseded by the W7 re-measurement (`incumbent/`)",
+   "id": "W6-W60-2"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r11",
+  "kind": "disposition",
+  "line": 188,
+  "record_id": "w7/DECISIONS.t06.r11",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED (moot) — the promoted identity is whole-document (584 points, exhaustive); a chunked promotion would need `hnsw_ef` 512",
+   "id": "W6-W60-3"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r12",
+  "kind": "disposition",
+  "line": 189,
+  "record_id": "w7/DECISIONS.t06.r12",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "DEFERRED → P2-14",
+   "id": "W4-A2-1"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r13",
+  "kind": "disposition",
+  "line": 190,
+  "record_id": "w7/DECISIONS.t06.r13",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "CLOSED in W70 (tests)",
+   "id": "W4-A2-2, G4-4, G4-8, R-47"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r14",
+  "kind": "disposition",
+  "line": 191,
+  "record_id": "w7/DECISIONS.t06.r14",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "DEFERRED → GraphRAG rebuild / P2-14 (graph off the request path)",
+   "id": "W4-A3-1, W4-A3-2"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r15",
+  "kind": "disposition",
+  "line": 192,
+  "record_id": "w7/DECISIONS.t06.r15",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ },
+ {
+  "cells": {
+   "disposition": "promoted index/corpus hold 0 of the 316 exclusions; history exposure stays with the control plane",
+   "id": "R7"
+  },
+  "identity": "decision:w7/DECISIONS.t06.r16",
+  "kind": "disposition",
+  "line": 193,
+  "record_id": "w7/DECISIONS.t06.r16",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "dc0130d43147899fad84c6b583e5961e532ce061",
+   "path": "reports/w7/DECISIONS.md",
+   "sha256": "bae719248a6b5ca632979db85e244eccaf5b505400798576e6f29630fb252f4f",
+   "size": 18065
+  },
+  "table": {
+   "header": [
+    "id",
+    "disposition"
+   ],
+   "heading": "Inherited P2-12 residual dispositions (G7-5)",
+   "index": 6
+  }
+ }
+]

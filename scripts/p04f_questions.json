@@ -1,0 +1,15 @@
+{
+  "purpose": "P04F: ten public questions, written before any run on them and without looking up what the corpus holds, scored once. No patient data.",
+  "questions": [
+    "Is hypertension in midlife associated with a higher risk of dementia?",
+    "Does atrial fibrillation increase the risk of cognitive decline?",
+    "How does tenecteplase compare with alteplase for acute ischemic stroke?",
+    "Do anti-amyloid antibodies such as lecanemab slow cognitive decline in early Alzheimer's disease?",
+    "Does physical activity lower the risk of cognitive decline in older adults?",
+    "How common is depression after stroke, and what is it associated with?",
+    "Is plasma neurofilament light a useful marker of neurodegeneration?",
+    "Do statins reduce the risk of recurrent stroke?",
+    "Does APOE e4 carriage affect the risk of Alzheimer's disease?",
+    "Is sleep duration associated with cardiovascular disease?"
+  ]
+}

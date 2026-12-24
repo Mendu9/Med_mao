@@ -1,0 +1,584 @@
+{
+ "arm": "SLM_LOCAL_MINICPM",
+ "dataset": {
+  "held_out": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/held_out",
+  "tuning": "dataset:w7s1-evalset@1.0.0#435b668f634a27e2e23facb957a560d4ad957c79eaf54aeafacfa9063a770811/tuning"
+ },
+ "identity": "model:hf-local/openbmb/MiniCPM5-1B@87179e5c1f455ef22e6223592d2d61351b525bfc",
+ "schema": "mao.w8.downstream_extract_queries/1.0.0",
+ "splits": {
+  "held_out": {
+   "items": [
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 182,
+     "item_id": "AB-A-01",
+     "notes": {},
+     "output_tokens": 31,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 191,
+     "item_id": "AB-A-03",
+     "notes": {},
+     "output_tokens": 58,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 187,
+     "item_id": "AB-A-04",
+     "notes": {},
+     "output_tokens": 110,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 188,
+     "item_id": "BDI-D-02",
+     "notes": {},
+     "output_tokens": 50,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 190,
+     "item_id": "BDI-D-03",
+     "notes": {},
+     "output_tokens": 31,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 216,
+     "item_id": "BDI-D-04",
+     "notes": {
+      "listed": 6,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 117,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       24,
+       46,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       104,
+       134,
+       "GENE/PROTEIN"
+      ],
+      [
+       155,
+       174,
+       "DISEASE"
+      ],
+      [
+       212,
+       229,
+       "DISEASE"
+      ],
+      [
+       230,
+       246,
+       "GENE/PROTEIN"
+      ],
+      [
+       276,
+       296,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 227,
+     "item_id": "BDI-D-07",
+     "notes": {
+      "listed": 6,
+      "not_verbatim": 0,
+      "unknown_type": 1
+     },
+     "output_tokens": 113,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       13,
+       23,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       118,
+       148,
+       "DISEASE"
+      ],
+      [
+       237,
+       266,
+       "DISEASE"
+      ],
+      [
+       295,
+       311,
+       "PHENOTYPE"
+      ],
+      [
+       344,
+       355,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 187,
+     "item_id": "DPD-A-03",
+     "notes": {},
+     "output_tokens": 58,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 205,
+     "item_id": "DPD-A-05",
+     "notes": {
+      "listed": 7,
+      "not_verbatim": 0,
+      "unknown_type": 4
+     },
+     "output_tokens": 119,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       57,
+       72,
+       "DISEASE"
+      ],
+      [
+       215,
+       240,
+       "PHENOTYPE"
+      ],
+      [
+       244,
+       252,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 187,
+     "item_id": "DPD-A-07",
+     "notes": {},
+     "output_tokens": 177,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 205,
+     "item_id": "GPT-B-04",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 1
+     },
+     "output_tokens": 25,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 191,
+     "item_id": "GPT-B-05",
+     "notes": {},
+     "output_tokens": 70,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 199,
+     "item_id": "GPT-B-06",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 1
+     },
+     "output_tokens": 30,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 200,
+     "item_id": "GPT-D-01",
+     "notes": {},
+     "output_tokens": 76,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 197,
+     "item_id": "MDC-A-02",
+     "notes": {},
+     "output_tokens": 76,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 199,
+     "item_id": "MDC-A-03",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 1,
+      "unknown_type": 1
+     },
+     "output_tokens": 103,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       46,
+       57,
+       "DISEASE"
+      ],
+      [
+       187,
+       206,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 211,
+     "item_id": "MDC-A-05",
+     "notes": {
+      "listed": 9,
+      "not_verbatim": 0,
+      "unknown_type": 4
+     },
+     "output_tokens": 151,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       32,
+       45,
+       "DISEASE"
+      ],
+      [
+       50,
+       58,
+       "PHENOTYPE"
+      ],
+      [
+       96,
+       111,
+       "PHENOTYPE"
+      ],
+      [
+       195,
+       205,
+       "DISEASE"
+      ],
+      [
+       231,
+       238,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 202,
+     "item_id": "MDC-A-06",
+     "notes": {
+      "listed": 7,
+      "not_verbatim": 0,
+      "unknown_type": 3
+     },
+     "output_tokens": 119,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       44,
+       49,
+       "PHENOTYPE"
+      ],
+      [
+       151,
+       160,
+       "PHENOTYPE"
+      ],
+      [
+       161,
+       178,
+       "DISEASE"
+      ],
+      [
+       187,
+       208,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 207,
+     "item_id": "MH-C-02",
+     "notes": {},
+     "output_tokens": 65,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 199,
+     "item_id": "MH-C-05",
+     "notes": {},
+     "output_tokens": 46,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 200,
+     "item_id": "MH-C-06",
+     "notes": {},
+     "output_tokens": 74,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 183,
+     "item_id": "MH-C-07",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 1
+     },
+     "output_tokens": 21,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 189,
+     "item_id": "SYN-B-02",
+     "notes": {
+      "listed": 0,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 12,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 188,
+     "item_id": "SYN-B-05",
+     "notes": {},
+     "output_tokens": 109,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 195,
+     "item_id": "SYN-B-06",
+     "notes": {},
+     "output_tokens": 31,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 195,
+     "item_id": "SYN-B-07",
+     "notes": {},
+     "output_tokens": 40,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "truncated": false,
+     "valid": false,
+     "value": null
+    }
+   ],
+   "run_file": "reports/w8/runs/downstream/extract/slm_local_minicpm/held_out/run_3e9f0b405ae07699fe60a8d121d55ab8.jsonl",
+   "run_ref": "run:run_3e9f0b405ae07699fe60a8d121d55ab8",
+   "totals": {
+    "calls": 26,
+    "cost_usd": 0.0,
+    "input_tokens": 5120,
+    "output_tokens": 1912
+   }
+  }
+ }
+}

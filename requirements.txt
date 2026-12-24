@@ -1,96 +1,123 @@
 # MAO — Multi-Agent Orchestrator
+#
+# THIS FILE IS AUTHORITATIVE, as the single runtime *source* manifest for
+# every deployment target. There is no per-target requirements file;
+# `requirements-hf.txt` was retired because it had drifted and nothing
+# installed it (P1-14).
+#
+# Nothing installs THIS file. Since 10665b9 every image installs a lock with
+# `pip install --require-hashes --only-binary :all:`:
+#   * the live Space (publish/medmao-space-evals, sdk: docker, app_port: 8501)
+#     builds that branch's root Dockerfile, which installs
+#     requirements.lock.txt;
+#   * deploy/huggingface/Dockerfile installs requirements.lock.txt;
+#   * this branch's root Dockerfile, the self-hosted API-only image, installs
+#     requirements.api.lock.txt.
+# The GitHub lineage (publish/medmao-evals) is the only artifact that still
+# carries `sdk: streamlit`, and no Space deploys it (OD-4). See deploy/README.md.
+#
+# Companion manifests:
+#   requirements-optional.txt  opt-in extras (MRI/vision, audio, corpus
+#                              ingestion, local ChromaDB backend, legacy UI)
+#   requirements-dev.txt       test and lint tooling
+#   requirements.lock.txt      GENERATED from this file: the hash-locked, fully
+#                              pinned resolution the images install (D-11/SR-12,
+#                              CPython 3.12 / linux x86_64). Never edited by hand.
+#   requirements.api.lock.txt  the self-hosted API image's extra (gunicorn)
+#
+# Contents are reconciled against a real AST import scan of the repository;
+# tests/deploy/test_deployment_manifests.py fails the build if an import in
+# mao/, app/ or deploy/ has no declaration here (P1-13).
+#
+# Floors track the versions this project is actually exercised against;
+# ceilings stop the next major from arriving unannounced.
+
+setuptools>=70.0.0
+
+# grpcio/protobuf: not imported directly, declared as resolver floors so pip
+# picks builds with wheels for the interpreter HF Spaces runs (cp312/cp313).
+grpcio>=1.71.0
+protobuf>=5.26.1,<7
 
 # --- Core orchestration ---
-langgraph>=0.2.0,<0.3.0
-langchain-core>=0.3.0,<0.4.0
+langgraph>=1.0,<2.0
+langchain-core>=1.0,<2.0
 
 # --- LLM (Groq — cloud, no local GPU needed) ---
-groq>=0.9.0
-langchain-groq>=0.3.0
-langchain-huggingface>=0.1.0
+groq>=0.37,<1.0
+langchain-groq>=1.1,<2.0
+langchain-huggingface>=1.2,<2.0
+langchain-community>=0.4,<1.0
 
 # --- Memory ---
-mem0ai>=0.1.0
+mem0ai>=2.0,<3.0
 
-# --- Vector store ---
-# pinecone>=5.0.0  # optional, replaced by ChromaDB
-qdrant-client>=1.9.0  # cloud mirror for HF Spaces deployment
+# --- Vector store (default backend; ChromaDB is an extra) ---
+qdrant-client>=1.17,<2.0
 
-# --- Embeddings (local sentence-transformers, works on HF Spaces) ---
-sentence-transformers>=3.0.0
-# FlagEmbedding 1.3.x imports is_torch_fx_available removed in transformers>=4.47
-transformers>=4.40.0,<4.47.0
+# --- Embeddings / reranker ---
+sentence-transformers>=3.0,<6.0
+transformers>=4.40,<5.0
+FlagEmbedding>=1.2,<2.0
+# The public demo's reranker (mao.public_search.rerank) runs on the request path (owner rulings on the dev
+# benchmark, 2026-12-18). The lock pins the CPU wheel by URL and hash.
+torch>=2.4,<3.0
+huggingface_hub>=0.23,<1.0
 
-# --- Graph ---
+# --- Graph + ontology ---
 networkx>=3.3,<4.0
-
-# --- NLP / NER ---
-spacy>=3.7,<4.0
-# After install: python -m spacy download en_core_web_sm
-# Biomedical NER (scispaCy — install models separately):
-#   pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz
-#   pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_lg-0.5.4.tar.gz
-scispacy>=0.5.4
 pronto>=2.5.0
-nxontology>=0.5.0
-biopython>=1.83
-rank-bm25>=0.2.2
+
+# --- NLP / NER (retrieval steps 5-7; without a model spaCy NER is dead and
+#     GraphRAG silently degrades to plain vector+rerank — P1-13) ---
+spacy>=3.8,<3.9
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 nltk>=3.8.0
 
-# --- Reranker ---
-FlagEmbedding>=1.2.0
+# --- BM25 sparse retrieval ---
+rank-bm25>=0.2.2
+
+# --- Token accounting ---
+tiktoken>=0.7,<1.0
 
 # --- API ---
-fastapi>=0.111.0
-uvicorn[standard]>=0.30.0
-pydantic>=2.7.0,<3.0.0
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.7,<3.0
 
-# --- Database (optional — metrics only) ---
-sqlalchemy>=2.0,<3.0
-psycopg2-binary>=2.9,<3.0
+# --- Database (metrics, SQL agent, /health postgres probe) ---
+sqlalchemy>=2.0,<2.1        # 2.1 defaults postgresql:// to psycopg 3; we ship psycopg2
+psycopg2-binary>=2.9,<3.0   # SQLAlchemy DBAPI for postgresql:// URLs
+alembic>=1.13,<2.0
 
 # --- Tools ---
-duckduckgo-search>=6.1.0
+ddgs>=9.0                   # web_search imports 'ddgs', falling back to the
+                            # legacy 'duckduckgo_search' name
 wikipedia-api>=0.6.0
 numexpr>=2.10.0
 
-# --- Multimodal ---
-openai-whisper>=20231117
-Pillow>=10.3.0
-
 # --- Config / HTTP ---
+redis>=4.0.0
 requests>=2.32.0
+httpx>=0.27,<1.0
 python-dotenv>=1.0.0
+numpy>=1.26,<2.0
 
-# --- MRI prediction ---
-tensorflow>=2.16.0
-tf-keras>=2.16.0
-opencv-python>=4.9.0
-numpy>=1.26.0
-
-# --- PDF parsing ---
+# --- Documents ---
 pypdf>=4.0.0
+reportlab>=4.0,<5.0
 
-# --- Data ingestion ---
-datasets>=2.20.0
-tqdm>=4.66
-
-# --- Gradio UI ---
-gradio>=5.29.0
-
-# --- Streamlit UI ---
-streamlit>=1.35.0
+# --- Streamlit UI (app/streamlit_app.py, app/graph_explorer.py) ---
+# Floor kept at 1.40 to match the sdk_version in the README front-matter.
+streamlit>=1.40,<2.0
 plotly>=5.18.0
-pyvis>=0.3.1
+pandas>=2.0,<3.0
 
-# --- Hallucination detection ---
+# --- Hallucination detection / evaluation ---
 ragas>=0.3.0,<0.4.0
+langsmith>=0.1,<1.0
+psutil>=5.9
 
 # --- Observability ---
 prometheus-client>=0.20.0
-prometheus-fastapi-instrumentator>=6.0.0
-
-# --- Dev / testing ---
-pytest>=8.0
-pytest-asyncio>=0.23.0
-httpx>=0.27.0
+tqdm>=4.66

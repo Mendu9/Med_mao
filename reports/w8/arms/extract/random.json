@@ -1,0 +1,3283 @@
+{
+ "arm": "RANDOM",
+ "code": {
+  "dirty": false,
+  "git_sha": "758b1ad034d8fae3d2e855f9dfbfdb5ccf448d93"
+ },
+ "dataset": {
+  "held_out": "dataset:w8-extract-gold@1.0.0#d28253c02d5cd1e4f0d7633318ebec86494b2386da53d10dd291a523540a5f0d/held_out",
+  "tuning": "dataset:w8-extract-gold@1.0.0#d28253c02d5cd1e4f0d7633318ebec86494b2386da53d10dd291a523540a5f0d/tuning"
+ },
+ "gold_freeze_commit": "91e85889e774e0c9725e9e83206fcf92a6229a34",
+ "identity": "component:policy/w8-extract-random@1.0.0#b307fc3999ab",
+ "params": {
+  "p_token": 0.039084
+ },
+ "role": "EXTRACT",
+ "schema": "mao.w8.arm_result/1.0.0",
+ "splits": {
+  "held_out": {
+   "items": [
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_017cce8ce4bed97c83eece6f3b9341d62fa605dbe2cf5c07a416b9b8a0094084",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       123,
+       127,
+       "PHENOTYPE"
+      ],
+      [
+       237,
+       239,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       335,
+       337,
+       "PHENOTYPE"
+      ],
+      [
+       421,
+       426,
+       "GENE/PROTEIN"
+      ],
+      [
+       459,
+       468,
+       "PHENOTYPE"
+      ],
+      [
+       671,
+       678,
+       "DISEASE"
+      ],
+      [
+       893,
+       899,
+       "PHENOTYPE"
+      ],
+      [
+       1069,
+       1075,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_0f563dae34365839c6cf3c85579e1f6e6866a6c6b64a4483cd88a104ae2a0112",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       314,
+       316,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       369,
+       371,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       491,
+       502,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       572,
+       574,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       707,
+       710,
+       "GENE/PROTEIN"
+      ],
+      [
+       907,
+       910,
+       "PHENOTYPE"
+      ],
+      [
+       1107,
+       1109,
+       "PHENOTYPE"
+      ],
+      [
+       1213,
+       1215,
+       "DISEASE"
+      ],
+      [
+       1419,
+       1421,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1434,
+       1435,
+       "GENE/PROTEIN"
+      ],
+      [
+       1455,
+       1458,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_15cad59dcdbfbbe967f2554eede10475547ed8a28431010ef37bc2fb1854f285",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       662,
+       669,
+       "PHENOTYPE"
+      ],
+      [
+       876,
+       884,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1028,
+       1032,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1226,
+       1233,
+       "DISEASE"
+      ],
+      [
+       1427,
+       1440,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1522,
+       1527,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_1cdcb21b4d56e893961c2a7896997e2c34aa28f046297f78d46d71acafcdab79",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       271,
+       278,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       499,
+       500,
+       "DISEASE"
+      ],
+      [
+       578,
+       588,
+       "PHENOTYPE"
+      ],
+      [
+       1101,
+       1105,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_36ebe36507efb8ed7c27f23175d764066d5b1c4339d3d686bad41f1f17c5b172",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       154,
+       155,
+       "GENE/PROTEIN"
+      ],
+      [
+       222,
+       224,
+       "GENE/PROTEIN"
+      ],
+      [
+       691,
+       696,
+       "GENE/PROTEIN"
+      ],
+      [
+       713,
+       716,
+       "GENE/PROTEIN"
+      ],
+      [
+       866,
+       870,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       977,
+       980,
+       "PHENOTYPE"
+      ],
+      [
+       1083,
+       1087,
+       "GENE/PROTEIN"
+      ],
+      [
+       1105,
+       1107,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1212,
+       1217,
+       "DISEASE"
+      ],
+      [
+       1276,
+       1278,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1460,
+       1462,
+       "GENE/PROTEIN"
+      ],
+      [
+       1463,
+       1464,
+       "PHENOTYPE"
+      ],
+      [
+       1481,
+       1483,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_380bd462e03e9f3a3a43dfd662c9ac9c2874802cc7f1a659e78aeedc5e0ae9a1",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       214,
+       217,
+       "GENE/PROTEIN"
+      ],
+      [
+       250,
+       255,
+       "DISEASE"
+      ],
+      [
+       285,
+       289,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       332,
+       338,
+       "GENE/PROTEIN"
+      ],
+      [
+       641,
+       644,
+       "DISEASE"
+      ],
+      [
+       786,
+       797,
+       "GENE/PROTEIN"
+      ],
+      [
+       971,
+       978,
+       "PHENOTYPE"
+      ],
+      [
+       1200,
+       1201,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_50ee1caab89e826b88e061cdd51108065fe0703328de031fcfe51a4c75938a04",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       36,
+       37,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       175,
+       180,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       524,
+       527,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       769,
+       773,
+       "PHENOTYPE"
+      ],
+      [
+       798,
+       805,
+       "PHENOTYPE"
+      ],
+      [
+       987,
+       995,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1036,
+       1046,
+       "PHENOTYPE"
+      ],
+      [
+       1371,
+       1384,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_56623e1d35e617e8779fbf94f0f48cb87bd9804934726c78aae16448fe4c1005",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       214,
+       217,
+       "PHENOTYPE"
+      ],
+      [
+       269,
+       274,
+       "GENE/PROTEIN"
+      ],
+      [
+       389,
+       394,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       413,
+       421,
+       "PHENOTYPE"
+      ],
+      [
+       533,
+       535,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       717,
+       719,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       755,
+       763,
+       "DISEASE"
+      ],
+      [
+       935,
+       937,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1083,
+       1093,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1221,
+       1228,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1320,
+       1322,
+       "GENE/PROTEIN"
+      ],
+      [
+       1507,
+       1511,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1591,
+       1598,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_5a4b13e17cf8e25613f130c0f14a7407c511ef65fa726967bb456acc0ca87fb6",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       65,
+       76,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       221,
+       230,
+       "DISEASE"
+      ],
+      [
+       231,
+       238,
+       "DISEASE"
+      ],
+      [
+       239,
+       242,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       430,
+       434,
+       "PHENOTYPE"
+      ],
+      [
+       669,
+       679,
+       "DISEASE"
+      ],
+      [
+       794,
+       798,
+       "PHENOTYPE"
+      ],
+      [
+       1247,
+       1258,
+       "GENE/PROTEIN"
+      ],
+      [
+       1548,
+       1560,
+       "DISEASE"
+      ],
+      [
+       1724,
+       1726,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1758,
+       1773,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_619434b4f3c23e3771d75ca081af974f755c4826d38091a2ecf53853ebedac5c",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       28,
+       39,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       265,
+       272,
+       "PHENOTYPE"
+      ],
+      [
+       585,
+       596,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       612,
+       614,
+       "DISEASE"
+      ],
+      [
+       700,
+       712,
+       "GENE/PROTEIN"
+      ],
+      [
+       866,
+       867,
+       "GENE/PROTEIN"
+      ],
+      [
+       1242,
+       1246,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_76f35823a3022db18efd7cff600d390db55355ac73693db846d04326cccc6b7a",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       83,
+       88,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       278,
+       280,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       332,
+       334,
+       "GENE/PROTEIN"
+      ],
+      [
+       507,
+       508,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       697,
+       700,
+       "GENE/PROTEIN"
+      ],
+      [
+       701,
+       703,
+       "PHENOTYPE"
+      ],
+      [
+       1030,
+       1031,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1094,
+       1098,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_77d38f03856ad3712ebb62048b26e9662fd34fa058f70ec88bbf31125ce240b6",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       73,
+       83,
+       "PHENOTYPE"
+      ],
+      [
+       105,
+       108,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       198,
+       208,
+       "GENE/PROTEIN"
+      ],
+      [
+       437,
+       442,
+       "GENE/PROTEIN"
+      ],
+      [
+       452,
+       459,
+       "GENE/PROTEIN"
+      ],
+      [
+       488,
+       491,
+       "GENE/PROTEIN"
+      ],
+      [
+       921,
+       924,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1017,
+       1023,
+       "GENE/PROTEIN"
+      ],
+      [
+       1086,
+       1095,
+       "DISEASE"
+      ],
+      [
+       1168,
+       1172,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_7f18b210945923ef188449ba74f99316fb51f0134fc89f62cd2e56dee4aec063",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       84,
+       88,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       201,
+       211,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       538,
+       540,
+       "PHENOTYPE"
+      ],
+      [
+       670,
+       673,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1218,
+       1221,
+       "PHENOTYPE"
+      ],
+      [
+       1287,
+       1289,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_8454268c1e35a80cc5c4005ab7ed5622125bb27edfe16d8968709cfdb3cebf9a",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       376,
+       384,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       487,
+       490,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       570,
+       577,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       579,
+       583,
+       "PHENOTYPE"
+      ],
+      [
+       769,
+       772,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       778,
+       779,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       788,
+       791,
+       "DISEASE"
+      ],
+      [
+       900,
+       903,
+       "GENE/PROTEIN"
+      ],
+      [
+       1098,
+       1102,
+       "PHENOTYPE"
+      ],
+      [
+       1130,
+       1138,
+       "GENE/PROTEIN"
+      ],
+      [
+       1187,
+       1192,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1270,
+       1273,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1361,
+       1371,
+       "DISEASE"
+      ],
+      [
+       1440,
+       1448,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_935427a9d887e8cbd072aea12ebc31006fa5ff68412768e4bf73b98c585d1882",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       331,
+       339,
+       "DISEASE"
+      ],
+      [
+       393,
+       400,
+       "GENE/PROTEIN"
+      ],
+      [
+       626,
+       634,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       751,
+       758,
+       "GENE/PROTEIN"
+      ],
+      [
+       817,
+       823,
+       "DISEASE"
+      ],
+      [
+       837,
+       841,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_9adbae5aaee80ef88982446fc4872fbfd14ee8b0a8c4f2942319c070d55732ee",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       257,
+       268,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       428,
+       440,
+       "GENE/PROTEIN"
+      ],
+      [
+       470,
+       473,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       501,
+       507,
+       "PHENOTYPE"
+      ],
+      [
+       937,
+       946,
+       "DISEASE"
+      ],
+      [
+       1352,
+       1354,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1472,
+       1476,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_9f5dc225fdd3f30af52d4e4bca15795213458fa458a33ac261fef542c883991c",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       18,
+       25,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       509,
+       511,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       621,
+       627,
+       "GENE/PROTEIN"
+      ],
+      [
+       727,
+       733,
+       "GENE/PROTEIN"
+      ],
+      [
+       1009,
+       1013,
+       "DISEASE"
+      ],
+      [
+       1442,
+       1446,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_a1367ea8ae353f4c78938e95ed12ef44fa7d7a1a15ff56c20dd17d1755464562",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       206,
+       212,
+       "DISEASE"
+      ],
+      [
+       450,
+       458,
+       "PHENOTYPE"
+      ],
+      [
+       525,
+       532,
+       "GENE/PROTEIN"
+      ],
+      [
+       576,
+       582,
+       "DISEASE"
+      ],
+      [
+       599,
+       604,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       658,
+       666,
+       "DISEASE"
+      ],
+      [
+       708,
+       715,
+       "PHENOTYPE"
+      ],
+      [
+       749,
+       759,
+       "GENE/PROTEIN"
+      ],
+      [
+       918,
+       926,
+       "GENE/PROTEIN"
+      ],
+      [
+       1147,
+       1155,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1285,
+       1293,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1343,
+       1350,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1439,
+       1444,
+       "PHENOTYPE"
+      ],
+      [
+       1493,
+       1499,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_afdcf5ce71b0b7ed49163330ba398bfec585a85110dd25a8302acc5c58929b54",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       75,
+       85,
+       "GENE/PROTEIN"
+      ],
+      [
+       411,
+       413,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       514,
+       518,
+       "PHENOTYPE"
+      ],
+      [
+       631,
+       642,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       921,
+       928,
+       "DISEASE"
+      ],
+      [
+       959,
+       963,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1109,
+       1113,
+       "GENE/PROTEIN"
+      ],
+      [
+       1347,
+       1353,
+       "PHENOTYPE"
+      ],
+      [
+       1404,
+       1409,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1410,
+       1412,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_b36e8ba399e1b6399fecd234a95fa10216c5491a1978d11409b2ad437a863d68",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       13,
+       21,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       101,
+       103,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       684,
+       690,
+       "GENE/PROTEIN"
+      ],
+      [
+       807,
+       811,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       861,
+       866,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       916,
+       921,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_d0046a0ac29a8efff75b9ccfc4a82b5fa4fe867dd684f7e555830bc5071fa074",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       201,
+       205,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       307,
+       312,
+       "PHENOTYPE"
+      ],
+      [
+       492,
+       497,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       536,
+       541,
+       "DISEASE"
+      ],
+      [
+       583,
+       591,
+       "PHENOTYPE"
+      ],
+      [
+       613,
+       616,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       668,
+       677,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       978,
+       980,
+       "GENE/PROTEIN"
+      ],
+      [
+       981,
+       990,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1004,
+       1007,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1069,
+       1070,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1396,
+       1398,
+       "GENE/PROTEIN"
+      ],
+      [
+       1614,
+       1620,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_d5b4e7d5a90144c3f49cecfba106ee4d8cbdcd6fe5d4208722cd1dbb0c29276a",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       13,
+       26,
+       "PHENOTYPE"
+      ],
+      [
+       53,
+       56,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       245,
+       251,
+       "GENE/PROTEIN"
+      ],
+      [
+       377,
+       378,
+       "PHENOTYPE"
+      ],
+      [
+       475,
+       487,
+       "DISEASE"
+      ],
+      [
+       806,
+       813,
+       "GENE/PROTEIN"
+      ],
+      [
+       1040,
+       1048,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1109,
+       1111,
+       "PHENOTYPE"
+      ],
+      [
+       1383,
+       1386,
+       "GENE/PROTEIN"
+      ],
+      [
+       1436,
+       1443,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1493,
+       1495,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_d8b0580d945d095717c5285240d51dd61c13a74a2bf329af1efb1fa8ad9dd7cf",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       238,
+       242,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       327,
+       331,
+       "GENE/PROTEIN"
+      ],
+      [
+       596,
+       598,
+       "DISEASE"
+      ],
+      [
+       707,
+       712,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       738,
+       741,
+       "GENE/PROTEIN"
+      ],
+      [
+       822,
+       825,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_e10e1294181b70e53f30714cd45913afdb6a84a9195dee00e06f45c8d82f203d",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       179,
+       196,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       400,
+       402,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       440,
+       442,
+       "GENE/PROTEIN"
+      ],
+      [
+       643,
+       647,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1174,
+       1182,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_e4514af989505341dc559605f93b6de31085485958064513719ead3134e5a5f0",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       94,
+       97,
+       "GENE/PROTEIN"
+      ],
+      [
+       517,
+       520,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_ea6bd3644211acdfff01ed8f44759ce82e122ae5b57677d16b920965c3aa1e38",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       423,
+       431,
+       "GENE/PROTEIN"
+      ],
+      [
+       461,
+       463,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       709,
+       710,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       940,
+       942,
+       "PHENOTYPE"
+      ],
+      [
+       1023,
+       1037,
+       "DISEASE"
+      ],
+      [
+       1242,
+       1252,
+       "GENE/PROTEIN"
+      ],
+      [
+       1356,
+       1366,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1621,
+       1634,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1787,
+       1790,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_eb81f345cfe6782ba28ff16330dffa225bdc86be3b75d85804911393472ade6c",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       14,
+       22,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       58,
+       62,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       264,
+       271,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       626,
+       631,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_efaa46f52b3e486c16252f4df350d576f94f15ceaec1757202b86c88633bd28f",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       265,
+       269,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       574,
+       576,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       769,
+       773,
+       "DISEASE"
+      ],
+      [
+       779,
+       785,
+       "DISEASE"
+      ],
+      [
+       967,
+       969,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1129,
+       1135,
+       "PHENOTYPE"
+      ],
+      [
+       1547,
+       1557,
+       "GENE/PROTEIN"
+      ],
+      [
+       1611,
+       1615,
+       "GENE/PROTEIN"
+      ],
+      [
+       1868,
+       1878,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_f5cfae4242d3a6744221959b2663f40e16ef65c3aa3979f1de784ad92628073b",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       79,
+       81,
+       "PHENOTYPE"
+      ],
+      [
+       437,
+       448,
+       "DISEASE"
+      ],
+      [
+       627,
+       632,
+       "DISEASE"
+      ],
+      [
+       664,
+       673,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       684,
+       692,
+       "PHENOTYPE"
+      ],
+      [
+       698,
+       702,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       726,
+       735,
+       "PHENOTYPE"
+      ],
+      [
+       859,
+       862,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       960,
+       962,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       987,
+       991,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1479,
+       1487,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_fb2593d894b7cbe4abf76b301070f1ce9c1a64ea2176d26718febbf7b0f91418",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       122,
+       129,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       227,
+       230,
+       "DISEASE"
+      ],
+      [
+       311,
+       318,
+       "GENE/PROTEIN"
+      ],
+      [
+       375,
+       386,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       391,
+       394,
+       "GENE/PROTEIN"
+      ],
+      [
+       615,
+       621,
+       "PHENOTYPE"
+      ],
+      [
+       723,
+       730,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1065,
+       1072,
+       "DISEASE"
+      ],
+      [
+       1189,
+       1197,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_fbe7409164aa4ca71c02c4906243199bfebd14889814630cbf532dc7831e4e37",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       69,
+       77,
+       "DISEASE"
+      ],
+      [
+       248,
+       257,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       705,
+       708,
+       "DISEASE"
+      ],
+      [
+       709,
+       715,
+       "GENE/PROTEIN"
+      ],
+      [
+       791,
+       793,
+       "PHENOTYPE"
+      ],
+      [
+       894,
+       897,
+       "PHENOTYPE"
+      ],
+      [
+       996,
+       998,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1476,
+       1479,
+       "DISEASE"
+      ]
+     ]
+    }
+   ],
+   "n_items": 31,
+   "run_file": "reports/w8/runs/extract/random/held_out/run_de7d22d93b25741b8d2cbc26450cf84a.jsonl",
+   "run_ref": "run:run_de7d22d93b25741b8d2cbc26450cf84a",
+   "subsample": false,
+   "summary": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "listed_entity_notes": {},
+    "mention_f1_exact": 0.03838771593090211,
+    "mention_f1_exact_ci95": [
+     0.018761726078799248,
+     0.06400000000000002
+    ],
+    "mention_f1_partial": 0.0863481228668942,
+    "mention_f1_partial_ci95": [
+     0.04952166572875633,
+     0.12527964205816555
+    ],
+    "mention_f1_typed_exact": 0.0038387715930902114,
+    "mention_f1_typed_exact_ci95": [
+     0.0,
+     0.012320328542094456
+    ],
+    "n": 31,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "tuning": {
+   "items": [
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_15dc35af685dbdc170b16463c6fb19ec02fe6958c39e524596e51959908b4628",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       36,
+       38,
+       "GENE/PROTEIN"
+      ],
+      [
+       103,
+       112,
+       "DISEASE"
+      ],
+      [
+       198,
+       201,
+       "PHENOTYPE"
+      ],
+      [
+       277,
+       281,
+       "GENE/PROTEIN"
+      ],
+      [
+       725,
+       735,
+       "GENE/PROTEIN"
+      ],
+      [
+       1073,
+       1075,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_1ecb1b30f8907b4c7779a728e11316bdfd76365a72f14f70eae8ba190cd112c4",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       46,
+       59,
+       "PHENOTYPE"
+      ],
+      [
+       241,
+       249,
+       "PHENOTYPE"
+      ],
+      [
+       874,
+       875,
+       "DISEASE"
+      ],
+      [
+       945,
+       952,
+       "DISEASE"
+      ],
+      [
+       1384,
+       1394,
+       "GENE/PROTEIN"
+      ],
+      [
+       1669,
+       1673,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_286c5b352ee50df72ea4a5d50880ff4e1294502ad9ca450cc95daf37fd5d3a77",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       58,
+       66,
+       "DISEASE"
+      ],
+      [
+       110,
+       119,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       624,
+       627,
+       "DISEASE"
+      ],
+      [
+       708,
+       710,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_32335d1bbd1eca6bce7093d073588ac677560c86e64881ab0426cc6b3e917ff3",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       506,
+       513,
+       "PHENOTYPE"
+      ],
+      [
+       515,
+       517,
+       "DISEASE"
+      ],
+      [
+       674,
+       683,
+       "GENE/PROTEIN"
+      ],
+      [
+       739,
+       743,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       836,
+       839,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1395,
+       1401,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_32fa8acfe2e26a1ed514866ba7c25ff94a929d0871199bd95ff4f7ad035c7b61",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       3,
+       11,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       13,
+       15,
+       "PHENOTYPE"
+      ],
+      [
+       136,
+       143,
+       "DISEASE"
+      ],
+      [
+       197,
+       201,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       367,
+       382,
+       "PHENOTYPE"
+      ],
+      [
+       463,
+       466,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       753,
+       761,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       866,
+       871,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       913,
+       917,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1572,
+       1573,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1620,
+       1626,
+       "PHENOTYPE"
+      ],
+      [
+       1674,
+       1682,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_33428fae6487ea419f1191906701fab1ea199afacf10c032c666e077499873ad",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       131,
+       143,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       156,
+       165,
+       "PHENOTYPE"
+      ],
+      [
+       175,
+       183,
+       "DISEASE"
+      ],
+      [
+       196,
+       199,
+       "DISEASE"
+      ],
+      [
+       241,
+       251,
+       "DISEASE"
+      ],
+      [
+       662,
+       673,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1297,
+       1299,
+       "GENE/PROTEIN"
+      ],
+      [
+       1336,
+       1343,
+       "DISEASE"
+      ],
+      [
+       1424,
+       1426,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1522,
+       1526,
+       "DISEASE"
+      ],
+      [
+       1542,
+       1550,
+       "DISEASE"
+      ],
+      [
+       1561,
+       1571,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1755,
+       1764,
+       "DISEASE"
+      ],
+      [
+       1852,
+       1859,
+       "PHENOTYPE"
+      ],
+      [
+       1951,
+       1965,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_358fd8861205802cba3d073caa27e0c60c793690b981fa5bf308987372626603",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       67,
+       77,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       163,
+       167,
+       "PHENOTYPE"
+      ],
+      [
+       338,
+       344,
+       "DISEASE"
+      ],
+      [
+       519,
+       522,
+       "DISEASE"
+      ],
+      [
+       761,
+       764,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       845,
+       854,
+       "GENE/PROTEIN"
+      ],
+      [
+       989,
+       1001,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1066,
+       1077,
+       "DISEASE"
+      ],
+      [
+       1407,
+       1414,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1442,
+       1447,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_38dbdf806acb9132bb5b546be9f7530f6060dddaefd8519aea91e0be60843509",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       47,
+       60,
+       "DISEASE"
+      ],
+      [
+       64,
+       69,
+       "PHENOTYPE"
+      ],
+      [
+       1277,
+       1280,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_3dbb11195b28d8f2462c1fe06a2054e5ba4ca150829df87bda5bd5ae4d9164d2",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       44,
+       46,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       492,
+       500,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_42a90a23654c1dec75609e0b39d858fe176d5db5670b80968a14dd450a5c2eff",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       258,
+       260,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       364,
+       365,
+       "DISEASE"
+      ],
+      [
+       369,
+       371,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       381,
+       386,
+       "PHENOTYPE"
+      ],
+      [
+       394,
+       396,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       438,
+       439,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       515,
+       517,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       523,
+       525,
+       "PHENOTYPE"
+      ],
+      [
+       775,
+       785,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       847,
+       851,
+       "DISEASE"
+      ],
+      [
+       1174,
+       1182,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1327,
+       1329,
+       "GENE/PROTEIN"
+      ],
+      [
+       1446,
+       1456,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_4374636f4169d86937c71e26cb7d6cdb555361eb4a6cb34a58e988f45874ebc5",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       426,
+       429,
+       "DISEASE"
+      ],
+      [
+       430,
+       436,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       736,
+       738,
+       "DISEASE"
+      ],
+      [
+       822,
+       826,
+       "GENE/PROTEIN"
+      ],
+      [
+       999,
+       1003,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1168,
+       1170,
+       "GENE/PROTEIN"
+      ],
+      [
+       1184,
+       1190,
+       "GENE/PROTEIN"
+      ],
+      [
+       1219,
+       1228,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1270,
+       1275,
+       "DISEASE"
+      ],
+      [
+       1587,
+       1596,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_4f6f1abad13374ea69b350a24c75d4852225c685f8d6076b0b91cf36d22bcdda",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       87,
+       93,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       396,
+       398,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       523,
+       525,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       603,
+       604,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       606,
+       611,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       794,
+       799,
+       "GENE/PROTEIN"
+      ],
+      [
+       946,
+       949,
+       "GENE/PROTEIN"
+      ],
+      [
+       1019,
+       1022,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1061,
+       1068,
+       "GENE/PROTEIN"
+      ],
+      [
+       1142,
+       1154,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1384,
+       1387,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_6f124f63f4fe1f11b3fb975a34855f6c0f07ecab9c72fd7c2b4a7dd2eb0203f8",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       197,
+       199,
+       "GENE/PROTEIN"
+      ],
+      [
+       200,
+       204,
+       "PHENOTYPE"
+      ],
+      [
+       459,
+       465,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       634,
+       637,
+       "PHENOTYPE"
+      ],
+      [
+       716,
+       723,
+       "DISEASE"
+      ],
+      [
+       806,
+       813,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_7a78fc015ddbc28b5c138b092897d8d2308628a693eef4eb995e1d10e393fc11",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       72,
+       75,
+       "PHENOTYPE"
+      ],
+      [
+       129,
+       134,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       414,
+       416,
+       "GENE/PROTEIN"
+      ],
+      [
+       536,
+       539,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       663,
+       671,
+       "DISEASE"
+      ],
+      [
+       681,
+       684,
+       "PHENOTYPE"
+      ],
+      [
+       685,
+       687,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       772,
+       773,
+       "PHENOTYPE"
+      ],
+      [
+       887,
+       891,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_818de2a07b128ba52ad4deee118f78a6c5ce1f57bd7fc828f636b8172ec049c6",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       122,
+       124,
+       "GENE/PROTEIN"
+      ],
+      [
+       150,
+       153,
+       "PHENOTYPE"
+      ],
+      [
+       376,
+       382,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       531,
+       535,
+       "DISEASE"
+      ],
+      [
+       690,
+       694,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_82896c5c94b53de72e1d2c4ca1f5c9a5afc4396323e5008a719e6e59f05d1213",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       155,
+       162,
+       "DISEASE"
+      ],
+      [
+       272,
+       282,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       308,
+       317,
+       "DISEASE"
+      ],
+      [
+       318,
+       329,
+       "DISEASE"
+      ],
+      [
+       398,
+       404,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       549,
+       557,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       623,
+       631,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       638,
+       643,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       835,
+       837,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       846,
+       855,
+       "GENE/PROTEIN"
+      ],
+      [
+       912,
+       917,
+       "PHENOTYPE"
+      ],
+      [
+       988,
+       993,
+       "GENE/PROTEIN"
+      ],
+      [
+       1191,
+       1197,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_8e31822811f112ab1819a3268813e817ff5de589fd38403dd6d9907c68393526",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       306,
+       313,
+       "PHENOTYPE"
+      ],
+      [
+       522,
+       523,
+       "PHENOTYPE"
+      ],
+      [
+       566,
+       573,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_9606fd84f0ada3c3e8b77fb4ea0d274d01ff3373de65d2b5af5b8839ba196668",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       32,
+       38,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       47,
+       55,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       314,
+       317,
+       "GENE/PROTEIN"
+      ],
+      [
+       704,
+       712,
+       "PHENOTYPE"
+      ],
+      [
+       892,
+       895,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       908,
+       913,
+       "DISEASE"
+      ],
+      [
+       1033,
+       1039,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1116,
+       1120,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_9e28f944c4d41bd190af570c3a07bb8b1f83004c9ebacc4ae1b93cb7cae1a0f3",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       443,
+       446,
+       "DISEASE"
+      ],
+      [
+       545,
+       546,
+       "PHENOTYPE"
+      ],
+      [
+       549,
+       550,
+       "GENE/PROTEIN"
+      ],
+      [
+       591,
+       593,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       762,
+       774,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1346,
+       1352,
+       "GENE/PROTEIN"
+      ],
+      [
+       1385,
+       1393,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_a8e998dd93d217dbc48954335456b32e18b9c3212d2825093914d1f69d433c97",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       0,
+       1,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       25,
+       28,
+       "DISEASE"
+      ],
+      [
+       289,
+       298,
+       "GENE/PROTEIN"
+      ],
+      [
+       357,
+       358,
+       "DISEASE"
+      ],
+      [
+       486,
+       488,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       652,
+       656,
+       "GENE/PROTEIN"
+      ],
+      [
+       695,
+       696,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       775,
+       777,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       996,
+       998,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1032,
+       1034,
+       "GENE/PROTEIN"
+      ],
+      [
+       1370,
+       1375,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1381,
+       1386,
+       "DISEASE"
+      ],
+      [
+       1482,
+       1484,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_b9ea25cd05ed9c319fb524aeced9e55d193ea4c10236d700289f552e35af8d07",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       283,
+       287,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_bfbca565a8c88013e162de6f381558819de26895180f870e823bb2be2b4a2e40",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       297,
+       306,
+       "GENE/PROTEIN"
+      ],
+      [
+       617,
+       627,
+       "DISEASE"
+      ],
+      [
+       628,
+       640,
+       "GENE/PROTEIN"
+      ],
+      [
+       746,
+       749,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       842,
+       850,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       975,
+       978,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1185,
+       1193,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1295,
+       1299,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_c0be80c35a971055a1426828e53fb133329a3d427e64b24fe17ed74a4fcd3e72",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       398,
+       404,
+       "GENE/PROTEIN"
+      ],
+      [
+       479,
+       486,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       687,
+       689,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       785,
+       788,
+       "DISEASE"
+      ],
+      [
+       967,
+       974,
+       "GENE/PROTEIN"
+      ],
+      [
+       1043,
+       1046,
+       "GENE/PROTEIN"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_c7092555e037b55830175c7ec01743eae3f530f604b0b8c55ad6ed361997e4d0",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       0,
+       12,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       84,
+       93,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       502,
+       504,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       840,
+       846,
+       "GENE/PROTEIN"
+      ],
+      [
+       907,
+       909,
+       "PHENOTYPE"
+      ],
+      [
+       999,
+       1001,
+       "DISEASE"
+      ],
+      [
+       1108,
+       1115,
+       "PHENOTYPE"
+      ],
+      [
+       1290,
+       1294,
+       "DISEASE"
+      ],
+      [
+       1295,
+       1297,
+       "GENE/PROTEIN"
+      ],
+      [
+       1450,
+       1460,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_fa21741ab6bc23ca0e0d42671cab01c14658a0643777e413a35fa0c7be6bd1c6",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       16,
+       21,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       22,
+       25,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       227,
+       228,
+       "DISEASE"
+      ],
+      [
+       407,
+       416,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       682,
+       685,
+       "PHENOTYPE"
+      ],
+      [
+       718,
+       721,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1254,
+       1256,
+       "PHENOTYPE"
+      ],
+      [
+       1408,
+       1410,
+       "DISEASE"
+      ]
+     ]
+    }
+   ],
+   "n_items": 25,
+   "run_file": "reports/w8/runs/extract/random/tuning/run_0280b4f87b6c0dc62d7d4a2f37a12524.jsonl",
+   "run_ref": "run:run_0280b4f87b6c0dc62d7d4a2f37a12524",
+   "subsample": false,
+   "summary": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "listed_entity_notes": {},
+    "mention_f1_exact": 0.010050251256281407,
+    "mention_f1_exact_ci95": [
+     0.0,
+     0.029484029484029485
+    ],
+    "mention_f1_partial": 0.025125628140703515,
+    "mention_f1_partial_ci95": [
+     0.0052219321148825075,
+     0.046218487394957986
+    ],
+    "mention_f1_typed_exact": 0.0,
+    "mention_f1_typed_exact_ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 25,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  }
+ },
+ "status": "MEASURED"
+}

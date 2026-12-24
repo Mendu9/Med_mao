@@ -1,0 +1,1913 @@
+{
+ "arm": "ESCALATE_LOCAL",
+ "code": {
+  "dirty": false,
+  "git_sha": "f9b701d552f865ccfcf0a02a922e69706436e37b"
+ },
+ "component_identities": [
+  "model:hf-local/openbmb/MiniCPM5-1B@87179e5c1f455ef22e6223592d2d61351b525bfc",
+  "model:groq/openai/gpt-oss-120b@groq-live:verified=2026-09-27"
+ ],
+ "components": {
+  "llm": "LLM",
+  "slm": "SLM_LOCAL_MINICPM",
+  "slm_chosen_on": "tuning subsample primary metric"
+ },
+ "dataset": {
+  "held_out": "dataset:w8-extract-gold@1.0.0#d28253c02d5cd1e4f0d7633318ebec86494b2386da53d10dd291a523540a5f0d/held_out",
+  "tuning": "dataset:w8-extract-gold@1.0.0#d28253c02d5cd1e4f0d7633318ebec86494b2386da53d10dd291a523540a5f0d/tuning"
+ },
+ "gold_freeze_commit": "91e85889e774e0c9725e9e83206fcf92a6229a34",
+ "identity": "component:policy/w8-escalate-local-extract@1.0.0#cac96e7a2e59",
+ "role": "EXTRACT",
+ "schema": "mao.w8.arm_result/1.0.0",
+ "splits": {
+  "held_out": {
+   "items": [
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 483,
+     "item_id": "c2_017cce8ce4bed97c83eece6f3b9341d62fa605dbe2cf5c07a416b9b8a0094084",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 27,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       67,
+       85,
+       "DISEASE"
+      ],
+      [
+       728,
+       746,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.0004707,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 1207,
+     "item_id": "c2_0f563dae34365839c6cf3c85579e1f6e6866a6c6b64a4483cd88a104ae2a0112",
+     "notes": {
+      "listed": 4,
+      "not_verbatim": 1,
+      "unknown_type": 0
+     },
+     "output_tokens": 1524,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       15,
+       23,
+       "DISEASE"
+      ],
+      [
+       39,
+       47,
+       "PHENOTYPE"
+      ],
+      [
+       175,
+       183,
+       "DISEASE"
+      ],
+      [
+       175,
+       192,
+       "DISEASE"
+      ],
+      [
+       336,
+       344,
+       "PHENOTYPE"
+      ],
+      [
+       506,
+       514,
+       "PHENOTYPE"
+      ],
+      [
+       1077,
+       1085,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.0003123,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 928,
+     "item_id": "c2_15cad59dcdbfbbe967f2554eede10475547ed8a28431010ef37bc2fb1854f285",
+     "notes": {
+      "listed": 0,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 831,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.00040185000000000004,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 888,
+     "item_id": "c2_1cdcb21b4d56e893961c2a7896997e2c34aa28f046297f78d46d71acafcdab79",
+     "notes": {
+      "listed": 6,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1464,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       131,
+       133,
+       "DISEASE"
+      ],
+      [
+       199,
+       214,
+       "DISEASE"
+      ],
+      [
+       219,
+       221,
+       "DISEASE"
+      ],
+      [
+       228,
+       230,
+       "DISEASE"
+      ],
+      [
+       282,
+       297,
+       "DISEASE"
+      ],
+      [
+       301,
+       303,
+       "DISEASE"
+      ],
+      [
+       357,
+       359,
+       "DISEASE"
+      ],
+      [
+       416,
+       418,
+       "DISEASE"
+      ],
+      [
+       773,
+       775,
+       "DISEASE"
+      ],
+      [
+       777,
+       796,
+       "DISEASE"
+      ],
+      [
+       798,
+       801,
+       "DISEASE"
+      ],
+      [
+       803,
+       827,
+       "DISEASE"
+      ],
+      [
+       1012,
+       1014,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 564,
+     "item_id": "c2_36ebe36507efb8ed7c27f23175d764066d5b1c4339d3d686bad41f1f17c5b172",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 37,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       0,
+       78,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.0008772000000000001,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 1044,
+     "item_id": "c2_380bd462e03e9f3a3a43dfd662c9ac9c2874802cc7f1a659e78aeedc5e0ae9a1",
+     "notes": {
+      "listed": 6,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1405,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       95,
+       107,
+       "DISEASE"
+      ],
+      [
+       193,
+       208,
+       "PHENOTYPE"
+      ],
+      [
+       307,
+       323,
+       "PHENOTYPE"
+      ],
+      [
+       469,
+       496,
+       "DISEASE"
+      ],
+      [
+       748,
+       764,
+       "PHENOTYPE"
+      ],
+      [
+       962,
+       978,
+       "PHENOTYPE"
+      ],
+      [
+       1136,
+       1153,
+       "PHENOTYPE"
+      ],
+      [
+       1344,
+       1367,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 456,
+     "item_id": "c2_50ee1caab89e826b88e061cdd51108065fe0703328de031fcfe51a4c75938a04",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 1
+     },
+     "output_tokens": 19,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 461,
+     "item_id": "c2_56623e1d35e617e8779fbf94f0f48cb87bd9804934726c78aae16448fe4c1005",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 25,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       413,
+       428,
+       "DISEASE"
+      ],
+      [
+       578,
+       593,
+       "DISEASE"
+      ],
+      [
+       647,
+       662,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.0014304,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 1067,
+     "item_id": "c2_5a4b13e17cf8e25613f130c0f14a7407c511ef65fa726967bb456acc0ca87fb6",
+     "notes": {},
+     "output_tokens": 2816,
+     "provider_ok": true,
+     "reason": "not_a_json_object",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": true,
+     "unnecessary": false,
+     "valid": false,
+     "value": null
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 467,
+     "item_id": "c2_619434b4f3c23e3771d75ca081af974f755c4826d38091a2ecf53853ebedac5c",
+     "notes": {
+      "listed": 14,
+      "not_verbatim": 2,
+      "unknown_type": 4
+     },
+     "output_tokens": 237,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       259,
+       272,
+       "PHENOTYPE"
+      ],
+      [
+       451,
+       468,
+       "GENE/PROTEIN"
+      ],
+      [
+       585,
+       602,
+       "GENE/PROTEIN"
+      ],
+      [
+       646,
+       648,
+       "DISEASE"
+      ],
+      [
+       777,
+       802,
+       "PHENOTYPE"
+      ],
+      [
+       1039,
+       1052,
+       "PHENOTYPE"
+      ],
+      [
+       1238,
+       1241,
+       "GENE/PROTEIN"
+      ],
+      [
+       1247,
+       1258,
+       "GENE/PROTEIN"
+      ],
+      [
+       1436,
+       1455,
+       "DISEASE"
+      ],
+      [
+       1510,
+       1530,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1603,
+       1605,
+       "DISEASE"
+      ],
+      [
+       1624,
+       1626,
+       "DISEASE"
+      ],
+      [
+       1685,
+       1687,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.00038925,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 1445,
+     "item_id": "c2_76f35823a3022db18efd7cff600d390db55355ac73693db846d04326cccc6b7a",
+     "notes": {
+      "listed": 3,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1391,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       5,
+       20,
+       "DISEASE"
+      ],
+      [
+       14,
+       20,
+       "DISEASE"
+      ],
+      [
+       25,
+       28,
+       "DISEASE"
+      ],
+      [
+       66,
+       72,
+       "DISEASE"
+      ],
+      [
+       89,
+       92,
+       "DISEASE"
+      ],
+      [
+       374,
+       380,
+       "DISEASE"
+      ],
+      [
+       546,
+       552,
+       "DISEASE"
+      ],
+      [
+       737,
+       743,
+       "DISEASE"
+      ],
+      [
+       912,
+       918,
+       "DISEASE"
+      ],
+      [
+       1113,
+       1119,
+       "DISEASE"
+      ],
+      [
+       1310,
+       1316,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 477,
+     "item_id": "c2_77d38f03856ad3712ebb62048b26e9662fd34fa058f70ec88bbf31125ce240b6",
+     "notes": {
+      "listed": 16,
+      "not_verbatim": 0,
+      "unknown_type": 2
+     },
+     "output_tokens": 415,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       100,
+       121,
+       "DISEASE"
+      ],
+      [
+       134,
+       170,
+       "DISEASE"
+      ],
+      [
+       262,
+       283,
+       "DISEASE"
+      ],
+      [
+       317,
+       353,
+       "DISEASE"
+      ],
+      [
+       355,
+       370,
+       "DISEASE"
+      ],
+      [
+       372,
+       409,
+       "DISEASE"
+      ],
+      [
+       411,
+       429,
+       "DISEASE"
+      ],
+      [
+       431,
+       468,
+       "DISEASE"
+      ],
+      [
+       601,
+       623,
+       "DISEASE"
+      ],
+      [
+       650,
+       671,
+       "DISEASE"
+      ],
+      [
+       742,
+       760,
+       "DISEASE"
+      ],
+      [
+       766,
+       781,
+       "DISEASE"
+      ],
+      [
+       1177,
+       1181,
+       "DISEASE"
+      ],
+      [
+       1187,
+       1199,
+       "DISEASE"
+      ],
+      [
+       1234,
+       1238,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.0006609,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 950,
+     "item_id": "c2_7f18b210945923ef188449ba74f99316fb51f0134fc89f62cd2e56dee4aec063",
+     "notes": {
+      "listed": 6,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1027,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       113,
+       129,
+       "PHENOTYPE"
+      ],
+      [
+       195,
+       211,
+       "DISEASE"
+      ],
+      [
+       298,
+       314,
+       "PHENOTYPE"
+      ],
+      [
+       411,
+       425,
+       "PHENOTYPE"
+      ],
+      [
+       728,
+       736,
+       "DISEASE"
+      ],
+      [
+       743,
+       752,
+       "DISEASE"
+      ],
+      [
+       855,
+       869,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 475,
+     "item_id": "c2_8454268c1e35a80cc5c4005ab7ed5622125bb27edfe16d8968709cfdb3cebf9a",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 20,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       123,
+       132,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.00040485,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 885,
+     "item_id": "c2_935427a9d887e8cbd072aea12ebc31006fa5ff68412768e4bf73b98c585d1882",
+     "notes": {
+      "listed": 2,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1468,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       828,
+       841,
+       "PHENOTYPE"
+      ],
+      [
+       892,
+       911,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 481,
+     "item_id": "c2_9adbae5aaee80ef88982446fc4872fbfd14ee8b0a8c4f2942319c070d55732ee",
+     "notes": {
+      "listed": 33,
+      "not_verbatim": 1,
+      "unknown_type": 1
+     },
+     "output_tokens": 566,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       74,
+       96,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       153,
+       157,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       202,
+       216,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       243,
+       274,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       284,
+       298,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       342,
+       358,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       377,
+       395,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       428,
+       440,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       455,
+       463,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       479,
+       486,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       513,
+       515,
+       "PHENOTYPE"
+      ],
+      [
+       551,
+       553,
+       "PHENOTYPE"
+      ],
+      [
+       573,
+       598,
+       "PHENOTYPE"
+      ],
+      [
+       613,
+       626,
+       "DISEASE"
+      ],
+      [
+       741,
+       750,
+       "DISEASE"
+      ],
+      [
+       793,
+       802,
+       "DISEASE"
+      ],
+      [
+       843,
+       872,
+       "DISEASE"
+      ],
+      [
+       874,
+       891,
+       "DISEASE"
+      ],
+      [
+       897,
+       914,
+       "DISEASE"
+      ],
+      [
+       937,
+       953,
+       "DISEASE"
+      ],
+      [
+       1084,
+       1101,
+       "DISEASE"
+      ],
+      [
+       1118,
+       1134,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1146,
+       1159,
+       "DISEASE"
+      ],
+      [
+       1165,
+       1181,
+       "DISEASE"
+      ],
+      [
+       1204,
+       1216,
+       "DISEASE"
+      ],
+      [
+       1217,
+       1230,
+       "DISEASE"
+      ],
+      [
+       1231,
+       1245,
+       "DISEASE"
+      ],
+      [
+       1266,
+       1272,
+       "DISEASE"
+      ],
+      [
+       1285,
+       1299,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1303,
+       1311,
+       "DISEASE"
+      ],
+      [
+       1319,
+       1333,
+       "DISEASE"
+      ],
+      [
+       1382,
+       1388,
+       "DISEASE"
+      ],
+      [
+       1382,
+       1398,
+       "DISEASE"
+      ],
+      [
+       1410,
+       1436,
+       "DISEASE"
+      ],
+      [
+       1440,
+       1476,
+       "DISEASE"
+      ],
+      [
+       1488,
+       1494,
+       "DISEASE"
+      ],
+      [
+       1488,
+       1504,
+       "DISEASE"
+      ],
+      [
+       1520,
+       1542,
+       "DISEASE"
+      ],
+      [
+       1560,
+       1581,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 3,
+     "cost_usd": 0.00346815,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 1519,
+     "item_id": "c2_9f5dc225fdd3f30af52d4e4bca15795213458fa458a33ac261fef542c883991c",
+     "notes": {
+      "listed": 21,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 5435,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       18,
+       25,
+       "PHENOTYPE"
+      ],
+      [
+       62,
+       75,
+       "PHENOTYPE"
+      ],
+      [
+       117,
+       124,
+       "PHENOTYPE"
+      ],
+      [
+       207,
+       219,
+       "PHENOTYPE"
+      ],
+      [
+       240,
+       247,
+       "PHENOTYPE"
+      ],
+      [
+       286,
+       298,
+       "PHENOTYPE"
+      ],
+      [
+       396,
+       414,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       527,
+       539,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       541,
+       558,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       563,
+       576,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       590,
+       608,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       636,
+       655,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       727,
+       746,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       753,
+       759,
+       "DISEASE"
+      ],
+      [
+       796,
+       823,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       805,
+       823,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       874,
+       891,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       902,
+       907,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       969,
+       989,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1003,
+       1013,
+       "GENE/PROTEIN"
+      ],
+      [
+       1024,
+       1030,
+       "DISEASE"
+      ],
+      [
+       1087,
+       1105,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1129,
+       1147,
+       "GENE/PROTEIN"
+      ],
+      [
+       1207,
+       1212,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1245,
+       1262,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1272,
+       1290,
+       "PHENOTYPE"
+      ],
+      [
+       1303,
+       1316,
+       "PHENOTYPE"
+      ],
+      [
+       1340,
+       1346,
+       "DISEASE"
+      ],
+      [
+       1361,
+       1374,
+       "PHENOTYPE"
+      ],
+      [
+       1394,
+       1409,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       1515,
+       1525,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 459,
+     "item_id": "c2_a1367ea8ae353f4c78938e95ed12ef44fa7d7a1a15ff56c20dd17d1755464562",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 28,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       5,
+       25,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 450,
+     "item_id": "c2_afdcf5ce71b0b7ed49163330ba398bfec585a85110dd25a8302acc5c58929b54",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 1,
+      "unknown_type": 0
+     },
+     "output_tokens": 22,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.00035939999999999995,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 956,
+     "item_id": "c2_b36e8ba399e1b6399fecd234a95fa10216c5491a1978d11409b2ad437a863d68",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1401,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       256,
+       282,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 476,
+     "item_id": "c2_d0046a0ac29a8efff75b9ccfc4a82b5fa4fe867dd684f7e555830bc5071fa074",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 1
+     },
+     "output_tokens": 18,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.001239,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 1288,
+     "item_id": "c2_d5b4e7d5a90144c3f49cecfba106ee4d8cbdcd6fe5d4208722cd1dbb0c29276a",
+     "notes": {
+      "listed": 17,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 2540,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       67,
+       70,
+       "PHENOTYPE"
+      ],
+      [
+       67,
+       78,
+       "PHENOTYPE"
+      ],
+      [
+       71,
+       78,
+       "PHENOTYPE"
+      ],
+      [
+       83,
+       86,
+       "PHENOTYPE"
+      ],
+      [
+       83,
+       94,
+       "PHENOTYPE"
+      ],
+      [
+       87,
+       94,
+       "PHENOTYPE"
+      ],
+      [
+       179,
+       182,
+       "PHENOTYPE"
+      ],
+      [
+       179,
+       190,
+       "PHENOTYPE"
+      ],
+      [
+       183,
+       190,
+       "PHENOTYPE"
+      ],
+      [
+       309,
+       312,
+       "PHENOTYPE"
+      ],
+      [
+       338,
+       341,
+       "PHENOTYPE"
+      ],
+      [
+       367,
+       370,
+       "PHENOTYPE"
+      ],
+      [
+       398,
+       401,
+       "PHENOTYPE"
+      ],
+      [
+       498,
+       501,
+       "PHENOTYPE"
+      ],
+      [
+       509,
+       563,
+       "PHENOTYPE"
+      ],
+      [
+       599,
+       602,
+       "PHENOTYPE"
+      ],
+      [
+       599,
+       610,
+       "PHENOTYPE"
+      ],
+      [
+       603,
+       610,
+       "PHENOTYPE"
+      ],
+      [
+       612,
+       615,
+       "PHENOTYPE"
+      ],
+      [
+       612,
+       623,
+       "PHENOTYPE"
+      ],
+      [
+       616,
+       623,
+       "PHENOTYPE"
+      ],
+      [
+       625,
+       628,
+       "PHENOTYPE"
+      ],
+      [
+       625,
+       636,
+       "PHENOTYPE"
+      ],
+      [
+       629,
+       636,
+       "PHENOTYPE"
+      ],
+      [
+       642,
+       645,
+       "PHENOTYPE"
+      ],
+      [
+       642,
+       653,
+       "PHENOTYPE"
+      ],
+      [
+       646,
+       653,
+       "PHENOTYPE"
+      ],
+      [
+       786,
+       789,
+       "PHENOTYPE"
+      ],
+      [
+       786,
+       797,
+       "PHENOTYPE"
+      ],
+      [
+       790,
+       797,
+       "PHENOTYPE"
+      ],
+      [
+       845,
+       848,
+       "PHENOTYPE"
+      ],
+      [
+       845,
+       856,
+       "PHENOTYPE"
+      ],
+      [
+       849,
+       856,
+       "PHENOTYPE"
+      ],
+      [
+       973,
+       994,
+       "DISEASE"
+      ],
+      [
+       1156,
+       1159,
+       "PHENOTYPE"
+      ],
+      [
+       1156,
+       1167,
+       "PHENOTYPE"
+      ],
+      [
+       1160,
+       1167,
+       "PHENOTYPE"
+      ],
+      [
+       1297,
+       1351,
+       "PHENOTYPE"
+      ],
+      [
+       1353,
+       1360,
+       "PHENOTYPE"
+      ],
+      [
+       1387,
+       1406,
+       "PHENOTYPE"
+      ],
+      [
+       1408,
+       1429,
+       "PHENOTYPE"
+      ],
+      [
+       1431,
+       1448,
+       "PHENOTYPE"
+      ],
+      [
+       1454,
+       1466,
+       "PHENOTYPE"
+      ],
+      [
+       1467,
+       1474,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 324,
+     "item_id": "c2_d8b0580d945d095717c5285240d51dd61c13a74a2bf329af1efb1fa8ad9dd7cf",
+     "notes": {
+      "listed": 9,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 223,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       54,
+       65,
+       "DISEASE"
+      ],
+      [
+       97,
+       107,
+       "DISEASE"
+      ],
+      [
+       224,
+       242,
+       "PHENOTYPE"
+      ],
+      [
+       286,
+       297,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       385,
+       394,
+       "GENE/PROTEIN"
+      ],
+      [
+       406,
+       424,
+       "DISEASE"
+      ],
+      [
+       675,
+       712,
+       "DISEASE"
+      ],
+      [
+       782,
+       814,
+       "DISEASE"
+      ],
+      [
+       826,
+       853,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 561,
+     "item_id": "c2_e10e1294181b70e53f30714cd45913afdb6a84a9195dee00e06f45c8d82f203d",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 1,
+      "unknown_type": 0
+     },
+     "output_tokens": 23,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 294,
+     "item_id": "c2_e4514af989505341dc559605f93b6de31085485958064513719ead3134e5a5f0",
+     "notes": {
+      "listed": 8,
+      "not_verbatim": 1,
+      "unknown_type": 7
+     },
+     "output_tokens": 141,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 486,
+     "item_id": "c2_ea6bd3644211acdfff01ed8f44759ce82e122ae5b57677d16b920965c3aa1e38",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 31,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       0,
+       76,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 418,
+     "item_id": "c2_eb81f345cfe6782ba28ff16330dffa225bdc86be3b75d85804911393472ade6c",
+     "notes": {
+      "listed": 5,
+      "not_verbatim": 5,
+      "unknown_type": 0
+     },
+     "output_tokens": 109,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.00029775,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 957,
+     "item_id": "c2_efaa46f52b3e486c16252f4df350d576f94f15ceaec1757202b86c88633bd28f",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1318,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       746,
+       765,
+       "PHENOTYPE"
+      ],
+      [
+       1848,
+       1867,
+       "PHENOTYPE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.0004918500000000001,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 1012,
+     "item_id": "c2_f5cfae4242d3a6744221959b2663f40e16ef65c3aa3979f1de784ad92628073b",
+     "notes": {
+      "listed": 5,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1572,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       96,
+       117,
+       "DISEASE"
+      ],
+      [
+       119,
+       122,
+       "DISEASE"
+      ],
+      [
+       131,
+       153,
+       "DISEASE"
+      ],
+      [
+       155,
+       158,
+       "DISEASE"
+      ],
+      [
+       474,
+       488,
+       "PATHWAY/BIOLOGICAL_PROCESS"
+      ],
+      [
+       859,
+       862,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 1,
+     "cost_usd": 0.0,
+     "escalated": false,
+     "floor": null,
+     "input_tokens": 417,
+     "item_id": "c2_fb2593d894b7cbe4abf76b301070f1ce9c1a64ea2176d26718febbf7b0f91418",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 24,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": null,
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       81,
+       93,
+       "DISEASE"
+      ],
+      [
+       132,
+       144,
+       "DISEASE"
+      ],
+      [
+       273,
+       285,
+       "DISEASE"
+      ],
+      [
+       497,
+       509,
+       "DISEASE"
+      ],
+      [
+       576,
+       588,
+       "DISEASE"
+      ],
+      [
+       636,
+       648,
+       "DISEASE"
+      ],
+      [
+       917,
+       929,
+       "DISEASE"
+      ],
+      [
+       982,
+       994,
+       "DISEASE"
+      ],
+      [
+       1214,
+       1226,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 2,
+     "cost_usd": 0.00028544999999999997,
+     "escalated": true,
+     "floor": null,
+     "input_tokens": 910,
+     "item_id": "c2_fbe7409164aa4ca71c02c4906243199bfebd14889814630cbf532dc7831e4e37",
+     "notes": {
+      "listed": 1,
+      "not_verbatim": 0,
+      "unknown_type": 0
+     },
+     "output_tokens": 1307,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "trigger": "slm_output_fails_strict_parsing",
+     "truncated": false,
+     "unnecessary": false,
+     "valid": true,
+     "value": [
+      [
+       357,
+       377,
+       "DISEASE"
+      ]
+     ]
+    }
+   ],
+   "n_items": 31,
+   "run_ref": [
+    "run:run_b0ee172fe8706eb4a6cea8f013e1c07d",
+    "run:run_8186f74733904552d6b42cc5cf6f98d6"
+   ],
+   "summary": {
+    "calls": 46,
+    "cost_per_query_usd": 0.0003577112903225806,
+    "cost_usd": 0.01108905,
+    "escalation_rate": 0.45161290322580644,
+    "escalation_triggers": {
+     "slm_output_fails_strict_parsing": 14
+    },
+    "failure_taxonomy": {
+     "not_a_json_object": 1
+    },
+    "fallback_rate": 0.03225806451612903,
+    "floor_decided": 0,
+    "input_tokens": 22805,
+    "listed_entity_notes": {
+     "listed": 169,
+     "not_verbatim": 12,
+     "unknown_type": 16
+    },
+    "mention_f1_exact": 0.31752577319587627,
+    "mention_f1_exact_ci95": [
+     0.15469613259668508,
+     0.49304174950298213
+    ],
+    "mention_f1_partial": 0.3745503088444917,
+    "mention_f1_partial_ci95": [
+     0.19570020394289597,
+     0.5520714972467442
+    ],
+    "mention_f1_typed_exact": 0.2309278350515464,
+    "mention_f1_typed_exact_ci95": [
+     0.10547667342799188,
+     0.37791932059447986
+    ],
+    "n": 31,
+    "output_tokens": 27464,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 0.967741935483871,
+    "truncated": 1,
+    "unnecessary_escalation_rate": 0.0
+   }
+  }
+ },
+ "status": "MEASURED"
+}

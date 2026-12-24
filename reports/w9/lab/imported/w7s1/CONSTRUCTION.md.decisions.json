@@ -1,0 +1,461 @@
+[
+ {
+  "cells": {
+   "drafts": "C-DPD, C-MDC, C-AB (8 each)",
+   "output": "`author_A.jsonl`",
+   "role": "author A"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t00.r00",
+  "kind": "evidence",
+  "line": 28,
+  "record_id": "w7s1/CONSTRUCTION.t00.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "role",
+    "drafts",
+    "output"
+   ],
+   "heading": "Agents",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "drafts": "C-GPT, C-BDI, C-SYN (8 each)",
+   "output": "`author_B.jsonl`",
+   "role": "author B"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t00.r01",
+  "kind": "evidence",
+  "line": 29,
+  "record_id": "w7s1/CONSTRUCTION.t00.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "role",
+    "drafts",
+    "output"
+   ],
+   "heading": "Agents",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "drafts": "C-MH (8), OOC (16)",
+   "output": "`author_C.jsonl`",
+   "role": "author C"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t00.r02",
+  "kind": "evidence",
+  "line": 30,
+  "record_id": "w7s1/CONSTRUCTION.t00.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "role",
+    "drafts",
+    "output"
+   ],
+   "heading": "Agents",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "drafts": "replacement round: C-BDI, C-GPT (10)",
+   "output": "`author_D.jsonl`",
+   "role": "author D"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t00.r03",
+  "kind": "evidence",
+  "line": 31,
+  "record_id": "w7s1/CONSTRUCTION.t00.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "role",
+    "drafts",
+    "output"
+   ],
+   "heading": "Agents",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "drafts": "A + C",
+   "output": "`verifier_AC.jsonl`",
+   "role": "verifier AC"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t00.r04",
+  "kind": "evidence",
+  "line": 32,
+  "record_id": "w7s1/CONSTRUCTION.t00.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "role",
+    "drafts",
+    "output"
+   ],
+   "heading": "Agents",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "drafts": "B",
+   "output": "`verifier_B.jsonl`",
+   "role": "verifier B"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t00.r05",
+  "kind": "evidence",
+  "line": 33,
+  "record_id": "w7s1/CONSTRUCTION.t00.r05",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "role",
+    "drafts",
+    "output"
+   ],
+   "heading": "Agents",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "drafts": "D",
+   "output": "`verifier_D.jsonl`",
+   "role": "verifier D"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t00.r06",
+  "kind": "evidence",
+  "line": 34,
+  "record_id": "w7s1/CONSTRUCTION.t00.r06",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "role",
+    "drafts",
+    "output"
+   ],
+   "heading": "Agents",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "drafts": "NER / linking gold (60 passages, first 20 double-annotated)",
+   "output": "`ner_N1.jsonl`, `ner_N2.jsonl`",
+   "role": "annotators N1, N2"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t00.r07",
+  "kind": "evidence",
+  "line": 35,
+  "record_id": "w7s1/CONSTRUCTION.t00.r07",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "role",
+    "drafts",
+    "output"
+   ],
+   "heading": "Agents",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "category": "C-DPD",
+   "held-out": "3",
+   "tuning": "5"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r00",
+  "kind": "evidence",
+  "line": 52,
+  "record_id": "w7s1/CONSTRUCTION.t01.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "category": "C-GPT",
+   "held-out": "4",
+   "tuning": "3"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r01",
+  "kind": "evidence",
+  "line": 53,
+  "record_id": "w7s1/CONSTRUCTION.t01.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "category": "C-BDI",
+   "held-out": "4",
+   "tuning": "3"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r02",
+  "kind": "evidence",
+  "line": 54,
+  "record_id": "w7s1/CONSTRUCTION.t01.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "category": "C-MDC",
+   "held-out": "4",
+   "tuning": "3"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r03",
+  "kind": "evidence",
+  "line": 55,
+  "record_id": "w7s1/CONSTRUCTION.t01.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "category": "C-SYN",
+   "held-out": "4",
+   "tuning": "3"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r04",
+  "kind": "evidence",
+  "line": 56,
+  "record_id": "w7s1/CONSTRUCTION.t01.r04",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "category": "C-MH",
+   "held-out": "4",
+   "tuning": "4"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r05",
+  "kind": "evidence",
+  "line": 57,
+  "record_id": "w7s1/CONSTRUCTION.t01.r05",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "category": "C-AB",
+   "held-out": "3",
+   "tuning": "5"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r06",
+  "kind": "evidence",
+  "line": 58,
+  "record_id": "w7s1/CONSTRUCTION.t01.r06",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "category": "OOC",
+   "held-out": "8",
+   "tuning": "8"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r07",
+  "kind": "evidence",
+  "line": 59,
+  "record_id": "w7s1/CONSTRUCTION.t01.r07",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ },
+ {
+  "cells": {
+   "category": "**total**",
+   "held-out": "**34**",
+   "tuning": "**34**"
+  },
+  "identity": "decision:w7s1/CONSTRUCTION.t01.r08",
+  "kind": "evidence",
+  "line": 60,
+  "record_id": "w7s1/CONSTRUCTION.t01.r08",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "e40958fa7c37f9973a590ca788f5025151490c74",
+   "path": "reports/w7s1/evalset/CONSTRUCTION.md",
+   "sha256": "9a1502bb533bc99d007b38be40f8ffb8bd3c48c79abaeb5a76729281565481a7",
+   "size": 4443
+  },
+  "table": {
+   "header": [
+    "category",
+    "tuning",
+    "held-out"
+   ],
+   "heading": "Result",
+   "index": 1
+  }
+ }
+]

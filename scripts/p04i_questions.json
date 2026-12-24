@@ -1,0 +1,15 @@
+{
+ "purpose": "P04I: ten new public questions, committed before any run and scored once each (owner brief 2026-12-13). None is a P04F, P04G or P04H question or a development question.",
+ "questions": [
+  "Does aspirin reduce the risk of recurrent ischemic stroke?",
+  "Is depression associated with a higher risk of dementia?",
+  "Does oral anticoagulation reduce the risk of stroke in atrial fibrillation?",
+  "Is high LDL cholesterol associated with coronary heart disease?",
+  "Does social isolation increase the risk of dementia?",
+  "Is migraine with aura associated with ischemic stroke?",
+  "Does treating obstructive sleep apnea reduce cardiovascular events?",
+  "Does memantine improve outcomes in moderate to severe Alzheimer's disease?",
+  "Is traumatic brain injury associated with a higher risk of dementia?",
+  "Does influenza vaccination reduce cardiovascular events?"
+ ]
+}

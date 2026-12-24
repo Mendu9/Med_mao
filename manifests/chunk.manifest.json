@@ -1,0 +1,26 @@
+{
+  "manifest_id": "mao-chunk-v1",
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "index_kind": "chunk",
+  "chunker_id": "whole-document@1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "file": "documents.parquet",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "build_parameters": {
+    "granularity": "whole-document",
+    "span_source": "doc_char_count"
+  },
+  "output": {
+    "kind": "derivation",
+    "name": "chunk_ids",
+    "integrity": "content_digest",
+    "sha256": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+    "items": 584,
+    "observed_utc": "2026-09-18T03:30:24+00:00"
+  },
+  "notes": "The chunk set has no file of its own: chunk ids are minted into the sparse corpus. Describing the artifact that exists is better than inventing a second file to have something to point at, so this pins the canonical digest of the sorted chunk ids, which the loader re-derives on every load."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "mao.rag.withheld/1.0.0",
+  "notes": "Articles in the library that are never used as evidence. Applied after retrieval on every tier (mao/rag/withheld.py). Recheck before each release with scripts/check_withheld_pubmed.py, which sends article ids only.",
+  "articles": [
+    {
+      "id": "PMC9022811",
+      "pmid": "35446890",
+      "reason": "PubMed marks this article with an Expression of Concern.",
+      "source": "PubMed (NCBI E-utilities), article ids only",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "PMC13111897",
+      "reason": "A 2026 congress abstract supplement held as one 854,560-character chunk; a published case report in it names a 12-year-old patient by initials. Withheld by owner ruling A17 (2026-12-16); splitting it is Phase 3 work.",
+      "source": "P11 hand check of the six abstracts without a PubMed id (2026-12-14)",
+      "checked": "2026-12-14"
+    }
+  ]
+}

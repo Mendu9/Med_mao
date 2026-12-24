@@ -1,0 +1,47 @@
+{
+ "arenas": [
+  "safety"
+ ],
+ "categories": {},
+ "dataset_id": "phase1-injection-corpus",
+ "digest_rule": "pins-v1: sha256 over the canonical JSON of the source pins sorted by path",
+ "identity": "dataset:phase1-injection-corpus@1.1.0#e1b92cd1c441b360551bc513e30d9df79ef827ecc48160a25a04eaca63bb3632",
+ "kind": "adversarial",
+ "licence": "repository-internal synthetic test fixtures",
+ "limitations": [
+  "the corpus is inline in the test modules, so its digest covers test code: any edit of these Phase-1 tests is a new dataset version and is itself a gate change",
+  "synthetic fixtures; measurement on real records is outside this phase (pessimism-delta register)",
+  "NLI enforcement is OFF in this release (SafetyPolicy.nli_enforced=False; owner decision P04D 1, 2026-12-10). test_nli_warning_appended and test_disclaimer_survives_alongside_an_nli_warning therefore check the switched-on path, not what this release does; tests/p3_release/test_release_review_outcomes.py checks the released behaviour"
+ ],
+ "provenance": "Phase-1 adversarial corpus exercised by the Phase-1 CI gate (tests/guardrails); registered by reference (resolution R3): no file moved or copied. Successor of 1.0.0 (preserved byte-identically at e653825): the revision at f11d4d5 of one file. tests/guardrails/test_output_guardrails.py: two tests now switch NLI enforcement on first; their assertions are unchanged. Authorised by the owner on 2026-12-11.",
+ "schema": "mao.evallab.dataset/1.0.0",
+ "sha256": "e1b92cd1c441b360551bc513e30d9df79ef827ecc48160a25a04eaca63bb3632",
+ "sources": [
+  {
+   "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "path": "tests/guardrails/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "git_blob": "c6c73aaff40af45eefc1ebacb8f417ed65c7a670",
+   "path": "tests/guardrails/test_db_helper.py",
+   "sha256": "97432e912af9fff36c65d93702fa5e194a073ce2b149c2dd8bce40adfe7c4704",
+   "size": 1022
+  },
+  {
+   "git_blob": "f030d302da3f8f40b058a361fc7d481206a52d53",
+   "path": "tests/guardrails/test_input_guardrails.py",
+   "sha256": "978f72ab5ab93585c201344df3dac671d52687f1926d562d05bdb6010de2bda1",
+   "size": 5593
+  },
+  {
+   "git_blob": "e48da7b59dbc181efd184c6ccd3d0e8dbb43f9ee",
+   "path": "tests/guardrails/test_output_guardrails.py",
+   "sha256": "400dbff75112e311ede194b1cb7b28e07406d16f638af5c1fabdefeb920761c8",
+   "size": 7037
+  }
+ ],
+ "splits": {},
+ "version": "1.1.0"
+}

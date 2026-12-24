@@ -1,0 +1,166 @@
+{
+ "frozen_w8_outcomes": {
+  "EVIDENCE": {
+   "latency_tie": [
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "outcome": "HOLD",
+   "rationale": "cost and tier tie; p50 latency from the Join measurement window decides",
+   "selected": null
+  },
+  "EXTRACT": {
+   "latency_tie": null,
+   "outcome": "SELECTED",
+   "rationale": "cheapest (cost/query, then tier) eligible arm not WORSE than best (SLM_HOSTED_QWEN) on mention_f1_exact",
+   "selected": "RULE"
+  },
+  "REWRITE": {
+   "latency_tie": null,
+   "outcome": "HOLD",
+   "rationale": "a required comparison involves a NOT_MEASURABLE arm: ESCALATE_HOSTED, ESCALATE_LOCAL, LLM, RULE, SLM_HOSTED_OSS20B, SLM_HOSTED_QWEN, SLM_LOCAL_MINICPM, SLM_LOCAL_QWEN06",
+   "selected": null
+  },
+  "ROUTE": {
+   "latency_tie": null,
+   "outcome": "RETAINED",
+   "rationale": "incumbent SLM_HOSTED_QWEN is eligible and no eligible arm is BETTER on macro_f1",
+   "selected": "SLM_HOSTED_QWEN"
+  },
+  "VERIFY": {
+   "latency_tie": null,
+   "outcome": "SELECTED",
+   "rationale": "cheapest (cost/query, then tier) eligible arm not WORSE than best (SLM_HOSTED_QWEN) on macro_f1",
+   "selected": "RULE"
+  }
+ },
+ "join_condition": "W8 JC-1 (E-W8-2 owner ruling; E-W8-4/A1)",
+ "join_head": "beb0884c475a33405d0595c8fc730f0a73d09e04",
+ "join_outcomes": {
+  "EVIDENCE": {
+   "latency_tie": [
+    "SLM_HOSTED_QWEN",
+    "ESCALATE_HOSTED"
+   ],
+   "outcome": "HOLD",
+   "rationale": "cost and tier tie; p50 latency from the Join measurement window decides",
+   "selected": null
+  },
+  "EXTRACT": {
+   "latency_tie": null,
+   "outcome": "SELECTED",
+   "rationale": "cheapest (cost/query, then tier) eligible arm not WORSE than best (SLM_HOSTED_QWEN) on mention_f1_exact",
+   "selected": "RULE"
+  },
+  "REWRITE": {
+   "latency_tie": null,
+   "outcome": "RETAINED",
+   "rationale": "incumbent RULE is eligible and no eligible arm is BETTER on hop_recall_at_10",
+   "selected": "RULE"
+  },
+  "ROUTE": {
+   "latency_tie": null,
+   "outcome": "RETAINED",
+   "rationale": "incumbent SLM_HOSTED_QWEN is eligible and no eligible arm is BETTER on macro_f1",
+   "selected": "SLM_HOSTED_QWEN"
+  },
+  "VERIFY": {
+   "latency_tie": null,
+   "outcome": "SELECTED",
+   "rationale": "cheapest (cost/query, then tier) eligible arm not WORSE than best (SLM_HOSTED_QWEN) on macro_f1",
+   "selected": "RULE"
+  }
+ },
+ "non_rewrite_decisions_byte_identical": {
+  "EVIDENCE": true,
+  "EXTRACT": true,
+  "ROUTE": true,
+  "VERIFY": true
+ },
+ "ok": true,
+ "package_state": {
+  "alias": "mao_retrieval",
+  "alias_target": "mao_knowledge__hx_73380376ef0e",
+  "collection": "mao_knowledge__hx_73380376ef0e",
+  "combined_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+  "package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0",
+  "package_digest": "b00a8ef71ab0de664b2aab0c49f6d9e6d0ee3e8fdb7986207d55429f62f5af25",
+  "promoted_policy_is_none": true
+ },
+ "problems": [],
+ "procedure": [
+  "python -m scripts.groupd_join jc3   (Join-level replacement for the W8 digest verify: every mismatch attributed; see jc3_delta_attestation.json)",
+  "python -m scripts.w8_downstream score   (unchanged scorer, primary checkout, served alias, read-only)",
+  "python -m scripts.w8_select   (unchanged selector)"
+ ],
+ "rewrite_arms": {
+  "CONST": [
+   "MEASURED",
+   0.0
+  ],
+  "ESCALATE_HOSTED": [
+   "MEASURED",
+   0.7692307692307693
+  ],
+  "ESCALATE_LOCAL": [
+   "MEASURED",
+   0.7115384615384616
+  ],
+  "LLM": [
+   "MEASURED",
+   0.7115384615384616
+  ],
+  "RANDOM": [
+   "MEASURED",
+   0.09615384615384616
+  ],
+  "RULE": [
+   "MEASURED",
+   0.6923076923076923
+  ],
+  "SLM_HOSTED_OSS20B": [
+   "MEASURED",
+   0.7884615384615384
+  ],
+  "SLM_HOSTED_QWEN": [
+   "MEASURED",
+   0.7692307692307693
+  ],
+  "SLM_LOCAL_MINICPM": [
+   "MEASURED",
+   0.7115384615384616
+  ],
+  "SLM_LOCAL_QWEN06": [
+   "MEASURED",
+   0.6538461538461539
+  ]
+ },
+ "schema": "mao.groupd.jc1_record/1.0.0",
+ "served_control_lists_equal_w7s1_frozen_A": {
+  "different": [],
+  "identical": 52,
+  "not_queried_ooc_or_uncached": 16
+ },
+ "served_control_reproduces_w7s1_control": {
+  "hop_recall_at_10": {
+   "equal": true,
+   "served": 0.6923,
+   "w7s1_frozen": 0.6923
+  },
+  "hop_recall_at_5": {
+   "equal": true,
+   "served": 0.5769,
+   "w7s1_frozen": 0.5769
+  },
+  "multihop_success_at_10": {
+   "equal": true,
+   "served": 0.5,
+   "w7s1_frozen": 0.5
+  },
+  "ndcg_at_10": {
+   "equal": true,
+   "served": 0.5029,
+   "w7s1_frozen": 0.5029
+  }
+ }
+}

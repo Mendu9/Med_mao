@@ -1,0 +1,236 @@
+{
+ "ledger_head": 1870,
+ "method": "W8 frozen loader, comparator (paired bootstrap, declared seeds) and eligibility measures of scripts/w8_select.py, re-applied with each re-executed hosted arm's fresh outputs (reproduction result files; REWRITE scoring END per_question) in place of its historical ones; read-only, no inference; computed AFTER the fresh results were seen (not prospective)",
+ "roles": {
+  "EXTRACT": {
+   "fresh_arms_swapped": [
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM"
+   ],
+   "fresh_eligibility": {
+    "LLM": {
+     "provider_failure_rate": 0.0,
+     "structured_validity": 0.967741935483871
+    },
+    "SLM_HOSTED_OSS20B": {
+     "provider_failure_rate": 0.0,
+     "structured_validity": 0.4838709677419355
+    },
+    "SLM_HOSTED_QWEN": {
+     "provider_failure_rate": 0.0,
+     "structured_validity": 1.0
+    }
+   },
+   "primary_hist_vs_fresh": {
+    "CLF": [
+     0.4967,
+     0.4967
+    ],
+    "LLM": [
+     0.5725,
+     0.6076
+    ],
+    "RULE": [
+     0.4726,
+     0.4726
+    ],
+    "SLM_HOSTED_OSS20B": [
+     0.3297,
+     0.284
+    ],
+    "SLM_HOSTED_QWEN": [
+     0.5938,
+     0.5959
+    ]
+   },
+   "selected": "RULE",
+   "selection_relevant_comparisons": [
+    {
+     "candidate": "SLM_HOSTED_QWEN",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    },
+    {
+     "candidate": "SLM_HOSTED_OSS20B",
+     "fresh": "worse",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    },
+    {
+     "candidate": "LLM",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    },
+    {
+     "candidate": "RULE",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "SLM_HOSTED_QWEN (best)"
+    }
+   ]
+  },
+  "REWRITE": {
+   "fresh_arms_swapped": [
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM"
+   ],
+   "fresh_eligibility": {},
+   "primary_hist_vs_fresh": {
+    "LLM": [
+     0.7115,
+     0.7115
+    ],
+    "RULE": [
+     0.6923,
+     0.6923
+    ],
+    "SLM_HOSTED_OSS20B": [
+     0.7885,
+     0.8269
+    ],
+    "SLM_HOSTED_QWEN": [
+     0.7692,
+     0.7692
+    ]
+   },
+   "selected": "RULE",
+   "selection_relevant_comparisons": [
+    {
+     "candidate": "SLM_HOSTED_QWEN",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    },
+    {
+     "candidate": "SLM_HOSTED_OSS20B",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    },
+    {
+     "candidate": "LLM",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    }
+   ]
+  },
+  "ROUTE": {
+   "fresh_arms_swapped": [
+    "LLM"
+   ],
+   "fresh_eligibility": {
+    "LLM": {
+     "provider_failure_rate": 0.0,
+     "structured_validity": 1.0
+    }
+   },
+   "primary_hist_vs_fresh": {
+    "CLF": [
+     0.7663,
+     0.7663
+    ],
+    "LLM": [
+     0.9208,
+     0.9036
+    ],
+    "RULE": [
+     0.7325,
+     0.7325
+    ],
+    "SLM_HOSTED_OSS20B": [
+     0.9023,
+     0.9023
+    ],
+    "SLM_HOSTED_QWEN": [
+     0.9736,
+     0.9736
+    ]
+   },
+   "selected": "SLM_HOSTED_QWEN",
+   "selection_relevant_comparisons": [
+    {
+     "candidate": "LLM",
+     "fresh": "worse",
+     "historical": "inconclusive",
+     "vs": "SLM_HOSTED_QWEN"
+    }
+   ]
+  },
+  "VERIFY": {
+   "fresh_arms_swapped": [
+    "SLM_HOSTED_QWEN",
+    "SLM_HOSTED_OSS20B",
+    "LLM"
+   ],
+   "fresh_eligibility": {
+    "LLM": {
+     "provider_failure_rate": 0.0,
+     "structured_validity": 1.0
+    },
+    "SLM_HOSTED_OSS20B": {
+     "provider_failure_rate": 0.0,
+     "structured_validity": 1.0
+    },
+    "SLM_HOSTED_QWEN": {
+     "provider_failure_rate": 0.0,
+     "structured_validity": 1.0
+    }
+   },
+   "primary_hist_vs_fresh": {
+    "CLF": [
+     0.9837,
+     0.9837
+    ],
+    "LLM": [
+     1.0,
+     1.0
+    ],
+    "RULE": [
+     0.9678,
+     0.9678
+    ],
+    "SLM_HOSTED_OSS20B": [
+     0.9889,
+     1.0
+    ],
+    "SLM_HOSTED_QWEN": [
+     1.0,
+     1.0
+    ]
+   },
+   "selected": "RULE",
+   "selection_relevant_comparisons": [
+    {
+     "candidate": "SLM_HOSTED_QWEN",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    },
+    {
+     "candidate": "SLM_HOSTED_OSS20B",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    },
+    {
+     "candidate": "LLM",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "RULE"
+    },
+    {
+     "candidate": "RULE",
+     "fresh": "inconclusive",
+     "historical": "inconclusive",
+     "vs": "SLM_HOSTED_QWEN (best)"
+    }
+   ]
+  }
+ },
+ "schema": "mao.groupd.w8_decision_robustness/1.0.0"
+}

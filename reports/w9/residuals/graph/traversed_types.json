@@ -1,0 +1,23 @@
+{
+ "types": [
+  "biological_process~disease",
+  "biological_process~drug",
+  "biological_process~pathway",
+  "biological_process~phenotype",
+  "disease~disease",
+  "disease~drug",
+  "disease~gene",
+  "disease~pathway",
+  "disease~phenotype",
+  "drug~drug",
+  "drug~gene",
+  "drug~pathway",
+  "drug~phenotype",
+  "gene~gene",
+  "gene~pathway",
+  "gene~phenotype",
+  "pathway~pathway",
+  "pathway~phenotype",
+  "phenotype~phenotype"
+ ]
+}

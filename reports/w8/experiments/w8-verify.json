@@ -1,0 +1,725 @@
+{
+ "arena": "static_router",
+ "candidates": [
+  "component:policy/w8-verify-const@1.0.0#067f68349753",
+  "component:policy/w8-verify-random@1.0.0#e803e597bddd",
+  "component:verifier/w8-verify-rule@1.0.0#dce97f927ae6",
+  "component:verifier/w8-verify-clf@1.0.0#ac16e72c7f23",
+  "model:hf-local/openbmb/MiniCPM5-1B@87179e5c1f455ef22e6223592d2d61351b525bfc",
+  "model:hf-local/Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "model:groq/qwen/qwen3.8-27b@groq-live:verified=2026-09-27",
+  "model:groq/openai/gpt-oss-20b@groq-live:verified=2026-09-27",
+  "model:groq/openai/gpt-oss-120b@groq-live:verified=2026-09-27",
+  "component:policy/w8-escalate-local-verify@1.0.0#0b79dec26a74",
+  "component:policy/w8-escalate-hosted-verify@1.0.0#631605315564"
+ ],
+ "code_sha": "beb0884c475a33405d0595c8fc730f0a73d09e04",
+ "dataset": "dataset:w8-verify-gold@1.0.0#8ac41a62d0a24012a6dbc932c172b36d97f7967043734935d3401f0d95008688/held_out",
+ "decision": "PROMOTE",
+ "environment": {
+  "device": "cpu",
+  "note": "per-run environment in each RE-1 RunHeader"
+ },
+ "experiment_id": "exp:static_router/w8-verify@1",
+ "latency_resources_cost": {
+  "cost_per_query_usd": {
+   "CLF": 0.0,
+   "CONST": 0.0,
+   "ESCALATE_HOSTED": 3.0570422535211274e-05,
+   "ESCALATE_LOCAL": 0.0,
+   "LLM": 0.00014182394366197185,
+   "RANDOM": 0.0,
+   "RULE": 0.0,
+   "SLM_HOSTED_OSS20B": 7.452781690140842e-05,
+   "SLM_HOSTED_QWEN": 3.0570422535211274e-05,
+   "SLM_LOCAL_MINICPM": 0.0,
+   "SLM_LOCAL_QWEN06": 0.0
+  },
+  "latency": "DEFERRED: Join serial measurement window (S1)",
+  "tokens": {
+   "CLF": [
+    0,
+    0
+   ],
+   "CONST": [
+    0,
+    0
+   ],
+   "ESCALATE_HOSTED": [
+    12766,
+    426
+   ],
+   "ESCALATE_LOCAL": [
+    12517,
+    426
+   ],
+   "LLM": [
+    16340,
+    10158
+   ],
+   "RANDOM": [
+    0,
+    0
+   ],
+   "RULE": [
+    0,
+    0
+   ],
+   "SLM_HOSTED_OSS20B": [
+    16593,
+    13490
+   ],
+   "SLM_HOSTED_QWEN": [
+    12766,
+    426
+   ],
+   "SLM_LOCAL_MINICPM": [
+    12500,
+    497
+   ],
+   "SLM_LOCAL_QWEN06": [
+    12517,
+    426
+   ]
+  }
+ },
+ "limitations": [
+  "latency not measured in W8 (S1); cost from registry token prices",
+  "benchmark inputs synthetic (ROUTE) or public literature (others); not production traffic",
+  "single-quote hops only (45 positives); negatives are easy for overlap features",
+  "false-support floor applied to the point estimate; Wilson upper bound reported"
+ ],
+ "manifests": {
+  "candidate_models": [
+   "manifests/candidates/model.openai--gpt-oss-120b.json",
+   "manifests/candidates/model.openai--gpt-oss-20b.json",
+   "manifests/candidates/model.openbmb--minicpm5-1b.json",
+   "manifests/candidates/model.qwen--qwen3-0.6b.json",
+   "manifests/candidates/model.qwen--qwen3.8-27b.json"
+  ],
+  "gold_digests": "reports/w8/gold/DIGESTS.json",
+  "retrieval_package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0"
+ },
+ "metrics": {
+  "CLF": {
+   "held_out": {
+    "accuracy": 0.9859154929577465,
+    "accuracy_ci95": [
+     0.9577464788732394,
+     1.0
+    ],
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "macro_f1": 0.9837342497136312,
+    "macro_f1_ci95": [
+     0.9433811802232854,
+     1.0
+    ],
+    "n": 71,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "accuracy": 1.0,
+    "accuracy_ci95": [
+     1.0,
+     1.0
+    ],
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.08380161250916197
+    ],
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "macro_f1": 1.0,
+    "macro_f1_ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 64,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "CONST": {
+   "held_out": {
+    "accuracy": 0.676056338028169,
+    "accuracy_ci95": [
+     0.5633802816901409,
+     0.7887323943661971
+    ],
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "macro_f1": 0.40336134453781514,
+    "macro_f1_ci95": [
+     0.36036036036036034,
+     0.4409448818897638
+    ],
+    "n": 71,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "accuracy": 0.65625,
+    "accuracy_ci95": [
+     0.53125,
+     0.765625
+    ],
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.08380161250916197
+    ],
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "macro_f1": 0.39622641509433965,
+    "macro_f1_ci95": [
+     0.3469387755102041,
+     0.43859649122807015
+    ],
+    "n": 64,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "ESCALATE_HOSTED": {
+   "held_out": {
+    "accuracy": 1.0,
+    "accuracy_ci95": [
+     1.0,
+     1.0
+    ],
+    "calls": 71,
+    "cost_per_query_usd": 3.0570422535211274e-05,
+    "cost_usd": 0.0021705000000000006,
+    "escalation_rate": 0.0,
+    "escalation_triggers": {},
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 12766,
+    "macro_f1": 1.0,
+    "macro_f1_ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 71,
+    "output_tokens": 426,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0,
+    "unnecessary_escalation_rate": 0.0
+   }
+  },
+  "ESCALATE_LOCAL": {
+   "held_out": {
+    "accuracy": 0.9014084507042254,
+    "accuracy_ci95": [
+     0.8309859154929577,
+     0.9577464788732394
+    ],
+    "calls": 71,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "escalation_rate": 0.0,
+    "escalation_triggers": {},
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 12517,
+    "macro_f1": 0.8762758277321384,
+    "macro_f1_ci95": [
+     0.777106978990582,
+     0.9512027491408934
+    ],
+    "n": 71,
+    "output_tokens": 426,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0,
+    "unnecessary_escalation_rate": 0.0
+   }
+  },
+  "LLM": {
+   "held_out": {
+    "accuracy": 1.0,
+    "accuracy_ci95": [
+     1.0,
+     1.0
+    ],
+    "calls": 71,
+    "cost_per_query_usd": 0.00014182394366197185,
+    "cost_usd": 0.0100695,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 16340,
+    "macro_f1": 1.0,
+    "macro_f1_ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 71,
+    "output_tokens": 10158,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "RANDOM": {
+   "held_out": {
+    "accuracy": 0.49295774647887325,
+    "accuracy_ci95": [
+     0.38028169014084506,
+     0.6056338028169014
+    ],
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.4375,
+    "false_support_rate_ci95": [
+     0.3023255813953488,
+     0.5853658536585366
+    ],
+    "false_support_wilson95": [
+     0.3070105464041092,
+     0.5772522849899835
+    ],
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "macro_f1": 0.45384615384615384,
+    "macro_f1_ci95": [
+     0.34055727554179566,
+     0.5608247422680412
+    ],
+    "n": 71,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "accuracy": 0.5625,
+    "accuracy_ci95": [
+     0.4375,
+     0.6875
+    ],
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.4523809523809524,
+    "false_support_rate_ci95": [
+     0.3,
+     0.6
+    ],
+    "false_support_wilson95": [
+     0.3122316381863852,
+     0.6005113725287732
+    ],
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "macro_f1": 0.5515515515515516,
+    "macro_f1_ci95": [
+     0.4295900178253119,
+     0.6717948717948719
+    ],
+    "n": 64,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "RULE": {
+   "held_out": {
+    "accuracy": 0.971830985915493,
+    "accuracy_ci95": [
+     0.9295774647887324,
+     1.0
+    ],
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.020833333333333332,
+    "false_support_rate_ci95": [
+     0.0,
+     0.07407407407407407
+    ],
+    "false_support_wilson95": [
+     0.003687015979399688,
+     0.10899469137531158
+    ],
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "macro_f1": 0.9678442028985508,
+    "macro_f1_ci95": [
+     0.9166079398637539,
+     1.0
+    ],
+    "n": 71,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "accuracy": 1.0,
+    "accuracy_ci95": [
+     1.0,
+     1.0
+    ],
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.08380161250916197
+    ],
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "macro_f1": 1.0,
+    "macro_f1_ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 64,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "SLM_HOSTED_OSS20B": {
+   "held_out": {
+    "accuracy": 0.9859154929577465,
+    "accuracy_ci95": [
+     0.9577464788732394,
+     1.0
+    ],
+    "calls": 72,
+    "cost_per_query_usd": 7.452781690140842e-05,
+    "cost_usd": 0.005291474999999998,
+    "failure_taxonomy": {
+     "empty": 1
+    },
+    "fallback_rate": 0.014084507042253521,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 16593,
+    "macro_f1": 0.9888888888888889,
+    "macro_f1_ci95": [
+     0.9594594594594594,
+     1.0
+    ],
+    "n": 71,
+    "output_tokens": 13490,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 0.9859154929577465,
+    "truncated": 1
+   }
+  },
+  "SLM_HOSTED_QWEN": {
+   "held_out": {
+    "accuracy": 1.0,
+    "accuracy_ci95": [
+     1.0,
+     1.0
+    ],
+    "calls": 71,
+    "cost_per_query_usd": 3.0570422535211274e-05,
+    "cost_usd": 0.0021705000000000006,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 12766,
+    "macro_f1": 1.0,
+    "macro_f1_ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 71,
+    "output_tokens": 426,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "SLM_LOCAL_MINICPM": {
+   "held_out": {
+    "accuracy": 0.8732394366197183,
+    "accuracy_ci95": [
+     0.7887323943661971,
+     0.9436619718309859
+    ],
+    "calls": 71,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 12500,
+    "macro_f1": 0.8355212355212356,
+    "macro_f1_ci95": [
+     0.7295238095238095,
+     0.9281376518218624
+    ],
+    "n": 71,
+    "output_tokens": 497,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "accuracy": 0.925,
+    "accuracy_ci95": [
+     0.825,
+     1.0
+    ],
+    "calls": 40,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.12873304380462175
+    ],
+    "floor_decided": 0,
+    "input_tokens": 6898,
+    "macro_f1": 0.9127272727272727,
+    "macro_f1_ci95": [
+     0.797979797979798,
+     1.0
+    ],
+    "n": 40,
+    "output_tokens": 280,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "SLM_LOCAL_QWEN06": {
+   "held_out": {
+    "accuracy": 0.9014084507042254,
+    "accuracy_ci95": [
+     0.8309859154929577,
+     0.9577464788732394
+    ],
+    "calls": 71,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.0741026511527422
+    ],
+    "floor_decided": 0,
+    "input_tokens": 12517,
+    "macro_f1": 0.8762758277321384,
+    "macro_f1_ci95": [
+     0.7702265372168284,
+     0.9512027491408934
+    ],
+    "n": 71,
+    "output_tokens": 426,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   },
+   "tuning": {
+    "accuracy": 0.95,
+    "accuracy_ci95": [
+     0.875,
+     1.0
+    ],
+    "calls": 40,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "false_support_rate": 0.0,
+    "false_support_rate_ci95": [
+     0.0,
+     0.0
+    ],
+    "false_support_wilson95": [
+     0.0,
+     0.12873304380462175
+    ],
+    "floor_decided": 0,
+    "input_tokens": 6891,
+    "macro_f1": 0.9430199430199431,
+    "macro_f1_ci95": [
+     0.8545454545454545,
+     1.0
+    ],
+    "n": 40,
+    "output_tokens": 240,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  }
+ },
+ "outcome": "SELECTED",
+ "proposal_only": true,
+ "question": "Best static choice for the low-risk VERIFY role under MAO-P2-W8D2@1.0.0",
+ "rationale": "cheapest (cost/query, then tier) eligible arm not WORSE than best (SLM_HOSTED_QWEN) on macro_f1",
+ "residual_destination": "Group-D Join: P2-14 promotion record (any binding change); J3 measurement window (latency tie-breaks, cost-per-time)",
+ "run_refs": [
+  "run:run_d9da175ff8886aec2b394946d6385f3f",
+  "run:run_40128e97aa77d764daee7884d91f5894",
+  "run:run_f3f468fabb79a8df6420155a7224bcd1",
+  "run:run_e6ae56274a7951b804f39eff2f3f1ac4",
+  "run:run_16e2bdf10904c6f0cfaa99ecf441456e",
+  "run:run_5061d09d3d350aa682073da7f9350981",
+  "run:run_5a2d945daddbe3eba28136127de873ff",
+  "run:run_ec75182fc32e28692890822da5f6665b",
+  "run:run_c3f88759c2cde4ba7247f255e125db01",
+  "run:run_d2b434e03ee3a4db6bebf5dc77e46902",
+  "run:run_9768d1f638edc6c31b7ee66b5bf8b196",
+  "run:run_fa0ffcd2d67b05c1b2b2ed61508a2682",
+  "run:run_105c7e4a4a6cb6abff69e33d48a2e875",
+  "run:run_b2f3a3488742a2997b566443fb00d53f",
+  "run:run_91c37c0e52686bd1accd435ed4402bd1",
+  "run:run_9768d1f638edc6c31b7ee66b5bf8b196",
+  "run:run_91c37c0e52686bd1accd435ed4402bd1",
+  "run:run_105c7e4a4a6cb6abff69e33d48a2e875",
+  "run:run_91c37c0e52686bd1accd435ed4402bd1"
+ ],
+ "schema": "mao.evallab.experiment/1.0.0",
+ "selected": "RULE",
+ "selection_rule_declared_at": "292b0da680a4e120f802d1798613738aae334c72"
+}

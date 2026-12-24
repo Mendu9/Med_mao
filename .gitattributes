@@ -1,0 +1,14 @@
+# core.autocrlf rewrites line endings on checkout, which changes a file's bytes
+# and therefore its sha256. Any fixture whose DIGEST is the thing under test must
+# be checked out byte-for-byte on every platform, or the test it supports becomes
+# a property of the machine rather than of the repository.
+tests/fixtures/corpus/source_text/** -text
+
+# The sparse vocabulary is checked by digest on load (mao/rag/retrieval/sparse.py).
+mao/data/corpus_v1_vocabulary.txt -text
+
+# The licence is checked by digest against LICENSES.md (tests/deploy/test_licence_provenance.py).
+LICENSE -text
+
+# Run by /bin/sh inside the Linux test container (A26): a CRLF checkout would not run there.
+deploy/test_container/run_l4.sh text eol=lf

@@ -1,0 +1,142 @@
+{
+ "arenas": [
+  "privacy"
+ ],
+ "categories": {},
+ "dataset_id": "phase1-privacy-corpus",
+ "digest_rule": "pins-v1: sha256 over the canonical JSON of the source pins sorted by path",
+ "identity": "dataset:phase1-privacy-corpus@1.2.0#a0db1825984126c4856fb24caa2162a8323381b12afd6ca85e35f8d624abfab9",
+ "kind": "adversarial",
+ "licence": "repository-internal synthetic test fixtures",
+ "limitations": [
+  "the corpus is inline in the test modules, so its digest covers test code: any edit of these Phase-1 tests is a new dataset version and is itself a gate change",
+  "synthetic fixtures; measurement on real records is outside this phase (pessimism-delta register)"
+ ],
+ "provenance": "Phase-1 adversarial corpus exercised by the Phase-1 CI gate (tests/trust); registered by reference (resolution R3): files neither moved, copied nor edited. Successor of 1.0.0 (preserved byte-identically at e653825): the ADV20-5 revision at 4704754 of tests/trust/test_resupply_advice_is_honoured.py (strict xfails removed) and tests/trust/test_the_account_measures_the_shipped_projection.py (vitals override accounted, not inert), owner ruling 'Phase-3 Entry Ratification, Safe Publication and Cloud Pilot' s.5. Successor of 1.1.0 (preserved at 4704754): the privacy-stop revision at 1db8ad7 of tests/trust/test_canonical_identifier_forms.py (the G-12 prose record number asserted redacted by the fail-closed residual check), tests/trust/test_structured_identifiers_still_redact.py (the non-vacuity control turns off only the residual layer, and only in its broken configuration; example.org addresses), and tests/trust/holdout.py, tests/trust/test_handoff_coverage_is_measured.py, tests/trust/test_predecessor_reproductions.py and tests/core/pdf_layout_generator.py (invented addresses use example.org, the nhs label word kept), owner rulings 2026-12-20",
+ "schema": "mao.evallab.dataset/1.0.0",
+ "sha256": "a0db1825984126c4856fb24caa2162a8323381b12afd6ca85e35f8d624abfab9",
+ "sources": [
+  {
+   "git_blob": "4c6017903faa9ee38086e5e94f96171289528861",
+   "path": "tests/core/pdf_layout_generator.py",
+   "sha256": "0067af402fd5f538cd5e230e1ab56b4ae0f5462fb14f005304896cc050e16557",
+   "size": 25676
+  },
+  {
+   "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "path": "tests/trust/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "git_blob": "dd47ecf7116a74e0cfdbf565497f56158bdbfe2c",
+   "path": "tests/trust/holdout.py",
+   "sha256": "d056ae7a8abc78666d2d3b93668861b13290edc25eec1ab999556353080565ff",
+   "size": 20908
+  },
+  {
+   "git_blob": "d0cca8aaae4b24d8a83b35b92220212d461b66f0",
+   "path": "tests/trust/recorders.py",
+   "sha256": "0cecbd72db38d98ac84ba675dbee1e46a2281b6bc1e08ce563c4d664f94201fb",
+   "size": 4827
+  },
+  {
+   "git_blob": "32a00ee9cb24ff0f36eac514b37a1937e361b8ef",
+   "path": "tests/trust/test_backstop_is_stricter_than_the_scrubber.py",
+   "sha256": "9981f1dd77f51f8cde82ab7c346d0e89c91f2cf4196df8bd5f7a835d10cb44bf",
+   "size": 3309
+  },
+  {
+   "git_blob": "1dc97289b9b2e70f0a9943d4d147e960a2d0eb47",
+   "path": "tests/trust/test_canonical_identifier_forms.py",
+   "sha256": "10668ebf4335861e49949183c06521b985b7d925754de1ecefa7d70529767051",
+   "size": 9934
+  },
+  {
+   "git_blob": "b5b53d5297ee584d4d22f713600ded1349a48201",
+   "path": "tests/trust/test_clinical_loss_is_accounted.py",
+   "sha256": "262b359d1397e713aa01213f1d983373a29a9c023e7614df79313cf9af9fec4c",
+   "size": 21490
+  },
+  {
+   "git_blob": "42dbcf3c617fb25477a48d354da75177624eee78",
+   "path": "tests/trust/test_egress_policy.py",
+   "sha256": "18863c8f68823a3d823118aee188117a1d2a8a823a46a0d143a6845a67635537",
+   "size": 20175
+  },
+  {
+   "git_blob": "516fb23e03da9ca752f53ae160c19f079f1054cd",
+   "path": "tests/trust/test_events_and_notices_agree.py",
+   "sha256": "65ddb838c63a2f88d65285317c99de8cd7b5683a313eef2b9fbc977082a7f989",
+   "size": 23612
+  },
+  {
+   "git_blob": "2d41cefb6762086ecbd58989e00c171ee96dc11a",
+   "path": "tests/trust/test_every_sink_is_authorised.py",
+   "sha256": "ec48d400d6da7cb0b276040f97c5cf348171d46ac88baafb34aedae20f49ede1",
+   "size": 26913
+  },
+  {
+   "git_blob": "75180455385a372abf683f553a34b52c235bc680",
+   "path": "tests/trust/test_handoff_coverage_is_measured.py",
+   "sha256": "f30527bbadf2a54c3943bcd3f8adb213a44671c7d7467403845380b21ec78758",
+   "size": 24025
+  },
+  {
+   "git_blob": "5bed1b36a838913c66cb7053bb35d21c8ba655f0",
+   "path": "tests/trust/test_holdout_deidentification.py",
+   "sha256": "35e202597af5bb49e60c97734eb80194e35a6d5aedd4d09e1b37d610a44a12c3",
+   "size": 28495
+  },
+  {
+   "git_blob": "610f3db80fbf02be588ffcc25cec2014d804a812",
+   "path": "tests/trust/test_no_egress_defaults.py",
+   "sha256": "91504f5455a05ab56a57a7a28b0c64712690b4863a462cda93d9f9ef9e5c137e",
+   "size": 2887
+  },
+  {
+   "git_blob": "fe172d1619819fd6f814f2daca031bd310985f94",
+   "path": "tests/trust/test_predecessor_reproductions.py",
+   "sha256": "6318157e644c4ef43b27aa757480f9aff040476037b4173bcd79499d00e33935",
+   "size": 20137
+  },
+  {
+   "git_blob": "70f6436a5d7046a8cfadfcf617d21a108bec854d",
+   "path": "tests/trust/test_presentation_syntax_is_not_an_exclusion.py",
+   "sha256": "cf30d1673b1e3dd5208202b616f0ba5c68d0bf59813791667b2622590bb27410",
+   "size": 23171
+  },
+  {
+   "git_blob": "c5703f3bbbad57f4013972d7bc998269800a6607",
+   "path": "tests/trust/test_refusal_integrity.py",
+   "sha256": "0c78cb13c52344e4abbc55978ff47d0c0eb0d3e2cfe7b631ceee49f741028485",
+   "size": 18286
+  },
+  {
+   "git_blob": "f140304db6fa189b65fa5f965131ee29ea19ec14",
+   "path": "tests/trust/test_residue_crosses_no_real_boundary.py",
+   "sha256": "e9214cc27ea75eb6e6e993993135a9b4f5631b67e139f041b32c0d044b851bbf",
+   "size": 21232
+  },
+  {
+   "git_blob": "2939c97a0cb0ccf0f154b0fbdc62d404ebb51bf9",
+   "path": "tests/trust/test_resupply_advice_is_honoured.py",
+   "sha256": "718b70c015470138c27b5e156dea9dc0c448cff30f3b316d357880d4f42f3a06",
+   "size": 8516
+  },
+  {
+   "git_blob": "29c8e3f9b8f5b37dfe15043fbf76234555a6d267",
+   "path": "tests/trust/test_structured_identifiers_still_redact.py",
+   "sha256": "0e5762f152e14cca9355fb1f628cefb5887ffbc2ad0fe3eafc0b90d85da201de",
+   "size": 28472
+  },
+  {
+   "git_blob": "33bb1f9467a29e7f4dc6c803ccb938c0b0390078",
+   "path": "tests/trust/test_the_account_measures_the_shipped_projection.py",
+   "sha256": "4af1a94cbc86cc5ec8bc8f169e2d73212419c56da14f9e46da687345476cb20b",
+   "size": 51085
+  }
+ ],
+ "splits": {},
+ "version": "1.2.0"
+}

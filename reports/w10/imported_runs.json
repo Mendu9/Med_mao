@@ -1,0 +1,320 @@
+{
+  "not_imported": {
+    "reports/w4/chunking, w4/sparse, w5/*, w6/fusion, w6/rerank, w7/eval/*": "aggregate benchmark reports (per-arm metrics, no per-unit execution record)",
+    "reports/w6/rerank/scores, w7/eval/scores, w7s1/rerank/scores_medcpt": "score caches keyed by pair, not runs",
+    "reports/w7s1/evalset, judgments, graph": "datasets and judgments, not executions",
+    "reports/w7s1/rerank/lists.json": "no thread count recorded; RE-1 refuses a measuring run without one (W7-R5)"
+  },
+  "runs": [
+    {
+      "kind": "benchmark",
+      "label": "baseline",
+      "n_events": 182,
+      "run_id": "run_61a60dd175abb813ae6e902c7c09288b",
+      "sha256": "3d0e33c4c1476303903aeb27b1c99d2e3def0c0a90e24ca693d73bf1a7f2ee1b",
+      "source_id": "baseline",
+      "terminal_state": "SUCCEEDED",
+      "wave": "baseline",
+      "workflow": "retrieval_benchmark"
+    },
+    {
+      "kind": "benchmark",
+      "label": "incumbent",
+      "n_events": 122,
+      "run_id": "run_7d48c747c60c56c10269f1774d1f2cdd",
+      "sha256": "fb0464df8eb811d9b9421705a033e411d954ccab9286824a5a3d8e65d04caad6",
+      "source_id": "w4.graph_ablation",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W4",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "no_graph",
+      "n_events": 122,
+      "run_id": "run_ee735075216922b1caa273b1373cb432",
+      "sha256": "34dd8e17e753944bd45422cb6c0a3760075ad4ef51cf9ebb11c532fb7021cf1f",
+      "source_id": "w4.graph_ablation",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W4",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "graph_1hop",
+      "n_events": 122,
+      "run_id": "run_2906a23bb6351bb241aeee42ac146771",
+      "sha256": "058c0bd0cbc63661f8379547cac23655222d31bf6161dc338555d5a846115ea0",
+      "source_id": "w4.graph_ablation",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W4",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "no_expansion",
+      "n_events": 122,
+      "run_id": "run_bab7e91f8cbbabd5cfd6925bb2742db6",
+      "sha256": "51eacf31e0c177ba2acfd3e1a245e4825abed0616c1f23dab3220e6690ee1e9b",
+      "source_id": "w4.graph_ablation",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W4",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "dense_only",
+      "n_events": 122,
+      "run_id": "run_6cb0a1d8489713b6eee3ac7f9e6f682c",
+      "sha256": "c3372f9c6e5e170c80e84d7bb6391eac3422fe57599028f4e7b0184a78d5c4e0",
+      "source_id": "w4.graph_ablation",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W4",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "incumbent",
+      "n_events": 122,
+      "run_id": "run_18ea33e3161218cda2b8a45aeaec2602",
+      "sha256": "b676ba9410c74b8e11514340f0925c651870aaf88f1c5145e9e4951da5c4982c",
+      "source_id": "w4.graph_ablation_noise",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W4",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "no_graph",
+      "n_events": 122,
+      "run_id": "run_3d5fc0a8dd549a6707a7cff8c769ad0e",
+      "sha256": "2f6141859b36857182255f92855d81170a637ad6fe413765e87c06e73a7d32b7",
+      "source_id": "w4.graph_ablation_noise",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W4",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "incumbent",
+      "n_events": 122,
+      "run_id": "run_d490b53df307899d14b7c52982c93a25",
+      "sha256": "93c449b9b19fa1c8a82720a5d88ba85d1414245a975e196953e967840ab39229",
+      "source_id": "w6.repeatability_0",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W6",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "incumbent",
+      "n_events": 122,
+      "run_id": "run_80f154fcee25f2faad44e2e5782dc338",
+      "sha256": "5dd8f75d018239b597064b79763ae0daf4f66e9cadd0e66c1f5e9233ce1be1e9",
+      "source_id": "w6.repeatability_1",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W6",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "incumbent",
+      "n_events": 122,
+      "run_id": "run_c2cd2095ba48d2b5f43d9c19a3da0eb8",
+      "sha256": "d22b6d64da7e45d53d929a0d221cd5c724452ef6eb987cdc1f393f2d2b2240a7",
+      "source_id": "w6.repeatability_12345",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W6",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "incumbent",
+      "n_events": 1156,
+      "run_id": "run_34b61e0069894c23ff8b3d845d67b4ec",
+      "sha256": "4322db9de939d6f5cbcfd6e53b99a1da2afe6a7d182a4ce99de8f40f5012e8af",
+      "source_id": "w7.incumbent_fusion",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W7",
+      "workflow": "fusion_ablation"
+    },
+    {
+      "kind": "benchmark",
+      "label": "incumbent_rerank",
+      "n_events": 182,
+      "run_id": "run_c95b21acd7afcf982db8a3ef3b955677",
+      "sha256": "903b5c63505ddefb80518d532a518eac73de0f922d413256163a728dc7126b86",
+      "source_id": "w7.incumbent_rerank",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W7",
+      "workflow": "rerank_benchmark"
+    },
+    {
+      "kind": "evaluation",
+      "label": "A",
+      "n_events": 137,
+      "run_id": "run_6664c3b268591b6af0a62ab3fde4524f",
+      "sha256": "138ed5bcd00e02705caa0debe5da293239b3c51abc431677296dd68df5bff430",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "B",
+      "n_events": 205,
+      "run_id": "run_66449f478b33f1dabae7ca3b6d237994",
+      "sha256": "d7d67368ca9ee9c4a55a81933561232cfa4244f577824ef802866197d7ed447e",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "C",
+      "n_events": 205,
+      "run_id": "run_fc9e5d2aea0b06ce9b18b4253180bfbc",
+      "sha256": "b5021f70f70ca758bbf3810b6031499db6d2a6cea3e8603d2268184ebcda1f32",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "C@0.25",
+      "n_events": 205,
+      "run_id": "run_69c3c4afbf0514908612300691920393",
+      "sha256": "1dfaf1156aa7f7010ac641d566f81d1642412877ce59235e314f278b7d7d49a6",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "C@0.5",
+      "n_events": 205,
+      "run_id": "run_5be6eb6b39d98903b6701ecdefa3b8b0",
+      "sha256": "d7133241a13a150ada877494cd8ca7057b937a6ab6844d8e09d228f224abc42d",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "C@1.0",
+      "n_events": 205,
+      "run_id": "run_ea4e74635c05dbecfd5d9d40cd6d70c9",
+      "sha256": "05c56d3fd1c973a9dc9ed620e70b1a4bfea70533a419f7538e42789a84d51cec",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "D",
+      "n_events": 205,
+      "run_id": "run_7cf2c18d335ca4cca35b3d63f073baf5",
+      "sha256": "93611c59049fa4c6e2f529c42ae8feb504c2ee1bc843e5d5587a0a2e3cd007ff",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "D@0.25",
+      "n_events": 205,
+      "run_id": "run_f831a4192dd3eeadf2489c1212616678",
+      "sha256": "36d060fe2896223ca4f8d2f476cc1cc394f6277f1f489f53fef5900f2bee221a",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "D@0.5",
+      "n_events": 205,
+      "run_id": "run_38d1b59718303b2544fef149eb1f0057",
+      "sha256": "9463accfb6ae62bd6e1afee3fc5f346191cb77490c61d75fff395987e9666d4d",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "D@1.0",
+      "n_events": 205,
+      "run_id": "run_0e8c2991641a5e4690f2cfa9124cf44a",
+      "sha256": "b2ac98cefd9fe6e10433c961331cadbdcd461a751eb391daae71dbe57dcc1057",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "E",
+      "n_events": 205,
+      "run_id": "run_d3586e8359f59dba61ab7c0f4115b325",
+      "sha256": "6d711790eade524912964956e467778a17f396e331c8926824c2fa381af1241d",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "E@0.25",
+      "n_events": 205,
+      "run_id": "run_8a40b94588e0cd946626854df04a9976",
+      "sha256": "d21028de276bac83fc071154479dee84082f5ddbf2c56097ff96bff9a928cea1",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "E@0.5",
+      "n_events": 205,
+      "run_id": "run_1d06b49f2cad1865934bec639126350e",
+      "sha256": "c79fa92e01d9645f26e2b34657c7f64dff2a85023eb76060191b2b0fb2a47ad4",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "E@1.0",
+      "n_events": 205,
+      "run_id": "run_99aeb6e8173c3443a60c6f9b086eac7f",
+      "sha256": "246e10152fa4129554e362bc35edc4b2f31d3ee4c239670db06f9b0d5ba0f630",
+      "source_id": "w7s1.ablation_lists",
+      "terminal_state": "OPEN",
+      "wave": "W7S1",
+      "workflow": "w7s1_ablation"
+    },
+    {
+      "kind": "evaluation",
+      "label": "served",
+      "n_events": 206,
+      "run_id": "run_7ec3bf972ec6ddcc24df2a2df17c55f8",
+      "sha256": "1945e634aa6b23ba31417a89feafc5a259397156bc7f9d215410eb9a1bd02029",
+      "source_id": "w7s1.sufficiency_served",
+      "terminal_state": "SUCCEEDED",
+      "wave": "W7S1",
+      "workflow": "w7s1_sufficiency"
+    }
+  ],
+  "schema": "mao.reports.w10.imported_runs/1.0.0",
+  "what": "tracked W4-W7S1 run records projected into RE-1 (mao.observability.importers); history unchanged"
+}

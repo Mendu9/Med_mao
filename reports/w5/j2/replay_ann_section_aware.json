@@ -1,0 +1,241 @@
+{
+  "ann_vs_exact": [
+    {
+      "hnsw_ef": null,
+      "queries": 577,
+      "recall_at_10": {
+        "mean": 0.9991334488734835,
+        "min": 0.9,
+        "queries_below_1": 5
+      },
+      "recall_at_50": {
+        "mean": 0.9943154246100521,
+        "min": 0.9,
+        "queries_below_1": 117
+      }
+    },
+    {
+      "hnsw_ef": 128,
+      "queries": 577,
+      "recall_at_10": {
+        "mean": 0.9994800693240902,
+        "min": 0.9,
+        "queries_below_1": 3
+      },
+      "recall_at_50": {
+        "mean": 0.9962564991334492,
+        "min": 0.92,
+        "queries_below_1": 83
+      }
+    },
+    {
+      "hnsw_ef": 256,
+      "queries": 577,
+      "recall_at_10": {
+        "mean": 0.9996533795493934,
+        "min": 0.9,
+        "queries_below_1": 2
+      },
+      "recall_at_50": {
+        "mean": 0.9992027729636048,
+        "min": 0.96,
+        "queries_below_1": 22
+      }
+    }
+  ],
+  "artifact": {
+    "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+    "chunks_sha256": "7e79b6e6859478ea2a1f618edb33cdb13e1feee800dd720f670bfd7a9fc68986",
+    "directory": "dx_9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+    "identity": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+    "model": "NeuML/pubmedbert-base-embeddings@b79526d6ef3645e0df4530322e266f24c829f5ef",
+    "rows": 18581,
+    "vectors_sha256": "098496c40d4aa64822a44bbae973ebe3bc8deb7de0bd86683c558bd14785f0b1"
+  },
+  "backend": "configured cluster",
+  "collection": "mao_knowledge__dx_9b2c6e5ac067",
+  "first_replay": {
+    "collection": "mao_knowledge__dx_9b2c6e5ac067",
+    "created": false,
+    "upserted": 0,
+    "verification": {
+      "collection": "mao_knowledge__dx_9b2c6e5ac067",
+      "contract": {
+        "contract_version": "mao.rag.vector_topology/1.0.0",
+        "datatype": "float32",
+        "dimension": 768,
+        "distance": "Cosine",
+        "full_scan_threshold": 10000,
+        "hnsw_ef_construct": 100,
+        "hnsw_m": 16,
+        "identity_digest": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+        "on_disk_payload": true,
+        "payload_fields": [
+          "chunk_id",
+          "doc_id",
+          "source",
+          "text",
+          "chunker_id",
+          "doc_sha256",
+          "span_start",
+          "span_end",
+          "section",
+          "index_identity"
+        ],
+        "payload_indexes": {
+          "doc_id": "keyword",
+          "index_identity": "keyword"
+        },
+        "quantization": null,
+        "replication_factor": 1,
+        "shard_number": 1
+      },
+      "identity_digest": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+      "max_abs_vector_diff": 0.0,
+      "observed": {
+        "datatype": "float32",
+        "distance": "Cosine",
+        "full_scan_threshold": 10000,
+        "hnsw_ef_construct": 100,
+        "hnsw_m": 16,
+        "on_disk_payload": true,
+        "payload_schema": {
+          "doc_id": "keyword",
+          "index_identity": "keyword"
+        },
+        "points": 18581,
+        "quantization": null,
+        "replication_factor": 1,
+        "shard_number": 1,
+        "sparse_vectors": null,
+        "vector_size": 768
+      },
+      "payload_mismatches": 0,
+      "points": 18581,
+      "points_with_identity": 18581,
+      "sample_seed": 20260924,
+      "sampled": 256,
+      "unreported": []
+    },
+    "wall_seconds_not_S1": 0.8
+  },
+  "generated_utc": "2026-09-24T13:19:27+00:00",
+  "index_state_at_ann": {
+    "indexed_vectors": 18581,
+    "optimizer": "ok",
+    "points": 18581,
+    "settled": true,
+    "status": "green"
+  },
+  "schema": "mao.reports.w5.replay/1.0.0",
+  "second_replay": {
+    "collection": "mao_knowledge__dx_9b2c6e5ac067",
+    "created": false,
+    "upserted": 0,
+    "verification": {
+      "collection": "mao_knowledge__dx_9b2c6e5ac067",
+      "contract": {
+        "contract_version": "mao.rag.vector_topology/1.0.0",
+        "datatype": "float32",
+        "dimension": 768,
+        "distance": "Cosine",
+        "full_scan_threshold": 10000,
+        "hnsw_ef_construct": 100,
+        "hnsw_m": 16,
+        "identity_digest": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+        "on_disk_payload": true,
+        "payload_fields": [
+          "chunk_id",
+          "doc_id",
+          "source",
+          "text",
+          "chunker_id",
+          "doc_sha256",
+          "span_start",
+          "span_end",
+          "section",
+          "index_identity"
+        ],
+        "payload_indexes": {
+          "doc_id": "keyword",
+          "index_identity": "keyword"
+        },
+        "quantization": null,
+        "replication_factor": 1,
+        "shard_number": 1
+      },
+      "identity_digest": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+      "max_abs_vector_diff": 0.0,
+      "observed": {
+        "datatype": "float32",
+        "distance": "Cosine",
+        "full_scan_threshold": 10000,
+        "hnsw_ef_construct": 100,
+        "hnsw_m": 16,
+        "on_disk_payload": true,
+        "payload_schema": {
+          "doc_id": "keyword",
+          "index_identity": "keyword"
+        },
+        "points": 18581,
+        "quantization": null,
+        "replication_factor": 1,
+        "shard_number": 1,
+        "sparse_vectors": null,
+        "vector_size": 768
+      },
+      "payload_mismatches": 0,
+      "points": 18581,
+      "points_with_identity": 18581,
+      "sample_seed": 20260924,
+      "sampled": 256,
+      "unreported": []
+    }
+  },
+  "second_replay_is_noop": true,
+  "served_collection_after": {
+    "collection": "mao_knowledge",
+    "config": {
+      "datatype": null,
+      "distance": "Cosine",
+      "full_scan_threshold": 10000,
+      "hnsw_ef_construct": 100,
+      "hnsw_m": 16,
+      "on_disk_payload": true,
+      "payload_schema": {
+        "domain": "keyword",
+        "entities": "text"
+      },
+      "quantization": null,
+      "replication_factor": 1,
+      "shard_number": 1,
+      "sparse_vectors": null,
+      "vector_size": 768
+    },
+    "points": 154584,
+    "present": true
+  },
+  "served_collection_before": {
+    "collection": "mao_knowledge",
+    "config": {
+      "datatype": null,
+      "distance": "Cosine",
+      "full_scan_threshold": 10000,
+      "hnsw_ef_construct": 100,
+      "hnsw_m": 16,
+      "on_disk_payload": true,
+      "payload_schema": {
+        "domain": "keyword",
+        "entities": "text"
+      },
+      "quantization": null,
+      "replication_factor": 1,
+      "shard_number": 1,
+      "sparse_vectors": null,
+      "vector_size": 768
+    },
+    "points": 154584,
+    "present": true
+  },
+  "served_collection_unchanged": true
+}

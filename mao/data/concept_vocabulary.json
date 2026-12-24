@@ -1,0 +1,3226 @@
+{
+ "purpose": "The public demo's concept vocabulary (owner rulings on the sixth run, point 1): conditions, non-drug interventions and key populations recognised in a question and sent to PubMed as whole phrases with their synonyms. Frozen: built once by scripts/build_concept_vocabulary.py and read only.",
+ "source": "MeSH (U.S. National Library of Medicine) via NCBI E-utilities: headings and entry terms; curated everyday phrases; each search phrase checked against PubMed's phrase index.",
+ "retrieved": "2026-12-17",
+ "concepts": {
+  "stroke": {
+   "kind": "condition",
+   "source": "MeSH D020521 (Stroke): heading and entry terms",
+   "mesh": "Stroke",
+   "mesh_ui": "D020521",
+   "names": [
+    "stroke",
+    "strokes",
+    "brain attack",
+    "cerebrovascular accident",
+    "recurrent stroke",
+    "second stroke",
+    "another stroke",
+    "further stroke",
+    "stroke recurrence",
+    "cerebrovascular disease",
+    "cerebrovascular accidents",
+    "cerebral stroke",
+    "cerebral strokes",
+    "cerebrovascular apoplexy",
+    "brain vascular accident",
+    "brain vascular accidents",
+    "cerebrovascular stroke",
+    "cerebrovascular strokes",
+    "apoplexy",
+    "acute stroke",
+    "acute strokes",
+    "acute cerebrovascular accident",
+    "acute cerebrovascular accidents"
+   ],
+   "search": [
+    "stroke",
+    "strokes",
+    "cerebrovascular accident",
+    "cerebrovascular accidents",
+    "cerebral stroke"
+   ],
+   "not_in_pubmed": []
+  },
+  "ischaemic stroke": {
+   "kind": "condition",
+   "source": "MeSH D000083242 (Ischemic Stroke): heading and entry terms",
+   "mesh": "Ischemic Stroke",
+   "mesh_ui": "D000083242",
+   "names": [
+    "ischemic stroke",
+    "acute ischemic stroke",
+    "cerebral infarction",
+    "brain infarction stroke",
+    "ischemic strokes",
+    "ischaemic stroke",
+    "ischaemic strokes",
+    "acute ischemic strokes",
+    "cryptogenic ischemic stroke",
+    "cryptogenic ischemic strokes",
+    "cryptogenic embolism stroke",
+    "cryptogenic embolism strokes",
+    "cryptogenic stroke",
+    "cryptogenic strokes",
+    "wake-up stroke",
+    "wake up stroke",
+    "wake-up strokes"
+   ],
+   "search": [
+    "ischemic stroke",
+    "ischaemic stroke",
+    "cerebral infarction",
+    "ischemic strokes",
+    "ischaemic strokes"
+   ],
+   "not_in_pubmed": []
+  },
+  "minor stroke": {
+   "kind": "condition",
+   "source": "curated phrase (MeSH has no heading for it)",
+   "mesh": null,
+   "mesh_ui": null,
+   "names": [
+    "minor stroke",
+    "minor ischemic stroke",
+    "mild stroke"
+   ],
+   "search": [
+    "minor stroke",
+    "minor ischemic stroke",
+    "minor ischaemic stroke",
+    "mild stroke",
+    "mild ischemic stroke",
+    "mild ischaemic stroke"
+   ],
+   "not_in_pubmed": []
+  },
+  "embolic stroke of undetermined source": {
+   "kind": "condition",
+   "source": "MeSH D000083262 (Embolic Stroke): heading and entry terms",
+   "mesh": "Embolic Stroke",
+   "mesh_ui": "D000083262",
+   "names": [
+    "embolic stroke of undetermined source",
+    "embolic stroke",
+    "esus",
+    "stroke of undetermined source",
+    "embolic strokes",
+    "cardioembolic stroke",
+    "cardioembolic strokes",
+    "cardio-embolic stroke",
+    "cardio embolic stroke",
+    "cardio-embolic strokes"
+   ],
+   "search": [
+    "embolic stroke of undetermined source",
+    "cryptogenic stroke",
+    "esus",
+    "embolic stroke",
+    "embolic strokes",
+    "cardioembolic stroke"
+   ],
+   "not_in_pubmed": []
+  },
+  "lacunar stroke": {
+   "kind": "condition",
+   "source": "MeSH D059409 (Stroke, Lacunar): heading and entry terms",
+   "mesh": "Stroke, Lacunar",
+   "mesh_ui": "D059409",
+   "names": [
+    "lacunar stroke",
+    "lacunar infarct",
+    "lacunar infarcts",
+    "small vessel stroke",
+    "lacunar strokes",
+    "lacunar syndrome",
+    "lacunar syndromes",
+    "lacunar infarction",
+    "lacunar infarctions"
+   ],
+   "search": [
+    "lacunar stroke",
+    "lacunar infarct",
+    "lacunar strokes",
+    "lacunar syndrome"
+   ],
+   "not_in_pubmed": []
+  },
+  "cerebral small vessel disease": {
+   "kind": "condition",
+   "source": "MeSH D059345 (Cerebral Small Vessel Diseases): heading and entry terms",
+   "mesh": "Cerebral Small Vessel Diseases",
+   "mesh_ui": "D059345",
+   "names": [
+    "small vessel disease",
+    "cerebral small vessel disease",
+    "white matter hyperintensities",
+    "cerebral small vessel diseases",
+    "cerebral microangiopathies",
+    "cerebral microangiopathy"
+   ],
+   "search": [
+    "small vessel disease",
+    "white matter hyperintensities",
+    "cerebral microangiopathies",
+    "cerebral microangiopathy"
+   ],
+   "not_in_pubmed": []
+  },
+  "silent brain infarcts": {
+   "kind": "condition",
+   "source": "MeSH D020520 (Brain Infarction): heading and entry terms",
+   "mesh": "Brain Infarction",
+   "mesh_ui": "D020520",
+   "names": [
+    "silent brain infarcts",
+    "silent brain infarct",
+    "silent strokes",
+    "silent stroke",
+    "brain infarcts",
+    "covert brain infarcts",
+    "brain infarction",
+    "brain infarctions",
+    "brain infarct",
+    "brain venous infarction",
+    "brain venous infarctions",
+    "venous brain infarction",
+    "venous brain infarctions",
+    "anterior cerebral circulation infarction",
+    "anterior circulation brain infarction",
+    "brain anterior circulation infarction",
+    "posterior circulation brain infarction",
+    "brain posterior circulation infarction"
+   ],
+   "search": [
+    "silent brain infarct",
+    "silent cerebral infarct",
+    "covert brain infarct",
+    "brain infarcts",
+    "brain infarctions",
+    "brain infarction",
+    "brain infarct"
+   ],
+   "not_in_pubmed": []
+  },
+  "transient ischaemic attack": {
+   "kind": "condition",
+   "source": "MeSH D002546 (Ischemic Attack, Transient): heading and entry terms",
+   "mesh": "Ischemic Attack, Transient",
+   "mesh_ui": "D002546",
+   "names": [
+    "transient ischemic attack",
+    "transient ischemic attacks",
+    "tia",
+    "tias",
+    "mini-stroke",
+    "mini stroke",
+    "ministroke",
+    "high-risk tia",
+    "brain tia",
+    "transient cerebral ischemia",
+    "transient cerebral ischemias",
+    "transient brain stem ischemia",
+    "brainstem transient ischemic attack",
+    "transient brainstem ischemia",
+    "transient brainstem ischemias",
+    "crescendo transient ischemic attacks"
+   ],
+   "search": [
+    "transient ischemic attack",
+    "transient ischaemic attack",
+    "tia",
+    "brain tia",
+    "transient ischemic attacks",
+    "transient ischaemic attacks"
+   ],
+   "not_in_pubmed": []
+  },
+  "intracerebral haemorrhage": {
+   "kind": "condition",
+   "source": "MeSH D002543 (Cerebral Hemorrhage): heading and entry terms",
+   "mesh": "Cerebral Hemorrhage",
+   "mesh_ui": "D002543",
+   "names": [
+    "intracerebral hemorrhage",
+    "intracerebral bleed",
+    "intracerebral bleeding",
+    "brain bleed",
+    "brain bleeding",
+    "brain hemorrhage",
+    "cerebral hemorrhage",
+    "hemorrhagic stroke",
+    "bleeding in the brain",
+    "bleed in the brain",
+    "ich",
+    "cerebral hemorrhages",
+    "intracerebral hemorrhages",
+    "cerebrum hemorrhage",
+    "cerebrum hemorrhages",
+    "cerebral brain hemorrhage",
+    "cerebral brain hemorrhages",
+    "cerebral parenchymal hemorrhage",
+    "cerebral parenchymal hemorrhages"
+   ],
+   "search": [
+    "intracerebral hemorrhage",
+    "intracerebral haemorrhage",
+    "cerebral hemorrhage",
+    "cerebral haemorrhage",
+    "hemorrhagic stroke",
+    "haemorrhagic stroke",
+    "cerebral hemorrhages",
+    "cerebral haemorrhages"
+   ],
+   "not_in_pubmed": []
+  },
+  "subarachnoid haemorrhage": {
+   "kind": "condition",
+   "source": "MeSH D013345 (Subarachnoid Hemorrhage): heading and entry terms",
+   "mesh": "Subarachnoid Hemorrhage",
+   "mesh_ui": "D013345",
+   "names": [
+    "subarachnoid hemorrhage",
+    "sah",
+    "subarachnoid hemorrhages",
+    "perinatal subarachnoid hemorrhage",
+    "perinatal subarachnoid hemorrhages",
+    "aneurysmal subarachnoid hemorrhage",
+    "aneurysmal subarachnoid hemorrhages",
+    "spontaneous subarachnoid hemorrhage",
+    "spontaneous subarachnoid hemorrhages",
+    "intracranial subarachnoid hemorrhage",
+    "intracranial subarachnoid hemorrhages"
+   ],
+   "search": [
+    "subarachnoid hemorrhage",
+    "subarachnoid haemorrhage",
+    "subarachnoid hemorrhages",
+    "subarachnoid haemorrhages"
+   ],
+   "not_in_pubmed": [
+    "perinatal subarachnoid hemorrhage",
+    "perinatal subarachnoid haemorrhage"
+   ]
+  },
+  "brain aneurysm": {
+   "kind": "condition",
+   "source": "MeSH D002532 (Intracranial Aneurysm): heading and entry terms",
+   "mesh": "Intracranial Aneurysm",
+   "mesh_ui": "D002532",
+   "names": [
+    "brain aneurysm",
+    "intracranial aneurysm",
+    "cerebral aneurysm",
+    "intracranial aneurysms",
+    "cerebral aneurysms",
+    "brain aneurysms",
+    "giant intracranial aneurysm",
+    "giant intracranial aneurysms",
+    "intracranial mycotic aneurysm",
+    "intracranial mycotic aneurysms",
+    "anterior cerebral artery aneurysm",
+    "anterior communicating artery aneurysm",
+    "basilar artery aneurysm",
+    "basilar artery aneurysms",
+    "middle cerebral artery aneurysm",
+    "posterior cerebral artery aneurysm",
+    "berry aneurysm",
+    "berry aneurysms",
+    "posterior communicating artery aneurysm"
+   ],
+   "search": [
+    "intracranial aneurysm",
+    "cerebral aneurysm",
+    "intracranial aneurysms"
+   ],
+   "not_in_pubmed": []
+  },
+  "carotid stenosis": {
+   "kind": "condition",
+   "source": "MeSH D016893 (Carotid Stenosis): heading and entry terms",
+   "mesh": "Carotid Stenosis",
+   "mesh_ui": "D016893",
+   "names": [
+    "carotid stenosis",
+    "carotid artery stenosis",
+    "narrowed carotid artery",
+    "carotid artery disease",
+    "narrowing of the carotid artery",
+    "carotid stenoses",
+    "carotid artery stenoses",
+    "carotid artery narrowing",
+    "carotid artery narrowings",
+    "carotid ulcer",
+    "carotid ulcers",
+    "carotid artery ulcerating plaque",
+    "carotid artery plaque",
+    "carotid artery plaques",
+    "common carotid artery stenosis",
+    "external carotid artery stenosis",
+    "internal carotid artery stenosis"
+   ],
+   "search": [
+    "carotid stenosis",
+    "carotid artery stenosis",
+    "carotid stenoses"
+   ],
+   "not_in_pubmed": []
+  },
+  "large vessel occlusion": {
+   "kind": "condition",
+   "source": "curated phrase (MeSH has no heading for it)",
+   "mesh": null,
+   "mesh_ui": null,
+   "names": [
+    "large vessel occlusion",
+    "large-vessel occlusion"
+   ],
+   "search": [
+    "large vessel occlusion"
+   ],
+   "not_in_pubmed": []
+  },
+  "dementia": {
+   "kind": "condition",
+   "source": "MeSH D003704 (Dementia): heading and entry terms",
+   "mesh": "Dementia",
+   "mesh_ui": "D003704",
+   "names": [
+    "dementia",
+    "dementias",
+    "amentia",
+    "amentias",
+    "senile paranoid dementia",
+    "senile paranoid dementias",
+    "familial dementia",
+    "familial dementias"
+   ],
+   "search": [
+    "dementia",
+    "dementias",
+    "amentia",
+    "amentias"
+   ],
+   "not_in_pubmed": [
+    "senile paranoid dementia"
+   ]
+  },
+  "alzheimer disease": {
+   "kind": "condition",
+   "source": "MeSH D000544 (Alzheimer Disease): heading and entry terms",
+   "mesh": "Alzheimer Disease",
+   "mesh_ui": "D000544",
+   "names": [
+    "alzheimer disease",
+    "alzheimers disease",
+    "alzheimer",
+    "alzheimers",
+    "early alzheimer disease",
+    "alzheimer dementia",
+    "alzheimer syndrome",
+    "alzheimer type dementia",
+    "alzheimer type senile dementia",
+    "primary senile degenerative dementia",
+    "alzheimer's diseases",
+    "alzheimer diseases",
+    "alzheimers diseases",
+    "alzheimer dementias",
+    "alzheimer's disease",
+    "alzheimer sclerosis",
+    "senile dementia",
+    "presenile dementia",
+    "acute confusional senile dementia",
+    "early onset alzheimer disease",
+    "presenile alzheimer dementia",
+    "late onset alzheimer disease",
+    "focal onset alzheimer's disease"
+   ],
+   "search": [
+    "alzheimer disease",
+    "alzheimer's disease",
+    "alzheimer's",
+    "alzheimer syndrome",
+    "alzheimer type dementia",
+    "alzheimer type senile dementia"
+   ],
+   "not_in_pubmed": []
+  },
+  "vascular dementia": {
+   "kind": "condition",
+   "source": "MeSH D015140 (Dementia, Vascular): heading and entry terms",
+   "mesh": "Dementia, Vascular",
+   "mesh_ui": "D015140",
+   "names": [
+    "vascular dementia",
+    "vascular cognitive impairment",
+    "vascular dementias",
+    "arteriosclerotic dementia",
+    "arteriosclerotic dementias",
+    "binswanger disease",
+    "binswanger's encephalopathy",
+    "binswangers encephalopathy",
+    "binswanger's disease",
+    "binswangers disease",
+    "binswanger encephalopathy",
+    "subcortical leukoencephalopathy",
+    "subcortical leukoencephalopathies",
+    "subcortical vascular dementia",
+    "subcortical vascular dementias",
+    "acute onset vascular dementia"
+   ],
+   "search": [
+    "vascular dementia",
+    "vascular cognitive impairment",
+    "vascular dementias",
+    "arteriosclerotic dementia"
+   ],
+   "not_in_pubmed": []
+  },
+  "lewy body dementia": {
+   "kind": "condition",
+   "source": "MeSH D020961 (Lewy Body Disease): heading and entry terms",
+   "mesh": "Lewy Body Disease",
+   "mesh_ui": "D020961",
+   "names": [
+    "lewy body dementia",
+    "dementia with lewy bodies",
+    "lewy body disease",
+    "cortical lewy body disease",
+    "diffuse lewy body disease"
+   ],
+   "search": [
+    "lewy body",
+    "lewy bodies",
+    "lewy body dementia",
+    "cortical lewy body disease"
+   ],
+   "not_in_pubmed": []
+  },
+  "mild cognitive impairment": {
+   "kind": "condition",
+   "source": "MeSH D060825 (Cognitive Dysfunction): heading and entry terms",
+   "mesh": "Cognitive Dysfunction",
+   "mesh_ui": "D060825",
+   "names": [
+    "mild cognitive impairment",
+    "mci",
+    "cognitive impairment",
+    "cognitive decline",
+    "cognitive dysfunction",
+    "cognitive dysfunctions",
+    "cognitive disorder",
+    "cognitive disorders",
+    "cognitive impairments",
+    "mild cognitive impairments",
+    "cognitive declines",
+    "mental deterioration",
+    "mental deteriorations"
+   ],
+   "search": [
+    "mild cognitive impairment",
+    "cognitive impairment",
+    "cognitive decline",
+    "cognitive dysfunctions",
+    "cognitive dysfunction",
+    "cognitive disorder"
+   ],
+   "not_in_pubmed": []
+  },
+  "memory loss": {
+   "kind": "condition",
+   "source": "MeSH D008569 (Memory Disorders): heading and entry terms",
+   "mesh": "Memory Disorders",
+   "mesh_ui": "D008569",
+   "names": [
+    "memory loss",
+    "memory problems",
+    "memory impairment",
+    "memory disorders",
+    "forgetfulness",
+    "amnesia"
+   ],
+   "search": [
+    "memory loss",
+    "memory impairment"
+   ],
+   "not_in_pubmed": []
+  },
+  "delirium": {
+   "kind": "condition",
+   "source": "MeSH D003693 (Delirium): heading and entry terms",
+   "mesh": "Delirium",
+   "mesh_ui": "D003693",
+   "names": [
+    "delirium",
+    "acute confusion",
+    "postoperative delirium",
+    "delirium of mixed origin",
+    "mixed origin delirium",
+    "mixed origin deliriums",
+    "subacute delirium",
+    "subacute deliriums"
+   ],
+   "search": [
+    "delirium",
+    "delirium of mixed origin",
+    "subacute delirium"
+   ],
+   "not_in_pubmed": [
+    "mixed origin delirium",
+    "mixed origin deliriums"
+   ]
+  },
+  "agitation": {
+   "kind": "condition",
+   "source": "MeSH D011595 (Psychomotor Agitation): heading and entry terms",
+   "mesh": "Psychomotor Agitation",
+   "mesh_ui": "D011595",
+   "names": [
+    "agitation",
+    "agitated behavior",
+    "aggression",
+    "psychomotor agitation"
+   ],
+   "search": [
+    "agitation"
+   ],
+   "not_in_pubmed": []
+  },
+  "parkinson disease": {
+   "kind": "condition",
+   "source": "MeSH D010300 (Parkinson Disease): heading and entry terms",
+   "mesh": "Parkinson Disease",
+   "mesh_ui": "D010300",
+   "names": [
+    "parkinson disease",
+    "parkinsons disease",
+    "parkinson",
+    "parkinsons",
+    "parkinsonism",
+    "idiopathic parkinson disease",
+    "idiopathic parkinson's disease",
+    "lewy body parkinson disease",
+    "lewy body parkinson's disease",
+    "paralysis agitans",
+    "parkinson's disease",
+    "primary parkinsonism"
+   ],
+   "search": [
+    "parkinson disease",
+    "parkinson's disease",
+    "idiopathic parkinson disease",
+    "idiopathic parkinson's disease",
+    "lewy body parkinson disease",
+    "lewy body parkinson's disease"
+   ],
+   "not_in_pubmed": []
+  },
+  "epilepsy": {
+   "kind": "condition",
+   "source": "MeSH D004827 (Epilepsy): heading and entry terms",
+   "mesh": "Epilepsy",
+   "mesh_ui": "D004827",
+   "names": [
+    "epilepsy",
+    "epilepsies",
+    "epileptic seizures",
+    "seizure disorder",
+    "seizure disorders",
+    "cryptogenic epilepsy",
+    "cryptogenic epilepsies",
+    "awakening epilepsy"
+   ],
+   "search": [
+    "epilepsy",
+    "epilepsies",
+    "seizure disorder",
+    "seizure disorders",
+    "cryptogenic epilepsy"
+   ],
+   "not_in_pubmed": []
+  },
+  "focal epilepsy": {
+   "kind": "condition",
+   "source": "MeSH D004828 (Epilepsies, Partial): heading and entry terms",
+   "mesh": "Epilepsies, Partial",
+   "mesh_ui": "D004828",
+   "names": [
+    "focal epilepsy",
+    "partial epilepsy",
+    "focal seizures",
+    "partial seizures",
+    "partial seizure disorder",
+    "focal epilepsies",
+    "partial epilepsies",
+    "localization-related epilepsy",
+    "localization-related epilepsies",
+    "focal seizure disorder",
+    "focal seizure disorders",
+    "partial seizure disorders",
+    "simple partial epilepsy",
+    "simple partial epilepsies",
+    "abdominal epilepsy",
+    "abdominal epilepsies",
+    "digestive epilepsy",
+    "digestive epilepsies",
+    "gelastic epilepsy",
+    "gelastic epilepsies",
+    "amygdalo-hippocampal epilepsy",
+    "amygdalo-hippocampal epilepsies",
+    "childhood benign focal epilepsy",
+    "childhood benign occipital epilepsy",
+    "occipital lobe epilepsy",
+    "occipital lobe epilepsies",
+    "simple partial seizures",
+    "rhinencephalic epilepsy",
+    "rhinencephalic epilepsies",
+    "subclinical seizure",
+    "subclinical seizures",
+    "uncinate seizures",
+    "uncinate seizure",
+    "benign occipital epilepsy",
+    "benign occipital epilepsies",
+    "panayiotopoulos syndrome"
+   ],
+   "search": [
+    "focal epilepsy",
+    "focal seizures",
+    "partial epilepsy",
+    "partial seizure disorder",
+    "focal epilepsies"
+   ],
+   "not_in_pubmed": []
+  },
+  "seizures": {
+   "kind": "condition",
+   "source": "MeSH D012640 (Seizures): heading and entry terms",
+   "mesh": "Seizures",
+   "mesh_ui": "D012640",
+   "names": [
+    "seizures",
+    "seizure",
+    "convulsions",
+    "post-stroke seizures"
+   ],
+   "search": [
+    "seizures"
+   ],
+   "not_in_pubmed": []
+  },
+  "migraine": {
+   "kind": "condition",
+   "source": "MeSH D008881 (Migraine Disorders): heading and entry terms",
+   "mesh": "Migraine Disorders",
+   "mesh_ui": "D008881",
+   "names": [
+    "migraine",
+    "migraines",
+    "chronic migraine",
+    "migraine attacks",
+    "acute migraine",
+    "migraine headache",
+    "migraine disorders",
+    "migraine disorder",
+    "migraine headaches",
+    "acute confusional migraine",
+    "acute confusional migraines",
+    "status migrainosus",
+    "abdominal migraine",
+    "abdominal migraines",
+    "cervical migraine syndrome",
+    "cervical migraine syndromes",
+    "hemicrania migraine",
+    "hemicrania migraines",
+    "migraine variant",
+    "migraine variants",
+    "sick headache",
+    "sick headaches"
+   ],
+   "search": [
+    "migraine",
+    "migraine disorder",
+    "migraine disorders",
+    "migraine headache"
+   ],
+   "not_in_pubmed": []
+  },
+  "headache": {
+   "kind": "condition",
+   "source": "MeSH D006261 (Headache): heading and entry terms",
+   "mesh": "Headache",
+   "mesh_ui": "D006261",
+   "names": [
+    "headache",
+    "headaches",
+    "cluster headache",
+    "tension headache"
+   ],
+   "search": [
+    "headache"
+   ],
+   "not_in_pubmed": []
+  },
+  "multiple sclerosis": {
+   "kind": "condition",
+   "source": "MeSH D009103 (Multiple Sclerosis): heading and entry terms",
+   "mesh": "Multiple Sclerosis",
+   "mesh_ui": "D009103",
+   "names": [
+    "multiple sclerosis",
+    "ms",
+    "relapsing multiple sclerosis",
+    "relapsing-remitting multiple sclerosis",
+    "disseminated sclerosis",
+    "acute fulminating multiple sclerosis"
+   ],
+   "search": [
+    "multiple sclerosis",
+    "disseminated sclerosis",
+    "acute fulminating multiple sclerosis"
+   ],
+   "not_in_pubmed": []
+  },
+  "motor neurone disease": {
+   "kind": "condition",
+   "source": "MeSH D000690 (Amyotrophic Lateral Sclerosis): heading and entry terms",
+   "mesh": "Amyotrophic Lateral Sclerosis",
+   "mesh_ui": "D000690",
+   "names": [
+    "motor neurone disease",
+    "motor neuron disease",
+    "amyotrophic lateral sclerosis",
+    "als",
+    "als amyotrophic lateral sclerosis",
+    "gehrig's disease",
+    "gehrig disease",
+    "gehrigs disease",
+    "lou gehrig disease",
+    "lou gehrig's disease",
+    "lou-gehrigs disease",
+    "charcot disease",
+    "guam disease"
+   ],
+   "search": [
+    "amyotrophic lateral sclerosis",
+    "motor neuron disease",
+    "motor neurone disease",
+    "als amyotrophic lateral sclerosis",
+    "gehrig's disease",
+    "gehrig disease"
+   ],
+   "not_in_pubmed": []
+  },
+  "traumatic brain injury": {
+   "kind": "condition",
+   "source": "MeSH D000070642 (Brain Injuries, Traumatic): heading and entry terms",
+   "mesh": "Brain Injuries, Traumatic",
+   "mesh_ui": "D000070642",
+   "names": [
+    "traumatic brain injury",
+    "head injury",
+    "brain injury",
+    "tbi",
+    "traumatic brain injuries",
+    "brain trauma",
+    "brain traumas",
+    "traumatic encephalopathy",
+    "traumatic encephalopathies"
+   ],
+   "search": [
+    "traumatic brain injury",
+    "head injury",
+    "traumatic brain injuries",
+    "brain trauma"
+   ],
+   "not_in_pubmed": []
+  },
+  "concussion": {
+   "kind": "condition",
+   "source": "MeSH D001924 (Brain Concussion): heading and entry terms",
+   "mesh": "Brain Concussion",
+   "mesh_ui": "D001924",
+   "names": [
+    "concussion",
+    "concussions",
+    "brain concussion",
+    "brain concussions",
+    "cerebral concussion",
+    "cerebral concussions",
+    "commotio cerebri",
+    "intermediate concussion",
+    "intermediate concussions",
+    "mild concussion",
+    "mild concussions",
+    "mild traumatic brain injury",
+    "severe concussion",
+    "severe concussions"
+   ],
+   "search": [
+    "concussion",
+    "brain concussions",
+    "brain concussion",
+    "cerebral concussion",
+    "cerebral concussions"
+   ],
+   "not_in_pubmed": []
+  },
+  "depression": {
+   "kind": "condition",
+   "source": "MeSH D003863 (Depression): heading and entry terms",
+   "mesh": "Depression",
+   "mesh_ui": "D003863",
+   "names": [
+    "depression",
+    "depressive symptoms",
+    "low mood",
+    "post-stroke depression",
+    "major depression",
+    "depressive disorder"
+   ],
+   "search": [
+    "depression"
+   ],
+   "not_in_pubmed": []
+  },
+  "anxiety": {
+   "kind": "condition",
+   "source": "MeSH D001007 (Anxiety): heading and entry terms",
+   "mesh": "Anxiety",
+   "mesh_ui": "D001007",
+   "names": [
+    "anxiety",
+    "anxiety disorders"
+   ],
+   "search": [
+    "anxiety"
+   ],
+   "not_in_pubmed": []
+  },
+  "insomnia": {
+   "kind": "condition",
+   "source": "MeSH D007319 (Sleep Initiation and Maintenance Disorders): heading and entry terms",
+   "mesh": "Sleep Initiation and Maintenance Disorders",
+   "mesh_ui": "D007319",
+   "names": [
+    "insomnia",
+    "trouble sleeping",
+    "difficulty sleeping",
+    "poor sleep",
+    "sleep initiation and maintenance disorders",
+    "sleeplessness",
+    "insomnias",
+    "insomnia disorder",
+    "insomnia disorders",
+    "chronic insomnia",
+    "early awakening",
+    "nonorganic insomnia",
+    "primary insomnia",
+    "psychophysiological insomnia",
+    "rebound insomnia",
+    "secondary insomnia",
+    "sleep initiation dysfunction",
+    "sleep initiation dysfunctions",
+    "transient insomnia"
+   ],
+   "search": [
+    "insomnia",
+    "sleeplessness",
+    "insomnias",
+    "insomnia disorder"
+   ],
+   "not_in_pubmed": []
+  },
+  "sleep apnoea": {
+   "kind": "condition",
+   "source": "MeSH D020181 (Sleep Apnea, Obstructive): heading and entry terms",
+   "mesh": "Sleep Apnea, Obstructive",
+   "mesh_ui": "D020181",
+   "names": [
+    "sleep apnea",
+    "obstructive sleep apnea",
+    "osa",
+    "sleep-disordered breathing",
+    "obstructive sleep apneas",
+    "sleep apnea hypopnea syndrome",
+    "obstructive sleep apnea syndrome"
+   ],
+   "search": [
+    "sleep apnea",
+    "sleep apnoea",
+    "obstructive sleep apnea",
+    "obstructive sleep apnoea",
+    "obstructive sleep apneas",
+    "obstructive sleep apnoeas"
+   ],
+   "not_in_pubmed": []
+  },
+  "aphasia": {
+   "kind": "condition",
+   "source": "MeSH D001037 (Aphasia): heading and entry terms",
+   "mesh": "Aphasia",
+   "mesh_ui": "D001037",
+   "names": [
+    "aphasia",
+    "speech problems after stroke",
+    "word deafness",
+    "alogias",
+    "anepias",
+    "logagnosia",
+    "logagnosias",
+    "logamnesia",
+    "logamnesias",
+    "logasthenia",
+    "logasthenias",
+    "acquired aphasia",
+    "dysphasia",
+    "ageusic aphasia",
+    "ageusic aphasias",
+    "auditory discriminatory aphasia",
+    "auditory discriminatory aphasias",
+    "commisural aphasia",
+    "commisural aphasias",
+    "functional aphasia",
+    "functional aphasias",
+    "global aphasia",
+    "global aphasias",
+    "global dysphasia",
+    "global dysphasias",
+    "graphomotor aphasia",
+    "graphomotor aphasias",
+    "intellectual aphasia",
+    "intellectual aphasias",
+    "mixed aphasia",
+    "mixed aphasias",
+    "post-ictal aphasia",
+    "post ictal aphasia",
+    "post-ictal aphasias",
+    "post-traumatic aphasia",
+    "post traumatic aphasia",
+    "post-traumatic aphasias",
+    "progressive aphasia",
+    "progressive aphasias",
+    "dejerine-lichtheim phenomenon",
+    "dejerine lichtheim phenomenon",
+    "lichtheim's sign",
+    "lichtheim sign",
+    "lichtheims sign",
+    "semantic aphasia",
+    "semantic aphasias",
+    "syntactical aphasia",
+    "syntactical aphasias"
+   ],
+   "search": [
+    "aphasia",
+    "word deafness"
+   ],
+   "not_in_pubmed": [
+    "alogias",
+    "anepias"
+   ]
+  },
+  "spasticity": {
+   "kind": "condition",
+   "source": "MeSH D009128 (Muscle Spasticity): heading and entry terms",
+   "mesh": "Muscle Spasticity",
+   "mesh_ui": "D009128",
+   "names": [
+    "spasticity",
+    "muscle stiffness after stroke",
+    "muscle spasticity"
+   ],
+   "search": [
+    "spasticity"
+   ],
+   "not_in_pubmed": []
+  },
+  "hearing loss": {
+   "kind": "condition",
+   "source": "MeSH D034381 (Hearing Loss): heading and entry terms",
+   "mesh": "Hearing Loss",
+   "mesh_ui": "D034381",
+   "names": [
+    "hearing loss",
+    "deafness",
+    "poor hearing"
+   ],
+   "search": [
+    "hearing loss"
+   ],
+   "not_in_pubmed": []
+  },
+  "glioma": {
+   "kind": "condition",
+   "source": "MeSH D005910 (Glioma): heading and entry terms",
+   "mesh": "Glioma",
+   "mesh_ui": "D005910",
+   "names": [
+    "glioma",
+    "gliomas",
+    "glioblastoma",
+    "brain tumor",
+    "brain tumors"
+   ],
+   "search": [
+    "glioma",
+    "glioblastoma",
+    "brain tumor",
+    "brain tumour"
+   ],
+   "not_in_pubmed": []
+  },
+  "atrial fibrillation": {
+   "kind": "condition",
+   "source": "MeSH D001281 (Atrial Fibrillation): heading and entry terms",
+   "mesh": "Atrial Fibrillation",
+   "mesh_ui": "D001281",
+   "names": [
+    "atrial fibrillation",
+    "af",
+    "afib",
+    "a-fib",
+    "a fib",
+    "irregular heartbeat",
+    "irregular heart rhythm",
+    "nonvalvular atrial fibrillation",
+    "non-valvular atrial fibrillation",
+    "atrial fibrillations",
+    "auricular fibrillation",
+    "auricular fibrillations",
+    "persistent atrial fibrillation",
+    "persistent atrial fibrillations",
+    "familial atrial fibrillation",
+    "familial atrial fibrillations",
+    "paroxysmal atrial fibrillation",
+    "paroxysmal atrial fibrillations"
+   ],
+   "search": [
+    "atrial fibrillation",
+    "atrial fibrillations",
+    "auricular fibrillation"
+   ],
+   "not_in_pubmed": []
+  },
+  "atrial flutter": {
+   "kind": "condition",
+   "source": "MeSH D001282 (Atrial Flutter): heading and entry terms",
+   "mesh": "Atrial Flutter",
+   "mesh_ui": "D001282",
+   "names": [
+    "atrial flutter",
+    "atrial flutters",
+    "auricular flutter",
+    "auricular flutters"
+   ],
+   "search": [
+    "atrial flutter",
+    "atrial flutters",
+    "auricular flutter"
+   ],
+   "not_in_pubmed": []
+  },
+  "sinus rhythm": {
+   "kind": "condition",
+   "source": "curated phrase (MeSH has no heading for it)",
+   "mesh": null,
+   "mesh_ui": null,
+   "names": [
+    "sinus rhythm",
+    "normal heart rhythm",
+    "normal rhythm",
+    "regular heart rhythm",
+    "normal sinus rhythm",
+    "regular rhythm"
+   ],
+   "search": [
+    "sinus rhythm",
+    "normal sinus rhythm"
+   ],
+   "not_in_pubmed": []
+  },
+  "heart failure": {
+   "kind": "condition",
+   "source": "MeSH D006333 (Heart Failure): heading and entry terms",
+   "mesh": "Heart Failure",
+   "mesh_ui": "D006333",
+   "names": [
+    "heart failure",
+    "cardiac failure",
+    "congestive heart failure",
+    "chronic heart failure",
+    "weak heart",
+    "heart decompensation",
+    "right-sided heart failure",
+    "right sided heart failure",
+    "left-sided heart failure",
+    "left sided heart failure",
+    "myocardial failure"
+   ],
+   "search": [
+    "heart failure",
+    "cardiac failure",
+    "heart decompensation",
+    "congestive heart failure"
+   ],
+   "not_in_pubmed": []
+  },
+  "heart failure with reduced ejection fraction": {
+   "kind": "condition",
+   "source": "MeSH D054143 (Heart Failure, Systolic): heading and entry terms",
+   "mesh": "Heart Failure, Systolic",
+   "mesh_ui": "D054143",
+   "names": [
+    "heart failure with reduced ejection fraction",
+    "reduced ejection fraction",
+    "hfref",
+    "systolic heart failure",
+    "systolic heart failures"
+   ],
+   "search": [
+    "reduced ejection fraction",
+    "hfref",
+    "systolic heart failure"
+   ],
+   "not_in_pubmed": [
+    "systolic heart failures"
+   ]
+  },
+  "heart failure with preserved ejection fraction": {
+   "kind": "condition",
+   "source": "MeSH D054144 (Heart Failure, Diastolic): heading and entry terms",
+   "mesh": "Heart Failure, Diastolic",
+   "mesh_ui": "D054144",
+   "names": [
+    "heart failure with preserved ejection fraction",
+    "preserved ejection fraction",
+    "hfpef",
+    "diastolic heart failure",
+    "diastolic heart failures"
+   ],
+   "search": [
+    "preserved ejection fraction",
+    "hfpef",
+    "diastolic heart failure",
+    "diastolic heart failures"
+   ],
+   "not_in_pubmed": []
+  },
+  "myocardial infarction": {
+   "kind": "condition",
+   "source": "MeSH D009203 (Myocardial Infarction): heading and entry terms",
+   "mesh": "Myocardial Infarction",
+   "mesh_ui": "D009203",
+   "names": [
+    "myocardial infarction",
+    "heart attack",
+    "heart attacks",
+    "mi",
+    "stemi",
+    "nstemi",
+    "st-elevation myocardial infarction",
+    "myocardial infarctions",
+    "myocardial infarct",
+    "myocardial infarcts",
+    "cardiovascular stroke",
+    "cardiovascular strokes"
+   ],
+   "search": [
+    "myocardial infarction",
+    "heart attack",
+    "myocardial infarctions"
+   ],
+   "not_in_pubmed": []
+  },
+  "acute coronary syndrome": {
+   "kind": "condition",
+   "source": "MeSH D054058 (Acute Coronary Syndrome): heading and entry terms",
+   "mesh": "Acute Coronary Syndrome",
+   "mesh_ui": "D054058",
+   "names": [
+    "acute coronary syndrome",
+    "acute coronary syndromes",
+    "acs",
+    "unstable angina"
+   ],
+   "search": [
+    "acute coronary syndrome",
+    "unstable angina",
+    "acute coronary syndromes"
+   ],
+   "not_in_pubmed": []
+  },
+  "angina": {
+   "kind": "condition",
+   "source": "MeSH D000787 (Angina Pectoris): heading and entry terms",
+   "mesh": "Angina Pectoris",
+   "mesh_ui": "D000787",
+   "names": [
+    "angina",
+    "angina pectoris",
+    "chest pain from the heart",
+    "stable angina",
+    "angor pectoris",
+    "stenocardia",
+    "stenocardias"
+   ],
+   "search": [
+    "angina",
+    "angor pectoris",
+    "stenocardia",
+    "stenocardias"
+   ],
+   "not_in_pubmed": []
+  },
+  "coronary heart disease": {
+   "kind": "condition",
+   "source": "MeSH D003327 (Coronary Disease): heading and entry terms",
+   "mesh": "Coronary Disease",
+   "mesh_ui": "D003327",
+   "names": [
+    "coronary heart disease",
+    "coronary artery disease",
+    "coronary disease",
+    "ischemic heart disease",
+    "cad",
+    "chd",
+    "ihd",
+    "chronic coronary syndrome",
+    "chronic coronary disease",
+    "blocked arteries",
+    "coronary diseases",
+    "coronary heart diseases"
+   ],
+   "search": [
+    "coronary artery disease",
+    "coronary heart disease",
+    "ischemic heart disease",
+    "ischaemic heart disease",
+    "coronary diseases",
+    "coronary disease"
+   ],
+   "not_in_pubmed": []
+  },
+  "heart disease": {
+   "kind": "condition",
+   "source": "MeSH D006331 (Heart Diseases): heading and entry terms",
+   "mesh": "Heart Diseases",
+   "mesh_ui": "D006331",
+   "names": [
+    "heart disease",
+    "heart diseases",
+    "heart problems",
+    "heart conditions",
+    "cardiac disease"
+   ],
+   "search": [
+    "heart disease"
+   ],
+   "not_in_pubmed": []
+  },
+  "cardiovascular disease": {
+   "kind": "condition",
+   "source": "MeSH D002318 (Cardiovascular Diseases): heading and entry terms",
+   "mesh": "Cardiovascular Diseases",
+   "mesh_ui": "D002318",
+   "names": [
+    "cardiovascular disease",
+    "cardiovascular diseases",
+    "cvd",
+    "cardiovascular events",
+    "major adverse cardiovascular events",
+    "heart attacks and strokes",
+    "heart and circulatory disease",
+    "cardiovascular risk"
+   ],
+   "search": [
+    "cardiovascular disease",
+    "cardiovascular events"
+   ],
+   "not_in_pubmed": []
+  },
+  "vascular disease": {
+   "kind": "condition",
+   "source": "MeSH D014652 (Vascular Diseases): heading and entry terms",
+   "mesh": "Vascular Diseases",
+   "mesh_ui": "D014652",
+   "names": [
+    "vascular disease",
+    "stable vascular disease",
+    "atherosclerotic vascular disease",
+    "atherosclerotic cardiovascular disease",
+    "ascvd",
+    "vascular diseases"
+   ],
+   "search": [
+    "vascular disease",
+    "atherosclerotic cardiovascular disease"
+   ],
+   "not_in_pubmed": []
+  },
+  "atherosclerosis": {
+   "kind": "condition",
+   "source": "MeSH D050197 (Atherosclerosis): heading and entry terms",
+   "mesh": "Atherosclerosis",
+   "mesh_ui": "D050197",
+   "names": [
+    "atherosclerosis",
+    "hardening of the arteries",
+    "arterial plaque"
+   ],
+   "search": [
+    "atherosclerosis"
+   ],
+   "not_in_pubmed": []
+  },
+  "peripheral artery disease": {
+   "kind": "condition",
+   "source": "MeSH D058729 (Peripheral Arterial Disease): heading and entry terms",
+   "mesh": "Peripheral Arterial Disease",
+   "mesh_ui": "D058729",
+   "names": [
+    "peripheral artery disease",
+    "peripheral arterial disease",
+    "pad",
+    "claudication",
+    "peripheral arterial diseases",
+    "peripheral artery diseases"
+   ],
+   "search": [
+    "peripheral artery disease",
+    "peripheral arterial disease",
+    "peripheral arterial diseases"
+   ],
+   "not_in_pubmed": []
+  },
+  "aortic stenosis": {
+   "kind": "condition",
+   "source": "MeSH D001024 (Aortic Valve Stenosis): heading and entry terms",
+   "mesh": "Aortic Valve Stenosis",
+   "mesh_ui": "D001024",
+   "names": [
+    "aortic stenosis",
+    "aortic valve stenosis",
+    "narrowed heart valve",
+    "aortic valve stenoses",
+    "aortic stenoses"
+   ],
+   "search": [
+    "aortic stenosis",
+    "aortic valve stenoses",
+    "aortic valve stenosis"
+   ],
+   "not_in_pubmed": []
+  },
+  "heart valve disease": {
+   "kind": "condition",
+   "source": "MeSH D006349 (Heart Valve Diseases): heading and entry terms",
+   "mesh": "Heart Valve Diseases",
+   "mesh_ui": "D006349",
+   "names": [
+    "heart valve disease",
+    "valve disease",
+    "valvular heart disease",
+    "mitral regurgitation",
+    "leaky heart valve",
+    "heart valve diseases"
+   ],
+   "search": [
+    "valvular heart disease",
+    "heart valve disease",
+    "mitral regurgitation"
+   ],
+   "not_in_pubmed": []
+  },
+  "cardiomyopathy": {
+   "kind": "condition",
+   "source": "MeSH D009202 (Cardiomyopathies): heading and entry terms",
+   "mesh": "Cardiomyopathies",
+   "mesh_ui": "D009202",
+   "names": [
+    "cardiomyopathy",
+    "cardiomyopathies",
+    "hypertrophic cardiomyopathy",
+    "dilated cardiomyopathy"
+   ],
+   "search": [
+    "cardiomyopathy"
+   ],
+   "not_in_pubmed": []
+  },
+  "arrhythmia": {
+   "kind": "condition",
+   "source": "MeSH D001145 (Arrhythmias, Cardiac): heading and entry terms",
+   "mesh": "Arrhythmias, Cardiac",
+   "mesh_ui": "D001145",
+   "names": [
+    "arrhythmia",
+    "arrhythmias",
+    "heart rhythm problems",
+    "abnormal heart rhythm",
+    "palpitations",
+    "ventricular tachycardia",
+    "tachycardia"
+   ],
+   "search": [
+    "arrhythmia",
+    "arrhythmias"
+   ],
+   "not_in_pubmed": []
+  },
+  "cardiac arrest": {
+   "kind": "condition",
+   "source": "MeSH D006323 (Heart Arrest): heading and entry terms",
+   "mesh": "Heart Arrest",
+   "mesh_ui": "D006323",
+   "names": [
+    "cardiac arrest",
+    "heart arrest",
+    "sudden cardiac arrest",
+    "out-of-hospital cardiac arrest",
+    "asystole",
+    "asystoles",
+    "cardiopulmonary arrest"
+   ],
+   "search": [
+    "cardiac arrest",
+    "heart arrest",
+    "asystole",
+    "asystoles"
+   ],
+   "not_in_pubmed": []
+  },
+  "sudden cardiac death": {
+   "kind": "condition",
+   "source": "MeSH D016757 (Death, Sudden, Cardiac): heading and entry terms",
+   "mesh": "Death, Sudden, Cardiac",
+   "mesh_ui": "D016757",
+   "names": [
+    "sudden cardiac death"
+   ],
+   "search": [
+    "sudden cardiac death"
+   ],
+   "not_in_pubmed": []
+  },
+  "sudden death in epilepsy": {
+   "kind": "condition",
+   "source": "MeSH D000080485 (Sudden Unexpected Death in Epilepsy): heading and entry terms",
+   "mesh": "Sudden Unexpected Death in Epilepsy",
+   "mesh_ui": "D000080485",
+   "names": [
+    "sudden unexpected death in epilepsy",
+    "sudep"
+   ],
+   "search": [
+    "sudden unexpected death in epilepsy",
+    "sudep"
+   ],
+   "not_in_pubmed": []
+  },
+  "syncope": {
+   "kind": "condition",
+   "source": "MeSH D013575 (Syncope): heading and entry terms",
+   "mesh": "Syncope",
+   "mesh_ui": "D013575",
+   "names": [
+    "syncope",
+    "fainting",
+    "blackouts"
+   ],
+   "search": [
+    "syncope"
+   ],
+   "not_in_pubmed": []
+  },
+  "endocarditis": {
+   "kind": "condition",
+   "source": "MeSH D004696 (Endocarditis): heading and entry terms",
+   "mesh": "Endocarditis",
+   "mesh_ui": "D004696",
+   "names": [
+    "endocarditis"
+   ],
+   "search": [
+    "endocarditis"
+   ],
+   "not_in_pubmed": []
+  },
+  "myocarditis": {
+   "kind": "condition",
+   "source": "MeSH D009205 (Myocarditis): heading and entry terms",
+   "mesh": "Myocarditis",
+   "mesh_ui": "D009205",
+   "names": [
+    "myocarditis"
+   ],
+   "search": [
+    "myocarditis"
+   ],
+   "not_in_pubmed": []
+  },
+  "pericarditis": {
+   "kind": "condition",
+   "source": "MeSH D010493 (Pericarditis): heading and entry terms",
+   "mesh": "Pericarditis",
+   "mesh_ui": "D010493",
+   "names": [
+    "pericarditis"
+   ],
+   "search": [
+    "pericarditis"
+   ],
+   "not_in_pubmed": []
+  },
+  "congenital heart disease": {
+   "kind": "condition",
+   "source": "MeSH D006330 (Heart Defects, Congenital): heading and entry terms",
+   "mesh": "Heart Defects, Congenital",
+   "mesh_ui": "D006330",
+   "names": [
+    "congenital heart disease",
+    "congenital heart defects",
+    "hole in the heart",
+    "congenital heart defect",
+    "heart abnormality",
+    "heart abnormalities",
+    "congenital heart diseases",
+    "malformation of heart",
+    "malformation of hearts"
+   ],
+   "search": [
+    "congenital heart disease",
+    "congenital heart defect",
+    "heart abnormality"
+   ],
+   "not_in_pubmed": []
+  },
+  "patent foramen ovale": {
+   "kind": "condition",
+   "source": "MeSH D054092 (Foramen Ovale, Patent): heading and entry terms",
+   "mesh": "Foramen Ovale, Patent",
+   "mesh_ui": "D054092",
+   "names": [
+    "patent foramen ovale",
+    "pfo",
+    "patent oval foramen"
+   ],
+   "search": [
+    "patent foramen ovale",
+    "patent oval foramen"
+   ],
+   "not_in_pubmed": []
+  },
+  "pulmonary hypertension": {
+   "kind": "condition",
+   "source": "MeSH D006976 (Hypertension, Pulmonary): heading and entry terms",
+   "mesh": "Hypertension, Pulmonary",
+   "mesh_ui": "D006976",
+   "names": [
+    "pulmonary hypertension",
+    "pulmonary arterial hypertension"
+   ],
+   "search": [
+    "pulmonary hypertension"
+   ],
+   "not_in_pubmed": []
+  },
+  "hypertension": {
+   "kind": "condition",
+   "source": "MeSH D006973 (Hypertension): heading and entry terms",
+   "mesh": "Hypertension",
+   "mesh_ui": "D006973",
+   "names": [
+    "hypertension",
+    "high blood pressure",
+    "raised blood pressure",
+    "elevated blood pressure",
+    "hypertensive",
+    "high blood pressures"
+   ],
+   "search": [
+    "hypertension",
+    "high blood pressure",
+    "high blood pressures"
+   ],
+   "not_in_pubmed": []
+  },
+  "hypertension in pregnancy": {
+   "kind": "condition",
+   "source": "MeSH D046110 (Hypertension, Pregnancy-Induced): heading and entry terms",
+   "mesh": "Hypertension, Pregnancy-Induced",
+   "mesh_ui": "D046110",
+   "names": [
+    "high blood pressure in pregnancy",
+    "hypertension in pregnancy",
+    "pregnancy-induced hypertension",
+    "gestational hypertension",
+    "hypertensive disorders of pregnancy",
+    "pre-eclampsia",
+    "preeclampsia",
+    "pregnancy induced hypertension",
+    "pregnancy induced hypertensions",
+    "pregnancy transient hypertension"
+   ],
+   "search": [
+    "hypertensive disorders of pregnancy",
+    "preeclampsia",
+    "gestational hypertension",
+    "pregnancy induced hypertension",
+    "pregnancy-induced hypertension"
+   ],
+   "not_in_pubmed": []
+  },
+  "low blood pressure": {
+   "kind": "condition",
+   "source": "MeSH D007022 (Hypotension): heading and entry terms",
+   "mesh": "Hypotension",
+   "mesh_ui": "D007022",
+   "names": [
+    "low blood pressure",
+    "hypotension",
+    "orthostatic hypotension"
+   ],
+   "search": [
+    "hypotension"
+   ],
+   "not_in_pubmed": []
+  },
+  "blood pressure": {
+   "kind": "condition",
+   "source": "MeSH D001794 (Blood Pressure): heading and entry terms",
+   "mesh": "Blood Pressure",
+   "mesh_ui": "D001794",
+   "names": [
+    "blood pressure",
+    "bp",
+    "systolic blood pressure"
+   ],
+   "search": [
+    "blood pressure"
+   ],
+   "not_in_pubmed": []
+  },
+  "high cholesterol": {
+   "kind": "condition",
+   "source": "MeSH D006937 (Hypercholesterolemia): heading and entry terms",
+   "mesh": "Hypercholesterolemia",
+   "mesh_ui": "D006937",
+   "names": [
+    "high cholesterol",
+    "hypercholesterolemia",
+    "raised cholesterol",
+    "familial hypercholesterolemia",
+    "high ldl cholesterol",
+    "hypercholesterolemias",
+    "hypercholesteremia",
+    "hypercholesteremias",
+    "elevated cholesterol",
+    "elevated cholesterols",
+    "high cholesterol levels",
+    "high cholesterol level"
+   ],
+   "search": [
+    "hypercholesterolemia",
+    "high cholesterol",
+    "hypercholesterolemias",
+    "hypercholesteremia",
+    "hypercholesteremias",
+    "elevated cholesterol"
+   ],
+   "not_in_pubmed": []
+  },
+  "cholesterol": {
+   "kind": "condition",
+   "source": "MeSH D008078 (Cholesterol, LDL): heading and entry terms",
+   "mesh": "Cholesterol, LDL",
+   "mesh_ui": "D008078",
+   "names": [
+    "ldl cholesterol",
+    "ldl",
+    "ldl-c",
+    "cholesterol",
+    "bad cholesterol",
+    "lipids"
+   ],
+   "search": [
+    "ldl cholesterol",
+    "cholesterol"
+   ],
+   "not_in_pubmed": []
+  },
+  "high triglycerides": {
+   "kind": "condition",
+   "source": "MeSH D015228 (Hypertriglyceridemia): heading and entry terms",
+   "mesh": "Hypertriglyceridemia",
+   "mesh_ui": "D015228",
+   "names": [
+    "high triglycerides",
+    "hypertriglyceridemia",
+    "triglycerides"
+   ],
+   "search": [
+    "hypertriglyceridemia",
+    "triglycerides"
+   ],
+   "not_in_pubmed": []
+  },
+  "diabetes": {
+   "kind": "condition",
+   "source": "MeSH D003920 (Diabetes Mellitus): heading and entry terms",
+   "mesh": "Diabetes Mellitus",
+   "mesh_ui": "D003920",
+   "names": [
+    "diabetes",
+    "diabetes mellitus",
+    "diabetic"
+   ],
+   "search": [
+    "diabetes"
+   ],
+   "not_in_pubmed": []
+  },
+  "type 2 diabetes": {
+   "kind": "condition",
+   "source": "MeSH D003924 (Diabetes Mellitus, Type 2): heading and entry terms",
+   "mesh": "Diabetes Mellitus, Type 2",
+   "mesh_ui": "D003924",
+   "names": [
+    "type 2 diabetes",
+    "t2d",
+    "t2dm",
+    "type ii diabetes",
+    "adult-onset diabetes mellitus",
+    "adult onset diabetes mellitus",
+    "ketosis-resistant diabetes mellitus",
+    "ketosis resistant diabetes mellitus",
+    "maturity-onset diabetes mellitus",
+    "maturity onset diabetes mellitus",
+    "non-insulin-dependent diabetes mellitus",
+    "noninsulin dependent diabetes mellitus",
+    "noninsulin-dependent diabetes mellitus",
+    "slow-onset diabetes mellitus",
+    "slow onset diabetes mellitus",
+    "stable diabetes mellitus",
+    "type ii diabetes mellitus",
+    "maturity-onset diabetes",
+    "maturity onset diabetes"
+   ],
+   "search": [
+    "type 2 diabetes",
+    "adult-onset diabetes mellitus",
+    "adult onset diabetes mellitus",
+    "ketosis-resistant diabetes mellitus"
+   ],
+   "not_in_pubmed": []
+  },
+  "obesity": {
+   "kind": "condition",
+   "source": "MeSH D009765 (Obesity): heading and entry terms",
+   "mesh": "Obesity",
+   "mesh_ui": "D009765",
+   "names": [
+    "obesity",
+    "obese",
+    "overweight"
+   ],
+   "search": [
+    "obesity"
+   ],
+   "not_in_pubmed": []
+  },
+  "chronic kidney disease": {
+   "kind": "condition",
+   "source": "MeSH D051436 (Renal Insufficiency, Chronic): heading and entry terms",
+   "mesh": "Renal Insufficiency, Chronic",
+   "mesh_ui": "D051436",
+   "names": [
+    "chronic kidney disease",
+    "kidney disease",
+    "ckd",
+    "kidney failure",
+    "renal impairment",
+    "kidney problems",
+    "chronic renal insufficiencies",
+    "chronic kidney insufficiency",
+    "chronic kidney insufficiencies",
+    "chronic renal insufficiency",
+    "chronic kidney diseases",
+    "chronic renal diseases",
+    "chronic renal disease"
+   ],
+   "search": [
+    "chronic kidney disease",
+    "kidney disease",
+    "renal impairment",
+    "chronic renal insufficiencies",
+    "chronic kidney insufficiency"
+   ],
+   "not_in_pubmed": [
+    "chronic kidney insufficiencies"
+   ]
+  },
+  "inflammation": {
+   "kind": "condition",
+   "source": "MeSH D002097 (C-Reactive Protein): heading and entry terms",
+   "mesh": "C-Reactive Protein",
+   "mesh_ui": "D002097",
+   "names": [
+    "c-reactive protein",
+    "high c-reactive protein",
+    "crp",
+    "hs-crp",
+    "high-sensitivity c-reactive protein"
+   ],
+   "search": [
+    "c-reactive protein"
+   ],
+   "not_in_pubmed": []
+  },
+  "chronic stress": {
+   "kind": "condition",
+   "source": "MeSH D013315 (Stress, Psychological): heading and entry terms",
+   "mesh": "Stress, Psychological",
+   "mesh_ui": "D013315",
+   "names": [
+    "chronic stress",
+    "psychological stress",
+    "work stress"
+   ],
+   "search": [
+    "psychological stress",
+    "chronic stress"
+   ],
+   "not_in_pubmed": []
+  },
+  "loneliness": {
+   "kind": "condition",
+   "source": "MeSH D008132 (Loneliness): heading and entry terms",
+   "mesh": "Loneliness",
+   "mesh_ui": "D008132",
+   "names": [
+    "loneliness",
+    "social isolation"
+   ],
+   "search": [
+    "loneliness",
+    "social isolation"
+   ],
+   "not_in_pubmed": []
+  },
+  "venous thromboembolism": {
+   "kind": "condition",
+   "source": "MeSH D054556 (Venous Thromboembolism): heading and entry terms",
+   "mesh": "Venous Thromboembolism",
+   "mesh_ui": "D054556",
+   "names": [
+    "venous thromboembolism",
+    "vte",
+    "blood clots",
+    "blood clot",
+    "clots in the legs"
+   ],
+   "search": [
+    "venous thromboembolism"
+   ],
+   "not_in_pubmed": []
+  },
+  "deep vein thrombosis": {
+   "kind": "condition",
+   "source": "MeSH D020246 (Venous Thrombosis): heading and entry terms",
+   "mesh": "Venous Thrombosis",
+   "mesh_ui": "D020246",
+   "names": [
+    "deep vein thrombosis",
+    "dvt",
+    "deep venous thrombosis",
+    "clot in the leg",
+    "venous thrombosis",
+    "phlebothrombosis",
+    "phlebothromboses",
+    "venous thromboses",
+    "deep vein thromboses",
+    "deep venous thromboses",
+    "deep-vein thrombosis",
+    "deep-vein thromboses",
+    "deep-venous thrombosis",
+    "deep-venous thromboses"
+   ],
+   "search": [
+    "deep vein thrombosis",
+    "phlebothrombosis",
+    "phlebothromboses",
+    "venous thrombosis",
+    "venous thromboses"
+   ],
+   "not_in_pubmed": []
+  },
+  "pulmonary embolism": {
+   "kind": "condition",
+   "source": "MeSH D011655 (Pulmonary Embolism): heading and entry terms",
+   "mesh": "Pulmonary Embolism",
+   "mesh_ui": "D011655",
+   "names": [
+    "pulmonary embolism",
+    "pe",
+    "clot in the lung",
+    "clots in the lungs",
+    "pulmonary embolisms",
+    "pulmonary thromboembolisms",
+    "pulmonary thromboembolism"
+   ],
+   "search": [
+    "pulmonary embolism",
+    "pulmonary embolisms",
+    "pulmonary thromboembolisms"
+   ],
+   "not_in_pubmed": []
+  },
+  "cerebral venous thrombosis": {
+   "kind": "condition",
+   "source": "MeSH D020767 (Intracranial Thrombosis): heading and entry terms",
+   "mesh": "Intracranial Thrombosis",
+   "mesh_ui": "D020767",
+   "names": [
+    "cerebral venous thrombosis",
+    "cerebral venous sinus thrombosis",
+    "cvt",
+    "intracranial thrombosis"
+   ],
+   "search": [
+    "cerebral venous thrombosis"
+   ],
+   "not_in_pubmed": []
+  },
+  "anaemia": {
+   "kind": "condition",
+   "source": "MeSH D000740 (Anemia): heading and entry terms",
+   "mesh": "Anemia",
+   "mesh_ui": "D000740",
+   "names": [
+    "anemia",
+    "low iron",
+    "iron deficiency",
+    "iron deficiency anemia"
+   ],
+   "search": [
+    "anemia",
+    "anaemia",
+    "iron deficiency"
+   ],
+   "not_in_pubmed": []
+  },
+  "sickle cell disease": {
+   "kind": "condition",
+   "source": "MeSH D000755 (Anemia, Sickle Cell): heading and entry terms",
+   "mesh": "Anemia, Sickle Cell",
+   "mesh_ui": "D000755",
+   "names": [
+    "sickle cell disease",
+    "sickle cell anemia",
+    "sickle cell",
+    "sickle cell anemias",
+    "hemoglobin s disease",
+    "hemoglobin s diseases",
+    "sickle cell diseases",
+    "sickle cell disorders",
+    "sickle cell disorder",
+    "hbs disease"
+   ],
+   "search": [
+    "sickle cell",
+    "sickle cell anemias",
+    "sickle cell anaemias",
+    "hemoglobin s disease"
+   ],
+   "not_in_pubmed": []
+  },
+  "haemophilia": {
+   "kind": "condition",
+   "source": "MeSH D006467 (Hemophilia A): heading and entry terms",
+   "mesh": "Hemophilia A",
+   "mesh_ui": "D006467",
+   "names": [
+    "hemophilia",
+    "haemophilia",
+    "hemophilia a"
+   ],
+   "search": [
+    "hemophilia",
+    "haemophilia"
+   ],
+   "not_in_pubmed": []
+  },
+  "exercise": {
+   "kind": "intervention",
+   "source": "MeSH D015444 (Exercise): heading and entry terms",
+   "mesh": "Exercise",
+   "mesh_ui": "D015444",
+   "names": [
+    "exercise",
+    "exercising",
+    "physical activity",
+    "aerobic exercise",
+    "exercise training",
+    "regular exercise",
+    "keeping active",
+    "being active",
+    "walking",
+    "regular walking",
+    "resistance training",
+    "strength training"
+   ],
+   "search": [
+    "exercise",
+    "physical activity",
+    "aerobic exercise",
+    "exercise training",
+    "walking"
+   ],
+   "not_in_pubmed": []
+  },
+  "tai chi": {
+   "kind": "intervention",
+   "source": "MeSH D026302 (Tai Ji): heading and entry terms",
+   "mesh": "Tai Ji",
+   "mesh_ui": "D026302",
+   "names": [
+    "tai chi",
+    "taichi",
+    "tai ji",
+    "qigong"
+   ],
+   "search": [
+    "tai chi",
+    "tai ji"
+   ],
+   "not_in_pubmed": []
+  },
+  "yoga": {
+   "kind": "intervention",
+   "source": "MeSH D015013 (Yoga): heading and entry terms",
+   "mesh": "Yoga",
+   "mesh_ui": "D015013",
+   "names": [
+    "yoga"
+   ],
+   "search": [
+    "yoga"
+   ],
+   "not_in_pubmed": []
+  },
+  "cardiac rehabilitation": {
+   "kind": "intervention",
+   "source": "MeSH D000072038 (Cardiac Rehabilitation): heading and entry terms",
+   "mesh": "Cardiac Rehabilitation",
+   "mesh_ui": "D000072038",
+   "names": [
+    "cardiac rehabilitation",
+    "cardiac rehab",
+    "heart rehabilitation",
+    "cardiovascular rehabilitation",
+    "cardiac rehabilitations",
+    "cardiovascular rehabilitations"
+   ],
+   "search": [
+    "cardiac rehabilitation",
+    "cardiac rehabilitations",
+    "cardiovascular rehabilitation"
+   ],
+   "not_in_pubmed": []
+  },
+  "rehabilitation": {
+   "kind": "intervention",
+   "source": "MeSH Q000534 (Rehabilitation): heading and entry terms",
+   "mesh": "Rehabilitation",
+   "mesh_ui": "Q000534",
+   "names": [
+    "rehabilitation",
+    "rehab",
+    "stroke rehabilitation",
+    "neurorehabilitation"
+   ],
+   "search": [
+    "rehabilitation"
+   ],
+   "not_in_pubmed": []
+  },
+  "physiotherapy": {
+   "kind": "intervention",
+   "source": "MeSH D026741 (Physical Therapy Modalities): heading and entry terms",
+   "mesh": "Physical Therapy Modalities",
+   "mesh_ui": "D026741",
+   "names": [
+    "physiotherapy",
+    "physical therapy",
+    "physical therapy modalities"
+   ],
+   "search": [
+    "physiotherapy",
+    "physical therapy"
+   ],
+   "not_in_pubmed": []
+  },
+  "occupational therapy": {
+   "kind": "intervention",
+   "source": "MeSH D009788 (Occupational Therapy): heading and entry terms",
+   "mesh": "Occupational Therapy",
+   "mesh_ui": "D009788",
+   "names": [
+    "occupational therapy"
+   ],
+   "search": [
+    "occupational therapy"
+   ],
+   "not_in_pubmed": []
+  },
+  "speech therapy": {
+   "kind": "intervention",
+   "source": "MeSH D013070 (Speech Therapy): heading and entry terms",
+   "mesh": "Speech Therapy",
+   "mesh_ui": "D013070",
+   "names": [
+    "speech therapy",
+    "speech and language therapy",
+    "aphasia therapy"
+   ],
+   "search": [
+    "speech therapy",
+    "speech and language therapy"
+   ],
+   "not_in_pubmed": []
+  },
+  "constraint-induced movement therapy": {
+   "kind": "intervention",
+   "source": "curated phrase (MeSH has no heading for it)",
+   "mesh": null,
+   "mesh_ui": null,
+   "names": [
+    "constraint-induced movement therapy",
+    "constraint induced movement therapy",
+    "cimt"
+   ],
+   "search": [
+    "constraint-induced movement therapy",
+    "constraint induced movement therapy"
+   ],
+   "not_in_pubmed": []
+  },
+  "music therapy": {
+   "kind": "intervention",
+   "source": "MeSH D009147 (Music Therapy): heading and entry terms",
+   "mesh": "Music Therapy",
+   "mesh_ui": "D009147",
+   "names": [
+    "music therapy",
+    "music therapies"
+   ],
+   "search": [
+    "music therapy",
+    "music"
+   ],
+   "not_in_pubmed": []
+  },
+  "cognitive behavioural therapy": {
+   "kind": "intervention",
+   "source": "MeSH D015928 (Cognitive Behavioral Therapy): heading and entry terms",
+   "mesh": "Cognitive Behavioral Therapy",
+   "mesh_ui": "D015928",
+   "names": [
+    "cognitive behavioral therapy",
+    "cognitive behavior therapy",
+    "cbt",
+    "cbt-i",
+    "cognitive behavioral therapy for insomnia",
+    "talking therapy"
+   ],
+   "search": [
+    "cognitive behavioral therapy",
+    "cognitive behavioural therapy",
+    "cbt"
+   ],
+   "not_in_pubmed": []
+  },
+  "cognitive training": {
+   "kind": "intervention",
+   "source": "MeSH D000091942 (Cognitive Training): heading and entry terms",
+   "mesh": "Cognitive Training",
+   "mesh_ui": "D000091942",
+   "names": [
+    "cognitive training",
+    "brain training",
+    "cognitive rehabilitation",
+    "cognitive stimulation",
+    "memory training"
+   ],
+   "search": [
+    "cognitive training",
+    "cognitive rehabilitation",
+    "cognitive stimulation"
+   ],
+   "not_in_pubmed": []
+  },
+  "mindfulness": {
+   "kind": "intervention",
+   "source": "MeSH D064866 (Mindfulness): heading and entry terms",
+   "mesh": "Mindfulness",
+   "mesh_ui": "D064866",
+   "names": [
+    "mindfulness",
+    "meditation"
+   ],
+   "search": [
+    "mindfulness",
+    "meditation"
+   ],
+   "not_in_pubmed": []
+  },
+  "acupuncture": {
+   "kind": "intervention",
+   "source": "MeSH D015670 (Acupuncture Therapy): heading and entry terms",
+   "mesh": "Acupuncture Therapy",
+   "mesh_ui": "D015670",
+   "names": [
+    "acupuncture",
+    "acupuncture therapy"
+   ],
+   "search": [
+    "acupuncture"
+   ],
+   "not_in_pubmed": []
+  },
+  "transcranial magnetic stimulation": {
+   "kind": "intervention",
+   "source": "MeSH D050781 (Transcranial Magnetic Stimulation): heading and entry terms",
+   "mesh": "Transcranial Magnetic Stimulation",
+   "mesh_ui": "D050781",
+   "names": [
+    "transcranial magnetic stimulation",
+    "repetitive transcranial magnetic stimulation",
+    "rtms",
+    "tms",
+    "transcranial magnetic stimulations"
+   ],
+   "search": [
+    "transcranial magnetic stimulation",
+    "rtms",
+    "transcranial magnetic stimulations"
+   ],
+   "not_in_pubmed": []
+  },
+  "deep brain stimulation": {
+   "kind": "intervention",
+   "source": "MeSH D046690 (Deep Brain Stimulation): heading and entry terms",
+   "mesh": "Deep Brain Stimulation",
+   "mesh_ui": "D046690",
+   "names": [
+    "deep brain stimulation",
+    "dbs",
+    "deep brain stimulations"
+   ],
+   "search": [
+    "deep brain stimulation",
+    "deep brain stimulations"
+   ],
+   "not_in_pubmed": []
+  },
+  "mediterranean diet": {
+   "kind": "intervention",
+   "source": "MeSH D038441 (Diet, Mediterranean): heading and entry terms",
+   "mesh": "Diet, Mediterranean",
+   "mesh_ui": "D038441",
+   "names": [
+    "mediterranean diet",
+    "mediterranean-style diet",
+    "mind diet",
+    "mediterranean diets"
+   ],
+   "search": [
+    "mediterranean diet",
+    "mediterranean diets"
+   ],
+   "not_in_pubmed": []
+  },
+  "diet": {
+   "kind": "intervention",
+   "source": "MeSH D004032 (Diet): heading and entry terms",
+   "mesh": "Diet",
+   "mesh_ui": "D004032",
+   "names": [
+    "diet",
+    "diets",
+    "healthy diet",
+    "healthy eating",
+    "plant-based diet",
+    "vegetarian diet",
+    "vegan diet",
+    "dietary"
+   ],
+   "search": [
+    "diet"
+   ],
+   "not_in_pubmed": []
+  },
+  "salt": {
+   "kind": "intervention",
+   "source": "MeSH D012982 (Sodium, Dietary): heading and entry terms",
+   "mesh": "Sodium, Dietary",
+   "mesh_ui": "D012982",
+   "names": [
+    "salt",
+    "salt intake",
+    "high salt intake",
+    "sodium intake",
+    "dietary salt",
+    "dietary sodium",
+    "salt reduction",
+    "low-salt diet",
+    "salt substitute",
+    "salt substitutes"
+   ],
+   "search": [
+    "salt",
+    "sodium intake",
+    "salt intake",
+    "salt substitute"
+   ],
+   "not_in_pubmed": []
+  },
+  "coffee": {
+   "kind": "intervention",
+   "source": "MeSH D003069 (Coffee): heading and entry terms",
+   "mesh": "Coffee",
+   "mesh_ui": "D003069",
+   "names": [
+    "coffee",
+    "coffee drinking",
+    "caffeine"
+   ],
+   "search": [
+    "coffee",
+    "caffeine"
+   ],
+   "not_in_pubmed": []
+  },
+  "alcohol": {
+   "kind": "intervention",
+   "source": "MeSH D000428 (Alcohol Drinking): heading and entry terms",
+   "mesh": "Alcohol Drinking",
+   "mesh_ui": "D000428",
+   "names": [
+    "alcohol",
+    "alcohol drinking",
+    "drinking alcohol",
+    "alcohol consumption",
+    "alcohol intake",
+    "red wine"
+   ],
+   "search": [
+    "alcohol",
+    "alcohol consumption",
+    "alcohol intake"
+   ],
+   "not_in_pubmed": []
+  },
+  "smoking cessation": {
+   "kind": "intervention",
+   "source": "MeSH D016540 (Smoking Cessation): heading and entry terms",
+   "mesh": "Smoking Cessation",
+   "mesh_ui": "D016540",
+   "names": [
+    "smoking cessation",
+    "stopping smoking",
+    "stop smoking",
+    "quitting smoking",
+    "quit smoking",
+    "giving up smoking",
+    "give up smoking"
+   ],
+   "search": [
+    "smoking cessation",
+    "quitting smoking",
+    "stopping smoking"
+   ],
+   "not_in_pubmed": []
+  },
+  "smoking": {
+   "kind": "condition",
+   "source": "MeSH D012907 (Smoking): heading and entry terms",
+   "mesh": "Smoking",
+   "mesh_ui": "D012907",
+   "names": [
+    "smoking",
+    "smokers",
+    "smoker",
+    "cigarettes",
+    "vaping",
+    "e-cigarettes"
+   ],
+   "search": [
+    "smoking",
+    "smokers"
+   ],
+   "not_in_pubmed": []
+  },
+  "weight loss": {
+   "kind": "intervention",
+   "source": "MeSH D015431 (Weight Loss): heading and entry terms",
+   "mesh": "Weight Loss",
+   "mesh_ui": "D015431",
+   "names": [
+    "weight loss",
+    "losing weight",
+    "lose weight"
+   ],
+   "search": [
+    "weight loss"
+   ],
+   "not_in_pubmed": []
+  },
+  "sleep": {
+   "kind": "intervention",
+   "source": "MeSH D012890 (Sleep): heading and entry terms",
+   "mesh": "Sleep",
+   "mesh_ui": "D012890",
+   "names": [
+    "sleep",
+    "sleep duration",
+    "sleep quality",
+    "napping"
+   ],
+   "search": [
+    "sleep"
+   ],
+   "not_in_pubmed": []
+  },
+  "cpap": {
+   "kind": "intervention",
+   "source": "MeSH D045422 (Continuous Positive Airway Pressure): heading and entry terms",
+   "mesh": "Continuous Positive Airway Pressure",
+   "mesh_ui": "D045422",
+   "names": [
+    "cpap",
+    "continuous positive airway pressure",
+    "cpap ventilation",
+    "airway pressure release ventilation",
+    "aprv ventilation mode",
+    "aprv ventilation modes",
+    "ncpap ventilation",
+    "bilevel positive airway pressure",
+    "biphasic positive airway pressure"
+   ],
+   "search": [
+    "cpap",
+    "continuous positive airway pressure",
+    "cpap ventilation",
+    "airway pressure release ventilation",
+    "aprv ventilation mode"
+   ],
+   "not_in_pubmed": []
+  },
+  "thrombectomy": {
+   "kind": "intervention",
+   "source": "MeSH D017131 (Thrombectomy): heading and entry terms",
+   "mesh": "Thrombectomy",
+   "mesh_ui": "D017131",
+   "names": [
+    "thrombectomy",
+    "endovascular thrombectomy",
+    "mechanical thrombectomy",
+    "clot retrieval",
+    "endovascular therapy",
+    "endovascular treatment"
+   ],
+   "search": [
+    "thrombectomy",
+    "endovascular therapy",
+    "endovascular treatment"
+   ],
+   "not_in_pubmed": []
+  },
+  "carotid endarterectomy": {
+   "kind": "intervention",
+   "source": "MeSH D016894 (Endarterectomy, Carotid): heading and entry terms",
+   "mesh": "Endarterectomy, Carotid",
+   "mesh_ui": "D016894",
+   "names": [
+    "carotid endarterectomy",
+    "carotid surgery",
+    "endarterectomy",
+    "carotid endarterectomies"
+   ],
+   "search": [
+    "carotid endarterectomy",
+    "endarterectomy",
+    "carotid endarterectomies"
+   ],
+   "not_in_pubmed": []
+  },
+  "stenting": {
+   "kind": "intervention",
+   "source": "MeSH D015607 (Stents): heading and entry terms",
+   "mesh": "Stents",
+   "mesh_ui": "D015607",
+   "names": [
+    "stent",
+    "stents",
+    "stenting",
+    "coronary stent",
+    "carotid stenting",
+    "carotid stent",
+    "drug-eluting stent"
+   ],
+   "search": [
+    "stent",
+    "stenting"
+   ],
+   "not_in_pubmed": []
+  },
+  "percutaneous coronary intervention": {
+   "kind": "intervention",
+   "source": "MeSH D062645 (Percutaneous Coronary Intervention): heading and entry terms",
+   "mesh": "Percutaneous Coronary Intervention",
+   "mesh_ui": "D062645",
+   "names": [
+    "percutaneous coronary intervention",
+    "pci",
+    "angioplasty",
+    "coronary angioplasty",
+    "percutaneous coronary interventions",
+    "percutaneous coronary revascularization",
+    "percutaneous coronary revascularizations"
+   ],
+   "search": [
+    "percutaneous coronary intervention",
+    "pci",
+    "angioplasty",
+    "percutaneous coronary interventions"
+   ],
+   "not_in_pubmed": []
+  },
+  "bypass surgery": {
+   "kind": "intervention",
+   "source": "MeSH D001026 (Coronary Artery Bypass): heading and entry terms",
+   "mesh": "Coronary Artery Bypass",
+   "mesh_ui": "D001026",
+   "names": [
+    "coronary artery bypass",
+    "bypass surgery",
+    "heart bypass",
+    "cabg",
+    "coronary artery bypass grafting",
+    "coronary artery bypasses",
+    "coronary artery bypass surgery",
+    "aortocoronary bypass",
+    "aortocoronary bypasses"
+   ],
+   "search": [
+    "coronary artery bypass",
+    "cabg",
+    "coronary artery bypasses"
+   ],
+   "not_in_pubmed": []
+  },
+  "catheter ablation": {
+   "kind": "intervention",
+   "source": "MeSH D017115 (Catheter Ablation): heading and entry terms",
+   "mesh": "Catheter Ablation",
+   "mesh_ui": "D017115",
+   "names": [
+    "catheter ablation",
+    "ablation",
+    "pulmonary vein isolation",
+    "af ablation"
+   ],
+   "search": [
+    "catheter ablation",
+    "ablation"
+   ],
+   "not_in_pubmed": []
+  },
+  "cardioversion": {
+   "kind": "intervention",
+   "source": "MeSH D004554 (Electric Countershock): heading and entry terms",
+   "mesh": "Electric Countershock",
+   "mesh_ui": "D004554",
+   "names": [
+    "cardioversion",
+    "electrical cardioversion",
+    "electric countershock"
+   ],
+   "search": [
+    "cardioversion"
+   ],
+   "not_in_pubmed": []
+  },
+  "rhythm control": {
+   "kind": "intervention",
+   "source": "curated phrase (MeSH has no heading for it)",
+   "mesh": null,
+   "mesh_ui": null,
+   "names": [
+    "rhythm control",
+    "early rhythm control",
+    "rate control"
+   ],
+   "search": [
+    "rhythm control",
+    "rate control"
+   ],
+   "not_in_pubmed": []
+  },
+  "pacemaker": {
+   "kind": "intervention",
+   "source": "MeSH D010138 (Pacemaker, Artificial): heading and entry terms",
+   "mesh": "Pacemaker, Artificial",
+   "mesh_ui": "D010138",
+   "names": [
+    "pacemaker",
+    "pacemakers",
+    "cardiac pacing"
+   ],
+   "search": [
+    "pacemaker",
+    "pacing"
+   ],
+   "not_in_pubmed": []
+  },
+  "implantable defibrillator": {
+   "kind": "intervention",
+   "source": "MeSH D017147 (Defibrillators, Implantable): heading and entry terms",
+   "mesh": "Defibrillators, Implantable",
+   "mesh_ui": "D017147",
+   "names": [
+    "implantable cardioverter defibrillator",
+    "implantable defibrillator",
+    "icd"
+   ],
+   "search": [
+    "implantable cardioverter defibrillator",
+    "implantable defibrillator"
+   ],
+   "not_in_pubmed": []
+  },
+  "left atrial appendage closure": {
+   "kind": "intervention",
+   "source": "MeSH D000097546 (Left Atrial Appendage Closure): heading and entry terms",
+   "mesh": "Left Atrial Appendage Closure",
+   "mesh_ui": "D000097546",
+   "names": [
+    "left atrial appendage closure",
+    "left atrial appendage occlusion",
+    "laa closure",
+    "laao",
+    "watchman",
+    "laa closures"
+   ],
+   "search": [
+    "left atrial appendage closure",
+    "left atrial appendage occlusion",
+    "laa closure",
+    "laa closures"
+   ],
+   "not_in_pubmed": []
+  },
+  "pfo closure": {
+   "kind": "intervention",
+   "source": "MeSH D055989 (Septal Occluder Device): heading and entry terms",
+   "mesh": "Septal Occluder Device",
+   "mesh_ui": "D055989",
+   "names": [
+    "pfo closure",
+    "patent foramen ovale closure",
+    "closing patent foramen ovale",
+    "closing pfo",
+    "closure of patent foramen ovale",
+    "closure of pfo",
+    "closing hole in heart",
+    "septal occluder device"
+   ],
+   "search": [
+    "pfo closure",
+    "patent foramen ovale closure",
+    "closure of patent foramen ovale",
+    "transcatheter closure"
+   ],
+   "not_in_pubmed": []
+  },
+  "valve replacement": {
+   "kind": "intervention",
+   "source": "MeSH D019918 (Heart Valve Prosthesis Implantation): heading and entry terms",
+   "mesh": "Heart Valve Prosthesis Implantation",
+   "mesh_ui": "D019918",
+   "names": [
+    "valve replacement",
+    "aortic valve replacement",
+    "tavi",
+    "tavr",
+    "transcatheter aortic valve implantation",
+    "transcatheter aortic valve replacement",
+    "heart valve prosthesis implantation"
+   ],
+   "search": [
+    "valve replacement",
+    "transcatheter aortic valve"
+   ],
+   "not_in_pubmed": []
+  },
+  "surgery": {
+   "kind": "intervention",
+   "source": "MeSH D013514 (Surgical Procedures, Operative): heading and entry terms",
+   "mesh": "Surgical Procedures, Operative",
+   "mesh_ui": "D013514",
+   "names": [
+    "surgery",
+    "surgical treatment",
+    "decompressive craniectomy",
+    "craniectomy"
+   ],
+   "search": [
+    "surgery",
+    "surgical"
+   ],
+   "not_in_pubmed": []
+  },
+  "induced hypothermia": {
+   "kind": "intervention",
+   "source": "MeSH D007036 (Hypothermia, Induced): heading and entry terms",
+   "mesh": "Hypothermia, Induced",
+   "mesh_ui": "D007036",
+   "names": [
+    "therapeutic hypothermia",
+    "induced hypothermia",
+    "targeted temperature management"
+   ],
+   "search": [
+    "hypothermia",
+    "targeted temperature management"
+   ],
+   "not_in_pubmed": []
+  },
+  "blood pressure lowering": {
+   "kind": "intervention",
+   "source": "curated phrase (MeSH has no heading for it)",
+   "mesh": null,
+   "mesh_ui": null,
+   "names": [
+    "blood pressure lowering",
+    "lowering blood pressure",
+    "blood pressure control",
+    "controlling blood pressure",
+    "blood pressure reduction",
+    "reducing blood pressure",
+    "blood pressure treatment",
+    "treating blood pressure",
+    "bp lowering",
+    "bp control",
+    "blood pressure management",
+    "antihypertensive treatment",
+    "treating high blood pressure",
+    "lowering high blood pressure"
+   ],
+   "search": [
+    "blood pressure lowering",
+    "blood pressure reduction",
+    "blood pressure control",
+    "antihypertensive treatment",
+    "antihypertensive therapy"
+   ],
+   "not_in_pubmed": []
+  },
+  "intensive blood pressure lowering": {
+   "kind": "intervention",
+   "source": "curated phrase (MeSH has no heading for it)",
+   "mesh": null,
+   "mesh_ui": null,
+   "names": [
+    "intensive blood pressure lowering",
+    "intensive blood pressure control",
+    "intensive blood pressure reduction",
+    "intensive blood pressure treatment",
+    "intensive blood pressure target",
+    "intensive blood pressure targets",
+    "intensive lowering of blood pressure",
+    "intensive bp lowering",
+    "intensive bp control",
+    "lower blood pressure target",
+    "lower blood pressure targets",
+    "tight blood pressure control",
+    "strict blood pressure control",
+    "aggressive blood pressure lowering"
+   ],
+   "search": [
+    "intensive blood pressure",
+    "blood pressure targets",
+    "blood pressure target",
+    "intensive bp",
+    "intensive antihypertensive",
+    "standard blood pressure"
+   ],
+   "not_in_pubmed": []
+  },
+  "home blood pressure monitoring": {
+   "kind": "intervention",
+   "source": "MeSH D018660 (Blood Pressure Monitoring, Ambulatory): heading and entry terms",
+   "mesh": "Blood Pressure Monitoring, Ambulatory",
+   "mesh_ui": "D018660",
+   "names": [
+    "home blood pressure monitoring",
+    "blood pressure monitoring",
+    "ambulatory blood pressure monitoring",
+    "self-monitoring of blood pressure"
+   ],
+   "search": [
+    "blood pressure monitoring"
+   ],
+   "not_in_pubmed": []
+  },
+  "screening": {
+   "kind": "intervention",
+   "source": "MeSH D008403 (Mass Screening): heading and entry terms",
+   "mesh": "Mass Screening",
+   "mesh_ui": "D008403",
+   "names": [
+    "screening",
+    "early detection",
+    "mass screening"
+   ],
+   "search": [
+    "screening"
+   ],
+   "not_in_pubmed": []
+  },
+  "wearable device": {
+   "kind": "intervention",
+   "source": "MeSH D000076251 (Wearable Electronic Devices): heading and entry terms",
+   "mesh": "Wearable Electronic Devices",
+   "mesh_ui": "D000076251",
+   "names": [
+    "wearable device",
+    "wearable devices",
+    "wearable",
+    "wearables",
+    "smartwatch",
+    "smartwatches",
+    "smart watch",
+    "wearable electronic devices"
+   ],
+   "search": [
+    "wearable",
+    "smartwatch"
+   ],
+   "not_in_pubmed": []
+  },
+  "compression stockings": {
+   "kind": "intervention",
+   "source": "MeSH D053828 (Stockings, Compression): heading and entry terms",
+   "mesh": "Stockings, Compression",
+   "mesh_ui": "D053828",
+   "names": [
+    "compression stockings",
+    "compression socks",
+    "intermittent pneumatic compression"
+   ],
+   "search": [
+    "compression stockings",
+    "intermittent pneumatic compression"
+   ],
+   "not_in_pubmed": []
+  },
+  "hearing aids": {
+   "kind": "intervention",
+   "source": "MeSH D006310 (Hearing Aids): heading and entry terms",
+   "mesh": "Hearing Aids",
+   "mesh_ui": "D006310",
+   "names": [
+    "hearing aids",
+    "hearing aid"
+   ],
+   "search": [
+    "hearing aid"
+   ],
+   "not_in_pubmed": []
+  },
+  "influenza vaccine": {
+   "kind": "intervention",
+   "source": "MeSH D007252 (Influenza Vaccines): heading and entry terms",
+   "mesh": "Influenza Vaccines",
+   "mesh_ui": "D007252",
+   "names": [
+    "influenza vaccine",
+    "influenza vaccination",
+    "flu vaccine",
+    "flu vaccines",
+    "flu jab",
+    "flu shot",
+    "flu vaccination",
+    "influenza vaccines"
+   ],
+   "search": [
+    "influenza vaccine",
+    "influenza vaccination"
+   ],
+   "not_in_pubmed": []
+  },
+  "hip replacement": {
+   "kind": "intervention",
+   "source": "MeSH D019644 (Arthroplasty, Replacement, Hip): heading and entry terms",
+   "mesh": "Arthroplasty, Replacement, Hip",
+   "mesh_ui": "D019644",
+   "names": [
+    "hip replacement",
+    "hip arthroplasty",
+    "hip surgery",
+    "total hip replacement"
+   ],
+   "search": [
+    "hip replacement",
+    "hip arthroplasty"
+   ],
+   "not_in_pubmed": []
+  },
+  "knee replacement": {
+   "kind": "intervention",
+   "source": "MeSH D019645 (Arthroplasty, Replacement, Knee): heading and entry terms",
+   "mesh": "Arthroplasty, Replacement, Knee",
+   "mesh_ui": "D019645",
+   "names": [
+    "knee replacement",
+    "knee arthroplasty",
+    "total knee replacement"
+   ],
+   "search": [
+    "knee replacement",
+    "knee arthroplasty"
+   ],
+   "not_in_pubmed": []
+  },
+  "primary prevention": {
+   "kind": "intervention",
+   "source": "MeSH D011322 (Primary Prevention): heading and entry terms",
+   "mesh": "Primary Prevention",
+   "mesh_ui": "D011322",
+   "names": [
+    "primary prevention"
+   ],
+   "search": [
+    "primary prevention"
+   ],
+   "not_in_pubmed": []
+  },
+  "secondary prevention": {
+   "kind": "intervention",
+   "source": "MeSH D055502 (Secondary Prevention): heading and entry terms",
+   "mesh": "Secondary Prevention",
+   "mesh_ui": "D055502",
+   "names": [
+    "secondary prevention"
+   ],
+   "search": [
+    "secondary prevention"
+   ],
+   "not_in_pubmed": []
+  },
+  "older people": {
+   "kind": "population",
+   "source": "MeSH D000368 (Aged): heading and entry terms",
+   "mesh": "Aged",
+   "mesh_ui": "D000368",
+   "names": [
+    "older adults",
+    "older people",
+    "older patients",
+    "elderly",
+    "elderly people",
+    "elderly patients",
+    "the elderly",
+    "older persons",
+    "older women",
+    "older men",
+    "seniors"
+   ],
+   "search": [
+    "elderly",
+    "older adults",
+    "older people"
+   ],
+   "not_in_pubmed": []
+  },
+  "very old people": {
+   "kind": "population",
+   "source": "MeSH D000369 (Aged, 80 and over): heading and entry terms",
+   "mesh": "Aged, 80 and over",
+   "mesh_ui": "D000369",
+   "names": [
+    "very elderly",
+    "very old",
+    "octogenarians",
+    "nonagenarians",
+    "oldest old",
+    "over 80",
+    "over 80s",
+    "aged over 80"
+   ],
+   "search": [
+    "octogenarians",
+    "very elderly",
+    "aged 80"
+   ],
+   "not_in_pubmed": []
+  },
+  "children": {
+   "kind": "population",
+   "source": "MeSH D002648 (Child): heading and entry terms",
+   "mesh": "Child",
+   "mesh_ui": "D002648",
+   "names": [
+    "children",
+    "child",
+    "kids",
+    "young children",
+    "paediatric",
+    "pediatric"
+   ],
+   "search": [
+    "children",
+    "pediatric",
+    "paediatric"
+   ],
+   "not_in_pubmed": []
+  },
+  "adolescents": {
+   "kind": "population",
+   "source": "MeSH D000293 (Adolescent): heading and entry terms",
+   "mesh": "Adolescent",
+   "mesh_ui": "D000293",
+   "names": [
+    "adolescents",
+    "adolescent",
+    "teenagers",
+    "teenager",
+    "teens"
+   ],
+   "search": [
+    "adolescents"
+   ],
+   "not_in_pubmed": []
+  },
+  "young adults": {
+   "kind": "population",
+   "source": "MeSH D055815 (Young Adult): heading and entry terms",
+   "mesh": "Young Adult",
+   "mesh_ui": "D055815",
+   "names": [
+    "young adults",
+    "young people",
+    "younger adults",
+    "young patients"
+   ],
+   "search": [
+    "young adults"
+   ],
+   "not_in_pubmed": []
+  },
+  "pregnancy": {
+   "kind": "population",
+   "source": "MeSH D011247 (Pregnancy): heading and entry terms",
+   "mesh": "Pregnancy",
+   "mesh_ui": "D011247",
+   "names": [
+    "pregnancy",
+    "pregnant",
+    "pregnant women",
+    "during pregnancy"
+   ],
+   "search": [
+    "pregnancy",
+    "pregnant"
+   ],
+   "not_in_pubmed": []
+  },
+  "women": {
+   "kind": "population",
+   "source": "MeSH D014930 (Women): heading and entry terms",
+   "mesh": "Women",
+   "mesh_ui": "D014930",
+   "names": [
+    "women",
+    "woman",
+    "female patients"
+   ],
+   "search": [
+    "women"
+   ],
+   "not_in_pubmed": []
+  },
+  "postmenopausal women": {
+   "kind": "population",
+   "source": "MeSH D017698 (Postmenopause): heading and entry terms",
+   "mesh": "Postmenopause",
+   "mesh_ui": "D017698",
+   "names": [
+    "postmenopausal women",
+    "after the menopause",
+    "menopause",
+    "postmenopausal"
+   ],
+   "search": [
+    "postmenopausal",
+    "menopause"
+   ],
+   "not_in_pubmed": []
+  },
+  "care home residents": {
+   "kind": "population",
+   "source": "MeSH D009735 (Nursing Homes): heading and entry terms",
+   "mesh": "Nursing Homes",
+   "mesh_ui": "D009735",
+   "names": [
+    "care home residents",
+    "nursing home residents",
+    "care homes",
+    "nursing homes",
+    "care home",
+    "nursing home"
+   ],
+   "search": [
+    "nursing home",
+    "care home"
+   ],
+   "not_in_pubmed": []
+  },
+  "south asian people": {
+   "kind": "population",
+   "source": "MeSH D044466 (Asian People): heading and entry terms",
+   "mesh": "Asian People",
+   "mesh_ui": "D044466",
+   "names": [
+    "south asian",
+    "south asians",
+    "asian people",
+    "asian patients"
+   ],
+   "search": [
+    "south asian",
+    "asian"
+   ],
+   "not_in_pubmed": []
+  },
+  "black people": {
+   "kind": "population",
+   "source": "MeSH D044383 (Black People): heading and entry terms",
+   "mesh": "Black People",
+   "mesh_ui": "D044383",
+   "names": [
+    "black people",
+    "black patients",
+    "african american",
+    "african americans"
+   ],
+   "search": [
+    "black",
+    "african american"
+   ],
+   "not_in_pubmed": []
+  }
+ }
+}

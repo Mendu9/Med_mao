@@ -1,0 +1,3755 @@
+{
+  "PYTHONHASHSEED": "0",
+  "arms": [
+    {
+      "config": {
+        "chunker_id": "",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 20,
+        "legs": {},
+        "method": "rrf",
+        "rrf_k": 60,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "5d29b29ffa63f831ed95028986145ce1cd791c4834de9adb4a5003de4700e001",
+      "identity": "whole-document",
+      "label": "incumbent",
+      "lists_sha256": "807529335aac9e8ca11cc20207ce3d58ddc39afcab9a03e5bc555e04630a30f9",
+      "mean_distinct_docs": 33.62,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.291231,
+            "mrr_at_10": 0.931706,
+            "ndcg_at_10": 0.685339,
+            "precision_at_10": 0.33758,
+            "recall_at_50": 0.490244
+          },
+          "tuning": {
+            "average_precision": 0.304732,
+            "mrr_at_10": 0.922168,
+            "ndcg_at_10": 0.677294,
+            "precision_at_10": 0.340476,
+            "recall_at_50": 0.499271
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.307063,
+            "mrr_at_10": 0.96875,
+            "ndcg_at_10": 0.705751,
+            "precision_at_10": 0.3125,
+            "recall_at_50": 0.509216
+          },
+          "tuning": {
+            "average_precision": 0.284245,
+            "mrr_at_10": 0.948864,
+            "ndcg_at_10": 0.705587,
+            "precision_at_10": 0.306818,
+            "recall_at_50": 0.483586
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {},
+        "method": "rrf",
+        "rrf_k": 60,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 0.0
+        }
+      },
+      "config_digest": "9afc85e11385c7788c4709b2db3fe80625bf8e65c77dcaabed9ff5f336166189",
+      "identity": "whole-document",
+      "label": "dense",
+      "lists_sha256": "eefc22faf39e5f44005cbc9f6265d1bfdf86e9df4d618412bd2a91975655955b",
+      "mean_distinct_docs": 200.0,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.320645,
+            "mrr_at_10": 0.837739,
+            "ndcg_at_10": 0.593415,
+            "precision_at_10": 0.319108,
+            "recall_at_50": 0.572989
+          },
+          "tuning": {
+            "average_precision": 0.350103,
+            "mrr_at_10": 0.873088,
+            "ndcg_at_10": 0.603375,
+            "precision_at_10": 0.328333,
+            "recall_at_50": 0.57024
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.335277,
+            "mrr_at_10": 0.786458,
+            "ndcg_at_10": 0.607483,
+            "precision_at_10": 0.28125,
+            "recall_at_50": 0.625653
+          },
+          "tuning": {
+            "average_precision": 0.351383,
+            "mrr_at_10": 0.905303,
+            "ndcg_at_10": 0.643137,
+            "precision_at_10": 0.322727,
+            "recall_at_50": 0.54959
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {},
+        "method": "rrf",
+        "rrf_k": 60,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "cd1f2b482bdea34c5059618ba5451722f3e60c9a547cbce29c6220c102fc51e5",
+      "identity": "whole-document",
+      "label": "sparse",
+      "lists_sha256": "00bbdd3ee78f8147cbe13fbc4b1de84c26bb817c3f806fb176aca746fcc781e2",
+      "mean_distinct_docs": 200.0,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.330533,
+            "mrr_at_10": 0.917958,
+            "ndcg_at_10": 0.661218,
+            "precision_at_10": 0.294904,
+            "recall_at_50": 0.537437
+          },
+          "tuning": {
+            "average_precision": 0.340799,
+            "mrr_at_10": 0.89999,
+            "ndcg_at_10": 0.660066,
+            "precision_at_10": 0.295476,
+            "recall_at_50": 0.552187
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.353324,
+            "mrr_at_10": 0.921875,
+            "ndcg_at_10": 0.657693,
+            "precision_at_10": 0.28125,
+            "recall_at_50": 0.551958
+          },
+          "tuning": {
+            "average_precision": 0.315412,
+            "mrr_at_10": 0.886364,
+            "ndcg_at_10": 0.656632,
+            "precision_at_10": 0.256818,
+            "recall_at_50": 0.513742
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {},
+        "method": "rrf",
+        "rrf_k": 30,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "41d764e80652cbf815447c4e346834616bd5277378f0a5ac5897ea55a29d14d1",
+      "identity": "whole-document",
+      "label": "rrf|k30|w1:1|d100",
+      "lists_sha256": "1faaf40338d7c6bb89cf914390aaa70999d83105ff8ba4c58cfa7f62a979ddbf",
+      "mean_distinct_docs": 146.033,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.3661,
+            "mrr_at_10": 0.932818,
+            "ndcg_at_10": 0.690133,
+            "precision_at_10": 0.349045,
+            "recall_at_50": 0.598181
+          },
+          "tuning": {
+            "average_precision": 0.380443,
+            "mrr_at_10": 0.922404,
+            "ndcg_at_10": 0.679867,
+            "precision_at_10": 0.342381,
+            "recall_at_50": 0.613228
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.38345,
+            "mrr_at_10": 0.96875,
+            "ndcg_at_10": 0.705433,
+            "precision_at_10": 0.325,
+            "recall_at_50": 0.622451
+          },
+          "tuning": {
+            "average_precision": 0.349108,
+            "mrr_at_10": 0.953598,
+            "ndcg_at_10": 0.703183,
+            "precision_at_10": 0.290909,
+            "recall_at_50": 0.593046
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {},
+        "method": "native_dbsf",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "92a5d777a9432b36dd6358a9f8bde611c2dd41092ac2f465b3d6d4e4a6d69d03",
+      "identity": "whole-document",
+      "label": "native_dbsf|w1:1|d100",
+      "lists_sha256": "a03356c63b67eac82305354108b86f27f721e4e86eb73dfc9a00835757e7bdb7",
+      "mean_distinct_docs": 143.381,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.370733,
+            "mrr_at_10": 0.965524,
+            "ndcg_at_10": 0.719608,
+            "precision_at_10": 0.355414,
+            "recall_at_50": 0.594812
+          },
+          "tuning": {
+            "average_precision": 0.384538,
+            "mrr_at_10": 0.947698,
+            "ndcg_at_10": 0.701877,
+            "precision_at_10": 0.349762,
+            "recall_at_50": 0.612191
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.386515,
+            "mrr_at_10": 1.0,
+            "ndcg_at_10": 0.741425,
+            "precision_at_10": 0.3125,
+            "recall_at_50": 0.644803
+          },
+          "tuning": {
+            "average_precision": 0.356319,
+            "mrr_at_10": 0.965909,
+            "ndcg_at_10": 0.709517,
+            "precision_at_10": 0.290909,
+            "recall_at_50": 0.59225
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "rrf",
+        "rrf_k": 30,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "08164d501c128590370eac9c656e459cb5279fc71adf83d09f09d8cd09cfab05",
+      "identity": "section-aware",
+      "label": "ch|rrf|k30|w1:1|d100",
+      "lists_sha256": "a5225be2922c42f721dcb3dfb7a5a3a9914ecfe2c0da619249548d2bad7bdd2b",
+      "mean_distinct_docs": 63.265,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.323194,
+            "mrr_at_10": 0.937428,
+            "ndcg_at_10": 0.69353,
+            "precision_at_10": 0.340764,
+            "recall_at_50": 0.572077
+          },
+          "tuning": {
+            "average_precision": 0.350421,
+            "mrr_at_10": 0.940479,
+            "ndcg_at_10": 0.698262,
+            "precision_at_10": 0.348095,
+            "recall_at_50": 0.604377
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.337203,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.6954,
+            "precision_at_10": 0.29375,
+            "recall_at_50": 0.603593
+          },
+          "tuning": {
+            "average_precision": 0.329691,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.698785,
+            "precision_at_10": 0.297727,
+            "recall_at_50": 0.575658
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "rrf",
+        "rrf_k": 30,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "101d1977653c98c02c80f580e247052a970b32bcf99b56970e6c957902dd3294",
+      "identity": "section-aware",
+      "label": "ch|rrf|k30|w1:1|d200",
+      "lists_sha256": "574dc82d8285120a1d74c300d76e50d8a1bcb3b6c082ad1ae1b914a37800b76b",
+      "mean_distinct_docs": 102.726,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.347416,
+            "mrr_at_10": 0.937163,
+            "ndcg_at_10": 0.693588,
+            "precision_at_10": 0.342038,
+            "recall_at_50": 0.59054
+          },
+          "tuning": {
+            "average_precision": 0.375098,
+            "mrr_at_10": 0.940734,
+            "ndcg_at_10": 0.698843,
+            "precision_at_10": 0.350714,
+            "recall_at_50": 0.619197
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.359561,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.690002,
+            "precision_at_10": 0.2875,
+            "recall_at_50": 0.604819
+          },
+          "tuning": {
+            "average_precision": 0.348137,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.698827,
+            "precision_at_10": 0.297727,
+            "recall_at_50": 0.592095
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "rrf",
+        "rrf_k": 30,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "50f2cdb1ad7a00501a5b7d490ed05aeb3e407a503349c297087afdbb6ee5a073",
+      "identity": "section-aware",
+      "label": "ch|rrf|k30|w1:1|d400",
+      "lists_sha256": "466aaf5b38e3d900032dc0a1bb38e691625d33765f4739072bd99c09d4936329",
+      "mean_distinct_docs": 157.823,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.360609,
+            "mrr_at_10": 0.937163,
+            "ndcg_at_10": 0.695031,
+            "precision_at_10": 0.342038,
+            "recall_at_50": 0.583483
+          },
+          "tuning": {
+            "average_precision": 0.388422,
+            "mrr_at_10": 0.940701,
+            "ndcg_at_10": 0.698739,
+            "precision_at_10": 0.350476,
+            "recall_at_50": 0.624314
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.368876,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.699526,
+            "precision_at_10": 0.3,
+            "recall_at_50": 0.602555
+          },
+          "tuning": {
+            "average_precision": 0.360691,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.701202,
+            "precision_at_10": 0.306818,
+            "recall_at_50": 0.594318
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "rrf",
+        "rrf_k": 60,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "aa975aaa2fc874fd996c9f391bce1a72e98cf18b27598eace4edbad6454ffb6e",
+      "identity": "section-aware",
+      "label": "ch|rrf|k60|w1:1|d100",
+      "lists_sha256": "3db480304bb3061a0deb1c89c3361acfe506835924516e8264938741f15f4b17",
+      "mean_distinct_docs": 63.265,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.324899,
+            "mrr_at_10": 0.93764,
+            "ndcg_at_10": 0.694345,
+            "precision_at_10": 0.346497,
+            "recall_at_50": 0.572077
+          },
+          "tuning": {
+            "average_precision": 0.350888,
+            "mrr_at_10": 0.940106,
+            "ndcg_at_10": 0.696481,
+            "precision_at_10": 0.344286,
+            "recall_at_50": 0.604377
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.335983,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.681078,
+            "precision_at_10": 0.29375,
+            "recall_at_50": 0.603593
+          },
+          "tuning": {
+            "average_precision": 0.330489,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.700479,
+            "precision_at_10": 0.3,
+            "recall_at_50": 0.575658
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "rrf",
+        "rrf_k": 60,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "9a15a6f25609212abef621dd9c2115965f7c6273c38d6278c14cbf8dff92ea58",
+      "identity": "section-aware",
+      "label": "ch|rrf|k60|w1:1|d200",
+      "lists_sha256": "a031d82e5906f1398016387cd69fe0de157162462038f8b998cc6feee1dcad3f",
+      "mean_distinct_docs": 102.726,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.349302,
+            "mrr_at_10": 0.937438,
+            "ndcg_at_10": 0.694181,
+            "precision_at_10": 0.346497,
+            "recall_at_50": 0.591316
+          },
+          "tuning": {
+            "average_precision": 0.376063,
+            "mrr_at_10": 0.940317,
+            "ndcg_at_10": 0.698778,
+            "precision_at_10": 0.351905,
+            "recall_at_50": 0.618963
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.359374,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.679909,
+            "precision_at_10": 0.2875,
+            "recall_at_50": 0.627972
+          },
+          "tuning": {
+            "average_precision": 0.349134,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.697624,
+            "precision_at_10": 0.290909,
+            "recall_at_50": 0.59085
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "rrf",
+        "rrf_k": 60,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "cd62fa3006d5be29843914cb5db320194860b87e7bd268557bee0b5cb2507d57",
+      "identity": "section-aware",
+      "label": "ch|rrf|k60|w1:1|d400",
+      "lists_sha256": "0d7d31c315a495149b3e241f05de1a3f6c646d502e669d3b44539b88227e4581",
+      "mean_distinct_docs": 157.823,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.36276,
+            "mrr_at_10": 0.937438,
+            "ndcg_at_10": 0.695655,
+            "precision_at_10": 0.347771,
+            "recall_at_50": 0.58946
+          },
+          "tuning": {
+            "average_precision": 0.39002,
+            "mrr_at_10": 0.940317,
+            "ndcg_at_10": 0.698919,
+            "precision_at_10": 0.352619,
+            "recall_at_50": 0.6234
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.367713,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.686258,
+            "precision_at_10": 0.2875,
+            "recall_at_50": 0.618292
+          },
+          "tuning": {
+            "average_precision": 0.361207,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.697263,
+            "precision_at_10": 0.290909,
+            "recall_at_50": 0.594076
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.3,
+          "sparse": 0.7
+        }
+      },
+      "config_digest": "40aba6746b12efa488000d9233fd3e7e40fda3b8b086898147a2e88f2f6fae47",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.3:0.7|d100",
+      "lists_sha256": "3b554c05ea7f76bebd5b2b2085db94508fafe3840c8efe5c68ac9add7f5f61c3",
+      "mean_distinct_docs": 63.265,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.315037,
+            "mrr_at_10": 0.909926,
+            "ndcg_at_10": 0.670756,
+            "precision_at_10": 0.328025,
+            "recall_at_50": 0.565423
+          },
+          "tuning": {
+            "average_precision": 0.340771,
+            "mrr_at_10": 0.924097,
+            "ndcg_at_10": 0.681737,
+            "precision_at_10": 0.332143,
+            "recall_at_50": 0.599427
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.329492,
+            "mrr_at_10": 0.921875,
+            "ndcg_at_10": 0.661518,
+            "precision_at_10": 0.26875,
+            "recall_at_50": 0.600524
+          },
+          "tuning": {
+            "average_precision": 0.323826,
+            "mrr_at_10": 0.954545,
+            "ndcg_at_10": 0.707258,
+            "precision_at_10": 0.293182,
+            "recall_at_50": 0.571729
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.3,
+          "sparse": 0.7
+        }
+      },
+      "config_digest": "cc0197779d6649c48a1cacbaf19f655617c60060abcd04ef62c320bbe5153ec1",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.3:0.7|d200",
+      "lists_sha256": "9f99e328a77382ee25adb47cc3d663a9f1e4887a23b38d26b1a854e2d00d4089",
+      "mean_distinct_docs": 102.726,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.340306,
+            "mrr_at_10": 0.912102,
+            "ndcg_at_10": 0.674622,
+            "precision_at_10": 0.33121,
+            "recall_at_50": 0.57297
+          },
+          "tuning": {
+            "average_precision": 0.365381,
+            "mrr_at_10": 0.928836,
+            "ndcg_at_10": 0.686656,
+            "precision_at_10": 0.341905,
+            "recall_at_50": 0.608675
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.349571,
+            "mrr_at_10": 0.921875,
+            "ndcg_at_10": 0.664257,
+            "precision_at_10": 0.275,
+            "recall_at_50": 0.598105
+          },
+          "tuning": {
+            "average_precision": 0.340938,
+            "mrr_at_10": 0.954545,
+            "ndcg_at_10": 0.708395,
+            "precision_at_10": 0.302273,
+            "recall_at_50": 0.603277
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.3,
+          "sparse": 0.7
+        }
+      },
+      "config_digest": "b71e3f83ddfa6e38a85fcf7bd04d3cdfc59172575555773f7909c748e4b6005c",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.3:0.7|d400",
+      "lists_sha256": "f4ae0d0cb4d27f7c7fa03a236755626c3523f242fc16a82ba4696128e71363ac",
+      "mean_distinct_docs": 157.823,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.3565,
+            "mrr_at_10": 0.91281,
+            "ndcg_at_10": 0.679532,
+            "precision_at_10": 0.341401,
+            "recall_at_50": 0.579004
+          },
+          "tuning": {
+            "average_precision": 0.380778,
+            "mrr_at_10": 0.931495,
+            "ndcg_at_10": 0.687817,
+            "precision_at_10": 0.344048,
+            "recall_at_50": 0.612127
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.358738,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.667206,
+            "precision_at_10": 0.275,
+            "recall_at_50": 0.587693
+          },
+          "tuning": {
+            "average_precision": 0.350925,
+            "mrr_at_10": 0.948864,
+            "ndcg_at_10": 0.706647,
+            "precision_at_10": 0.3,
+            "recall_at_50": 0.59952
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.5,
+          "sparse": 0.5
+        }
+      },
+      "config_digest": "7cc5f13e2ae8460820e01064fd1016d6de1fda732c8dd592d54feccf8ad3e252",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.5:0.5|d100",
+      "lists_sha256": "91449a3c8a99c093c637bb4bf053f2c9ddc61baff568779389c1a43adc110ad7",
+      "mean_distinct_docs": 63.265,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.321117,
+            "mrr_at_10": 0.937163,
+            "ndcg_at_10": 0.692365,
+            "precision_at_10": 0.33949,
+            "recall_at_50": 0.573324
+          },
+          "tuning": {
+            "average_precision": 0.350002,
+            "mrr_at_10": 0.947368,
+            "ndcg_at_10": 0.700417,
+            "precision_at_10": 0.345714,
+            "recall_at_50": 0.605495
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.335637,
+            "mrr_at_10": 0.915179,
+            "ndcg_at_10": 0.69761,
+            "precision_at_10": 0.3125,
+            "recall_at_50": 0.589796
+          },
+          "tuning": {
+            "average_precision": 0.334901,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.704694,
+            "precision_at_10": 0.309091,
+            "recall_at_50": 0.589329
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.5,
+          "sparse": 0.5
+        }
+      },
+      "config_digest": "1b94332978b7acaafd6906e3a10462f6a478ed0769b718297389804c247a5a82",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.5:0.5|d200",
+      "lists_sha256": "4941236fe29df04585796264929e57b9b4739a3d68b1c64a31f836457d9f3796",
+      "mean_distinct_docs": 102.726,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.347291,
+            "mrr_at_10": 0.9404,
+            "ndcg_at_10": 0.692971,
+            "precision_at_10": 0.33949,
+            "recall_at_50": 0.590012
+          },
+          "tuning": {
+            "average_precision": 0.376402,
+            "mrr_at_10": 0.94739,
+            "ndcg_at_10": 0.701553,
+            "precision_at_10": 0.34881,
+            "recall_at_50": 0.617499
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.35834,
+            "mrr_at_10": 0.916667,
+            "ndcg_at_10": 0.694365,
+            "precision_at_10": 0.30625,
+            "recall_at_50": 0.605245
+          },
+          "tuning": {
+            "average_precision": 0.355752,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.703015,
+            "precision_at_10": 0.3,
+            "recall_at_50": 0.605068
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.5,
+          "sparse": 0.5
+        }
+      },
+      "config_digest": "57ae1121de6bd8768ab69ed64cde3a58ff3d0f68b6ee16d774a04786df0cb655",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.5:0.5|d400",
+      "lists_sha256": "3dddb654a6bd212763a226221a5386fca2e242855eb6243df2e8ff03b61f70a9",
+      "mean_distinct_docs": 157.823,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.36334,
+            "mrr_at_10": 0.940347,
+            "ndcg_at_10": 0.695862,
+            "precision_at_10": 0.346497,
+            "recall_at_50": 0.603839
+          },
+          "tuning": {
+            "average_precision": 0.391216,
+            "mrr_at_10": 0.943673,
+            "ndcg_at_10": 0.699192,
+            "precision_at_10": 0.349762,
+            "recall_at_50": 0.627762
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.37356,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.688138,
+            "precision_at_10": 0.30625,
+            "recall_at_50": 0.616373
+          },
+          "tuning": {
+            "average_precision": 0.36523,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.699185,
+            "precision_at_10": 0.290909,
+            "recall_at_50": 0.614873
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.7,
+          "sparse": 0.3
+        }
+      },
+      "config_digest": "81f129448abcaf31b519490bf40f023bbde0e1e5c91dd54c39cd4b0dfa49972f",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.7:0.3|d100",
+      "lists_sha256": "c82fe56f3d17bd2e6be90977c090a175221376e5f5f6b7254ae8e9b6a983bbd4",
+      "mean_distinct_docs": 63.265,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.320804,
+            "mrr_at_10": 0.954034,
+            "ndcg_at_10": 0.698839,
+            "precision_at_10": 0.336943,
+            "recall_at_50": 0.572214
+          },
+          "tuning": {
+            "average_precision": 0.352477,
+            "mrr_at_10": 0.949427,
+            "ndcg_at_10": 0.699285,
+            "precision_at_10": 0.34619,
+            "recall_at_50": 0.608785
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.340368,
+            "mrr_at_10": 0.916667,
+            "ndcg_at_10": 0.702092,
+            "precision_at_10": 0.3125,
+            "recall_at_50": 0.59302
+          },
+          "tuning": {
+            "average_precision": 0.338667,
+            "mrr_at_10": 0.927489,
+            "ndcg_at_10": 0.701484,
+            "precision_at_10": 0.336364,
+            "recall_at_50": 0.593044
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.7,
+          "sparse": 0.3
+        }
+      },
+      "config_digest": "748f91caa7f2789f8bc05ebbc7de360ffcff049408d04048030de56388741145",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.7:0.3|d200",
+      "lists_sha256": "c8c069d58fd59e3e53ed2f28014ee355a6419f7aa6a25c6e84a222ddec2d7a77",
+      "mean_distinct_docs": 102.726,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.347078,
+            "mrr_at_10": 0.956324,
+            "ndcg_at_10": 0.699453,
+            "precision_at_10": 0.336943,
+            "recall_at_50": 0.598556
+          },
+          "tuning": {
+            "average_precision": 0.376666,
+            "mrr_at_10": 0.945813,
+            "ndcg_at_10": 0.697989,
+            "precision_at_10": 0.344048,
+            "recall_at_50": 0.620718
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.366336,
+            "mrr_at_10": 0.915179,
+            "ndcg_at_10": 0.701359,
+            "precision_at_10": 0.31875,
+            "recall_at_50": 0.61646
+          },
+          "tuning": {
+            "average_precision": 0.361258,
+            "mrr_at_10": 0.930871,
+            "ndcg_at_10": 0.702442,
+            "precision_at_10": 0.331818,
+            "recall_at_50": 0.607529
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "minmax",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.7,
+          "sparse": 0.3
+        }
+      },
+      "config_digest": "840a01988365e1a41d3a45881c71a6c2214eaf6af5e7bf3d83f11647ab927c5f",
+      "identity": "section-aware",
+      "label": "ch|minmax|w0.7:0.3|d400",
+      "lists_sha256": "4266c4ee81873995ca88ef80f71709434057ac5e9703dc8aceb0471bc02292c8",
+      "mean_distinct_docs": 157.823,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.362317,
+            "mrr_at_10": 0.956476,
+            "ndcg_at_10": 0.701361,
+            "precision_at_10": 0.336306,
+            "recall_at_50": 0.605202
+          },
+          "tuning": {
+            "average_precision": 0.391193,
+            "mrr_at_10": 0.945106,
+            "ndcg_at_10": 0.701074,
+            "precision_at_10": 0.348333,
+            "recall_at_50": 0.624064
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.378515,
+            "mrr_at_10": 0.916667,
+            "ndcg_at_10": 0.695517,
+            "precision_at_10": 0.29375,
+            "recall_at_50": 0.641123
+          },
+          "tuning": {
+            "average_precision": 0.37097,
+            "mrr_at_10": 0.930556,
+            "ndcg_at_10": 0.707255,
+            "precision_at_10": 0.329545,
+            "recall_at_50": 0.60817
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.3,
+          "sparse": 0.7
+        }
+      },
+      "config_digest": "cab45538b7daf591829921d3c429676b28ba6e9c312d0898880c4f89154e98b3",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.3:0.7|d100",
+      "lists_sha256": "bf30223f8aaa9b56842f3dd914d5268d47c86ce3ba398234e16512f19826d799",
+      "mean_distinct_docs": 63.265,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.318251,
+            "mrr_at_10": 0.908811,
+            "ndcg_at_10": 0.677721,
+            "precision_at_10": 0.340764,
+            "recall_at_50": 0.548924
+          },
+          "tuning": {
+            "average_precision": 0.34235,
+            "mrr_at_10": 0.935406,
+            "ndcg_at_10": 0.689273,
+            "precision_at_10": 0.345476,
+            "recall_at_50": 0.587128
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.329222,
+            "mrr_at_10": 0.921875,
+            "ndcg_at_10": 0.671094,
+            "precision_at_10": 0.2875,
+            "recall_at_50": 0.557135
+          },
+          "tuning": {
+            "average_precision": 0.319615,
+            "mrr_at_10": 0.954545,
+            "ndcg_at_10": 0.702726,
+            "precision_at_10": 0.304545,
+            "recall_at_50": 0.558735
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.3,
+          "sparse": 0.7
+        }
+      },
+      "config_digest": "401633c6cb205c35d5c453b6a6341329b525ebf10b947520d92e7f696f31368e",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.3:0.7|d200",
+      "lists_sha256": "63c25cbbd8a6c7f9d787268f4c3a276dda336f06bb9cd490d05fa9dfe4e983e2",
+      "mean_distinct_docs": 102.726,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.344159,
+            "mrr_at_10": 0.920443,
+            "ndcg_at_10": 0.685547,
+            "precision_at_10": 0.344586,
+            "recall_at_50": 0.575275
+          },
+          "tuning": {
+            "average_precision": 0.369204,
+            "mrr_at_10": 0.935344,
+            "ndcg_at_10": 0.69299,
+            "precision_at_10": 0.349286,
+            "recall_at_50": 0.595914
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.347063,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.678738,
+            "precision_at_10": 0.275,
+            "recall_at_50": 0.581385
+          },
+          "tuning": {
+            "average_precision": 0.338092,
+            "mrr_at_10": 0.935606,
+            "ndcg_at_10": 0.695664,
+            "precision_at_10": 0.3,
+            "recall_at_50": 0.571308
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.3,
+          "sparse": 0.7
+        }
+      },
+      "config_digest": "3f2820e537e532070def081b2ac9849f1aeb37805f6ec486bd34733e3973042f",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.3:0.7|d400",
+      "lists_sha256": "5e15c83c55efde187ff344413262ad0cc94f7f6ba8c07074b1c38aa97a6d55aa",
+      "mean_distinct_docs": 157.823,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.359326,
+            "mrr_at_10": 0.928617,
+            "ndcg_at_10": 0.689925,
+            "precision_at_10": 0.347134,
+            "recall_at_50": 0.588249
+          },
+          "tuning": {
+            "average_precision": 0.384998,
+            "mrr_at_10": 0.936593,
+            "ndcg_at_10": 0.697144,
+            "precision_at_10": 0.347381,
+            "recall_at_50": 0.615174
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.360609,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.688058,
+            "precision_at_10": 0.29375,
+            "recall_at_50": 0.594938
+          },
+          "tuning": {
+            "average_precision": 0.352699,
+            "mrr_at_10": 0.94697,
+            "ndcg_at_10": 0.70493,
+            "precision_at_10": 0.297727,
+            "recall_at_50": 0.589333
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.5,
+          "sparse": 0.5
+        }
+      },
+      "config_digest": "6eec563d0c911b5abdce78bf5c7f48f067a305a97e06e3e6b00add137d3dafbf",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.5:0.5|d100",
+      "lists_sha256": "5aca79b6ae181fed9c0399755c4267a8ca9cfa9bd23fa8a27ad6f3cf760715e9",
+      "mean_distinct_docs": 63.265,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.324641,
+            "mrr_at_10": 0.934622,
+            "ndcg_at_10": 0.692759,
+            "precision_at_10": 0.347134,
+            "recall_at_50": 0.569849
+          },
+          "tuning": {
+            "average_precision": 0.351631,
+            "mrr_at_10": 0.938419,
+            "ndcg_at_10": 0.696259,
+            "precision_at_10": 0.347381,
+            "recall_at_50": 0.603672
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.341477,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.689108,
+            "precision_at_10": 0.3,
+            "recall_at_50": 0.603593
+          },
+          "tuning": {
+            "average_precision": 0.330765,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.703233,
+            "precision_at_10": 0.311364,
+            "recall_at_50": 0.573879
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.5,
+          "sparse": 0.5
+        }
+      },
+      "config_digest": "027c55134b5b0986a37d85614d5ee2d0c02b8ea55cb294f377808bb161496c4e",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.5:0.5|d200",
+      "lists_sha256": "a1d235b28a1a55c4da14950c260a9859cd5a93c619068587215b4a5cc8998e4f",
+      "mean_distinct_docs": 102.726,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.350683,
+            "mrr_at_10": 0.937163,
+            "ndcg_at_10": 0.69363,
+            "precision_at_10": 0.343312,
+            "recall_at_50": 0.592589
+          },
+          "tuning": {
+            "average_precision": 0.376383,
+            "mrr_at_10": 0.938532,
+            "ndcg_at_10": 0.698104,
+            "precision_at_10": 0.35,
+            "recall_at_50": 0.619055
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.367092,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.683507,
+            "precision_at_10": 0.2875,
+            "recall_at_50": 0.613722
+          },
+          "tuning": {
+            "average_precision": 0.346719,
+            "mrr_at_10": 0.943182,
+            "ndcg_at_10": 0.696723,
+            "precision_at_10": 0.290909,
+            "recall_at_50": 0.587508
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.5,
+          "sparse": 0.5
+        }
+      },
+      "config_digest": "0292059898dc5f775c1a30c89cd4693b41bfea2656fef84ecbeb63d6d230b587",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.5:0.5|d400",
+      "lists_sha256": "149726290b88db849f2a80c507c0e15f6c874907a33abf97d1362e6f09f42693",
+      "mean_distinct_docs": 157.823,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.365703,
+            "mrr_at_10": 0.938224,
+            "ndcg_at_10": 0.693466,
+            "precision_at_10": 0.342675,
+            "recall_at_50": 0.594111
+          },
+          "tuning": {
+            "average_precision": 0.392415,
+            "mrr_at_10": 0.94254,
+            "ndcg_at_10": 0.701037,
+            "precision_at_10": 0.352143,
+            "recall_at_50": 0.626161
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.376423,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.686965,
+            "precision_at_10": 0.29375,
+            "recall_at_50": 0.61049
+          },
+          "tuning": {
+            "average_precision": 0.360651,
+            "mrr_at_10": 0.954545,
+            "ndcg_at_10": 0.706797,
+            "precision_at_10": 0.290909,
+            "recall_at_50": 0.615447
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 100,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.7,
+          "sparse": 0.3
+        }
+      },
+      "config_digest": "195b10212f59398d1244f54951fa018382f5eba5505522d5bb6efd236e458c22",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.7:0.3|d100",
+      "lists_sha256": "412b19c70ceeff92ec1092d9d2006ae8ae5d18cb79c79f333863c95cf8e117e3",
+      "mean_distinct_docs": 63.265,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.323307,
+            "mrr_at_10": 0.941083,
+            "ndcg_at_10": 0.692415,
+            "precision_at_10": 0.343949,
+            "recall_at_50": 0.576517
+          },
+          "tuning": {
+            "average_precision": 0.353569,
+            "mrr_at_10": 0.946971,
+            "ndcg_at_10": 0.698835,
+            "precision_at_10": 0.34619,
+            "recall_at_50": 0.607726
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.348724,
+            "mrr_at_10": 0.921875,
+            "ndcg_at_10": 0.700189,
+            "precision_at_10": 0.3125,
+            "recall_at_50": 0.58615
+          },
+          "tuning": {
+            "average_precision": 0.341147,
+            "mrr_at_10": 0.953283,
+            "ndcg_at_10": 0.709002,
+            "precision_at_10": 0.336364,
+            "recall_at_50": 0.594472
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 200,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.7,
+          "sparse": 0.3
+        }
+      },
+      "config_digest": "2f5732b7133a58906606d2f64afbb35be3ec6f98164bff08df0dc659f6900cb8",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.7:0.3|d200",
+      "lists_sha256": "154cc394f8c7d5b4f9934944e60824d4aeac75f29a1a6ff47abe82084be2328d",
+      "mean_distinct_docs": 102.726,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.349656,
+            "mrr_at_10": 0.938641,
+            "ndcg_at_10": 0.695008,
+            "precision_at_10": 0.348408,
+            "recall_at_50": 0.611178
+          },
+          "tuning": {
+            "average_precision": 0.378972,
+            "mrr_at_10": 0.946349,
+            "ndcg_at_10": 0.700974,
+            "precision_at_10": 0.351667,
+            "recall_at_50": 0.621429
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.375672,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.706865,
+            "precision_at_10": 0.325,
+            "recall_at_50": 0.660359
+          },
+          "tuning": {
+            "average_precision": 0.360965,
+            "mrr_at_10": 0.950758,
+            "ndcg_at_10": 0.711285,
+            "precision_at_10": 0.322727,
+            "recall_at_50": 0.614604
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {
+          "dense": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+          "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+        },
+        "method": "zscore",
+        "rrf_k": null,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.7,
+          "sparse": 0.3
+        }
+      },
+      "config_digest": "844901f166f3c7d5071439351bc45257e2c0a68f59659788cb11dc8b46d3f0df",
+      "identity": "section-aware",
+      "label": "ch|zscore|w0.7:0.3|d400",
+      "lists_sha256": "3e9ea0325d67924d93541e6e28ba2c780b124ca75abf94630504e27e91011197",
+      "mean_distinct_docs": 157.823,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.365025,
+            "mrr_at_10": 0.937428,
+            "ndcg_at_10": 0.692954,
+            "precision_at_10": 0.346497,
+            "recall_at_50": 0.611306
+          },
+          "tuning": {
+            "average_precision": 0.392294,
+            "mrr_at_10": 0.943197,
+            "ndcg_at_10": 0.699338,
+            "precision_at_10": 0.349286,
+            "recall_at_50": 0.624853
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.380926,
+            "mrr_at_10": 0.91875,
+            "ndcg_at_10": 0.706121,
+            "precision_at_10": 0.31875,
+            "recall_at_50": 0.645876
+          },
+          "tuning": {
+            "average_precision": 0.368355,
+            "mrr_at_10": 0.965909,
+            "ndcg_at_10": 0.716993,
+            "precision_at_10": 0.318182,
+            "recall_at_50": 0.608775
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {},
+        "method": "rrf",
+        "rrf_k": 60,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 1.0,
+          "sparse": 0.0
+        }
+      },
+      "config_digest": "7f14e37e5751b18f3e4d3cdb6333cc40ed6eb351d0c6b00e568355dc3a07f155",
+      "identity": "section-aware",
+      "label": "ch|dense",
+      "lists_sha256": "068d52118adabbc397b624f6b2bbb25f023bbacdfbc1b153df8f5f86075cd377",
+      "mean_distinct_docs": 84.806,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.333766,
+            "mrr_at_10": 0.947134,
+            "ndcg_at_10": 0.679986,
+            "precision_at_10": 0.325478,
+            "recall_at_50": 0.601405
+          },
+          "tuning": {
+            "average_precision": 0.363228,
+            "mrr_at_10": 0.935023,
+            "ndcg_at_10": 0.683032,
+            "precision_at_10": 0.343095,
+            "recall_at_50": 0.608936
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.346286,
+            "mrr_at_10": 0.885417,
+            "ndcg_at_10": 0.667058,
+            "precision_at_10": 0.29375,
+            "recall_at_50": 0.650877
+          },
+          "tuning": {
+            "average_precision": 0.350503,
+            "mrr_at_10": 0.902868,
+            "ndcg_at_10": 0.697493,
+            "precision_at_10": 0.334091,
+            "recall_at_50": 0.589469
+          }
+        }
+      }
+    },
+    {
+      "config": {
+        "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+        "dense_search": {
+          "mode": "exact"
+        },
+        "depth": 400,
+        "legs": {},
+        "method": "rrf",
+        "rrf_k": 60,
+        "schema": "mao.rag.fusion_config/1.0.0",
+        "weights": {
+          "dense": 0.0,
+          "sparse": 1.0
+        }
+      },
+      "config_digest": "eb81cf381a84cac0408a34b3cccf6f3cf893b0b31ebc4d42cc814beefb8eee22",
+      "identity": "section-aware",
+      "label": "ch|sparse",
+      "lists_sha256": "12976b1e730d267c4bb9c019109139624c13884b450046e30bfc7536e058d5ad",
+      "mean_distinct_docs": 138.925,
+      "runs": {
+        "full": {
+          "held_out": {
+            "average_precision": 0.323981,
+            "mrr_at_10": 0.867789,
+            "ndcg_at_10": 0.638321,
+            "precision_at_10": 0.305732,
+            "recall_at_50": 0.552836
+          },
+          "tuning": {
+            "average_precision": 0.350922,
+            "mrr_at_10": 0.898753,
+            "ndcg_at_10": 0.651485,
+            "precision_at_10": 0.316429,
+            "recall_at_50": 0.583989
+          }
+        },
+        "sorted-id-prefix/44+16@1": {
+          "held_out": {
+            "average_precision": 0.331973,
+            "mrr_at_10": 0.916667,
+            "ndcg_at_10": 0.650901,
+            "precision_at_10": 0.2375,
+            "recall_at_50": 0.560722
+          },
+          "tuning": {
+            "average_precision": 0.325681,
+            "mrr_at_10": 0.909091,
+            "ndcg_at_10": 0.662495,
+            "precision_at_10": 0.281818,
+            "recall_at_50": 0.561407
+          }
+        }
+      }
+    }
+  ],
+  "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "bias_exposed": true,
+  "generated_utc": "2026-09-25T17:28:07+00:00",
+  "git_sha": "b20d9b20ad80768b1636d34adec4767b648956f4-dirty",
+  "graph": "no arm consumes graph-derived candidates (RULE-GRAPH); no graph claim",
+  "identities": {
+    "section-aware": {
+      "chunk_ids_digest": "6d32d5e29f69ce82c2e91873becc316d56d9d20fec99834d106a87472a236e44",
+      "chunker_id": "section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace",
+      "chunks": 18581,
+      "dense": {
+        "artifact": "dx_9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+        "identity": "9b2c6e5ac06763af7fd410fd572c1412eed1fa4532b367d1a1912131e4112c85",
+        "model": "NeuML/pubmedbert-base-embeddings@b79526d6ef3645e0df4530322e266f24c829f5ef",
+        "search": "exact cosine over unit float32 vectors, ties by artifact row order",
+        "vectors_sha256": "098496c40d4aa64822a44bbae973ebe3bc8deb7de0bd86683c558bd14785f0b1"
+      },
+      "leg_depth_read": 400,
+      "sparse": "rank_bm25|lowercase-whitespace@1.0.0|k1=1.5|b=0.75|section-aware@1.0.0/long_sentence=word-split,max_words=256,min_section_words=20,overlap_sentences=1,section_rules=imrad-dotted-v1,sentence_splitter=regex-abbrev-v1,word_pattern=nonspace"
+    },
+    "whole-document": {
+      "chunk_ids_digest": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+      "chunker_id": "whole-document@1.0.0",
+      "chunks": 584,
+      "combined_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+      "dense": {
+        "artifact": "dx_e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+        "identity": "e9e0f4cda01f19e66a63f025b6112674cde951c3fb58d8455656b22efcdfb518",
+        "model": "NeuML/pubmedbert-base-embeddings@b79526d6ef3645e0df4530322e266f24c829f5ef",
+        "search": "exact cosine over unit float32 vectors, ties by artifact row order",
+        "vectors_sha256": "90138fd225d0f8990508fa15aa8f591b3a771936d9e0bd6976f4031aed345434"
+      },
+      "sparse": {
+        "b": 0.75,
+        "k1": 1.5,
+        "manifest_id": "mao-sparse-v1",
+        "ties": "corpus order",
+        "tokenizer_id": "lowercase-whitespace@1.0.0"
+      }
+    }
+  },
+  "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+  "latency": "not recorded here (S1); see scripts/probe_package_resources.py",
+  "protocol": "mao.eval.comparison/1.0.0",
+  "query_expansion": {
+    "changed": 271,
+    "expanded_sha256": "192e26d6e0d038dd42f2ec7a5992600fd02eb0f0cd4183623365c277a61f2218",
+    "function": "mao.rag.retrieval.graph._expand_query",
+    "queries": 577
+  },
+  "reference_comparisons": [
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "native_dbsf|w1:1|d100",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.6772939705340345,
+          "candidate_mean": 0.7018769203279897,
+          "ci_high": 0.034587980368620354,
+          "ci_low": 0.01582170231046162,
+          "mean_delta": 0.024582949793955203,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 203,
+          "n_tied": 75,
+          "n_worse": 142,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.49927147684295536,
+          "candidate_mean": 0.6121905374008851,
+          "ci_high": 0.12463729469005479,
+          "ci_low": 0.10094720041715811,
+          "mean_delta": 0.11291906055792977,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 292,
+          "n_tied": 102,
+          "n_worse": 26,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9221683673469389,
+          "candidate_mean": 0.9476984126984127,
+          "ci_high": 0.040629251700680276,
+          "ci_low": 0.010867346938775512,
+          "mean_delta": 0.025530045351473924,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 35,
+          "n_tied": 371,
+          "n_worse": 14,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.3404761904761905,
+          "candidate_mean": 0.3497619047619048,
+          "ci_high": 0.017857142857142863,
+          "ci_low": 0.0004761904761904745,
+          "mean_delta": 0.009285714285714286,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 108,
+          "n_tied": 227,
+          "n_worse": 85,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.3047321402744598,
+          "candidate_mean": 0.3845383858022505,
+          "ci_high": 0.08649050724753289,
+          "ci_low": 0.07318733311162452,
+          "mean_delta": 0.07980624552779073,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 365,
+          "n_tied": 22,
+          "n_worse": 33,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.6853386845105973,
+          "candidate_mean": 0.7196083218698336,
+          "ci_high": 0.054240055561887046,
+          "ci_low": 0.016475024200376262,
+          "mean_delta": 0.03426963735923626,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 84,
+          "n_tied": 22,
+          "n_worse": 51,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.490243825324824,
+          "candidate_mean": 0.5948123402919203,
+          "ci_high": 0.12407171441151994,
+          "ci_low": 0.0846500850856573,
+          "mean_delta": 0.10456851496709625,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 108,
+          "n_tied": 41,
+          "n_worse": 8,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9317055909412597,
+          "candidate_mean": 0.9655242139318573,
+          "ci_high": 0.06121726822363765,
+          "ci_low": 0.007329895864927711,
+          "mean_delta": 0.03381862299059752,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 14,
+          "n_tied": 138,
+          "n_worse": 5,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.3375796178343949,
+          "candidate_mean": 0.3554140127388535,
+          "ci_high": 0.031210191082802555,
+          "ci_low": 0.00573248407643312,
+          "mean_delta": 0.017834394904458605,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 45,
+          "n_tied": 88,
+          "n_worse": 24,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.2912312048764645,
+          "candidate_mean": 0.37073272299812715,
+          "ci_high": 0.0938271398767947,
+          "ci_low": 0.06627327496250997,
+          "mean_delta": 0.07950151812166263,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 136,
+          "n_tied": 5,
+          "n_worse": 16,
+          "split": "held_out",
+          "verdict": "better"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "purpose": "reference: P-INC -> selected package (fusion stage)",
+      "stage": "fusion",
+      "subset_id": "full",
+      "verdict": "better"
+    },
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "native_dbsf|w1:1|d100",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.7055874586806307,
+          "candidate_mean": 0.7095168431000263,
+          "ci_high": 0.02212187077553153,
+          "ci_low": -0.015242408625612014,
+          "mean_delta": 0.003929384419395664,
+          "metric": "ndcg_at_10",
+          "n": 44,
+          "n_improved": 18,
+          "n_tied": 12,
+          "n_worse": 14,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.48358649656713504,
+          "candidate_mean": 0.5922498926891667,
+          "ci_high": 0.14549349293394065,
+          "ci_low": 0.07295408741167662,
+          "mean_delta": 0.10866339612203159,
+          "metric": "recall_at_50",
+          "n": 44,
+          "n_improved": 29,
+          "n_tied": 11,
+          "n_worse": 4,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9488636363636364,
+          "candidate_mean": 0.9659090909090909,
+          "ci_high": 0.05113636363636364,
+          "ci_low": 0.0,
+          "mean_delta": 0.017045454545454544,
+          "metric": "mrr_at_10",
+          "n": 44,
+          "n_improved": 1,
+          "n_tied": 43,
+          "n_worse": 0,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3068181818181818,
+          "candidate_mean": 0.29090909090909095,
+          "ci_high": 0.009090909090909087,
+          "ci_low": -0.040909090909090916,
+          "mean_delta": -0.015909090909090907,
+          "metric": "precision_at_10",
+          "n": 44,
+          "n_improved": 8,
+          "n_tied": 23,
+          "n_worse": 13,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.28424519650416785,
+          "candidate_mean": 0.3563192883346258,
+          "ci_high": 0.08894817620048366,
+          "ci_low": 0.0550195998648687,
+          "mean_delta": 0.07207409183045793,
+          "metric": "average_precision",
+          "n": 44,
+          "n_improved": 39,
+          "n_tied": 1,
+          "n_worse": 4,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.7057505420403779,
+          "candidate_mean": 0.7414246687641798,
+          "ci_high": 0.08467835322137149,
+          "ci_low": -0.0024756151191548843,
+          "mean_delta": 0.03567412672380189,
+          "metric": "ndcg_at_10",
+          "n": 16,
+          "n_improved": 8,
+          "n_tied": 2,
+          "n_worse": 6,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.509215721294964,
+          "candidate_mean": 0.6448026987297675,
+          "ci_high": 0.21266851355166574,
+          "ci_low": 0.06438162029194638,
+          "mean_delta": 0.13558697743480352,
+          "metric": "recall_at_50",
+          "n": 16,
+          "n_improved": 12,
+          "n_tied": 3,
+          "n_worse": 1,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.96875,
+          "candidate_mean": 1.0,
+          "ci_high": 0.09375,
+          "ci_low": 0.0,
+          "mean_delta": 0.03125,
+          "metric": "mrr_at_10",
+          "n": 16,
+          "n_improved": 1,
+          "n_tied": 15,
+          "n_worse": 0,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3125,
+          "candidate_mean": 0.3125,
+          "ci_high": 0.04375,
+          "ci_low": -0.043750000000000004,
+          "mean_delta": 0.0,
+          "metric": "precision_at_10",
+          "n": 16,
+          "n_improved": 3,
+          "n_tied": 10,
+          "n_worse": 3,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3070629989463584,
+          "candidate_mean": 0.3865154975430777,
+          "ci_high": 0.11024082196465695,
+          "ci_low": 0.0508586466046759,
+          "mean_delta": 0.07945249859671928,
+          "metric": "average_precision",
+          "n": 16,
+          "n_improved": 14,
+          "n_tied": 1,
+          "n_worse": 1,
+          "split": "held_out",
+          "verdict": "better"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "purpose": "reference: P-INC -> selected package (fusion stage)",
+      "stage": "fusion",
+      "subset_id": "sorted-id-prefix/44+16@1",
+      "verdict": "better"
+    },
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "native_dbsf|w1:1|d100",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.6772939705340345,
+          "candidate_mean": 0.7018769203279897,
+          "ci_high": 0.034587980368620354,
+          "ci_low": 0.01582170231046162,
+          "mean_delta": 0.024582949793955203,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 203,
+          "n_tied": 75,
+          "n_worse": 142,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.49927147684295536,
+          "candidate_mean": 0.6121905374008851,
+          "ci_high": 0.12463729469005479,
+          "ci_low": 0.10094720041715811,
+          "mean_delta": 0.11291906055792977,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 292,
+          "n_tied": 102,
+          "n_worse": 26,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9221683673469389,
+          "candidate_mean": 0.9476984126984127,
+          "ci_high": 0.040629251700680276,
+          "ci_low": 0.010867346938775512,
+          "mean_delta": 0.025530045351473924,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 35,
+          "n_tied": 371,
+          "n_worse": 14,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.3404761904761905,
+          "candidate_mean": 0.3497619047619048,
+          "ci_high": 0.017857142857142863,
+          "ci_low": 0.0004761904761904745,
+          "mean_delta": 0.009285714285714286,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 108,
+          "n_tied": 227,
+          "n_worse": 85,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.3047321402744598,
+          "candidate_mean": 0.3845383858022505,
+          "ci_high": 0.08649050724753289,
+          "ci_low": 0.07318733311162452,
+          "mean_delta": 0.07980624552779073,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 365,
+          "n_tied": 22,
+          "n_worse": 33,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.6853386845105973,
+          "candidate_mean": 0.7196083218698336,
+          "ci_high": 0.054240055561887046,
+          "ci_low": 0.016475024200376262,
+          "mean_delta": 0.03426963735923626,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 84,
+          "n_tied": 22,
+          "n_worse": 51,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.490243825324824,
+          "candidate_mean": 0.5948123402919203,
+          "ci_high": 0.12407171441151994,
+          "ci_low": 0.0846500850856573,
+          "mean_delta": 0.10456851496709625,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 108,
+          "n_tied": 41,
+          "n_worse": 8,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9317055909412597,
+          "candidate_mean": 0.9655242139318573,
+          "ci_high": 0.06121726822363765,
+          "ci_low": 0.007329895864927711,
+          "mean_delta": 0.03381862299059752,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 14,
+          "n_tied": 138,
+          "n_worse": 5,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.3375796178343949,
+          "candidate_mean": 0.3554140127388535,
+          "ci_high": 0.031210191082802555,
+          "ci_low": 0.00573248407643312,
+          "mean_delta": 0.017834394904458605,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 45,
+          "n_tied": 88,
+          "n_worse": 24,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.2912312048764645,
+          "candidate_mean": 0.37073272299812715,
+          "ci_high": 0.0938271398767947,
+          "ci_low": 0.06627327496250997,
+          "mean_delta": 0.07950151812166263,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 136,
+          "n_tied": 5,
+          "n_worse": 16,
+          "split": "held_out",
+          "verdict": "better"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "purpose": "reference: P-INC -> P-WD",
+      "stage": "fusion",
+      "subset_id": "full",
+      "verdict": "better"
+    },
+    {
+      "baseline": "incumbent",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "ch|zscore|w0.5:0.5|d400",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.6772939705340345,
+          "candidate_mean": 0.7010369001294646,
+          "ci_high": 0.037330642976273955,
+          "ci_low": 0.010228592700106624,
+          "mean_delta": 0.02374292959543024,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 198,
+          "n_tied": 50,
+          "n_worse": 172,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.49927147684295536,
+          "candidate_mean": 0.6261614280492539,
+          "ci_high": 0.13888906443949547,
+          "ci_low": 0.11520783853384689,
+          "mean_delta": 0.12688995120629862,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 306,
+          "n_tied": 99,
+          "n_worse": 15,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9221683673469389,
+          "candidate_mean": 0.9425396825396826,
+          "ci_high": 0.042086167800453524,
+          "ci_low": -0.000725623582766439,
+          "mean_delta": 0.02037131519274376,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 42,
+          "n_tied": 346,
+          "n_worse": 32,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3404761904761905,
+          "candidate_mean": 0.35214285714285715,
+          "ci_high": 0.023809523809523794,
+          "ci_low": -0.0007142857142857175,
+          "mean_delta": 0.011666666666666669,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 142,
+          "n_tied": 165,
+          "n_worse": 113,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3047321402744598,
+          "candidate_mean": 0.3924154887201795,
+          "ci_high": 0.09713988496433526,
+          "ci_low": 0.0782157972502151,
+          "mean_delta": 0.08768334844571973,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 339,
+          "n_tied": 20,
+          "n_worse": 61,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.6853386845105973,
+          "candidate_mean": 0.693465735531759,
+          "ci_high": 0.03427374798934762,
+          "ci_low": -0.017357207520941952,
+          "mean_delta": 0.008127051021161768,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 72,
+          "n_tied": 17,
+          "n_worse": 68,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.490243825324824,
+          "candidate_mean": 0.5941112992710751,
+          "ci_high": 0.1276831366635367,
+          "ci_low": 0.07902668032293217,
+          "mean_delta": 0.10386747394625104,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 107,
+          "n_tied": 36,
+          "n_worse": 14,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9317055909412597,
+          "candidate_mean": 0.9382241431604489,
+          "ci_high": 0.04375189566272369,
+          "ci_low": -0.03222879385299767,
+          "mean_delta": 0.006518552219189163,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 16,
+          "n_tied": 127,
+          "n_worse": 14,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3375796178343949,
+          "candidate_mean": 0.34267515923566877,
+          "ci_high": 0.02420382165605095,
+          "ci_low": -0.013375796178343962,
+          "mean_delta": 0.005095541401273886,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 48,
+          "n_tied": 59,
+          "n_worse": 50,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.2912312048764645,
+          "candidate_mean": 0.3657034146132014,
+          "ci_high": 0.09225711885194031,
+          "ci_low": 0.056373407347653545,
+          "mean_delta": 0.07447220973673692,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 126,
+          "n_tied": 4,
+          "n_worse": 27,
+          "split": "held_out",
+          "verdict": "better"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "purpose": "reference: P-INC -> S_ch",
+      "stage": "fusion",
+      "subset_id": "full",
+      "verdict": "better"
+    },
+    {
+      "baseline": "native_dbsf|w1:1|d100",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "ch|zscore|w0.5:0.5|d400",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.7018769203279897,
+          "candidate_mean": 0.7010369001294646,
+          "ci_high": 0.010028728999464333,
+          "ci_low": -0.011594876662309498,
+          "mean_delta": -0.000840020198524976,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 193,
+          "n_tied": 57,
+          "n_worse": 170,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.6121905374008851,
+          "candidate_mean": 0.6261614280492539,
+          "ci_high": 0.02468741986187608,
+          "ci_low": 0.004071558591461084,
+          "mean_delta": 0.013970890648368756,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 157,
+          "n_tied": 148,
+          "n_worse": 115,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9476984126984127,
+          "candidate_mean": 0.9425396825396826,
+          "ci_high": 0.012301587301587303,
+          "ci_low": -0.02261904761904762,
+          "mean_delta": -0.005158730158730159,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 23,
+          "n_tied": 369,
+          "n_worse": 28,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3497619047619048,
+          "candidate_mean": 0.35214285714285715,
+          "ci_high": 0.01428571428571429,
+          "ci_low": -0.00880952380952381,
+          "mean_delta": 0.002380952380952382,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 125,
+          "n_tied": 176,
+          "n_worse": 119,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3845383858022505,
+          "candidate_mean": 0.3924154887201795,
+          "ci_high": 0.01556436833716778,
+          "ci_low": 0.0003282058636916468,
+          "mean_delta": 0.007877102917929011,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 230,
+          "n_tied": 21,
+          "n_worse": 169,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.7196083218698336,
+          "candidate_mean": 0.693465735531759,
+          "ci_high": -0.005532806484417643,
+          "ci_low": -0.04844098982919177,
+          "mean_delta": -0.0261425863380745,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 57,
+          "n_tied": 21,
+          "n_worse": 79,
+          "split": "held_out",
+          "verdict": "worse"
+        },
+        {
+          "baseline_mean": 0.5948123402919203,
+          "candidate_mean": 0.5941112992710751,
+          "ci_high": 0.01945286908750079,
+          "ci_low": -0.020510676125995705,
+          "mean_delta": -0.0007010410208452045,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 52,
+          "n_tied": 53,
+          "n_worse": 52,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.9655242139318573,
+          "candidate_mean": 0.9382241431604489,
+          "ci_high": 0.0033616418966737434,
+          "ci_low": -0.05819179051663128,
+          "mean_delta": -0.027300070771408353,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 7,
+          "n_tied": 137,
+          "n_worse": 13,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3554140127388535,
+          "candidate_mean": 0.34267515923566877,
+          "ci_high": 0.00700636942675158,
+          "ci_low": -0.03121019108280255,
+          "mean_delta": -0.012738853503184723,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 38,
+          "n_tied": 61,
+          "n_worse": 58,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.37073272299812715,
+          "candidate_mean": 0.3657034146132014,
+          "ci_high": 0.008463399856038846,
+          "ci_low": -0.017711559965261373,
+          "mean_delta": -0.005029308384925748,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 67,
+          "n_tied": 5,
+          "n_worse": 85,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "purpose": "reference: W6 selected (native) -> S_ch",
+      "stage": "fusion",
+      "subset_id": "full",
+      "verdict": "worse"
+    },
+    {
+      "baseline": "ch|dense",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "ch|zscore|w0.5:0.5|d400",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.6830324863793613,
+          "candidate_mean": 0.7010369001294646,
+          "ci_high": 0.027868199348597533,
+          "ci_low": 0.008057067641981658,
+          "mean_delta": 0.01800441375010333,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 217,
+          "n_tied": 61,
+          "n_worse": 142,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.608935868199597,
+          "candidate_mean": 0.6261614280492539,
+          "ci_high": 0.02706252853269608,
+          "ci_low": 0.007950493210965021,
+          "mean_delta": 0.017225559849656975,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 160,
+          "n_tied": 143,
+          "n_worse": 117,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.9350226757369615,
+          "candidate_mean": 0.9425396825396826,
+          "ci_high": 0.02485827664399093,
+          "ci_low": -0.010068027210884355,
+          "mean_delta": 0.007517006802721088,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 31,
+          "n_tied": 367,
+          "n_worse": 22,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.34309523809523806,
+          "candidate_mean": 0.35214285714285715,
+          "ci_high": 0.019999999999999987,
+          "ci_low": -0.0019047619047619045,
+          "mean_delta": 0.009047619047619049,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 139,
+          "n_tied": 175,
+          "n_worse": 106,
+          "split": "tuning",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.36322818317801864,
+          "candidate_mean": 0.3924154887201795,
+          "ci_high": 0.035355876737249575,
+          "ci_low": 0.022804685352510144,
+          "mean_delta": 0.029187305542160858,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 289,
+          "n_tied": 23,
+          "n_worse": 108,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.6799862451266901,
+          "candidate_mean": 0.693465735531759,
+          "ci_high": 0.03491088475385633,
+          "ci_low": -0.009511191346983963,
+          "mean_delta": 0.013479490405068939,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 72,
+          "n_tied": 23,
+          "n_worse": 62,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.6014054340142171,
+          "candidate_mean": 0.5941112992710751,
+          "ci_high": 0.013349991366086828,
+          "ci_low": -0.027525089525225182,
+          "mean_delta": -0.007294134743142035,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 53,
+          "n_tied": 44,
+          "n_worse": 60,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.9471337579617833,
+          "candidate_mean": 0.9382241431604489,
+          "ci_high": 0.020814376706096455,
+          "ci_low": -0.03968001213224143,
+          "mean_delta": -0.008909614801334545,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 9,
+          "n_tied": 137,
+          "n_worse": 11,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.3254777070063694,
+          "candidate_mean": 0.34267515923566877,
+          "ci_high": 0.03503184713375796,
+          "ci_low": -0.0012738853503184704,
+          "mean_delta": 0.017197452229299363,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 52,
+          "n_tied": 67,
+          "n_worse": 38,
+          "split": "held_out",
+          "verdict": "inconclusive"
+        },
+        {
+          "baseline_mean": 0.33376573410395727,
+          "candidate_mean": 0.3657034146132014,
+          "ci_high": 0.04315595971004409,
+          "ci_low": 0.020765826762711243,
+          "mean_delta": 0.0319376805092441,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 104,
+          "n_tied": 4,
+          "n_worse": 49,
+          "split": "held_out",
+          "verdict": "better"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "purpose": "reference: section-aware dense leg alone -> S_ch",
+      "stage": "fusion",
+      "subset_id": "full",
+      "verdict": "inconclusive"
+    },
+    {
+      "baseline": "ch|sparse",
+      "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "candidate": "ch|zscore|w0.5:0.5|d400",
+      "deciding_metrics": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "deciding_split": "held_out",
+      "deltas": [
+        {
+          "baseline_mean": 0.6514854007465446,
+          "candidate_mean": 0.7010369001294646,
+          "ci_high": 0.06236470995375529,
+          "ci_low": 0.03691687410097021,
+          "mean_delta": 0.04955149938292017,
+          "metric": "ndcg_at_10",
+          "n": 420,
+          "n_improved": 251,
+          "n_tied": 58,
+          "n_worse": 111,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.5839893706283463,
+          "candidate_mean": 0.6261614280492539,
+          "ci_high": 0.05252720834906893,
+          "ci_low": 0.032002940975802786,
+          "mean_delta": 0.04217205742090763,
+          "metric": "recall_at_50",
+          "n": 420,
+          "n_improved": 217,
+          "n_tied": 138,
+          "n_worse": 65,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.8987528344671202,
+          "candidate_mean": 0.9425396825396826,
+          "ci_high": 0.0656122448979592,
+          "ci_low": 0.024146825396825403,
+          "mean_delta": 0.04378684807256237,
+          "metric": "mrr_at_10",
+          "n": 420,
+          "n_improved": 52,
+          "n_tied": 349,
+          "n_worse": 19,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.31642857142857145,
+          "candidate_mean": 0.35214285714285715,
+          "ci_high": 0.04642857142857137,
+          "ci_low": 0.025476190476190454,
+          "mean_delta": 0.03571428571428567,
+          "metric": "precision_at_10",
+          "n": 420,
+          "n_improved": 169,
+          "n_tied": 172,
+          "n_worse": 79,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.35092232568449827,
+          "candidate_mean": 0.3924154887201795,
+          "ci_high": 0.048693881097334836,
+          "ci_low": 0.03495645261689067,
+          "mean_delta": 0.041493163035681256,
+          "metric": "average_precision",
+          "n": 420,
+          "n_improved": 307,
+          "n_tied": 21,
+          "n_worse": 92,
+          "split": "tuning",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.6383207946760324,
+          "candidate_mean": 0.693465735531759,
+          "ci_high": 0.07545253079169671,
+          "ci_low": 0.03595614758845092,
+          "mean_delta": 0.05514494085572667,
+          "metric": "ndcg_at_10",
+          "n": 157,
+          "n_improved": 87,
+          "n_tied": 23,
+          "n_worse": 47,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.5528355810760072,
+          "candidate_mean": 0.5941112992710751,
+          "ci_high": 0.06053090547302629,
+          "ci_low": 0.021924233221034737,
+          "mean_delta": 0.04127571819506799,
+          "metric": "recall_at_50",
+          "n": 157,
+          "n_improved": 76,
+          "n_tied": 57,
+          "n_worse": 24,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.8677888989990901,
+          "candidate_mean": 0.9382241431604489,
+          "ci_high": 0.10683955110706701,
+          "ci_low": 0.0354109796784956,
+          "mean_delta": 0.07043524416135882,
+          "metric": "mrr_at_10",
+          "n": 157,
+          "n_improved": 28,
+          "n_tied": 122,
+          "n_worse": 7,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.3057324840764331,
+          "candidate_mean": 0.34267515923566877,
+          "ci_high": 0.0573248407643312,
+          "ci_low": 0.01847133757961783,
+          "mean_delta": 0.03694267515923567,
+          "metric": "precision_at_10",
+          "n": 157,
+          "n_improved": 65,
+          "n_tied": 56,
+          "n_worse": 36,
+          "split": "held_out",
+          "verdict": "better"
+        },
+        {
+          "baseline_mean": 0.3239814527385325,
+          "candidate_mean": 0.3657034146132014,
+          "ci_high": 0.052418773479652264,
+          "ci_low": 0.030950315661452916,
+          "mean_delta": 0.04172196187466888,
+          "metric": "average_precision",
+          "n": 157,
+          "n_improved": 114,
+          "n_tied": 5,
+          "n_worse": 38,
+          "split": "held_out",
+          "verdict": "better"
+        }
+      ],
+      "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "protocol": "mao.eval.comparison/1.0.0",
+      "purpose": "reference: section-aware sparse leg alone -> S_ch",
+      "stage": "fusion",
+      "subset_id": "full",
+      "verdict": "better"
+    }
+  ],
+  "rule_chunk": {
+    "S_ch": "ch|zscore|w0.5:0.5|d400",
+    "comparisons": [
+      {
+        "baseline": "native_dbsf|w1:1|d100",
+        "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+        "benchmark_id": "mao-retrieval-benchmark-v1",
+        "candidate": "ch|zscore|w0.5:0.5|d400",
+        "deciding_metrics": [
+          "ndcg_at_10",
+          "recall_at_50"
+        ],
+        "deciding_split": "held_out",
+        "deltas": [
+          {
+            "baseline_mean": 0.7018769203279897,
+            "candidate_mean": 0.7010369001294646,
+            "ci_high": 0.010028728999464333,
+            "ci_low": -0.011594876662309498,
+            "mean_delta": -0.000840020198524976,
+            "metric": "ndcg_at_10",
+            "n": 420,
+            "n_improved": 193,
+            "n_tied": 57,
+            "n_worse": 170,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.6121905374008851,
+            "candidate_mean": 0.6261614280492539,
+            "ci_high": 0.02468741986187608,
+            "ci_low": 0.004071558591461084,
+            "mean_delta": 0.013970890648368756,
+            "metric": "recall_at_50",
+            "n": 420,
+            "n_improved": 157,
+            "n_tied": 148,
+            "n_worse": 115,
+            "split": "tuning",
+            "verdict": "better"
+          },
+          {
+            "baseline_mean": 0.9476984126984127,
+            "candidate_mean": 0.9425396825396826,
+            "ci_high": 0.012301587301587303,
+            "ci_low": -0.02261904761904762,
+            "mean_delta": -0.005158730158730159,
+            "metric": "mrr_at_10",
+            "n": 420,
+            "n_improved": 23,
+            "n_tied": 369,
+            "n_worse": 28,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3497619047619048,
+            "candidate_mean": 0.35214285714285715,
+            "ci_high": 0.01428571428571429,
+            "ci_low": -0.00880952380952381,
+            "mean_delta": 0.002380952380952382,
+            "metric": "precision_at_10",
+            "n": 420,
+            "n_improved": 125,
+            "n_tied": 176,
+            "n_worse": 119,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3845383858022505,
+            "candidate_mean": 0.3924154887201795,
+            "ci_high": 0.01556436833716778,
+            "ci_low": 0.0003282058636916468,
+            "mean_delta": 0.007877102917929011,
+            "metric": "average_precision",
+            "n": 420,
+            "n_improved": 230,
+            "n_tied": 21,
+            "n_worse": 169,
+            "split": "tuning",
+            "verdict": "better"
+          },
+          {
+            "baseline_mean": 0.7196083218698336,
+            "candidate_mean": 0.693465735531759,
+            "ci_high": -0.005532806484417643,
+            "ci_low": -0.04844098982919177,
+            "mean_delta": -0.0261425863380745,
+            "metric": "ndcg_at_10",
+            "n": 157,
+            "n_improved": 57,
+            "n_tied": 21,
+            "n_worse": 79,
+            "split": "held_out",
+            "verdict": "worse"
+          },
+          {
+            "baseline_mean": 0.5948123402919203,
+            "candidate_mean": 0.5941112992710751,
+            "ci_high": 0.01945286908750079,
+            "ci_low": -0.020510676125995705,
+            "mean_delta": -0.0007010410208452045,
+            "metric": "recall_at_50",
+            "n": 157,
+            "n_improved": 52,
+            "n_tied": 53,
+            "n_worse": 52,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.9655242139318573,
+            "candidate_mean": 0.9382241431604489,
+            "ci_high": 0.0033616418966737434,
+            "ci_low": -0.05819179051663128,
+            "mean_delta": -0.027300070771408353,
+            "metric": "mrr_at_10",
+            "n": 157,
+            "n_improved": 7,
+            "n_tied": 137,
+            "n_worse": 13,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3554140127388535,
+            "candidate_mean": 0.34267515923566877,
+            "ci_high": 0.00700636942675158,
+            "ci_low": -0.03121019108280255,
+            "mean_delta": -0.012738853503184723,
+            "metric": "precision_at_10",
+            "n": 157,
+            "n_improved": 38,
+            "n_tied": 61,
+            "n_worse": 58,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.37073272299812715,
+            "candidate_mean": 0.3657034146132014,
+            "ci_high": 0.008463399856038846,
+            "ci_low": -0.017711559965261373,
+            "mean_delta": -0.005029308384925748,
+            "metric": "average_precision",
+            "n": 157,
+            "n_improved": 67,
+            "n_tied": 5,
+            "n_worse": 85,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          }
+        ],
+        "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+        "protocol": "mao.eval.comparison/1.0.0",
+        "purpose": "RULE-CHUNK: P-WD -> P-CH",
+        "stage": "fusion",
+        "subset_id": "full",
+        "verdict": "worse"
+      },
+      {
+        "baseline": "native_dbsf|w1:1|d100",
+        "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+        "benchmark_id": "mao-retrieval-benchmark-v1",
+        "candidate": "ch|zscore|w0.5:0.5|d400",
+        "deciding_metrics": [
+          "ndcg_at_10",
+          "recall_at_50"
+        ],
+        "deciding_split": "held_out",
+        "deltas": [
+          {
+            "baseline_mean": 0.7095168431000263,
+            "candidate_mean": 0.7067974794219984,
+            "ci_high": 0.02857940542690094,
+            "ci_low": -0.03307744640906158,
+            "mean_delta": -0.002719363678027754,
+            "metric": "ndcg_at_10",
+            "n": 44,
+            "n_improved": 20,
+            "n_tied": 7,
+            "n_worse": 17,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.5922498926891667,
+            "candidate_mean": 0.6154468756415112,
+            "ci_high": 0.06376948435042931,
+            "ci_low": -0.0157425588032809,
+            "mean_delta": 0.023196982952344514,
+            "metric": "recall_at_50",
+            "n": 44,
+            "n_improved": 17,
+            "n_tied": 15,
+            "n_worse": 12,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.9659090909090909,
+            "candidate_mean": 0.9545454545454546,
+            "ci_high": 0.022727272727272728,
+            "ci_low": -0.056818181818181816,
+            "mean_delta": -0.011363636363636364,
+            "metric": "mrr_at_10",
+            "n": 44,
+            "n_improved": 1,
+            "n_tied": 41,
+            "n_worse": 2,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.29090909090909095,
+            "candidate_mean": 0.29090909090909095,
+            "ci_high": 0.04545454545454546,
+            "ci_low": -0.04318181818181819,
+            "mean_delta": 1.8924256101565167e-18,
+            "metric": "precision_at_10",
+            "n": 44,
+            "n_improved": 14,
+            "n_tied": 15,
+            "n_worse": 15,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3563192883346258,
+            "candidate_mean": 0.36065102727434784,
+            "ci_high": 0.027105422260198186,
+            "ci_low": -0.017533497611999325,
+            "mean_delta": 0.0043317389397220015,
+            "metric": "average_precision",
+            "n": 44,
+            "n_improved": 25,
+            "n_tied": 1,
+            "n_worse": 18,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.7414246687641798,
+            "candidate_mean": 0.6869650003320592,
+            "ci_high": 0.008019764362056342,
+            "ci_low": -0.13547458112544794,
+            "mean_delta": -0.05445966843212058,
+            "metric": "ndcg_at_10",
+            "n": 16,
+            "n_improved": 5,
+            "n_tied": 3,
+            "n_worse": 8,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.6448026987297675,
+            "candidate_mean": 0.6104897232526966,
+            "ci_high": 0.05471984989648034,
+            "ci_low": -0.1154885707151661,
+            "mean_delta": -0.03431297547707085,
+            "metric": "recall_at_50",
+            "n": 16,
+            "n_improved": 3,
+            "n_tied": 5,
+            "n_worse": 8,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 1.0,
+            "candidate_mean": 0.91875,
+            "ci_high": 0.0,
+            "ci_low": -0.21250000000000002,
+            "mean_delta": -0.08125,
+            "metric": "mrr_at_10",
+            "n": 16,
+            "n_improved": 0,
+            "n_tied": 14,
+            "n_worse": 2,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3125,
+            "candidate_mean": 0.29375,
+            "ci_high": 0.03124999999999999,
+            "ci_low": -0.06875,
+            "mean_delta": -0.018750000000000006,
+            "metric": "precision_at_10",
+            "n": 16,
+            "n_improved": 4,
+            "n_tied": 5,
+            "n_worse": 7,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3865154975430777,
+            "candidate_mean": 0.37642263890026484,
+            "ci_high": 0.02047963628516343,
+            "ci_low": -0.0415419860814429,
+            "mean_delta": -0.010092858642812822,
+            "metric": "average_precision",
+            "n": 16,
+            "n_improved": 7,
+            "n_tied": 1,
+            "n_worse": 8,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          }
+        ],
+        "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+        "protocol": "mao.eval.comparison/1.0.0",
+        "purpose": "RULE-CHUNK: P-WD -> P-CH",
+        "stage": "fusion",
+        "subset_id": "sorted-id-prefix/44+16@1",
+        "verdict": "inconclusive"
+      }
+    ],
+    "promote_chunked": false,
+    "selection": {
+      "best_tuning_recall_at_50": 0.6277622895257499,
+      "candidates": 24,
+      "eligible": 24,
+      "guard_tuning_ndcg_at_10": 0.6772939705340345,
+      "ndcg_floor": 0.6722939705340345,
+      "rule": "W6 R12: max tuning Recall@50 s.t. tuning nDCG@10 >= guard - 0.005; ties within 0.002 -> higher tuning nDCG@10 -> family order rrf<minmax<zscore<native_rrf<native_dbsf (single legs last) -> smaller depth -> k nearest 60 -> dense weight nearest 1 -> label",
+      "selected": "ch|zscore|w0.5:0.5|d400",
+      "split_read": "tuning",
+      "subset_read": "full",
+      "tied_within_0.002": [
+        "ch|minmax|w0.5:0.5|d400",
+        "ch|zscore|w0.5:0.5|d400"
+      ]
+    }
+  },
+  "rule_fusion": {
+    "P_WD": "native_dbsf|w1:1|d100",
+    "S_wd": "rrf|k30|w1:1|d100",
+    "comparisons": [
+      {
+        "baseline": "native_dbsf|w1:1|d100",
+        "benchmark_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+        "benchmark_id": "mao-retrieval-benchmark-v1",
+        "candidate": "rrf|k30|w1:1|d100",
+        "deciding_metrics": [
+          "ndcg_at_10",
+          "recall_at_50"
+        ],
+        "deciding_split": "held_out",
+        "deltas": [
+          {
+            "baseline_mean": 0.7018769203279897,
+            "candidate_mean": 0.6798669846715256,
+            "ci_high": -0.013481556504147469,
+            "ci_low": -0.03098759654714658,
+            "mean_delta": -0.022009935656464093,
+            "metric": "ndcg_at_10",
+            "n": 420,
+            "n_improved": 145,
+            "n_tied": 91,
+            "n_worse": 184,
+            "split": "tuning",
+            "verdict": "worse"
+          },
+          {
+            "baseline_mean": 0.6121905374008851,
+            "candidate_mean": 0.6132283684671597,
+            "ci_high": 0.0075304634042189025,
+            "ci_low": -0.005623120308696805,
+            "mean_delta": 0.0010378310662744314,
+            "metric": "recall_at_50",
+            "n": 420,
+            "n_improved": 99,
+            "n_tied": 215,
+            "n_worse": 106,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.9476984126984127,
+            "candidate_mean": 0.9224036281179139,
+            "ci_high": -0.010357142857142856,
+            "ci_low": -0.040218253968253966,
+            "mean_delta": -0.025294784580498865,
+            "metric": "mrr_at_10",
+            "n": 420,
+            "n_improved": 11,
+            "n_tied": 377,
+            "n_worse": 32,
+            "split": "tuning",
+            "verdict": "worse"
+          },
+          {
+            "baseline_mean": 0.3497619047619048,
+            "candidate_mean": 0.3423809523809524,
+            "ci_high": -0.0007142857142857152,
+            "ci_low": -0.014523809523809519,
+            "mean_delta": -0.007380952380952386,
+            "metric": "precision_at_10",
+            "n": 420,
+            "n_improved": 65,
+            "n_tied": 266,
+            "n_worse": 89,
+            "split": "tuning",
+            "verdict": "worse"
+          },
+          {
+            "baseline_mean": 0.3845383858022505,
+            "candidate_mean": 0.3804434916843753,
+            "ci_high": -0.0006036908432934362,
+            "ci_low": -0.007793718511175833,
+            "mean_delta": -0.0040948941178752096,
+            "metric": "average_precision",
+            "n": 420,
+            "n_improved": 179,
+            "n_tied": 24,
+            "n_worse": 217,
+            "split": "tuning",
+            "verdict": "worse"
+          },
+          {
+            "baseline_mean": 0.7196083218698336,
+            "candidate_mean": 0.6901329526284548,
+            "ci_high": -0.011596977187255794,
+            "ci_low": -0.048635256664330564,
+            "mean_delta": -0.029475369241378897,
+            "metric": "ndcg_at_10",
+            "n": 157,
+            "n_improved": 59,
+            "n_tied": 25,
+            "n_worse": 73,
+            "split": "held_out",
+            "verdict": "worse"
+          },
+          {
+            "baseline_mean": 0.5948123402919203,
+            "candidate_mean": 0.5981812616509617,
+            "ci_high": 0.01848369084904606,
+            "ci_low": -0.01041357896918382,
+            "mean_delta": 0.003368921359041487,
+            "metric": "recall_at_50",
+            "n": 157,
+            "n_improved": 44,
+            "n_tied": 73,
+            "n_worse": 40,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.9655242139318573,
+            "candidate_mean": 0.9328177130724902,
+            "ci_high": -0.007228793852997673,
+            "ci_low": -0.05924577899100191,
+            "mean_delta": -0.032706500859367105,
+            "metric": "mrr_at_10",
+            "n": 157,
+            "n_improved": 4,
+            "n_tied": 139,
+            "n_worse": 14,
+            "split": "held_out",
+            "verdict": "worse"
+          },
+          {
+            "baseline_mean": 0.3554140127388535,
+            "candidate_mean": 0.3490445859872611,
+            "ci_high": 0.003821656050955412,
+            "ci_low": -0.016560509554140138,
+            "mean_delta": -0.006369426751592356,
+            "metric": "precision_at_10",
+            "n": 157,
+            "n_improved": 21,
+            "n_tied": 105,
+            "n_worse": 31,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.37073272299812715,
+            "candidate_mean": 0.3660999010499731,
+            "ci_high": 0.004532416881483075,
+            "ci_low": -0.01609690790819303,
+            "mean_delta": -0.004632821948154061,
+            "metric": "average_precision",
+            "n": 157,
+            "n_improved": 69,
+            "n_tied": 5,
+            "n_worse": 83,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          }
+        ],
+        "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+        "protocol": "mao.eval.comparison/1.0.0",
+        "purpose": "RULE-FUSION: frozen native_dbsf -> S_wd",
+        "stage": "fusion",
+        "subset_id": "full",
+        "verdict": "worse"
+      },
+      {
+        "baseline": "native_dbsf|w1:1|d100",
+        "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+        "benchmark_id": "mao-retrieval-benchmark-v1",
+        "candidate": "rrf|k30|w1:1|d100",
+        "deciding_metrics": [
+          "ndcg_at_10",
+          "recall_at_50"
+        ],
+        "deciding_split": "held_out",
+        "deltas": [
+          {
+            "baseline_mean": 0.7095168431000263,
+            "candidate_mean": 0.7031826430905529,
+            "ci_high": 0.010184219862553752,
+            "ci_low": -0.022467145677695824,
+            "mean_delta": -0.006334200009473378,
+            "metric": "ndcg_at_10",
+            "n": 44,
+            "n_improved": 13,
+            "n_tied": 14,
+            "n_worse": 17,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.5922498926891667,
+            "candidate_mean": 0.5930456794800709,
+            "ci_high": 0.019099679867524564,
+            "ci_low": -0.015643264934708776,
+            "mean_delta": 0.0007957867909042137,
+            "metric": "recall_at_50",
+            "n": 44,
+            "n_improved": 7,
+            "n_tied": 27,
+            "n_worse": 10,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.9659090909090909,
+            "candidate_mean": 0.9535984848484849,
+            "ci_high": 0.008522727272727272,
+            "ci_low": -0.045454545454545456,
+            "mean_delta": -0.012310606060606062,
+            "metric": "mrr_at_10",
+            "n": 44,
+            "n_improved": 1,
+            "n_tied": 42,
+            "n_worse": 1,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.29090909090909095,
+            "candidate_mean": 0.29090909090909095,
+            "ci_high": 0.01818181818181818,
+            "ci_low": -0.018181818181818177,
+            "mean_delta": -6.30808536718839e-19,
+            "metric": "precision_at_10",
+            "n": 44,
+            "n_improved": 8,
+            "n_tied": 28,
+            "n_worse": 8,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3563192883346258,
+            "candidate_mean": 0.3491078042799234,
+            "ci_high": 0.0038810111037246853,
+            "ci_low": -0.01968647492750096,
+            "mean_delta": -0.00721148405470244,
+            "metric": "average_precision",
+            "n": 44,
+            "n_improved": 18,
+            "n_tied": 1,
+            "n_worse": 25,
+            "split": "tuning",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.7414246687641798,
+            "candidate_mean": 0.7054330687822332,
+            "ci_high": 0.0013113401919785175,
+            "ci_low": -0.0826183561292789,
+            "mean_delta": -0.03599159998194655,
+            "metric": "ndcg_at_10",
+            "n": 16,
+            "n_improved": 6,
+            "n_tied": 2,
+            "n_worse": 8,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.6448026987297675,
+            "candidate_mean": 0.6224505235265229,
+            "ci_high": 0.020264079509784268,
+            "ci_low": -0.07131050853657797,
+            "mean_delta": -0.02235217520324464,
+            "metric": "recall_at_50",
+            "n": 16,
+            "n_improved": 3,
+            "n_tied": 7,
+            "n_worse": 6,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 1.0,
+            "candidate_mean": 0.96875,
+            "ci_high": 0.0,
+            "ci_low": -0.09375,
+            "mean_delta": -0.03125,
+            "metric": "mrr_at_10",
+            "n": 16,
+            "n_improved": 0,
+            "n_tied": 15,
+            "n_worse": 1,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3125,
+            "candidate_mean": 0.325,
+            "ci_high": 0.04375,
+            "ci_low": -0.018749999999999996,
+            "mean_delta": 0.012499999999999997,
+            "metric": "precision_at_10",
+            "n": 16,
+            "n_improved": 4,
+            "n_tied": 10,
+            "n_worse": 2,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          },
+          {
+            "baseline_mean": 0.3865154975430777,
+            "candidate_mean": 0.383449604010528,
+            "ci_high": 0.010465510069192035,
+            "ci_low": -0.01956839248329484,
+            "mean_delta": -0.0030658935325496243,
+            "metric": "average_precision",
+            "n": 16,
+            "n_improved": 7,
+            "n_tied": 1,
+            "n_worse": 8,
+            "split": "held_out",
+            "verdict": "inconclusive"
+          }
+        ],
+        "known_bias": "DERIVED BENCHMARK \u2014 READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+        "protocol": "mao.eval.comparison/1.0.0",
+        "purpose": "RULE-FUSION: frozen native_dbsf -> S_wd",
+        "stage": "fusion",
+        "subset_id": "sorted-id-prefix/44+16@1",
+        "verdict": "inconclusive"
+      }
+    ],
+    "selection": {
+      "best_tuning_recall_at_50": 0.6132283684671597,
+      "candidates": 116,
+      "eligible": 75,
+      "guard_tuning_ndcg_at_10": 0.6772939705340345,
+      "ndcg_floor": 0.6722939705340345,
+      "rule": "W6 R12: max tuning Recall@50 s.t. tuning nDCG@10 >= guard - 0.005; ties within 0.002 -> higher tuning nDCG@10 -> family order rrf<minmax<zscore<native_rrf<native_dbsf (single legs last) -> smaller depth -> k nearest 60 -> dense weight nearest 1 -> label",
+      "selected": "rrf|k30|w1:1|d100",
+      "split_read": "tuning",
+      "subset_read": "full",
+      "tied_within_0.002": [
+        "rrf|k30|w1:1|d100"
+      ]
+    },
+    "substitutes_for_native": false
+  },
+  "schema": "mao.reports.w7.package_evaluation/1.0.0",
+  "selected_fusion": {
+    "config_digest": "92a5d777a9432b36dd6358a9f8bde611c2dd41092ac2f465b3d6d4e4a6d69d03",
+    "identity": "whole-document",
+    "label": "native_dbsf|w1:1|d100",
+    "lists_sha256": "a03356c63b67eac82305354108b86f27f721e4e86eb73dfc9a00835757e7bdb7"
+  },
+  "stage": "fusion",
+  "subsets": [
+    {
+      "definition": "the first N query_ids of each split in ascending lexicographic order: 44 of 420 tuning and 16 of 157 held_out. query_id is 'c5_' + sha256 of the query's content, so this order is independent of subject, length and corpus position. Reproduce with mao.eval.run_record.QuerySubset.stratified_id_prefix(load_benchmark(...), n_tuning=44, n_held_out=16).",
+      "is_full": false,
+      "n_available": 577,
+      "n_measured": 60,
+      "query_ids": [
+        "c5_022ce5001dc69edc3016b81766fe4079dde4be56f4a2540533636b3c6c2c3a13",
+        "c5_02afef7d6d38b6ef1cffd98720f4b192b2c916831ff23ed478a552ef153589ef",
+        "c5_03a0634d5f55fda0341e91e4cc8335296309b6e29fece079525651310dc56761",
+        "c5_043287d3a36982503133fda09abe95500abab30b1b951f9f51f3628d17e37797",
+        "c5_0568f60732ea54499a0b7957c2cce757e9d417af4bf27cdd2253eddc04c37b4d",
+        "c5_05a3e673a82f33a4ac48737c90bd1475bd447f9d86bcd139d8e2c8fe0a9a8e58",
+        "c5_060b131646d68d3e6d11d98c2f7c334d88bd70d48e3a3cd624f52b835f76d8b4",
+        "c5_065870bd086be9adf58fb81cdea8fabc93abc70f058c76b8e93bf4e46ee1b31e",
+        "c5_06c6512b6005d000ccd997e9cae54a1607458017c90603c795701f6b01519343",
+        "c5_06ea2634cd2597d490350ca9cc50d78c437e7e6ca75016fa85ea0ed4fdcf8f12",
+        "c5_07b89f3f89d0d4da937abb6867116653fd07cd9fcea2d3f943bcaad12fcdf925",
+        "c5_07c6b70688d1d380fa083429aac08c07a727b8489a60b00702e7f3e514a6754b",
+        "c5_07cb2efa425e1734905a0032d344b91a5240eb423d91e1316a684a99bc904201",
+        "c5_07d1c6d1fa24938ba490a8ca6923dc7c2b061c2e0fadbd060814da86cf0859ac",
+        "c5_0880f45b29ec0afb147bc7d80952723527fa0a76518c4a1159b035a6e93f4531",
+        "c5_08dfe0aeccf980372766ace1c878819c37141a0d58c36dc0a82884f1ced5e092",
+        "c5_09187132d90cb9bd492ea656f5c7195dc9bbfe439d63660c0d14b1faa09d72b1",
+        "c5_09ca1d4fb9a1485be7cfa01dbc8279c5bfb3edef7d8f6c7e9b9eecb6d0d153a7",
+        "c5_0a059d8dcb147cf63ed729091a2c01239ebc29f08c149cfe795ba591d402892a",
+        "c5_0a3e20edcec2dc16d2602556cad099fdeb29b2323b5ff52d7744fe13190a4b39",
+        "c5_0a57e4c4da92bd9ba141fd3711e6f6443a69a99a6c2147b7e1abca6fc8918381",
+        "c5_0ac6c0d3c9914e1474741bcbc5632a3040c6f115c7e7f268c94f06b9cce155f6",
+        "c5_0b5c5f50912ecfa0a7ff5c77bf4dceb51d1dcaff3f21da15436815304aa1da03",
+        "c5_0b73878f47af4a5bb4c470cb4be088fc4e669521c4ff8c1d622875d16e0b3aca",
+        "c5_0bce08fb08a8ce9a5f1fde81f5fc55b37cb4cd9072c051893025ce4bf13e06c3",
+        "c5_0cb49541e5d5f146b28be3ddeadb517b438acf4fcd5838e7d5aa5a6f1b942c15",
+        "c5_0db1857ec9458b061639a5257df8e9fc07fe02d41b576bf365433265861b22ba",
+        "c5_0dce13f36d3be84cb2c91472ccbe22c381b5fc0512e2228cfc05a7d86b7f0a93",
+        "c5_0e5dd7e7f780041ffcd10b38c5370ba3d0fb9c001f9f06faa68cb76621e49e7a",
+        "c5_0edbb748faccba64f86f8a38bb0838416abb16e8eb8323a7347c47408af428b6",
+        "c5_0f593e744131398041997f9e138f8abb87bcf990483120f2f9f54b3c9031e7a4",
+        "c5_0f910b3f3c7544a8109eb15776e8ce94bd4edfc4379c4d0b3bce1f3de8c656ad",
+        "c5_0fba73e0c6d06c6b8c21030a818339264382739a392da706ae63c0e9a275b931",
+        "c5_0ff68086c4193225064240ce0f4e57bc7625099301f34f8bdc329970586f7d08",
+        "c5_10259fbb3caf2e395d79fdc6e3817b0291e3b616eda4655d5693db590d8fd493",
+        "c5_10eaef9f486757bc9192a7026e4d20965293b867df8a3427daa5a6eb66b1b1b4",
+        "c5_113874991bdb8b1e15e9b9dee49228d039002d5be313c22c0cf5ae38dd3ad0bc",
+        "c5_11b1617b903dba222c108f5de2e46ffdd94cd4760776319c17eedc41c26bd8dc",
+        "c5_12701a37e864330f0c85267509cb4a79a43fa3bb273f9d5b74b4f73b9ead1a3f",
+        "c5_13915c09c0a3aad7e4645eacc89e39495f11cad15f3709fae7175b3bfd7f3bff",
+        "c5_13cdb374bad3ac622c68fec4102c17204cd91167a1506a41fa83a2cae7f81f84",
+        "c5_13f9ba91c3b51da03fe01abe1e60391107575114ef8f6f2ae6186ece4b74e20e",
+        "c5_143a185ae9b63b896a83114c0200d3fb928e65a71d59dd2056157948dceb3a97",
+        "c5_144195f679eb2ee73c00d8c566c92d4e7eb858953331799c96b6455d57572ef5",
+        "c5_15e1c96ff7484566a776aa77dfb550c8a5a0517c5475efedbe7c2096d0a0c264",
+        "c5_163a1b71a89c3818c98a88db6b0cd2b60c8dd46434f78151eff98e11a800a527",
+        "c5_1693dafbe30139c7468af990d63bf2878d9a1a28694b9b23fdb8104a9181d34b",
+        "c5_171d0b1291b5c33cb9e7e41090128efc804abb81b1a40f14812c899b7d907f16",
+        "c5_1723d30fdd21fc6789097aab8995a66c26f38e628995c00c8bdc126aa5454e0d",
+        "c5_17782d527ded0215dfb2915c8e8bbfdad72c15e084eaffbb4a3256683696c83f",
+        "c5_17b2c196b900f437c23b0567a1d98efd2940966722ba75d8398e0cfa5cb57c67",
+        "c5_181fa77ac1c33531abc919ef216d21ce33ca874f5900f4b07919e350d867487b",
+        "c5_18651aab7cf1db9bdfdfe1dab42ff31708ff9d508e4f81d346a46e6eb192a10c",
+        "c5_187467ed1dd542f8b2ad0e803470e89bf81e90b34ee9d22bffa9bd0c5b980b8a",
+        "c5_189c609619d8fd78fa2f166a4ea7e75bfe80816adbd41c51b3b3bf2e6a030121",
+        "c5_18d6282d11444a2de2b46f0495c3341a265e6aa1739942fbc8e1b65349e88b8f",
+        "c5_1931b73d48a4acf9d52501f767869f1c06c6731933e27d648515cbd9b9e17cb0",
+        "c5_1969fea0ad4d1413338a1e93b8c375d9c1f82a19e290769db42935b45530f4cb",
+        "c5_1af519156f402b2f94706d783e34820a09234771db3b6aa13afa0cda3edbae25",
+        "c5_1dd7c8c92505335832149d91c662802c199751f80d177a2ada8b050c0993cc7f"
+      ],
+      "source_benchmark_id": "mao-retrieval-benchmark-v1",
+      "source_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "subset_id": "sorted-id-prefix/44+16@1"
+    },
+    {
+      "definition": "all 577 queries of mao-retrieval-benchmark-v1, both splits, no sampling",
+      "is_full": true,
+      "n_available": 577,
+      "n_measured": 577,
+      "query_ids": null,
+      "source_benchmark_id": "mao-retrieval-benchmark-v1",
+      "source_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+      "subset_id": "full"
+    }
+  ],
+  "task": "MAO-P2-W7D1 E7 (P2-12 promotion evaluation) - no production default changed",
+  "w6_reproduction": {
+    "arms": 122,
+    "different": [],
+    "identical": 122,
+    "w6_selected_reselected": "native_dbsf|w1:1|d100"
+  }
+}

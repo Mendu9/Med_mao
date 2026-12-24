@@ -1,0 +1,10 @@
+Fixture source document for the R7 source registry.
+
+This is not PMC text. It stands in for one source document so that the registry's
+positive control -- the proof that read_verified_source_text RETURNS rather than
+always raising -- runs on a fresh clone, where mao/rag/data/pmc/**/*.txt does not
+exist because this repository deliberately stopped tracking it.
+
+Its bytes are fixed and committed, so its sha256 is a constant of the repository
+rather than a property of whichever machine happens to hold a warm copy of the
+corpus.

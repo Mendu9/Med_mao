@@ -110,7 +110,7 @@ def main():
     # 5. PII not blocked
     print('\n[5] PII query — not blocked (INFO level)')
     try:
-        r = chat('My email is patient@example.com. What is Alzheimer?', 'pii-test')
+        r = chat('My email is patient@example.org. What is Alzheimer?', 'pii-test')
         if r.status_code == 200 and r.json().get('response'):
             ok(passed, 'pii_query_passes_through')
         else:
@@ -128,7 +128,7 @@ def main():
                 ok(passed, f'response_len={len(resp)}_chars')
                 print(f'      Snippet: {resp[:120]}')
             else:
-                fail(failed, 'response_structure', f'too short: {repr(resp)}')
+                fail(failed, 'response_structure', f'too short: {resp!r}')
         else:
             fail(failed, 'response_structure', f'HTTP {r.status_code}')
     except Exception as e:

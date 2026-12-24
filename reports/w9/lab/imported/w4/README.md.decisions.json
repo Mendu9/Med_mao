@@ -1,0 +1,102 @@
+[
+ {
+  "cells": {
+   "Artifact": "`mao/rag/ontology_registry.py`, `manifests/ontology.manifest.json`",
+   "What it is": "P2-10 registry: one entry per ontology/terminology/KG source the code uses. Not a C6 manifest kind."
+  },
+  "identity": "decision:w4/README.t00.r00",
+  "kind": "evidence",
+  "line": 8,
+  "record_id": "w4/README.t00.r00",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "0091e179e282e190581ec1e793c3f074808459d0",
+   "path": "reports/w4/graph/README.md",
+   "sha256": "8a7379b8dcaf5fe86cc9dbf28765a8554969fb883eb696333bd6f4764e1e799b",
+   "size": 2141
+  },
+  "table": {
+   "header": [
+    "Artifact",
+    "What it is"
+   ],
+   "heading": "Wave 4 / A3 — graph and ontology (P2-10, P2-11)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Artifact": "`mao/rag/graph_provenance.py`",
+   "What it is": "P2-11 edge-provenance schema `mao.graph.edge_provenance/1.0.0`, the declared attribute mapping, and `audit_graph`"
+  },
+  "identity": "decision:w4/README.t00.r01",
+  "kind": "evidence",
+  "line": 9,
+  "record_id": "w4/README.t00.r01",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "0091e179e282e190581ec1e793c3f074808459d0",
+   "path": "reports/w4/graph/README.md",
+   "sha256": "8a7379b8dcaf5fe86cc9dbf28765a8554969fb883eb696333bd6f4764e1e799b",
+   "size": 2141
+  },
+  "table": {
+   "header": [
+    "Artifact",
+    "What it is"
+   ],
+   "heading": "Wave 4 / A3 — graph and ontology (P2-10, P2-11)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Artifact": "`graph_provenance_audit.json`",
+   "What it is": "the audit of the shipped `mao/data/entity_graph.json`, taken only after its sha256 matched `graph.manifest.json` (`python -m scripts.audit_graph`)"
+  },
+  "identity": "decision:w4/README.t00.r02",
+  "kind": "evidence",
+  "line": 10,
+  "record_id": "w4/README.t00.r02",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "0091e179e282e190581ec1e793c3f074808459d0",
+   "path": "reports/w4/graph/README.md",
+   "sha256": "8a7379b8dcaf5fe86cc9dbf28765a8554969fb883eb696333bd6f4764e1e799b",
+   "size": 2141
+  },
+  "table": {
+   "header": [
+    "Artifact",
+    "What it is"
+   ],
+   "heading": "Wave 4 / A3 — graph and ontology (P2-10, P2-11)",
+   "index": 0
+  }
+ },
+ {
+  "cells": {
+   "Artifact": "`scripts/run_fusion_ablation.py`",
+   "What it is": "the GraphRAG fusion-stage ablation harness. It was built and tested offline here and **has not been run**. It runs at J1, serially, from the primary checkout, and writes `ablation/`"
+  },
+  "identity": "decision:w4/README.t00.r03",
+  "kind": "evidence",
+  "line": 11,
+  "record_id": "w4/README.t00.r03",
+  "schema": "mao.evallab.decision/1.0.0",
+  "source": {
+   "git_blob": "0091e179e282e190581ec1e793c3f074808459d0",
+   "path": "reports/w4/graph/README.md",
+   "sha256": "8a7379b8dcaf5fe86cc9dbf28765a8554969fb883eb696333bd6f4764e1e799b",
+   "size": 2141
+  },
+  "table": {
+   "header": [
+    "Artifact",
+    "What it is"
+   ],
+   "heading": "Wave 4 / A3 — graph and ontology (P2-10, P2-11)",
+   "index": 0
+  }
+ }
+]

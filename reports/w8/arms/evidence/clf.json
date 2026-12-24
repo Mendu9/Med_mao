@@ -1,0 +1,11 @@
+{
+ "arm": "CLF",
+ "code": {
+  "dirty": false,
+  "git_sha": "758b1ad034d8fae3d2e855f9dfbfdb5ccf448d93"
+ },
+ "reason": "declared not applicable to this role (resolution arms)",
+ "role": "EVIDENCE",
+ "schema": "mao.w8.arm_result/1.0.0",
+ "status": "NOT_APPLICABLE"
+}

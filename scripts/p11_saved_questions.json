@@ -1,0 +1,14 @@
+{
+ "purpose": "P11 M-5: the example questions whose results the public Space shows at once as saved searches. Everyday questions in the demo's scope; none is a P04F-P04I development question or a P11 release question. Owner ruling A18 (2026-12-16): the loneliness and cardiac rehabilitation questions were replaced (a first replacement, on bilingualism and dementia, found nothing in PubMed and was replaced in turn); all nine were stored again, unedited, from the final code.",
+ "questions": [
+  "Does mechanical thrombectomy improve outcomes after stroke from a large vessel occlusion?",
+  "Is poor sleep associated with a higher risk of Alzheimer's disease?",
+  "Do cholinesterase inhibitors help people with dementia with Lewy bodies?",
+  "Does regular aerobic exercise lower blood pressure?",
+  "Is high blood pressure a risk factor for intracerebral hemorrhage?",
+  "Does dual antiplatelet therapy after a minor stroke reduce the risk of another stroke?",
+  "Do omega-3 fatty acid supplements reduce cardiovascular events?",
+  "Does anticoagulation lower the risk of dementia in people with atrial fibrillation?",
+  "Does lowering blood pressure reduce the risk of dementia?"
+ ]
+}

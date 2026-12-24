@@ -28,6 +28,13 @@ _DEFAULT_REPLY = (
     "Ask me a medical or scientific question and I'll do my best to help."
 )
 
+_FIXED_REPLIES: frozenset[str] = frozenset({*_CHITCHAT_REPLIES.values(), _DEFAULT_REPLY})
+
+
+def is_canned_reply(text: object) -> bool:
+    """Whether *text* is exactly one of the fixed replies above: the only answer the public demo does not review."""
+    return isinstance(text, str) and text in _FIXED_REPLIES
+
 
 def chitchat_node(state: MAOState) -> MAOState:
     """
@@ -37,7 +44,7 @@ def chitchat_node(state: MAOState) -> MAOState:
     query = state.get("user_query", "").strip().lower().rstrip("!?.,")
     reply = _CHITCHAT_REPLIES.get(query, _DEFAULT_REPLY)
 
-    logger.info("chitchat_node: query=%r → canned reply", query[:40])
+    logger.info("chitchat_node: canned reply")
 
     return {
         **state,

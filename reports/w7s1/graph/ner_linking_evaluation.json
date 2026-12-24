@@ -1,0 +1,90 @@
+{
+ "agreement": {
+  "exact_span_f1": 0.9124,
+  "link_agreement_on_shared_spans": 0.872,
+  "n1_mentions": 140,
+  "n2_mentions": 134,
+  "passages": 20,
+  "token_cohen_kappa": 0.9295
+ },
+ "by_gold_type_overlap_typed": {
+  "CHEMICAL/DRUG": {
+   "f1": 0.617,
+   "gold": 96,
+   "precision": 0.6304,
+   "recall": 0.6042,
+   "system": 92
+  },
+  "DISEASE": {
+   "f1": 0.6432,
+   "gold": 206,
+   "precision": 0.527,
+   "recall": 0.8252,
+   "system": 315
+  },
+  "GENE/PROTEIN": {
+   "f1": 0.1351,
+   "gold": 61,
+   "precision": 0.3846,
+   "recall": 0.082,
+   "system": 13
+  },
+  "PATHWAY/BIOLOGICAL_PROCESS": {
+   "f1": 0.35,
+   "gold": 28,
+   "precision": 0.5833,
+   "recall": 0.25,
+   "system": 12
+  },
+  "PHENOTYPE": {
+   "f1": 0.1333,
+   "gold": 95,
+   "precision": 0.1571,
+   "recall": 0.1158,
+   "system": 70
+  }
+ },
+ "exact": {
+  "f1": 0.5419,
+  "f1_ci95": [
+   0.4785,
+   0.5976
+  ],
+  "precision": 0.5148,
+  "recall": 0.572
+ },
+ "graph_identity": "a2525dcdc3f114fffdef6d71aaba16fff8a0e9aba4e7747302d6ce34b30e503a",
+ "linking": {
+  "accuracy_on_matched": 0.4737,
+  "accuracy_on_matched_ci95": [
+   0.4165,
+   0.5316
+  ],
+  "end_to_end_accuracy": 0.3444,
+  "end_to_end_ci95": [
+   0.2991,
+   0.3927
+  ],
+  "gold_linked_mentions": 392,
+  "gold_nil_or_ambiguous": 94,
+  "ontology_coverage": 0.9566,
+  "system_ambiguity_rate": 0.0889,
+  "system_refusal_rate": 0.4481
+ },
+ "overlap": {
+  "f1": 0.6667,
+  "f1_ci95": [
+   0.596,
+   0.7213
+  ],
+  "precision": 0.6333,
+  "recall": 0.7037
+ },
+ "passages": 60,
+ "typed_exact": {
+  "f1": 0.4094,
+  "precision": 0.3889,
+  "recall": 0.4321
+ },
+ "unplaced_gold_mentions": []
+}

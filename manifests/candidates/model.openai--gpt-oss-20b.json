@@ -1,0 +1,33 @@
+{
+ "bound_to_production_role": false,
+ "identity": "model:groq/openai/gpt-oss-20b@groq-live:verified=2026-09-27",
+ "record": {
+  "capabilities": [
+   "text",
+   "json_output",
+   "tools",
+   "reasoning"
+  ],
+  "context_limit": 131072,
+  "cost_per_1m_input_usd": 0.075,
+  "cost_per_1m_output_usd": 0.3,
+  "fallbacks": [
+   "openai/gpt-oss-120b"
+  ],
+  "last_verified_at": "2026-09-27",
+  "license": "provider-terms:groq (open weights apache-2.0 upstream)",
+  "license_verified": false,
+  "modality": "text",
+  "model_id": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "reasoning_overhead_tokens": 768,
+  "revision": "groq-live:verified=2026-09-27",
+  "source_url": "https://console.groq.com/docs/models",
+  "status": "active",
+  "supports_structured_output": true,
+  "supports_tools": true,
+  "typical_latency_ms": 0.0,
+  "weights_revision": ""
+ },
+ "schema": "mao.w8.candidate/1.0.0"
+}

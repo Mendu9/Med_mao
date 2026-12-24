@@ -1,0 +1,11 @@
+# Self-hosted API image extra, on top of requirements.lock.txt. GENERATED -- do not edit by hand.
+#
+#   uv pip compile - --python-version 3.12 --python-platform x86_64-unknown-linux-gnu \
+#       --generate-hashes --only-binary :all:        # input: gunicorn>=21.2
+#
+# uv 0.12.3, resolved 2026-12-08 (UTC). The API image (root Dockerfile) runs gunicorn with uvicorn
+# workers; the Space image does not use this file.
+-r requirements.lock.txt
+gunicorn==27.0.1 \
+    --hash=sha256:378b26b9a38adcf4592f28828233c1716acc55e833ea06bf48719782efaa0d10 \
+    --hash=sha256:b1514965361c8b7e8107a80aa2a92636878df1ccfac6dd204a676426e04d9e3e

@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Any
+from urllib.parse import urlsplit
 
 logger = logging.getLogger(__name__)
 
@@ -112,6 +112,37 @@ def _ddg_search(query: str, num_results: int) -> list[dict[str, str]]:
     return results  # already has title/href/body keys
 
 
+#: The only sites a web result may come from (owner, P04G): public-health bodies and journals. A domain
+#: covers its subdomains. Short on purpose; add to it by review.
+TRUSTED_SITES = (
+    "nih.gov", "cdc.gov", "fda.gov", "ahrq.gov", "who.int", "nhs.uk", "nice.org.uk", "ema.europa.eu",
+    "cochrane.org", "cochranelibrary.com", "uspreventiveservicestaskforce.org",
+    "nejm.org", "thelancet.com", "bmj.com", "jamanetwork.com", "acpjournals.org", "ahajournals.org",
+    "neurology.org", "nature.com", "plos.org", "biomedcentral.com",
+)
+
+
+def _is_trusted(href: object) -> bool:
+    """Whether a result is an https page of a trusted site. Whole domain labels, never a substring.
+
+    No user name, backslash or port but https's own: with any of them a browser may open another site than the
+    one parsed here. The host is compared IDNA-encoded, so a look-alike Unicode name is its xn-- form.
+    """
+    if not isinstance(href, str):
+        return False
+    if any(ch.isspace() or not ch.isprintable() or ch == "\\" for ch in href):
+        return False
+    try:
+        parts = urlsplit(href)
+        port = parts.port
+        host = (parts.hostname or "").encode("idna").decode("ascii").lower()
+    except (ValueError, UnicodeError):
+        return False
+    if parts.scheme.lower() != "https" or parts.username is not None or "@" in parts.netloc or port not in (None, 443):
+        return False
+    return bool(host) and any(host == site or host.endswith(f".{site}") for site in TRUSTED_SITES)
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -132,6 +163,25 @@ def web_search(query: str, num_results: int = 5) -> list[dict[str, str]]:
         List of dicts with keys ``title``, ``href``, ``body``.
         Returns ``[]`` if all providers fail -- never raises.
     """
+    # A-4. Authorised at the SINK, not at `_web_search_clinical`: that agent
+    # is one caller of this function, and an authorise() there would leave the
+    # next caller unguarded - the "missing call site on a second channel" shape
+    # this phase exists to end, and the shape history, audio and the ragas
+    # client each took in turn.
+    #
+    # This is also where the run-scoped identifier assertion runs. Without it a
+    # de-identification defect that put a patient's name into a retrieval query
+    # was refused on its way to the synthesis model and sent to the web-search
+    # provider without comment.
+    from mao.safety.public_notice import on_public_space
+
+    if on_public_space():
+        # The public demo answers from the library only, so a visitor's question never leaves (owner, 2026-12-13).
+        return []
+    from mao.trust.egress.sinks import authorise_web_search
+
+    authorise_web_search(query)
+
     import mao.core.web_search as _self
     _providers = [
         ("brave",      _self._brave_search),
@@ -140,12 +190,13 @@ def web_search(query: str, num_results: int = 5) -> list[dict[str, str]]:
     ]
     for name, fn in _providers:
         try:
-            results = fn(query, num_results)
+            # Ask for more than are wanted: most results are not from a trusted site.
+            found = fn(query, max(num_results, 10)) or []
+            results = [r for r in found if _is_trusted(r.get("href"))][:num_results]
             if results:
                 logger.debug(
-                    "web_search: provider=%s query=%r results=%d",
+                    "web_search: provider=%s results=%d",
                     name,
-                    query[:60],
                     len(results),
                 )
                 return results
@@ -153,9 +204,10 @@ def web_search(query: str, num_results: int = 5) -> list[dict[str, str]]:
             # API key not configured -- skip silently (expected path)
             pass
         except Exception as exc:
-            logger.warning("web_search provider %s failed: %s", name, exc)
+            # Not the exception's text: it quotes the URL, which holds the query and the key.
+            logger.warning("web_search provider %s failed: %s", name, type(exc).__name__)
 
-    logger.warning("web_search: all providers failed for query %r", query[:60])
+    logger.warning("web_search: no provider returned a trusted page")
     return []
 
 

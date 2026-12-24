@@ -1,0 +1,1585 @@
+{
+  "schema": "mao.eval.run_record/1.0.0",
+  "benchmark_id": "mao-retrieval-benchmark-v1",
+  "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+  "provenance_branch": "declared_corpus_derivation",
+  "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+  "subset": {
+    "subset_id": "sorted-id-prefix/44+16@1",
+    "definition": "the first N query_ids of each split in ascending lexicographic order: 44 of 420 tuning and 16 of 157 held_out. query_id is 'c5_' + sha256 of the query's content, so this order is independent of subject, length and corpus position. Reproduce with mao.eval.run_record.QuerySubset.stratified_id_prefix(load_benchmark(...), n_tuning=44, n_held_out=16).",
+    "source_benchmark_id": "mao-retrieval-benchmark-v1",
+    "source_fingerprint": "06356b9a123863304f53c8d7dfc017d299011ff4c9e214c34665bf8a14b32094",
+    "is_full": false,
+    "n_measured": 60,
+    "n_available": 577,
+    "query_ids": [
+      "c5_022ce5001dc69edc3016b81766fe4079dde4be56f4a2540533636b3c6c2c3a13",
+      "c5_02afef7d6d38b6ef1cffd98720f4b192b2c916831ff23ed478a552ef153589ef",
+      "c5_03a0634d5f55fda0341e91e4cc8335296309b6e29fece079525651310dc56761",
+      "c5_043287d3a36982503133fda09abe95500abab30b1b951f9f51f3628d17e37797",
+      "c5_0568f60732ea54499a0b7957c2cce757e9d417af4bf27cdd2253eddc04c37b4d",
+      "c5_05a3e673a82f33a4ac48737c90bd1475bd447f9d86bcd139d8e2c8fe0a9a8e58",
+      "c5_060b131646d68d3e6d11d98c2f7c334d88bd70d48e3a3cd624f52b835f76d8b4",
+      "c5_065870bd086be9adf58fb81cdea8fabc93abc70f058c76b8e93bf4e46ee1b31e",
+      "c5_06c6512b6005d000ccd997e9cae54a1607458017c90603c795701f6b01519343",
+      "c5_06ea2634cd2597d490350ca9cc50d78c437e7e6ca75016fa85ea0ed4fdcf8f12",
+      "c5_07b89f3f89d0d4da937abb6867116653fd07cd9fcea2d3f943bcaad12fcdf925",
+      "c5_07c6b70688d1d380fa083429aac08c07a727b8489a60b00702e7f3e514a6754b",
+      "c5_07cb2efa425e1734905a0032d344b91a5240eb423d91e1316a684a99bc904201",
+      "c5_07d1c6d1fa24938ba490a8ca6923dc7c2b061c2e0fadbd060814da86cf0859ac",
+      "c5_0880f45b29ec0afb147bc7d80952723527fa0a76518c4a1159b035a6e93f4531",
+      "c5_08dfe0aeccf980372766ace1c878819c37141a0d58c36dc0a82884f1ced5e092",
+      "c5_09187132d90cb9bd492ea656f5c7195dc9bbfe439d63660c0d14b1faa09d72b1",
+      "c5_09ca1d4fb9a1485be7cfa01dbc8279c5bfb3edef7d8f6c7e9b9eecb6d0d153a7",
+      "c5_0a059d8dcb147cf63ed729091a2c01239ebc29f08c149cfe795ba591d402892a",
+      "c5_0a3e20edcec2dc16d2602556cad099fdeb29b2323b5ff52d7744fe13190a4b39",
+      "c5_0a57e4c4da92bd9ba141fd3711e6f6443a69a99a6c2147b7e1abca6fc8918381",
+      "c5_0ac6c0d3c9914e1474741bcbc5632a3040c6f115c7e7f268c94f06b9cce155f6",
+      "c5_0b5c5f50912ecfa0a7ff5c77bf4dceb51d1dcaff3f21da15436815304aa1da03",
+      "c5_0b73878f47af4a5bb4c470cb4be088fc4e669521c4ff8c1d622875d16e0b3aca",
+      "c5_0bce08fb08a8ce9a5f1fde81f5fc55b37cb4cd9072c051893025ce4bf13e06c3",
+      "c5_0cb49541e5d5f146b28be3ddeadb517b438acf4fcd5838e7d5aa5a6f1b942c15",
+      "c5_0db1857ec9458b061639a5257df8e9fc07fe02d41b576bf365433265861b22ba",
+      "c5_0dce13f36d3be84cb2c91472ccbe22c381b5fc0512e2228cfc05a7d86b7f0a93",
+      "c5_0e5dd7e7f780041ffcd10b38c5370ba3d0fb9c001f9f06faa68cb76621e49e7a",
+      "c5_0edbb748faccba64f86f8a38bb0838416abb16e8eb8323a7347c47408af428b6",
+      "c5_0f593e744131398041997f9e138f8abb87bcf990483120f2f9f54b3c9031e7a4",
+      "c5_0f910b3f3c7544a8109eb15776e8ce94bd4edfc4379c4d0b3bce1f3de8c656ad",
+      "c5_0fba73e0c6d06c6b8c21030a818339264382739a392da706ae63c0e9a275b931",
+      "c5_0ff68086c4193225064240ce0f4e57bc7625099301f34f8bdc329970586f7d08",
+      "c5_10259fbb3caf2e395d79fdc6e3817b0291e3b616eda4655d5693db590d8fd493",
+      "c5_10eaef9f486757bc9192a7026e4d20965293b867df8a3427daa5a6eb66b1b1b4",
+      "c5_113874991bdb8b1e15e9b9dee49228d039002d5be313c22c0cf5ae38dd3ad0bc",
+      "c5_11b1617b903dba222c108f5de2e46ffdd94cd4760776319c17eedc41c26bd8dc",
+      "c5_12701a37e864330f0c85267509cb4a79a43fa3bb273f9d5b74b4f73b9ead1a3f",
+      "c5_13915c09c0a3aad7e4645eacc89e39495f11cad15f3709fae7175b3bfd7f3bff",
+      "c5_13cdb374bad3ac622c68fec4102c17204cd91167a1506a41fa83a2cae7f81f84",
+      "c5_13f9ba91c3b51da03fe01abe1e60391107575114ef8f6f2ae6186ece4b74e20e",
+      "c5_143a185ae9b63b896a83114c0200d3fb928e65a71d59dd2056157948dceb3a97",
+      "c5_144195f679eb2ee73c00d8c566c92d4e7eb858953331799c96b6455d57572ef5",
+      "c5_15e1c96ff7484566a776aa77dfb550c8a5a0517c5475efedbe7c2096d0a0c264",
+      "c5_163a1b71a89c3818c98a88db6b0cd2b60c8dd46434f78151eff98e11a800a527",
+      "c5_1693dafbe30139c7468af990d63bf2878d9a1a28694b9b23fdb8104a9181d34b",
+      "c5_171d0b1291b5c33cb9e7e41090128efc804abb81b1a40f14812c899b7d907f16",
+      "c5_1723d30fdd21fc6789097aab8995a66c26f38e628995c00c8bdc126aa5454e0d",
+      "c5_17782d527ded0215dfb2915c8e8bbfdad72c15e084eaffbb4a3256683696c83f",
+      "c5_17b2c196b900f437c23b0567a1d98efd2940966722ba75d8398e0cfa5cb57c67",
+      "c5_181fa77ac1c33531abc919ef216d21ce33ca874f5900f4b07919e350d867487b",
+      "c5_18651aab7cf1db9bdfdfe1dab42ff31708ff9d508e4f81d346a46e6eb192a10c",
+      "c5_187467ed1dd542f8b2ad0e803470e89bf81e90b34ee9d22bffa9bd0c5b980b8a",
+      "c5_189c609619d8fd78fa2f166a4ea7e75bfe80816adbd41c51b3b3bf2e6a030121",
+      "c5_18d6282d11444a2de2b46f0495c3341a265e6aa1739942fbc8e1b65349e88b8f",
+      "c5_1931b73d48a4acf9d52501f767869f1c06c6731933e27d648515cbd9b9e17cb0",
+      "c5_1969fea0ad4d1413338a1e93b8c375d9c1f82a19e290769db42935b45530f4cb",
+      "c5_1af519156f402b2f94706d783e34820a09234771db3b6aa13afa0cda3edbae25",
+      "c5_1dd7c8c92505335832149d91c662802c199751f80d177a2ada8b050c0993cc7f"
+    ]
+  },
+  "provenance": {
+    "corpus": {
+      "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+      "documents_parquet_sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+    },
+    "chunker": {
+      "chunker_id": "whole-document@1.0.0",
+      "parameters": {
+        "granularity": "whole-document",
+        "span_source": "doc_char_count"
+      }
+    },
+    "embedding": {
+      "model_id": "NeuML/pubmedbert-base-embeddings",
+      "revision": "unpinned",
+      "dimension": 768,
+      "normalization": "cosine-normalised"
+    },
+    "index_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+    "index_manifest_checksums": {
+      "chunk": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+      "graph": "24a5cc2b0f7402e6b182d31e05c427100ebcd96849dc9afb5cc9eff25029ff57",
+      "sparse": "80a8dd69c7e8345fa3af2590a52518a2269b9930e9758d6e76b4fee4a8630922",
+      "vector": "02e79b7ce96e1010c74db7817d4b14ee09176246c5f5b2eb015fc4688ba0e971"
+    },
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "tokenizer_id": "lowercase-whitespace@1.0.0"
+    },
+    "rrf": {
+      "k": 60,
+      "list_weights": {
+        "dense": 1.0,
+        "sparse": 1.0
+      }
+    },
+    "reranker": {
+      "model_id": "BAAI/bge-reranker-v2-m3",
+      "revision": "unpinned",
+      "top_n": 20,
+      "top_k": 5,
+      "enabled": true
+    },
+    "seed": 20260916,
+    "library_versions": {
+      "python": "3.10.10",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "torch": "2.9.1",
+      "sentence_transformers": "5.4.1",
+      "rank_bm25": "0.2.2",
+      "qdrant_client": "1.17.1",
+      "networkx": "3.4.2",
+      "numpy": "1.26.4",
+      "FlagEmbedding": "1.4.0",
+      "transformers": "4.57.1"
+    },
+    "device": "cpu",
+    "threads": {
+      "OMP_NUM_THREADS": "4",
+      "torch_num_threads": 4
+    },
+    "git_sha": "f736ce55d9406dc7f1dc2508f5c4ff1977434af1-dirty"
+  },
+  "stages": {
+    "fusion": {
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+      "generator_version": "mao.eval.benchmark_generation/1.0.0",
+      "corpus_revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+      "provenance_branch": "declared_corpus_derivation",
+      "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "stage": "fusion",
+      "index_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+      "cost": {
+        "stage": "fusion",
+        "p50_latency_ms": 6722.15590000269,
+        "p95_latency_ms": 9637.051099998644,
+        "peak_rss_bytes": 5223690240,
+        "cpu_seconds_per_query": 675.7921875,
+        "n_observations": 60
+      },
+      "notes": [],
+      "primary": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "secondary": [
+        "mrr_at_10",
+        "precision_at_10",
+        "average_precision"
+      ],
+      "splits": [
+        {
+          "split": "tuning",
+          "n_queries": 44,
+          "metrics": [
+            {
+              "metric": "ndcg_at_10",
+              "mean": 0.660042114849661,
+              "ci_low": 0.5963627772663659,
+              "ci_high": 0.7172268960539097,
+              "n": 44
+            },
+            {
+              "metric": "recall_at_50",
+              "mean": 0.36086274891306974,
+              "ci_low": 0.29288940149118575,
+              "ci_high": 0.4287866682572327,
+              "n": 44
+            },
+            {
+              "metric": "mrr_at_10",
+              "mean": 0.8693181818181818,
+              "ci_low": 0.7840909090909091,
+              "ci_high": 0.9431818181818182,
+              "n": 44
+            },
+            {
+              "metric": "precision_at_10",
+              "mean": 0.2636363636363636,
+              "ci_low": 0.21590909090909086,
+              "ci_high": 0.31363636363636355,
+              "n": 44
+            },
+            {
+              "metric": "average_precision",
+              "mean": 0.23928095402217808,
+              "ci_low": 0.18199860004077636,
+              "ci_high": 0.30437128336018743,
+              "n": 44
+            }
+          ],
+          "per_query": [
+            {
+              "query_id": "c5_022ce5001dc69edc3016b81766fe4079dde4be56f4a2540533636b3c6c2c3a13",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7673012580343026,
+              "recall_at_50": 0.4,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.6,
+              "average_precision": 0.3006167476351889
+            },
+            {
+              "query_id": "c5_02afef7d6d38b6ef1cffd98720f4b192b2c916831ff23ed478a552ef153589ef",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.45557301175161224,
+              "recall_at_50": 0.3,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.2,
+              "average_precision": 0.10153846153846154
+            },
+            {
+              "query_id": "c5_043287d3a36982503133fda09abe95500abab30b1b951f9f51f3628d17e37797",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.5651169345917492,
+              "recall_at_50": 0.2,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.07636311514572383
+            },
+            {
+              "query_id": "c5_0568f60732ea54499a0b7957c2cce757e9d417af4bf27cdd2253eddc04c37b4d",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.35208748078003876,
+              "recall_at_50": 0.25,
+              "mrr_at_10": 0.25,
+              "precision_at_10": 0.3,
+              "average_precision": 0.08103896103896104
+            },
+            {
+              "query_id": "c5_05a3e673a82f33a4ac48737c90bd1475bd447f9d86bcd139d8e2c8fe0a9a8e58",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.5502861376031063,
+              "recall_at_50": 0.28,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.10528502415458936
+            },
+            {
+              "query_id": "c5_060b131646d68d3e6d11d98c2f7c334d88bd70d48e3a3cd624f52b835f76d8b4",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.6288638622123505,
+              "recall_at_50": 0.2,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.4,
+              "average_precision": 0.12805128205128205
+            },
+            {
+              "query_id": "c5_065870bd086be9adf58fb81cdea8fabc93abc70f058c76b8e93bf4e46ee1b31e",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.722943544512098,
+              "recall_at_50": 0.45454545454545453,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.18302873596991243
+            },
+            {
+              "query_id": "c5_06c6512b6005d000ccd997e9cae54a1607458017c90603c795701f6b01519343",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.8232468465091469,
+              "recall_at_50": 0.5,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.5,
+              "average_precision": 0.32505611672278334
+            },
+            {
+              "query_id": "c5_06ea2634cd2597d490350ca9cc50d78c437e7e6ca75016fa85ea0ed4fdcf8f12",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.6913286673492054,
+              "recall_at_50": 0.38461538461538464,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.13723522853957637
+            },
+            {
+              "query_id": "c5_07b89f3f89d0d4da937abb6867116653fd07cd9fcea2d3f943bcaad12fcdf925",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.029920149986363682,
+              "recall_at_50": 0.07692307692307693,
+              "mrr_at_10": 0.125,
+              "precision_at_10": 0.1,
+              "average_precision": 0.009615384615384616
+            },
+            {
+              "query_id": "c5_07cb2efa425e1734905a0032d344b91a5240eb423d91e1316a684a99bc904201",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.7215146427648107,
+              "recall_at_50": 0.36363636363636365,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.4,
+              "average_precision": 0.23030794962613144
+            },
+            {
+              "query_id": "c5_07d1c6d1fa24938ba490a8ca6923dc7c2b061c2e0fadbd060814da86cf0859ac",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7346799298483935,
+              "recall_at_50": 0.3,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.1875
+            },
+            {
+              "query_id": "c5_09ca1d4fb9a1485be7cfa01dbc8279c5bfb3edef7d8f6c7e9b9eecb6d0d153a7",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.6463921232793812,
+              "recall_at_50": 0.23076923076923078,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.16826923076923078
+            },
+            {
+              "query_id": "c5_0a059d8dcb147cf63ed729091a2c01239ebc29f08c149cfe795ba591d402892a",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.2205887326600106,
+              "recall_at_50": 0.25,
+              "mrr_at_10": 0.25,
+              "precision_at_10": 0.1,
+              "average_precision": 0.03988489109456851
+            },
+            {
+              "query_id": "c5_0a3e20edcec2dc16d2602556cad099fdeb29b2323b5ff52d7744fe13190a4b39",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.7781697738814786,
+              "recall_at_50": 0.42857142857142855,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.2648809523809524
+            },
+            {
+              "query_id": "c5_0a57e4c4da92bd9ba141fd3711e6f6443a69a99a6c2147b7e1abca6fc8918381",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.7130520183626649,
+              "recall_at_50": 0.21739130434782608,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.1512183468705208
+            },
+            {
+              "query_id": "c5_0b5c5f50912ecfa0a7ff5c77bf4dceb51d1dcaff3f21da15436815304aa1da03",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.24016774879636688,
+              "recall_at_50": 0.17391304347826086,
+              "mrr_at_10": 0.125,
+              "precision_at_10": 0.2,
+              "average_precision": 0.0276001705029838
+            },
+            {
+              "query_id": "c5_0b73878f47af4a5bb4c470cb4be088fc4e669521c4ff8c1d622875d16e0b3aca",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.3231566523156414,
+              "recall_at_50": 0.08333333333333333,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.1,
+              "average_precision": 0.0248015873015873
+            },
+            {
+              "query_id": "c5_0bce08fb08a8ce9a5f1fde81f5fc55b37cb4cd9072c051893025ce4bf13e06c3",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.7988203937214852,
+              "recall_at_50": 0.75,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.6875
+            },
+            {
+              "query_id": "c5_0cb49541e5d5f146b28be3ddeadb517b438acf4fcd5838e7d5aa5a6f1b942c15",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7948458860170748,
+              "recall_at_50": 0.4,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.5,
+              "average_precision": 0.22560846560846562
+            },
+            {
+              "query_id": "c5_0dce13f36d3be84cb2c91472ccbe22c381b5fc0512e2228cfc05a7d86b7f0a93",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.5929480429089233,
+              "recall_at_50": 0.13636363636363635,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.06277056277056277
+            },
+            {
+              "query_id": "c5_0edbb748faccba64f86f8a38bb0838416abb16e8eb8323a7347c47408af428b6",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.9173194127129571,
+              "recall_at_50": 0.5,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.5
+            },
+            {
+              "query_id": "c5_0f593e744131398041997f9e138f8abb87bcf990483120f2f9f54b3c9031e7a4",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7113347361650856,
+              "recall_at_50": 0.09523809523809523,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.07936507936507936
+            },
+            {
+              "query_id": "c5_0fba73e0c6d06c6b8c21030a818339264382739a392da706ae63c0e9a275b931",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.4896880084489591,
+              "recall_at_50": 0.5833333333333334,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.5,
+              "average_precision": 0.338510101010101
+            },
+            {
+              "query_id": "c5_10259fbb3caf2e395d79fdc6e3817b0291e3b616eda4655d5693db590d8fd493",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.3856158205051868,
+              "recall_at_50": 0.1724137931034483,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.3,
+              "average_precision": 0.06617405582922825
+            },
+            {
+              "query_id": "c5_11b1617b903dba222c108f5de2e46ffdd94cd4760776319c17eedc41c26bd8dc",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.9008932381035897,
+              "recall_at_50": 0.6,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.55
+            },
+            {
+              "query_id": "c5_12701a37e864330f0c85267509cb4a79a43fa3bb273f9d5b74b4f73b9ead1a3f",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.9173194127129571,
+              "recall_at_50": 0.5,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.5
+            },
+            {
+              "query_id": "c5_13915c09c0a3aad7e4645eacc89e39495f11cad15f3709fae7175b3bfd7f3bff",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7902568123551509,
+              "recall_at_50": 0.42857142857142855,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.2261904761904762
+            },
+            {
+              "query_id": "c5_144195f679eb2ee73c00d8c566c92d4e7eb858953331799c96b6455d57572ef5",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 1.0,
+              "recall_at_50": 1.0,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 1.0
+            },
+            {
+              "query_id": "c5_15e1c96ff7484566a776aa77dfb550c8a5a0517c5475efedbe7c2096d0a0c264",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.6826275046483432,
+              "recall_at_50": 0.1111111111111111,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.1111111111111111
+            },
+            {
+              "query_id": "c5_1693dafbe30139c7468af990d63bf2878d9a1a28694b9b23fdb8104a9181d34b",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7781697738814786,
+              "recall_at_50": 0.7142857142857143,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.3796203796203796
+            },
+            {
+              "query_id": "c5_171d0b1291b5c33cb9e7e41090128efc804abb81b1a40f14812c899b7d907f16",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.9199167396645014,
+              "recall_at_50": 0.7058823529411765,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.8,
+              "average_precision": 0.5555046260928612
+            },
+            {
+              "query_id": "c5_1723d30fdd21fc6789097aab8995a66c26f38e628995c00c8bdc126aa5454e0d",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.577431406587404,
+              "recall_at_50": 0.2692307692307692,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.4,
+              "average_precision": 0.1738927738927739
+            },
+            {
+              "query_id": "c5_17782d527ded0215dfb2915c8e8bbfdad72c15e084eaffbb4a3256683696c83f",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.8609101556836468,
+              "recall_at_50": 0.3333333333333333,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.3333333333333333
+            },
+            {
+              "query_id": "c5_17b2c196b900f437c23b0567a1d98efd2940966722ba75d8398e0cfa5cb57c67",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7561679888077778,
+              "recall_at_50": 0.2857142857142857,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.4,
+              "average_precision": 0.15376984126984125
+            },
+            {
+              "query_id": "c5_181fa77ac1c33531abc919ef216d21ce33ca874f5900f4b07919e350d867487b",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.6895204623749274,
+              "recall_at_50": 0.3548387096774194,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.6,
+              "average_precision": 0.27809018938051194
+            },
+            {
+              "query_id": "c5_18651aab7cf1db9bdfdfe1dab42ff31708ff9d508e4f81d346a46e6eb192a10c",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.7277614764279108,
+              "recall_at_50": 0.4,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.3
+            },
+            {
+              "query_id": "c5_187467ed1dd542f8b2ad0e803470e89bf81e90b34ee9d22bffa9bd0c5b980b8a",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.8609101556836468,
+              "recall_at_50": 0.3333333333333333,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.3333333333333333
+            },
+            {
+              "query_id": "c5_189c609619d8fd78fa2f166a4ea7e75bfe80816adbd41c51b3b3bf2e6a030121",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.047619047619047616,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.047619047619047616
+            },
+            {
+              "query_id": "c5_18d6282d11444a2de2b46f0495c3341a265e6aa1739942fbc8e1b65349e88b8f",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.7822575827866779,
+              "recall_at_50": 0.4,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.22000000000000003
+            },
+            {
+              "query_id": "c5_1931b73d48a4acf9d52501f767869f1c06c6731933e27d648515cbd9b9e17cb0",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.595914108378674,
+              "recall_at_50": 0.08695652173913043,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.08695652173913043
+            },
+            {
+              "query_id": "c5_1969fea0ad4d1413338a1e93b8c375d9c1f82a19e290769db42935b45530f4cb",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.9173194127129571,
+              "recall_at_50": 1.0,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.5434782608695652
+            },
+            {
+              "query_id": "c5_1af519156f402b2f94706d783e34820a09234771db3b6aa13afa0cda3edbae25",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.49372066248188934,
+              "recall_at_50": 0.2857142857142857,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.3,
+              "average_precision": 0.10006025398665212
+            },
+            {
+              "query_id": "c5_1dd7c8c92505335832149d91c662802c199751f80d177a2ada8b050c0993cc7f",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.4718819239544125,
+              "recall_at_50": 0.2903225806451613,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.1331813779955435
+            }
+          ]
+        },
+        {
+          "split": "held_out",
+          "n_queries": 16,
+          "metrics": [
+            {
+              "metric": "ndcg_at_10",
+              "mean": 0.6476980239194625,
+              "ci_low": 0.566920483226956,
+              "ci_high": 0.728334811565913,
+              "n": 16
+            },
+            {
+              "metric": "recall_at_50",
+              "mean": 0.4047707991387865,
+              "ci_low": 0.31141778791892744,
+              "ci_high": 0.5182016982420208,
+              "n": 16
+            },
+            {
+              "metric": "mrr_at_10",
+              "mean": 0.90625,
+              "ci_low": 0.8125,
+              "ci_high": 1.0,
+              "n": 16
+            },
+            {
+              "metric": "precision_at_10",
+              "mean": 0.29375,
+              "ci_low": 0.20625000000000004,
+              "ci_high": 0.38750000000000007,
+              "n": 16
+            },
+            {
+              "metric": "average_precision",
+              "mean": 0.25509345854894094,
+              "ci_low": 0.1713529282459106,
+              "ci_high": 0.37653190447545287,
+              "n": 16
+            }
+          ],
+          "per_query": [
+            {
+              "query_id": "c5_03a0634d5f55fda0341e91e4cc8335296309b6e29fece079525651310dc56761",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.7123238925342765,
+              "recall_at_50": 0.4,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.5,
+              "average_precision": 0.2314285714285714
+            },
+            {
+              "query_id": "c5_07c6b70688d1d380fa083429aac08c07a727b8489a60b00702e7f3e514a6754b",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 0.5907517624444977,
+              "recall_at_50": 0.6666666666666666,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.2,
+              "average_precision": 0.3
+            },
+            {
+              "query_id": "c5_0880f45b29ec0afb147bc7d80952723527fa0a76518c4a1159b035a6e93f4531",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.6913286673492054,
+              "recall_at_50": 0.2857142857142857,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.108501221001221
+            },
+            {
+              "query_id": "c5_08dfe0aeccf980372766ace1c878819c37141a0d58c36dc0a82884f1ced5e092",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.8679068258449056,
+              "recall_at_50": 0.75,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.4431818181818182
+            },
+            {
+              "query_id": "c5_09187132d90cb9bd492ea656f5c7195dc9bbfe439d63660c0d14b1faa09d72b1",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.6219068507082508,
+              "recall_at_50": 0.2903225806451613,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.6,
+              "average_precision": 0.16423963133640554
+            },
+            {
+              "query_id": "c5_0ac6c0d3c9914e1474741bcbc5632a3040c6f115c7e7f268c94f06b9cce155f6",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.32585993618303466,
+              "recall_at_50": 0.13333333333333333,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.2,
+              "average_precision": 0.04666666666666666
+            },
+            {
+              "query_id": "c5_0db1857ec9458b061639a5257df8e9fc07fe02d41b576bf365433265861b22ba",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 0.8176035833928883,
+              "recall_at_50": 0.25,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.25
+            },
+            {
+              "query_id": "c5_0e5dd7e7f780041ffcd10b38c5370ba3d0fb9c001f9f06faa68cb76621e49e7a",
+              "domain": "stroke",
+              "split": "held_out",
+              "ndcg_at_10": 0.5947296613831097,
+              "recall_at_50": 0.375,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.5,
+              "average_precision": 0.2520731209150327
+            },
+            {
+              "query_id": "c5_0f910b3f3c7544a8109eb15776e8ce94bd4edfc4379c4d0b3bce1f3de8c656ad",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 1.0,
+              "recall_at_50": 1.0,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 1.0
+            },
+            {
+              "query_id": "c5_0ff68086c4193225064240ce0f4e57bc7625099301f34f8bdc329970586f7d08",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 0.5635798786858246,
+              "recall_at_50": 0.375,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.16159828697560896
+            },
+            {
+              "query_id": "c5_10eaef9f486757bc9192a7026e4d20965293b867df8a3427daa5a6eb66b1b1b4",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 0.5155918436277885,
+              "recall_at_50": 0.2962962962962963,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.7,
+              "average_precision": 0.21349973161567365
+            },
+            {
+              "query_id": "c5_113874991bdb8b1e15e9b9dee49228d039002d5be313c22c0cf5ae38dd3ad0bc",
+              "domain": "stroke",
+              "split": "held_out",
+              "ndcg_at_10": 0.8254888030554683,
+              "recall_at_50": 0.4,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.27999999999999997
+            },
+            {
+              "query_id": "c5_13cdb374bad3ac622c68fec4102c17204cd91167a1506a41fa83a2cae7f81f84",
+              "domain": "stroke",
+              "split": "held_out",
+              "ndcg_at_10": 0.39770775208181913,
+              "recall_at_50": 0.3181818181818182,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.4,
+              "average_precision": 0.1975078069505314
+            },
+            {
+              "query_id": "c5_13f9ba91c3b51da03fe01abe1e60391107575114ef8f6f2ae6186ece4b74e20e",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.5701515962816698,
+              "recall_at_50": 0.17391304347826086,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.07367149758454107
+            },
+            {
+              "query_id": "c5_143a185ae9b63b896a83114c0200d3fb928e65a71d59dd2056157948dceb3a97",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.5431738323726484,
+              "recall_at_50": 0.3333333333333333,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.1,
+              "average_precision": 0.16666666666666666
+            },
+            {
+              "query_id": "c5_163a1b71a89c3818c98a88db6b0cd2b60c8dd46434f78151eff98e11a800a527",
+              "domain": "stroke",
+              "split": "held_out",
+              "ndcg_at_10": 0.725063496766012,
+              "recall_at_50": 0.42857142857142855,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.19246031746031747
+            }
+          ]
+        }
+      ]
+    },
+    "rerank": {
+      "benchmark_id": "mao-retrieval-benchmark-v1",
+      "benchmark_fingerprint": "ed84ace6d0b51cb599713520d093ba980069fa4dc36f5a5425ca6a4aeca72c6c",
+      "generator_version": "mao.eval.benchmark_generation/1.0.0",
+      "corpus_revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+      "provenance_branch": "declared_corpus_derivation",
+      "known_bias": "DERIVED BENCHMARK — READ BEFORE TRUSTING A BAKE-OFF RUN ON IT. Every query is the verbatim title of the corpus document it is judged grade-3 against, because no public IR set overlapped Corpus V1: BioASQ 11b (4,719 queries, 40,221 gold PMIDs), RAGGED/BioASQ (3,837 queries, 28,123 gold PMIDs), BeIR/nfcorpus (2,913 queries) and BeIR/trec-covid (50 queries) each yielded 0 queries retaining an in-corpus relevant document. A title query shares vocabulary with its own document, so this set SYSTEMATICALLY FAVOURS LEXICAL RETRIEVAL (BM25) OVER DENSE RETRIEVAL, and the grade-2/grade-1 judgments, found by title-term overlap, inherit the same bias. Two facts bound it: the title occurs verbatim in the body text of only 3 of 584 documents, and the grading reads titles while retrieval scores body text. Treat a BM25-versus-dense comparison on this set as indicative only, and replace branch (b) with clinician-supplied or public-set queries before treating one as settled.",
+      "stage": "rerank",
+      "index_manifest_checksum": "bc697902016a55e1f4183f973b8d5db12d10d33a468c31de1b755afaa574eb52",
+      "cost": {
+        "stage": "rerank",
+        "p50_latency_ms": 175549.79520000052,
+        "p95_latency_ms": 201084.45100000245,
+        "peak_rss_bytes": 5223690240,
+        "cpu_seconds_per_query": 675.7921875,
+        "n_observations": 60
+      },
+      "notes": [],
+      "primary": [
+        "ndcg_at_10",
+        "recall_at_50"
+      ],
+      "secondary": [
+        "mrr_at_10",
+        "precision_at_10",
+        "average_precision"
+      ],
+      "splits": [
+        {
+          "split": "tuning",
+          "n_queries": 44,
+          "metrics": [
+            {
+              "metric": "ndcg_at_10",
+              "mean": 0.6181713639390642,
+              "ci_low": 0.5595013019240626,
+              "ci_high": 0.6728073749928245,
+              "n": 44
+            },
+            {
+              "metric": "recall_at_50",
+              "mean": 0.14985991993242906,
+              "ci_low": 0.10211729386138702,
+              "ci_high": 0.2079284465461584,
+              "n": 44
+            },
+            {
+              "metric": "mrr_at_10",
+              "mean": 0.9507575757575758,
+              "ci_low": 0.8863636363636364,
+              "ci_high": 1.0,
+              "n": 44
+            },
+            {
+              "metric": "precision_at_10",
+              "mean": 0.12045454545454545,
+              "ci_low": 0.1068181818181818,
+              "ci_high": 0.13636363636363635,
+              "n": 44
+            },
+            {
+              "metric": "average_precision",
+              "mean": 0.14787048515323997,
+              "ci_low": 0.1004344413600943,
+              "ci_high": 0.2053701456461747,
+              "n": 44
+            }
+          ],
+          "per_query": [
+            {
+              "query_id": "c5_022ce5001dc69edc3016b81766fe4079dde4be56f4a2540533636b3c6c2c3a13",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.4847485107908111,
+              "recall_at_50": 0.04,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.04
+            },
+            {
+              "query_id": "c5_02afef7d6d38b6ef1cffd98720f4b192b2c916831ff23ed478a552ef153589ef",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.1,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.1
+            },
+            {
+              "query_id": "c5_043287d3a36982503133fda09abe95500abab30b1b951f9f51f3628d17e37797",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.5135916202248679,
+              "recall_at_50": 0.08,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.08
+            },
+            {
+              "query_id": "c5_0568f60732ea54499a0b7957c2cce757e9d417af4bf27cdd2253eddc04c37b4d",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.5856895499199543,
+              "recall_at_50": 0.1,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.08333333333333333
+            },
+            {
+              "query_id": "c5_05a3e673a82f33a4ac48737c90bd1475bd447f9d86bcd139d8e2c8fe0a9a8e58",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.4847485107908111,
+              "recall_at_50": 0.04,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.04
+            },
+            {
+              "query_id": "c5_060b131646d68d3e6d11d98c2f7c334d88bd70d48e3a3cd624f52b835f76d8b4",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.4847485107908111,
+              "recall_at_50": 0.04,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.04
+            },
+            {
+              "query_id": "c5_065870bd086be9adf58fb81cdea8fabc93abc70f058c76b8e93bf4e46ee1b31e",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.09090909090909091,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.09090909090909091
+            },
+            {
+              "query_id": "c5_06c6512b6005d000ccd997e9cae54a1607458017c90603c795701f6b01519343",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.6182154891363283,
+              "recall_at_50": 0.16666666666666666,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.16666666666666666
+            },
+            {
+              "query_id": "c5_06ea2634cd2597d490350ca9cc50d78c437e7e6ca75016fa85ea0ed4fdcf8f12",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.07692307692307693,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.07692307692307693
+            },
+            {
+              "query_id": "c5_07b89f3f89d0d4da937abb6867116653fd07cd9fcea2d3f943bcaad12fcdf925",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.0,
+              "recall_at_50": 0.0,
+              "mrr_at_10": 0.0,
+              "precision_at_10": 0.0,
+              "average_precision": 0.0
+            },
+            {
+              "query_id": "c5_07cb2efa425e1734905a0032d344b91a5240eb423d91e1316a684a99bc904201",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.6463921232793812,
+              "recall_at_50": 0.09090909090909091,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.09090909090909091
+            },
+            {
+              "query_id": "c5_07d1c6d1fa24938ba490a8ca6923dc7c2b061c2e0fadbd060814da86cf0859ac",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.1,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.1
+            },
+            {
+              "query_id": "c5_09ca1d4fb9a1485be7cfa01dbc8279c5bfb3edef7d8f6c7e9b9eecb6d0d153a7",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.6463921232793812,
+              "recall_at_50": 0.15384615384615385,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.15384615384615385
+            },
+            {
+              "query_id": "c5_0a059d8dcb147cf63ed729091a2c01239ebc29f08c149cfe795ba591d402892a",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.6219464277314924,
+              "recall_at_50": 0.08333333333333333,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.06944444444444443
+            },
+            {
+              "query_id": "c5_0a3e20edcec2dc16d2602556cad099fdeb29b2323b5ff52d7744fe13190a4b39",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.7262917889560466,
+              "recall_at_50": 0.14285714285714285,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.14285714285714285
+            },
+            {
+              "query_id": "c5_0a57e4c4da92bd9ba141fd3711e6f6443a69a99a6c2147b7e1abca6fc8918381",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.11713790998399086,
+              "recall_at_50": 0.043478260869565216,
+              "mrr_at_10": 0.3333333333333333,
+              "precision_at_10": 0.1,
+              "average_precision": 0.014492753623188404
+            },
+            {
+              "query_id": "c5_0b5c5f50912ecfa0a7ff5c77bf4dceb51d1dcaff3f21da15436815304aa1da03",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.5466435799252907,
+              "recall_at_50": 0.043478260869565216,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.043478260869565216
+            },
+            {
+              "query_id": "c5_0b73878f47af4a5bb4c470cb4be088fc4e669521c4ff8c1d622875d16e0b3aca",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.5121911757788761,
+              "recall_at_50": 0.041666666666666664,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.041666666666666664
+            },
+            {
+              "query_id": "c5_0bce08fb08a8ce9a5f1fde81f5fc55b37cb4cd9072c051893025ce4bf13e06c3",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.3053911985179794,
+              "recall_at_50": 0.25,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.25
+            },
+            {
+              "query_id": "c5_0cb49541e5d5f146b28be3ddeadb517b438acf4fcd5838e7d5aa5a6f1b942c15",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.06666666666666667,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.06666666666666667
+            },
+            {
+              "query_id": "c5_0dce13f36d3be84cb2c91472ccbe22c381b5fc0512e2228cfc05a7d86b7f0a93",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.5929480429089233,
+              "recall_at_50": 0.045454545454545456,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.045454545454545456
+            },
+            {
+              "query_id": "c5_0edbb748faccba64f86f8a38bb0838416abb16e8eb8323a7347c47408af428b6",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.9173194127129571,
+              "recall_at_50": 0.5,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.5
+            },
+            {
+              "query_id": "c5_0f593e744131398041997f9e138f8abb87bcf990483120f2f9f54b3c9031e7a4",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.047619047619047616,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.047619047619047616
+            },
+            {
+              "query_id": "c5_0fba73e0c6d06c6b8c21030a818339264382739a392da706ae63c0e9a275b931",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.08333333333333333,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.08333333333333333
+            },
+            {
+              "query_id": "c5_10259fbb3caf2e395d79fdc6e3817b0291e3b616eda4655d5693db590d8fd493",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.25899403311108593,
+              "recall_at_50": 0.034482758620689655,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.1,
+              "average_precision": 0.017241379310344827
+            },
+            {
+              "query_id": "c5_11b1617b903dba222c108f5de2e46ffdd94cd4760776319c17eedc41c26bd8dc",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7822575827866779,
+              "recall_at_50": 0.2,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.2
+            },
+            {
+              "query_id": "c5_12701a37e864330f0c85267509cb4a79a43fa3bb273f9d5b74b4f73b9ead1a3f",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.9173194127129571,
+              "recall_at_50": 0.5,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.5
+            },
+            {
+              "query_id": "c5_13915c09c0a3aad7e4645eacc89e39495f11cad15f3709fae7175b3bfd7f3bff",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7262917889560466,
+              "recall_at_50": 0.14285714285714285,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.14285714285714285
+            },
+            {
+              "query_id": "c5_144195f679eb2ee73c00d8c566c92d4e7eb858953331799c96b6455d57572ef5",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 1.0,
+              "recall_at_50": 1.0,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 1.0
+            },
+            {
+              "query_id": "c5_15e1c96ff7484566a776aa77dfb550c8a5a0517c5475efedbe7c2096d0a0c264",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.6826275046483432,
+              "recall_at_50": 0.1111111111111111,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.1111111111111111
+            },
+            {
+              "query_id": "c5_1693dafbe30139c7468af990d63bf2878d9a1a28694b9b23fdb8104a9181d34b",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.7262917889560466,
+              "recall_at_50": 0.14285714285714285,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.14285714285714285
+            },
+            {
+              "query_id": "c5_171d0b1291b5c33cb9e7e41090128efc804abb81b1a40f14812c899b7d907f16",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.5466435799252907,
+              "recall_at_50": 0.058823529411764705,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.058823529411764705
+            },
+            {
+              "query_id": "c5_1723d30fdd21fc6789097aab8995a66c26f38e628995c00c8bdc126aa5454e0d",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.46195802247311707,
+              "recall_at_50": 0.038461538461538464,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.038461538461538464
+            },
+            {
+              "query_id": "c5_17782d527ded0215dfb2915c8e8bbfdad72c15e084eaffbb4a3256683696c83f",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.8609101556836468,
+              "recall_at_50": 0.3333333333333333,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.3333333333333333
+            },
+            {
+              "query_id": "c5_17b2c196b900f437c23b0567a1d98efd2940966722ba75d8398e0cfa5cb57c67",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.07142857142857142,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.07142857142857142
+            },
+            {
+              "query_id": "c5_181fa77ac1c33531abc919ef216d21ce33ca874f5900f4b07919e350d867487b",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.48211418716413645,
+              "recall_at_50": 0.06451612903225806,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.05376344086021505
+            },
+            {
+              "query_id": "c5_18651aab7cf1db9bdfdfe1dab42ff31708ff9d508e4f81d346a46e6eb192a10c",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.6855809555403688,
+              "recall_at_50": 0.2,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.2
+            },
+            {
+              "query_id": "c5_187467ed1dd542f8b2ad0e803470e89bf81e90b34ee9d22bffa9bd0c5b980b8a",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.8609101556836468,
+              "recall_at_50": 0.3333333333333333,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.3333333333333333
+            },
+            {
+              "query_id": "c5_189c609619d8fd78fa2f166a4ea7e75bfe80816adbd41c51b3b3bf2e6a030121",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.047619047619047616,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.047619047619047616
+            },
+            {
+              "query_id": "c5_18d6282d11444a2de2b46f0495c3341a265e6aa1739942fbc8e1b65349e88b8f",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.7822575827866779,
+              "recall_at_50": 0.2,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.2
+            },
+            {
+              "query_id": "c5_1931b73d48a4acf9d52501f767869f1c06c6731933e27d648515cbd9b9e17cb0",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.5466435799252907,
+              "recall_at_50": 0.043478260869565216,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.043478260869565216
+            },
+            {
+              "query_id": "c5_1969fea0ad4d1413338a1e93b8c375d9c1f82a19e290769db42935b45530f4cb",
+              "domain": "general_health",
+              "split": "tuning",
+              "ndcg_at_10": 0.9173194127129571,
+              "recall_at_50": 0.5,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.5
+            },
+            {
+              "query_id": "c5_1af519156f402b2f94706d783e34820a09234771db3b6aa13afa0cda3edbae25",
+              "domain": "stroke",
+              "split": "tuning",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.047619047619047616,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.047619047619047616
+            },
+            {
+              "query_id": "c5_1dd7c8c92505335832149d91c662802c199751f80d177a2ada8b050c0993cc7f",
+              "domain": "alzheimers",
+              "split": "tuning",
+              "ndcg_at_10": 0.5179000913171685,
+              "recall_at_50": 0.0967741935483871,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.0967741935483871
+            }
+          ]
+        },
+        {
+          "split": "held_out",
+          "n_queries": 16,
+          "metrics": [
+            {
+              "metric": "ndcg_at_10",
+              "mean": 0.5894462277399699,
+              "ci_low": 0.4482972607838832,
+              "ci_high": 0.7170133927938388,
+              "n": 16
+            },
+            {
+              "metric": "recall_at_50",
+              "mean": 0.1866088209619065,
+              "ci_low": 0.093745350427065,
+              "ci_high": 0.3207311207311208,
+              "n": 16
+            },
+            {
+              "metric": "mrr_at_10",
+              "mean": 0.90625,
+              "ci_low": 0.75,
+              "ci_high": 1.0,
+              "n": 16
+            },
+            {
+              "metric": "precision_at_10",
+              "mean": 0.1125,
+              "ci_low": 0.08750000000000001,
+              "ci_high": 0.14375000000000004,
+              "n": 16
+            },
+            {
+              "metric": "average_precision",
+              "mean": 0.18366926919422974,
+              "ci_low": 0.09216028376540734,
+              "ci_high": 0.31968887747946295,
+              "n": 16
+            }
+          ],
+          "per_query": [
+            {
+              "query_id": "c5_03a0634d5f55fda0341e91e4cc8335296309b6e29fece079525651310dc56761",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.5929480429089233,
+              "recall_at_50": 0.06666666666666667,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.06666666666666667
+            },
+            {
+              "query_id": "c5_07c6b70688d1d380fa083429aac08c07a727b8489a60b00702e7f3e514a6754b",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 0.8609101556836468,
+              "recall_at_50": 0.3333333333333333,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.3333333333333333
+            },
+            {
+              "query_id": "c5_0880f45b29ec0afb147bc7d80952723527fa0a76518c4a1159b035a6e93f4531",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.6639124204207466,
+              "recall_at_50": 0.047619047619047616,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.047619047619047616
+            },
+            {
+              "query_id": "c5_08dfe0aeccf980372766ace1c878819c37141a0d58c36dc0a82884f1ced5e092",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.8176035833928883,
+              "recall_at_50": 0.25,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.25
+            },
+            {
+              "query_id": "c5_09187132d90cb9bd492ea656f5c7195dc9bbfe439d63660c0d14b1faa09d72b1",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.39703521295870065,
+              "recall_at_50": 0.03225806451612903,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.03225806451612903
+            },
+            {
+              "query_id": "c5_0ac6c0d3c9914e1474741bcbc5632a3040c6f115c7e7f268c94f06b9cce155f6",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.0,
+              "recall_at_50": 0.0,
+              "mrr_at_10": 0.0,
+              "precision_at_10": 0.0,
+              "average_precision": 0.0
+            },
+            {
+              "query_id": "c5_0db1857ec9458b061639a5257df8e9fc07fe02d41b576bf365433265861b22ba",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 0.8176035833928883,
+              "recall_at_50": 0.25,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.25
+            },
+            {
+              "query_id": "c5_0e5dd7e7f780041ffcd10b38c5370ba3d0fb9c001f9f06faa68cb76621e49e7a",
+              "domain": "stroke",
+              "split": "held_out",
+              "ndcg_at_10": 0.4010968227192027,
+              "recall_at_50": 0.125,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.3,
+              "average_precision": 0.10069444444444443
+            },
+            {
+              "query_id": "c5_0f910b3f3c7544a8109eb15776e8ce94bd4edfc4379c4d0b3bce1f3de8c656ad",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 1.0,
+              "recall_at_50": 1.0,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 1.0
+            },
+            {
+              "query_id": "c5_0ff68086c4193225064240ce0f4e57bc7625099301f34f8bdc329970586f7d08",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 0.5121911757788761,
+              "recall_at_50": 0.041666666666666664,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.041666666666666664
+            },
+            {
+              "query_id": "c5_10eaef9f486757bc9192a7026e4d20965293b867df8a3427daa5a6eb66b1b1b4",
+              "domain": "general_health",
+              "split": "held_out",
+              "ndcg_at_10": 0.4823731140957012,
+              "recall_at_50": 0.07407407407407407,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.2,
+              "average_precision": 0.07407407407407407
+            },
+            {
+              "query_id": "c5_113874991bdb8b1e15e9b9dee49228d039002d5be313c22c0cf5ae38dd3ad0bc",
+              "domain": "stroke",
+              "split": "held_out",
+              "ndcg_at_10": 0.7822575827866779,
+              "recall_at_50": 0.2,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.2
+            },
+            {
+              "query_id": "c5_13cdb374bad3ac622c68fec4102c17204cd91167a1506a41fa83a2cae7f81f84",
+              "domain": "stroke",
+              "split": "held_out",
+              "ndcg_at_10": 0.053444080370457864,
+              "recall_at_50": 0.045454545454545456,
+              "mrr_at_10": 0.5,
+              "precision_at_10": 0.1,
+              "average_precision": 0.022727272727272728
+            },
+            {
+              "query_id": "c5_13f9ba91c3b51da03fe01abe1e60391107575114ef8f6f2ae6186ece4b74e20e",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.5466435799252907,
+              "recall_at_50": 0.043478260869565216,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.043478260869565216
+            },
+            {
+              "query_id": "c5_143a185ae9b63b896a83114c0200d3fb928e65a71d59dd2056157948dceb3a97",
+              "domain": "alzheimers",
+              "split": "held_out",
+              "ndcg_at_10": 0.8609101556836468,
+              "recall_at_50": 0.3333333333333333,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.3333333333333333
+            },
+            {
+              "query_id": "c5_163a1b71a89c3818c98a88db6b0cd2b60c8dd46434f78151eff98e11a800a527",
+              "domain": "stroke",
+              "split": "held_out",
+              "ndcg_at_10": 0.642210133721872,
+              "recall_at_50": 0.14285714285714285,
+              "mrr_at_10": 1.0,
+              "precision_at_10": 0.1,
+              "average_precision": 0.14285714285714285
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Serial baseline taken under rule S1: alone on an otherwise idle machine, one process, thread counts pinned before torch was imported and read back from the library afterwards.",
+    "1 warm-up quer(y/ies) were run and DISCARDED before measurement, and the in-process query cache was cleared afterwards. The first retrieve() in a process pays for the embedder, the spaCy NER model, the 2.2GB cross-encoder and the in-process BM25 rebuild; that is a process-start cost, not a per-query one, and folding it into one query would distort the p95.",
+    "LATENCY is per stage and is where the fusion/rerank split can be read. cpu_seconds_per_query is WHOLE-QUERY CPU summed across threads and peak RSS is whole-process; both stages carry the same value and must not be subtracted from one another.",
+    "The Redis query cache was UNREACHABLE for the whole run (DNS failure), so every measured query is a cold query. A later wave measuring with a working cache is not comparing like with like.",
+    "Chunks whose PMC document id could not be resolved are COUNTED rather than dropped silently: fusion 357 unplaceable of 3560, rerank 1 of 286. An unplaceable chunk cannot match a judgment, so a harness fault here would read as low recall.",
+    "Taken at the POST-R5 stack: Wave 3 Task 6 unified the domain vocabulary, so general_health now boosts documents that were previously unreachable. That ranking change is deliberate and is why the baseline is measured last.",
+    "The fusion stage is the candidate list handed to the reranker — after RRF, graph merge, both-legs boost and domain boost. A document absent from it is one the reranker cannot recover."
+  ]
+}

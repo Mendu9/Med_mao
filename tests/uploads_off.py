@@ -1,0 +1,87 @@
+"""Tests of the PDF upload path, strict xfail while PDF uploads are switched off (owner, 2026-12-20; A26).
+
+Each of these drives `/chat` or `/chat/stream` with a `report_b64` or `report_path` attachment and asserts that
+the report is processed, or (on a Space) that it gets the attachment refusal. Release 1 refuses every report with
+the fixed message in `mao.api.report_uploads`, so each one now fails, as intended. They stay, with their bodies
+unchanged, as the Phase-3 coverage of the upload path: the marks are strict, so a listed test that starts passing
+fails the run, and re-enabling uploads means emptying this list. `tests/conftest.py` applies the marks, as it does
+for `HERMETIC_MODULES`, and refuses to mark a test of a registered Phase-1 corpus.
+"""
+from __future__ import annotations
+
+REASON = "PDF uploads are switched off in release 1 (owner, 2026-12-20); re-enable in Phase 3 (A26)"
+
+#: Exactly the tests that failed on the host once uploads were refused, and no other.
+NODES: frozenset[str] = frozenset({
+    'tests/agents/test_no_residue_at_tier_two.py::test_the_extraction_runs_and_nothing_leaks[/chat/stream]',
+    'tests/agents/test_no_residue_at_tier_two.py::test_the_extraction_runs_and_nothing_leaks[/chat]',
+    'tests/agents/test_no_residue_when_the_package_fails.py::test_nothing_of_the_patient_reaches_any_seam[latched-/chat/stream]',
+    'tests/agents/test_no_residue_when_the_package_fails.py::test_nothing_of_the_patient_reaches_any_seam[latched-/chat]',
+    'tests/agents/test_no_residue_when_the_package_fails.py::test_nothing_of_the_patient_reaches_any_seam[store_raises-/chat/stream]',
+    'tests/agents/test_no_residue_when_the_package_fails.py::test_nothing_of_the_patient_reaches_any_seam[store_raises-/chat]',
+    'tests/agents/test_tier3_when_the_replica_refuses.py::test_at_every_site_on_both_routes[clinical-pdf-/chat/stream]',
+    'tests/agents/test_tier3_when_the_replica_refuses.py::test_at_every_site_on_both_routes[clinical-pdf-/chat]',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_an_ordinary_report_is_still_answered[/chat/stream]',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_an_ordinary_report_is_still_answered[/chat]',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_both_routes_answer_identically',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_the_caller_is_told_a_refusal_happened_and_why[/chat/stream]',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_the_caller_is_told_a_refusal_happened_and_why[/chat]',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_the_caller_is_told_which_fields_would_resolve_it[/chat/stream]',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_the_caller_is_told_which_fields_would_resolve_it[/chat]',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_the_refusal_carries_no_document_content[/chat/stream]',
+    'tests/api/test_a_refused_handoff_reaches_the_caller.py::TestARefusedHandoffReachesTheCallerAsARefusal::test_the_refusal_carries_no_document_content[/chat]',
+    'tests/api/test_caller_cannot_name_a_server_resource.py::TestContentAttachmentsStillWork::test_base64_content_is_still_accepted[report_b64]',
+    'tests/api/test_caller_cannot_name_a_server_resource.py::TestServerPathsAreRefusedAtTheBoundary::test_the_refusal_names_the_offending_key[report_path]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata0-MAO_HOSTED_SPACE-/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata0-MAO_HOSTED_SPACE-/chat]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata0-SPACE_HOST-/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata0-SPACE_HOST-/chat]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata0-SPACE_ID-/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata0-SPACE_ID-/chat]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata0-SPACE_REPO_NAME-/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata0-SPACE_REPO_NAME-/chat]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata6-MAO_HOSTED_SPACE-/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata6-MAO_HOSTED_SPACE-/chat]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata6-SPACE_HOST-/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata6-SPACE_HOST-/chat]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata6-SPACE_ID-/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata6-SPACE_ID-/chat]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata6-SPACE_REPO_NAME-/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_a_public_space_refuses_every_attachment[metadata6-SPACE_REPO_NAME-/chat]',
+    'tests/api/test_emergency_and_public_space.py::test_an_attachment_is_accepted_off_a_space[/chat/stream]',
+    'tests/api/test_emergency_and_public_space.py::test_an_attachment_is_accepted_off_a_space[/chat]',
+    'tests/api/test_oversized_input_is_refused.py::TestAnOversizedReportIsRefusedOnBothRoutes::test_a_report_under_the_cap_is_still_processed[/chat/stream]',
+    'tests/api/test_oversized_input_is_refused.py::TestAnOversizedReportIsRefusedOnBothRoutes::test_a_report_under_the_cap_is_still_processed[/chat]',
+    'tests/api/test_oversized_input_is_refused.py::TestAnOversizedReportIsRefusedOnBothRoutes::test_the_caller_is_told_what_to_do[/chat/stream]',
+    'tests/api/test_oversized_input_is_refused.py::TestAnOversizedReportIsRefusedOnBothRoutes::test_the_caller_is_told_what_to_do[/chat]',
+    'tests/api/test_oversized_input_is_refused.py::TestAnOversizedReportIsRefusedOnBothRoutes::test_the_route_answers_413[/chat/stream]',
+    'tests/api/test_oversized_input_is_refused.py::TestAnOversizedReportIsRefusedOnBothRoutes::test_the_route_answers_413[/chat]',
+    'tests/api/test_phi_never_reaches_the_provider.py::TestAnAmbiguousHeaderIsRefusedWithActionableGuidance::test_supplying_the_fields_makes_the_same_document_process',
+    'tests/api/test_phi_never_reaches_the_provider.py::TestAnAmbiguousHeaderIsRefusedWithActionableGuidance::test_the_route_refuses_and_asks_for_structured_fields[/chat/stream]',
+    'tests/api/test_phi_never_reaches_the_provider.py::TestAnAmbiguousHeaderIsRefusedWithActionableGuidance::test_the_route_refuses_and_asks_for_structured_fields[/chat]',
+    'tests/api/test_phi_never_reaches_the_provider.py::TestAnUploadedReportIsDeIdentifiedBeforeItLeavesTheProcess::test_no_identifier_reaches_the_provider',
+    'tests/api/test_phi_never_reaches_the_provider.py::TestAnUploadedReportIsDeIdentifiedBeforeItLeavesTheProcess::test_the_clinical_content_still_reaches_the_provider',
+    'tests/api/test_phi_never_reaches_the_provider.py::TestAnUploadedReportIsDeIdentifiedBeforeItLeavesTheProcess::test_the_request_succeeds',
+    'tests/api/test_tier_label_reaches_every_surface.py::TestEverySiteOnBothRoutes::test_tier_one_carries_neither_key[clinical-pdf-/chat/stream]',
+    'tests/api/test_tier_label_reaches_every_surface.py::TestEverySiteOnBothRoutes::test_tier_one_carries_neither_key[clinical-pdf-/chat]',
+    'tests/api/test_tier_label_reaches_every_surface.py::TestEverySiteOnBothRoutes::test_tier_two_is_labelled_and_kept_nowhere[clinical-pdf-/chat/stream]',
+    'tests/api/test_tier_label_reaches_every_surface.py::TestEverySiteOnBothRoutes::test_tier_two_is_labelled_and_kept_nowhere[clinical-pdf-/chat]',
+    'tests/app/test_public_safety_page.py::test_a_space_hides_the_uploader_and_keeps_the_invented_report',
+    'tests/p3_entry/test_entry_privacy_at_the_provider_seam.py::test_a_case_variant_of_the_named_patient_never_reaches_the_provider',
+    'tests/p3_entry/test_entry_privacy_at_the_provider_seam.py::test_identifiers_supplied_under_common_keys_never_reach_the_provider',
+    'tests/p3_privacy/test_glued_named_identifiers.py::test_glued_named_identifiers_never_reach_the_provider_and_the_request_is_not_refused',
+    'tests/p3_privacy/test_identifier_refusal_responses.py::test_a_refusal_swallowed_by_an_agent_at_an_optional_sink_still_fails_the_request[/chat/stream]',
+    'tests/p3_privacy/test_identifier_refusal_responses.py::test_a_refusal_swallowed_by_an_agent_at_an_optional_sink_still_fails_the_request[/chat]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_query_using_the_patients_surname_as_a_clinical_word_is_still_answered[Down syndrome excluded.-/chat/stream]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_query_using_the_patients_surname_as_a_clinical_word_is_still_answered[Down syndrome excluded.-/chat]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_query_using_the_patients_surname_as_a_clinical_word_is_still_answered[Lewy body features absent.-/chat/stream]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_query_using_the_patients_surname_as_a_clinical_word_is_still_answered[Lewy body features absent.-/chat]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_query_using_the_patients_surname_as_a_clinical_word_is_still_answered[No features of Parkinson disease.-/chat/stream]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_query_using_the_patients_surname_as_a_clinical_word_is_still_answered[No features of Parkinson disease.-/chat]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_query_using_the_patients_surname_as_a_clinical_word_is_still_answered[White matter changes on MRI.-/chat/stream]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_query_using_the_patients_surname_as_a_clinical_word_is_still_answered[White matter changes on MRI.-/chat]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_safe_letter_with_patient_fields_is_still_answered_with_its_clinical_facts[letter-facts-/chat/stream]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_safe_letter_with_patient_fields_is_still_answered_with_its_clinical_facts[letter-facts-/chat]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_safe_letter_with_patient_fields_is_still_answered_with_its_clinical_facts[structured-facts-/chat/stream]',
+    'tests/p3_privacy/test_patient_fields_are_registered.py::test_a_safe_letter_with_patient_fields_is_still_answered_with_its_clinical_facts[structured-facts-/chat]',
+})

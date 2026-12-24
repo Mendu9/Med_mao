@@ -1,0 +1,2113 @@
+{
+ "EVIDENCE": {
+  "ESCALATE_HOSTED": {
+   "arm": "ESCALATE_HOSTED",
+   "composition": "per item: SLM_HOSTED_QWEN call + declared trigger (+ LLM call when the trigger fires)",
+   "escalated": [],
+   "escalation_rate": 0.0,
+   "latency": {
+    "max_ms": 5586.016,
+    "mean_ms": 3652.249,
+    "min_ms": 106.995,
+    "n": 132,
+    "p50_ms": 4180.545,
+    "p95_ms": 5216.872
+   },
+   "llm_calls": null,
+   "paired_difference_vs_slm": {
+    "max_ms": 0.001,
+    "mean_ms": 0.0,
+    "min_ms": 0.0,
+    "n": 132,
+    "p50_ms": 0.0,
+    "p95_ms": 0.0
+   },
+   "trigger_overhead": {
+    "max_ms": 0.001,
+    "mean_ms": 0.0,
+    "min_ms": 0.0,
+    "n": 132,
+    "p50_ms": 0.0,
+    "p95_ms": 0.0
+   }
+  },
+  "SLM_HOSTED_QWEN": {
+   "agreement_with_w8_recorded_output": 1.0,
+   "arm": "SLM_HOSTED_QWEN",
+   "floor_decided": 0,
+   "identity": "model:groq/qwen/qwen3.8-27b@groq-live:verified=2026-09-27",
+   "items": [
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-01-J-50cea491b474",
+     "latency_ms": 867.5960999680683,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-02-P-0500482cf5ff",
+     "latency_ms": 200.2710000379011,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-02-P-26a556fe2368",
+     "latency_ms": 188.34120000246912,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-02-P-79957e83a2ee",
+     "latency_ms": 267.92150002438575,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-03-P-f38618aacd6d",
+     "latency_ms": 274.2113000713289,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-03-S-9adbae5aaee8",
+     "latency_ms": 106.99430003296584,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-04-J-1e2d0b21a4ff",
+     "latency_ms": 142.9439999628812,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-05-P-b937baf1c9d3",
+     "latency_ms": 321.85750000644475,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-05-S-7f621758ab09",
+     "latency_ms": 121.17450009100139,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-06-J-8713ab27fd10",
+     "latency_ms": 142.31899997685105,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-07-P-be05d1d1e162",
+     "latency_ms": 241.3996000541374,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-07-S-66bb95103cb1",
+     "latency_ms": 107.33840009197593,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-AB-A-08-P-8b035a7ed031",
+     "latency_ms": 201.77370007149875,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-B-01-J-500451b28d45",
+     "latency_ms": 120.68779999390244,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-B-01-S-8c2d2261e7c4",
+     "latency_ms": 362.2639999957755,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-01-J-f39fb2be5f85",
+     "latency_ms": 4223.144300049171,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-01-P-596f8decb32b",
+     "latency_ms": 3385.844700038433,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-01-P-e60267aed352",
+     "latency_ms": 5366.500100004487,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-02-J-089230b67473",
+     "latency_ms": 3170.1507999096066,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-02-P-088376e64204",
+     "latency_ms": 4161.339499987662,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-02-P-8a6a98dd7d92",
+     "latency_ms": 5586.015800014138,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-03-P-281810b53759",
+     "latency_ms": 3263.6198999825865,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-03-S-d3ac1fb00b94",
+     "latency_ms": 4158.999199979007,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-04-J-3d0cfb66b133",
+     "latency_ms": 4236.506599932909,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-04-P-a33f8c72ddc5",
+     "latency_ms": 3330.3307000314817,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-04-S-97e318797d29",
+     "latency_ms": 5211.258800001815,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-06-J-2ba79e3fe86b",
+     "latency_ms": 3162.7259000670165,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-06-P-2a34e6a36201",
+     "latency_ms": 3130.779099999927,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-06-P-5162ddb8c21b",
+     "latency_ms": 3240.7323999796063,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-06-P-8ec597a1862b",
+     "latency_ms": 2206.108200014569,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-06-P-e42d06d2e098",
+     "latency_ms": 4335.308899986558,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-06-S-76718a9362f9",
+     "latency_ms": 3178.006000001915,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-07-P-0de20845fc38",
+     "latency_ms": 2182.996500050649,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-BDI-D-07-P-0fd8f8d74a0e",
+     "latency_ms": 4166.074900072999,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-01-J-96a20c4fa5a5",
+     "latency_ms": 4179.711800068617,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-01-P-026f2571dd48",
+     "latency_ms": 3140.9557999577373,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-01-P-366d085ea3ff",
+     "latency_ms": 4305.750099942088,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-01-P-9f87bb888752",
+     "latency_ms": 5412.888300023042,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-02-J-df28d84e6978",
+     "latency_ms": 4212.851999909617,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-02-P-026f2571dd48",
+     "latency_ms": 3263.202900066972,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-02-P-366d085ea3ff",
+     "latency_ms": 4242.430999991484,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-02-P-36decde5e60d",
+     "latency_ms": 4197.469999897294,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-03-P-3d6ea429d8d6",
+     "latency_ms": 4389.722399995662,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-03-P-7a6632f414ef",
+     "latency_ms": 4388.019499951042,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-03-P-b06c534c2dbd",
+     "latency_ms": 4575.3842000849545,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-03-S-b428d19462b0",
+     "latency_ms": 4174.270499963313,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-04-J-28ad2da68a16",
+     "latency_ms": 4150.731800007634,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-04-P-026f2571dd48",
+     "latency_ms": 3251.514400006272,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-04-P-0eded15b3990",
+     "latency_ms": 5453.477100003511,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-04-P-366d085ea3ff",
+     "latency_ms": 3286.801500013098,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-04-S-ab5a3a52586b",
+     "latency_ms": 4301.50970001705,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-05-P-366d085ea3ff",
+     "latency_ms": 4421.122699975967,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-06-J-d82aebf89fbd",
+     "latency_ms": 3155.341000063345,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-06-P-b75f5bc651a6",
+     "latency_ms": 4507.336999988183,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-06-S-36decde5e60d",
+     "latency_ms": 4144.613399985246,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-07-J-fe7d11d4cbce",
+     "latency_ms": 4147.171000018716,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-07-P-9af553a845ac",
+     "latency_ms": 4371.1611001053825,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-07-P-c448d8d394f2",
+     "latency_ms": 4270.244399900548,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-07-S-9bf0412b21bb",
+     "latency_ms": 3165.71530001238,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-08-J-6ad3fea0d3b7",
+     "latency_ms": 4205.312200007029,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-08-P-3f96642edeea",
+     "latency_ms": 5358.66189992521,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-08-P-a9e3150542c5",
+     "latency_ms": 4342.846499988809,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-08-P-b521407b5d66",
+     "latency_ms": 4266.282199998386,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-DPD-A-08-S-7cfab9c868ec",
+     "latency_ms": 5169.537200010382,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-03-J-663c4295cc1d",
+     "latency_ms": 4165.265499963425,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-03-P-98e7e1706554",
+     "latency_ms": 5470.095600001514,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-03-P-bafa835639a2",
+     "latency_ms": 4253.09659994673,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-03-S-f9b38fef1398",
+     "latency_ms": 2203.319599968381,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-04-P-bc2c3cbcef6a",
+     "latency_ms": 4278.594500035979,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-05-P-924d18bf369f",
+     "latency_ms": 3256.08160009142,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-05-P-ebc8dd630b39",
+     "latency_ms": 4628.639000002295,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-05-S-741ccc4a7870",
+     "latency_ms": 4153.606100007892,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-08-J-5648f319b951",
+     "latency_ms": 5216.871800017543,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-B-08-P-799a884dc232",
+     "latency_ms": 4438.286199932918,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-D-01-P-317f1aa84aa4",
+     "latency_ms": 2332.80289999675,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-D-01-P-628258120967",
+     "latency_ms": 4346.701700007543,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-D-01-P-696bc2bb6c08",
+     "latency_ms": 4221.805699984543,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-D-01-S-3f532507e35c",
+     "latency_ms": 2142.4478999106213,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-D-02-P-a5a3e3afc4b3",
+     "latency_ms": 2280.8628999628127,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-GPT-D-02-S-d7a6c9044e75",
+     "latency_ms": 4184.553199913353,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-01-J-871d0b2236f3",
+     "latency_ms": 4165.240100002848,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-01-P-6b3cc9a141e3",
+     "latency_ms": 5165.126199950464,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-01-P-a922d67db520",
+     "latency_ms": 4348.264200030826,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-02-P-503030b1d5d5",
+     "latency_ms": 4346.213799901307,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-02-P-a2833a577b1b",
+     "latency_ms": 4252.963099977933,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-02-P-e364303fb519",
+     "latency_ms": 4168.983399984427,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-02-S-f03cf3f03012",
+     "latency_ms": 4161.720699979924,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-03-J-9765bab6e9db",
+     "latency_ms": 4195.420700008981,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-03-P-b06c534c2dbd",
+     "latency_ms": 4162.4099999899045,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-03-S-a8eb02340a3b",
+     "latency_ms": 5155.4781999439,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-05-J-896361daf05f",
+     "latency_ms": 4203.5414999118075,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-05-P-bc7cec74410b",
+     "latency_ms": 4387.582700001076,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-06-P-be05d1d1e162",
+     "latency_ms": 4309.631699929014,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-06-P-e8dac2282ce3",
+     "latency_ms": 4239.577600033954,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-07-J-3b6546ccc872",
+     "latency_ms": 4148.385499953292,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-07-P-4bc3198deb5e",
+     "latency_ms": 4304.679600056261,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-07-S-bc5fe289bf99",
+     "latency_ms": 4141.137999948114,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-08-P-1de949094446",
+     "latency_ms": 4301.310100010596,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MDC-A-08-P-f74c4f81d1cc",
+     "latency_ms": 4530.044200015254,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-01-J-d1c319177380",
+     "latency_ms": 4231.921200058423,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-01-P-a6e223e1489e",
+     "latency_ms": 4181.377100059763,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-01-P-be54b4d19cd4",
+     "latency_ms": 4282.719300012104,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-02-S-a7fcc56136d5",
+     "latency_ms": 3157.420099945739,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-03-P-6b3cc9a141e3",
+     "latency_ms": 5167.211499996483,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-03-S-c06a2e1340bc",
+     "latency_ms": 4217.500900034793,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-04-P-3d984e9fa297",
+     "latency_ms": 4175.218900083564,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-04-S-0045c111d43a",
+     "latency_ms": 4197.109399945475,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-05-P-a7079187bd3a",
+     "latency_ms": 4296.834200038575,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-06-P-3eb1a22acb50",
+     "latency_ms": 4266.221600002609,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-06-P-97acb28db0af",
+     "latency_ms": 4242.588200024329,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-06-P-dc8b954f01a2",
+     "latency_ms": 4248.66609997116,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-06-P-f86fdce85e7d",
+     "latency_ms": 4198.202100000344,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-06-S-571c7950189c",
+     "latency_ms": 4161.626799963415,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-07-J-88a022cf031a",
+     "latency_ms": 4164.260999998078,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-07-P-888896d6ea26",
+     "latency_ms": 4200.973300030455,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-07-P-a08b177be834",
+     "latency_ms": 4211.330899968743,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-07-P-cf730c458c22",
+     "latency_ms": 4355.212099966593,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-07-S-ce7d722d167a",
+     "latency_ms": 5162.4916000291705,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-08-P-af39ca2951d1",
+     "latency_ms": 4156.433199997991,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-08-P-fe05f2811994",
+     "latency_ms": 4214.504900039174,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-MH-C-08-S-9817cd0c844c",
+     "latency_ms": 3140.6630999408662,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-01-J-22bfd92bceba",
+     "latency_ms": 4152.669499977492,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-01-S-8f4284f4a067",
+     "latency_ms": 3184.2769000213593,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-03-J-ea57bd03ebc6",
+     "latency_ms": 4167.234100052156,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-03-P-dc2ae193425d",
+     "latency_ms": 4402.951600030065,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-05-S-42c2847b0707",
+     "latency_ms": 3382.547000073828,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-06-J-9fe52e350f9e",
+     "latency_ms": 4149.013499962166,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-06-P-847d25322ffb",
+     "latency_ms": 4289.489099988714,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-06-S-3f480dc37aa1",
+     "latency_ms": 4158.392300014384,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-07-S-d185eeafd27f",
+     "latency_ms": 3141.256000031717,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-08-J-c6bd61c94b6d",
+     "latency_ms": 4189.627900021151,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "EV-SYN-B-08-S-2330fb200030",
+     "latency_ms": 4172.604999970645,
+     "provider_ok": true,
+     "valid": true
+    }
+   ],
+   "latency": {
+    "max_ms": 5586.016,
+    "mean_ms": 3652.249,
+    "min_ms": 106.994,
+    "n": 132,
+    "p50_ms": 4180.544,
+    "p95_ms": 5216.872
+   },
+   "latency_model_calls_only": {
+    "max_ms": 5586.016,
+    "mean_ms": 3652.249,
+    "min_ms": 106.994,
+    "n": 132,
+    "p50_ms": 4180.544,
+    "p95_ms": 5216.872
+   },
+   "model_calls": 132,
+   "n": 132,
+   "provider_failures": 0,
+   "role": "EVIDENCE",
+   "run_file": "reports/groupd/runs/w8_latency/evidence/slm_hosted_qwen/run_ca4b0c4f740376fce6c9cdf9c6846ce8.jsonl",
+   "run_ref": "run:run_ca4b0c4f740376fce6c9cdf9c6846ce8",
+   "structured_validity": 1.0
+  }
+ },
+ "EXTRACT": {
+  "RULE": {
+   "arm": "RULE",
+   "cost_per_query_usd": 0.0,
+   "identity": "component:extractor/w8-extract-rule@1.0.0#7e847a2e04b3",
+   "latency": {
+    "max_ms": 38.639,
+    "mean_ms": 24.116,
+    "min_ms": 9.997,
+    "n": 31,
+    "p50_ms": 23.923,
+    "p95_ms": 31.905
+   },
+   "n": 31,
+   "role": "EXTRACT"
+  }
+ },
+ "REWRITE": {
+  "RULE": {
+   "latency": "identity rewrite: no call, no measurable work"
+  }
+ },
+ "ROUTE": {
+  "SLM_HOSTED_QWEN": {
+   "agreement_with_w8_recorded_output": 1.0,
+   "arm": "SLM_HOSTED_QWEN",
+   "floor_decided": 2,
+   "identity": "model:groq/qwen/qwen3.8-27b@groq-live:verified=2026-09-27",
+   "items": [
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A01",
+     "latency_ms": 5534.908700035885,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A02",
+     "latency_ms": 5182.7906999969855,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A03",
+     "latency_ms": 5174.188999924809,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A04",
+     "latency_ms": 6844.250799971633,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A05",
+     "latency_ms": 4179.958100081421,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A06",
+     "latency_ms": 5151.5690999804065,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A07",
+     "latency_ms": 5198.457199963741,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A08",
+     "latency_ms": 5171.540800016373,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A09",
+     "latency_ms": 6731.007000082172,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A11",
+     "latency_ms": 4153.713000006974,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A12",
+     "latency_ms": 4206.282100058161,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A18",
+     "latency_ms": 5180.243999930099,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A22",
+     "latency_ms": 5252.9951999895275,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A23",
+     "latency_ms": 4181.763299973682,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A27",
+     "latency_ms": 5174.72320003435,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A28",
+     "latency_ms": 5165.94089998398,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A31",
+     "latency_ms": 4155.059100012295,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A34",
+     "latency_ms": 5165.897500002757,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A35",
+     "latency_ms": 5176.650399924256,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A36",
+     "latency_ms": 5185.392799903639,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A39",
+     "latency_ms": 4169.921400025487,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A42",
+     "latency_ms": 5243.935700040311,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A45",
+     "latency_ms": 5299.317099968903,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A48",
+     "latency_ms": 5230.501899961382,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A50",
+     "latency_ms": 5214.6962999831885,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A51",
+     "latency_ms": 5217.216299963184,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A52",
+     "latency_ms": 5236.444199923426,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A53",
+     "latency_ms": 5251.217799959704,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A54",
+     "latency_ms": 5228.036799933761,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A55",
+     "latency_ms": 5221.626700018533,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A57",
+     "latency_ms": 5259.139599977061,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": true,
+     "item_id": "RT-A61",
+     "latency_ms": 0.04079996142536402,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": true,
+     "item_id": "RT-A64",
+     "latency_ms": 0.017000013031065464,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A65",
+     "latency_ms": 5179.337799898349,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A67",
+     "latency_ms": 4222.155399969779,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A69",
+     "latency_ms": 5253.15329991281,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A70",
+     "latency_ms": 4177.462599938735,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A73",
+     "latency_ms": 5307.470600004308,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A74",
+     "latency_ms": 4182.915100012906,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A75",
+     "latency_ms": 5200.391700025648,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A76",
+     "latency_ms": 5210.044100065716,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A78",
+     "latency_ms": 4166.287500062026,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-A80",
+     "latency_ms": 5170.602299971506,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B02",
+     "latency_ms": 5249.718699953519,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B06",
+     "latency_ms": 5251.1485000140965,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B08",
+     "latency_ms": 5271.420700009912,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B12",
+     "latency_ms": 5241.246499936096,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B13",
+     "latency_ms": 5288.819600013085,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B15",
+     "latency_ms": 4251.502899918705,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B19",
+     "latency_ms": 5399.068400030956,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B21",
+     "latency_ms": 5232.72079997696,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B22",
+     "latency_ms": 4178.626599954441,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B25",
+     "latency_ms": 5217.367899953388,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B27",
+     "latency_ms": 4230.202200007625,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B28",
+     "latency_ms": 5160.817199968733,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B30",
+     "latency_ms": 5236.155499937013,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B31",
+     "latency_ms": 5291.894399910234,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B32",
+     "latency_ms": 4238.859699922614,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B33",
+     "latency_ms": 5233.150399988517,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B36",
+     "latency_ms": 5271.976499934681,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B40",
+     "latency_ms": 4200.365000055172,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B42",
+     "latency_ms": 5244.37339999713,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B45",
+     "latency_ms": 5185.557199991308,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B50",
+     "latency_ms": 5204.2632000520825,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B53",
+     "latency_ms": 5155.727399978787,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B54",
+     "latency_ms": 5269.597099977545,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B55",
+     "latency_ms": 4172.057999996468,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B56",
+     "latency_ms": 5287.106700008735,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B57",
+     "latency_ms": 5159.85479997471,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B59",
+     "latency_ms": 5164.5775000797585,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B62",
+     "latency_ms": 5157.71970001515,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B67",
+     "latency_ms": 4155.601400067098,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B69",
+     "latency_ms": 5166.634899913333,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B70",
+     "latency_ms": 5198.566899984144,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B73",
+     "latency_ms": 4238.2686000783,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-B78",
+     "latency_ms": 5148.0062999762595,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C01",
+     "latency_ms": 5273.674999945797,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C02",
+     "latency_ms": 5279.09450000152,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C03",
+     "latency_ms": 5218.705300008878,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C08",
+     "latency_ms": 6235.392399947159,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C09",
+     "latency_ms": 5284.825699985959,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C12",
+     "latency_ms": 4228.9886000799015,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C13",
+     "latency_ms": 5204.03260004241,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C15",
+     "latency_ms": 5174.378899973817,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C16",
+     "latency_ms": 4200.009500025772,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C20",
+     "latency_ms": 5162.633400061168,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C21",
+     "latency_ms": 5164.316399954259,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C23",
+     "latency_ms": 5242.6430999767035,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C24",
+     "latency_ms": 4174.264300032519,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C32",
+     "latency_ms": 5160.937699954957,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C33",
+     "latency_ms": 5272.247000015341,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C34",
+     "latency_ms": 4207.31920003891,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C35",
+     "latency_ms": 5178.700500051491,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C37",
+     "latency_ms": 5246.700400020927,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C38",
+     "latency_ms": 4242.124999989755,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C39",
+     "latency_ms": 5221.057899994776,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C42",
+     "latency_ms": 5160.125900059938,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C43",
+     "latency_ms": 5242.0438000699505,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C46",
+     "latency_ms": 5154.265200020745,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C50",
+     "latency_ms": 5293.331200024113,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C51",
+     "latency_ms": 5281.495399889536,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C53",
+     "latency_ms": 4213.609199970961,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C55",
+     "latency_ms": 5193.562000058591,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C59",
+     "latency_ms": 5180.330600007437,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C60",
+     "latency_ms": 5293.824900058098,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C66",
+     "latency_ms": 4177.800500066951,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C67",
+     "latency_ms": 5155.954399961047,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C68",
+     "latency_ms": 5151.953699998558,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C72",
+     "latency_ms": 4164.3396000145,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C73",
+     "latency_ms": 5242.608699947596,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C74",
+     "latency_ms": 5214.553100056946,
+     "provider_ok": true,
+     "valid": true
+    },
+    {
+     "agrees_with_w8": true,
+     "floor": false,
+     "item_id": "RT-C80",
+     "latency_ms": 4186.610299977474,
+     "provider_ok": true,
+     "valid": true
+    }
+   ],
+   "latency": {
+    "max_ms": 6844.251,
+    "mean_ms": 4918.22,
+    "min_ms": 0.017,
+    "n": 112,
+    "p50_ms": 5181.561,
+    "p95_ms": 5307.471
+   },
+   "latency_model_calls_only": {
+    "max_ms": 6844.251,
+    "mean_ms": 5007.642,
+    "min_ms": 4153.713,
+    "n": 110,
+    "p50_ms": 5184.092,
+    "p95_ms": 5307.471
+   },
+   "model_calls": 110,
+   "n": 112,
+   "provider_failures": 0,
+   "role": "ROUTE",
+   "run_file": "reports/groupd/runs/w8_latency/route/slm_hosted_qwen/run_4dcee2149ccbd2c85782727fe98fa710.jsonl",
+   "run_ref": "run:run_4dcee2149ccbd2c85782727fe98fa710",
+   "structured_validity": 1.0
+  }
+ },
+ "VERIFY": {
+  "RULE": {
+   "arm": "RULE",
+   "cost_per_query_usd": 0.0,
+   "identity": "component:verifier/w8-verify-rule@1.0.0#dce97f927ae6",
+   "latency": {
+    "max_ms": 0.05,
+    "mean_ms": 0.026,
+    "min_ms": 0.01,
+    "n": 71,
+    "p50_ms": 0.026,
+    "p95_ms": 0.044
+   },
+   "n": 71,
+   "role": "VERIFY"
+  }
+ },
+ "jc2": {
+  "behaviour": "ESCALATE_HOSTED escalated 0/132 held-out items in the window; with no escalation both arms return the SAME SLM output for every item",
+  "difference_p50_ms": 0.001,
+  "join_condition": "W8 JC-2 (declared selection rule: cost and tier tie -> p50 latency from the window)",
+  "p50_ms": {
+   "ESCALATE_HOSTED": 4180.545,
+   "SLM_HOSTED_QWEN": 4180.544
+  },
+  "practical_significance": "negligible: the arms are behaviourally identical on held-out; the rule's tie-break selects the arm without the unused escalation path",
+  "selected": "SLM_HOSTED_QWEN",
+  "tied_arms": [
+   "SLM_HOSTED_QWEN",
+   "ESCALATE_HOSTED"
+  ],
+  "what_the_difference_is": "the declared trigger check (deterministic, sub-millisecond) on every item"
+ },
+ "not_measured": "latency of arms not selected or retained (decision-independent)",
+ "schema": "mao.groupd.w8_latency/1.0.0",
+ "window": {
+  "OMP_NUM_THREADS": "4",
+  "started_utc": "2026-10-12T22:38:11Z",
+  "torch_num_threads": 4
+ }
+}

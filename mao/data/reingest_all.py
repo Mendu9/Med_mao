@@ -4,7 +4,9 @@ mao/data/reingest_all.py
 Full re-ingestion pipeline. Run this when the embedding model changes.
 
 Steps:
-  1. Drop the existing ChromaDB collection (clears all old vectors)
+  1. Drop the collection the CONFIGURED vector backend names (clears all old
+     vectors). A drop that FAILS aborts the run rather than re-ingesting over
+     stale vectors.
   2. Run ingest_alzheimers (22 local PDFs)
   3. Run ingest_pubmed (abstracts via PubMed Entrez)
   4. Run ingest_wikipedia (Wikipedia articles)
@@ -27,21 +29,34 @@ _VALID_STEPS = ["alzheimers", "pubmed", "wikipedia", "pmc"]
 
 
 def drop_collection() -> None:
-    """Drop the ChromaDB collection so fresh embeddings can be upserted."""
-    import chromadb
-    from chromadb.config import Settings
-    from mao.core.config import cfg
+    """Drop the CONFIGURED backend's collection so fresh embeddings can be upserted.
 
-    client = chromadb.HttpClient(
-        host=cfg.chroma_host,
-        port=cfg.chroma_port,
-        settings=Settings(anonymized_telemetry=False),
-    )
-    try:
-        client.delete_collection(cfg.chroma_collection)
-        logger.info("Dropped ChromaDB collection '%s'", cfg.chroma_collection)
-    except Exception as exc:
-        logger.warning("Could not drop collection (may not exist yet): %s", exc)
+    W3.4/C1. This used to delete the **ChromaDB** collection unconditionally. Once
+    ingestion started writing whichever backend `cfg.vector_backend` names (B4),
+    that meant a re-ingest dropped a store nobody writes and left the real
+    collection in place — so `python -m mao.data.reingest_all`, the documented
+    procedure for "run this when the embedding model changes", would layer a new
+    embedding generation over the old one in one index. A benchmark over that
+    index measures two generations as one, with nothing detecting it, which is
+    B4's own definition of undetected divergence one layer up. Wave 5 B1
+    (`p2/embeddings`) is exactly the change that would have hit it.
+
+    Routed through `mao.rag.vector_store`, the single store, so the collection
+    dropped here is by construction the collection the ingesters then write and
+    the retriever then reads.
+
+    W3.4/F3. A drop that FAILS raises out of here and aborts the re-ingest.
+    Reporting a failure as "nothing was there" and then re-ingesting is the same
+    defect through the error path: the operator reads a reassuring line while new
+    vectors layer over stale ones. `00_RULES.md`: never hide failures.
+    """
+    from mao.rag.vector_store import describe_target, drop_collection as drop_vector_collection
+
+    target = describe_target()
+    if drop_vector_collection():
+        logger.info("Dropped %s — re-ingesting into an empty collection", target)
+    else:
+        logger.info("Nothing to drop at %s — starting from an empty collection", target)
 
 
 def reingest_all(
@@ -54,7 +69,7 @@ def reingest_all(
 
     Args:
         steps: Which ingesters to run. None = all.
-        skip_drop: If True, don't drop the existing ChromaDB collection first.
+        skip_drop: If True, don't drop the configured backend's collection first.
         max_pubmed: Max abstracts per PubMed query.
         skip_triples: If True, skip Groq triple extraction (avoids 429 rate limits).
 
@@ -128,8 +143,8 @@ def reingest_all(
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Drop ChromaDB collection and re-ingest all documents "
-            "with the current EMBED_MODEL"
+            "Drop the configured vector backend's collection and re-ingest all "
+            "documents with the current EMBED_MODEL. A failed drop aborts."
         )
     )
     parser.add_argument(
@@ -151,10 +166,13 @@ def main() -> None:
     args = parser.parse_args()
 
     from mao.core.config import cfg
+    from mao.rag.vector_store import describe_target
+
+    target = describe_target()
     print(f"\nRe-ingesting with model: {cfg.embed_model} (dim={cfg.embed_dim})")
-    print(f"ChromaDB: {cfg.chroma_host}:{cfg.chroma_port} / collection: {cfg.chroma_collection}")
+    print(f"Vector target: {target}")
     if not args.skip_drop:
-        print("WARNING: This will DELETE the existing ChromaDB collection and all vectors.")
+        print(f"WARNING: This will DELETE {target} and all vectors in it.")
         confirm = input("Type 'yes' to continue: ").strip().lower()
         if confirm != "yes":
             print("Aborted.")

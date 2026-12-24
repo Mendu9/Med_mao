@@ -1,0 +1,2600 @@
+{
+ "arm": "CLF",
+ "code": {
+  "dirty": false,
+  "git_sha": "758b1ad034d8fae3d2e855f9dfbfdb5ccf448d93"
+ },
+ "dataset": {
+  "held_out": "dataset:w8-extract-gold@1.0.0#d28253c02d5cd1e4f0d7633318ebec86494b2386da53d10dd291a523540a5f0d/held_out",
+  "tuning": "dataset:w8-extract-gold@1.0.0#d28253c02d5cd1e4f0d7633318ebec86494b2386da53d10dd291a523540a5f0d/tuning"
+ },
+ "gold_freeze_commit": "91e85889e774e0c9725e9e83206fcf92a6229a34",
+ "identity": "component:extractor/w8-extract-clf@1.0.0#26344356a2a4",
+ "params": {
+  "ner_model": "en_ner_bc5cdr_md-0.5.4"
+ },
+ "role": "EXTRACT",
+ "schema": "mao.w8.arm_result/1.0.0",
+ "splits": {
+  "held_out": {
+   "items": [
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_017cce8ce4bed97c83eece6f3b9341d62fa605dbe2cf5c07a416b9b8a0094084",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       1227,
+       1242,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_0f563dae34365839c6cf3c85579e1f6e6866a6c6b64a4483cd88a104ae2a0112",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       39,
+       47,
+       "DISEASE"
+      ],
+      [
+       336,
+       344,
+       "DISEASE"
+      ],
+      [
+       506,
+       514,
+       "DISEASE"
+      ],
+      [
+       882,
+       890,
+       "DISEASE"
+      ],
+      [
+       1247,
+       1253,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_15cad59dcdbfbbe967f2554eede10475547ed8a28431010ef37bc2fb1854f285",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_1cdcb21b4d56e893961c2a7896997e2c34aa28f046297f78d46d71acafcdab79",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       199,
+       214,
+       "DISEASE"
+      ],
+      [
+       219,
+       221,
+       "DISEASE"
+      ],
+      [
+       282,
+       297,
+       "DISEASE"
+      ],
+      [
+       777,
+       796,
+       "DISEASE"
+      ],
+      [
+       798,
+       801,
+       "DISEASE"
+      ],
+      [
+       803,
+       827,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_36ebe36507efb8ed7c27f23175d764066d5b1c4339d3d686bad41f1f17c5b172",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       156,
+       184,
+       "DISEASE"
+      ],
+      [
+       400,
+       403,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       494,
+       500,
+       "DISEASE"
+      ],
+      [
+       574,
+       578,
+       "DISEASE"
+      ],
+      [
+       620,
+       623,
+       "DISEASE"
+      ],
+      [
+       625,
+       630,
+       "DISEASE"
+      ],
+      [
+       668,
+       671,
+       "DISEASE"
+      ],
+      [
+       713,
+       716,
+       "DISEASE"
+      ],
+      [
+       758,
+       760,
+       "DISEASE"
+      ],
+      [
+       1136,
+       1167,
+       "DISEASE"
+      ],
+      [
+       1171,
+       1190,
+       "DISEASE"
+      ],
+      [
+       1391,
+       1425,
+       "DISEASE"
+      ],
+      [
+       1426,
+       1445,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_380bd462e03e9f3a3a43dfd662c9ac9c2874802cc7f1a659e78aeedc5e0ae9a1",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       95,
+       107,
+       "DISEASE"
+      ],
+      [
+       228,
+       231,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       469,
+       496,
+       "DISEASE"
+      ],
+      [
+       798,
+       819,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_50ee1caab89e826b88e061cdd51108065fe0703328de031fcfe51a4c75938a04",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       175,
+       180,
+       "DISEASE"
+      ],
+      [
+       664,
+       669,
+       "DISEASE"
+      ],
+      [
+       820,
+       825,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_56623e1d35e617e8779fbf94f0f48cb87bd9804934726c78aae16448fe4c1005",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       24,
+       30,
+       "DISEASE"
+      ],
+      [
+       46,
+       69,
+       "DISEASE"
+      ],
+      [
+       87,
+       104,
+       "DISEASE"
+      ],
+      [
+       109,
+       116,
+       "DISEASE"
+      ],
+      [
+       127,
+       152,
+       "DISEASE"
+      ],
+      [
+       203,
+       213,
+       "DISEASE"
+      ],
+      [
+       240,
+       246,
+       "DISEASE"
+      ],
+      [
+       278,
+       283,
+       "DISEASE"
+      ],
+      [
+       413,
+       428,
+       "DISEASE"
+      ],
+      [
+       578,
+       593,
+       "DISEASE"
+      ],
+      [
+       647,
+       662,
+       "DISEASE"
+      ],
+      [
+       823,
+       829,
+       "DISEASE"
+      ],
+      [
+       855,
+       879,
+       "DISEASE"
+      ],
+      [
+       904,
+       912,
+       "DISEASE"
+      ],
+      [
+       1016,
+       1033,
+       "DISEASE"
+      ],
+      [
+       1537,
+       1540,
+       "DISEASE"
+      ],
+      [
+       1629,
+       1637,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_5a4b13e17cf8e25613f130c0f14a7407c511ef65fa726967bb456acc0ca87fb6",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       137,
+       158,
+       "DISEASE"
+      ],
+      [
+       221,
+       238,
+       "DISEASE"
+      ],
+      [
+       285,
+       292,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       294,
+       304,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       310,
+       318,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       523,
+       535,
+       "DISEASE"
+      ],
+      [
+       873,
+       884,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       886,
+       894,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       919,
+       949,
+       "DISEASE"
+      ],
+      [
+       991,
+       999,
+       "DISEASE"
+      ],
+      [
+       1104,
+       1113,
+       "DISEASE"
+      ],
+      [
+       1158,
+       1170,
+       "DISEASE"
+      ],
+      [
+       1323,
+       1350,
+       "DISEASE"
+      ],
+      [
+       1498,
+       1519,
+       "DISEASE"
+      ],
+      [
+       1821,
+       1833,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_619434b4f3c23e3771d75ca081af974f755c4826d38091a2ecf53853ebedac5c",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       169,
+       182,
+       "DISEASE"
+      ],
+      [
+       502,
+       513,
+       "DISEASE"
+      ],
+      [
+       757,
+       759,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       761,
+       764,
+       "DISEASE"
+      ],
+      [
+       856,
+       890,
+       "DISEASE"
+      ],
+      [
+       1582,
+       1601,
+       "DISEASE"
+      ],
+      [
+       1603,
+       1605,
+       "DISEASE"
+      ],
+      [
+       1624,
+       1626,
+       "DISEASE"
+      ],
+      [
+       1647,
+       1655,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_76f35823a3022db18efd7cff600d390db55355ac73693db846d04326cccc6b7a",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       5,
+       20,
+       "DISEASE"
+      ],
+      [
+       25,
+       28,
+       "DISEASE"
+      ],
+      [
+       66,
+       72,
+       "DISEASE"
+      ],
+      [
+       121,
+       125,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       136,
+       142,
+       "DISEASE"
+      ],
+      [
+       190,
+       196,
+       "DISEASE"
+      ],
+      [
+       374,
+       380,
+       "DISEASE"
+      ],
+      [
+       506,
+       508,
+       "DISEASE"
+      ],
+      [
+       546,
+       552,
+       "DISEASE"
+      ],
+      [
+       737,
+       743,
+       "DISEASE"
+      ],
+      [
+       912,
+       918,
+       "DISEASE"
+      ],
+      [
+       1113,
+       1119,
+       "DISEASE"
+      ],
+      [
+       1149,
+       1154,
+       "DISEASE"
+      ],
+      [
+       1310,
+       1316,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_77d38f03856ad3712ebb62048b26e9662fd34fa058f70ec88bbf31125ce240b6",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       824,
+       847,
+       "DISEASE"
+      ],
+      [
+       863,
+       874,
+       "DISEASE"
+      ],
+      [
+       876,
+       892,
+       "DISEASE"
+      ],
+      [
+       913,
+       919,
+       "DISEASE"
+      ],
+      [
+       1283,
+       1289,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_7f18b210945923ef188449ba74f99316fb51f0134fc89f62cd2e56dee4aec063",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       201,
+       211,
+       "DISEASE"
+      ],
+      [
+       728,
+       736,
+       "DISEASE"
+      ],
+      [
+       1094,
+       1109,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_8454268c1e35a80cc5c4005ab7ed5622125bb27edfe16d8968709cfdb3cebf9a",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       123,
+       132,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       584,
+       586,
+       "DISEASE"
+      ],
+      [
+       612,
+       614,
+       "DISEASE"
+      ],
+      [
+       1073,
+       1075,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_935427a9d887e8cbd072aea12ebc31006fa5ff68412768e4bf73b98c585d1882",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       588,
+       591,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_9adbae5aaee80ef88982446fc4872fbfd14ee8b0a8c4f2942319c070d55732ee",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       428,
+       440,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       450,
+       473,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       479,
+       486,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1146,
+       1155,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_9f5dc225fdd3f30af52d4e4bca15795213458fa458a33ac261fef542c883991c",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       18,
+       25,
+       "DISEASE"
+      ],
+      [
+       117,
+       124,
+       "DISEASE"
+      ],
+      [
+       214,
+       219,
+       "DISEASE"
+      ],
+      [
+       240,
+       247,
+       "DISEASE"
+      ],
+      [
+       293,
+       298,
+       "DISEASE"
+      ],
+      [
+       336,
+       341,
+       "DISEASE"
+      ],
+      [
+       396,
+       404,
+       "DISEASE"
+      ],
+      [
+       590,
+       598,
+       "DISEASE"
+      ],
+      [
+       753,
+       759,
+       "DISEASE"
+      ],
+      [
+       796,
+       813,
+       "DISEASE"
+      ],
+      [
+       843,
+       850,
+       "DISEASE"
+      ],
+      [
+       902,
+       907,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       969,
+       989,
+       "DISEASE"
+      ],
+      [
+       1003,
+       1013,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1024,
+       1030,
+       "DISEASE"
+      ],
+      [
+       1087,
+       1105,
+       "DISEASE"
+      ],
+      [
+       1207,
+       1212,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1303,
+       1310,
+       "DISEASE"
+      ],
+      [
+       1340,
+       1346,
+       "DISEASE"
+      ],
+      [
+       1361,
+       1374,
+       "DISEASE"
+      ],
+      [
+       1470,
+       1477,
+       "DISEASE"
+      ],
+      [
+       1515,
+       1525,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_a1367ea8ae353f4c78938e95ed12ef44fa7d7a1a15ff56c20dd17d1755464562",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       15,
+       25,
+       "DISEASE"
+      ],
+      [
+       177,
+       187,
+       "DISEASE"
+      ],
+      [
+       405,
+       445,
+       "DISEASE"
+      ],
+      [
+       460,
+       470,
+       "DISEASE"
+      ],
+      [
+       499,
+       518,
+       "DISEASE"
+      ],
+      [
+       546,
+       551,
+       "DISEASE"
+      ],
+      [
+       646,
+       657,
+       "DISEASE"
+      ],
+      [
+       899,
+       908,
+       "DISEASE"
+      ],
+      [
+       1136,
+       1146,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_afdcf5ce71b0b7ed49163330ba398bfec585a85110dd25a8302acc5c58929b54",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       100,
+       106,
+       "DISEASE"
+      ],
+      [
+       337,
+       343,
+       "DISEASE"
+      ],
+      [
+       403,
+       409,
+       "DISEASE"
+      ],
+      [
+       481,
+       487,
+       "DISEASE"
+      ],
+      [
+       514,
+       518,
+       "DISEASE"
+      ],
+      [
+       550,
+       554,
+       "DISEASE"
+      ],
+      [
+       804,
+       811,
+       "DISEASE"
+      ],
+      [
+       983,
+       989,
+       "DISEASE"
+      ],
+      [
+       1038,
+       1044,
+       "DISEASE"
+      ],
+      [
+       1085,
+       1091,
+       "DISEASE"
+      ],
+      [
+       1223,
+       1229,
+       "DISEASE"
+      ],
+      [
+       1323,
+       1329,
+       "DISEASE"
+      ],
+      [
+       1347,
+       1353,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_b36e8ba399e1b6399fecd234a95fa10216c5491a1978d11409b2ad437a863d68",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       276,
+       282,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_d0046a0ac29a8efff75b9ccfc4a82b5fa4fe867dd684f7e555830bc5071fa074",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       112,
+       127,
+       "DISEASE"
+      ],
+      [
+       138,
+       154,
+       "DISEASE"
+      ],
+      [
+       864,
+       870,
+       "DISEASE"
+      ],
+      [
+       923,
+       929,
+       "DISEASE"
+      ],
+      [
+       1380,
+       1386,
+       "DISEASE"
+      ],
+      [
+       1475,
+       1490,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_d5b4e7d5a90144c3f49cecfba106ee4d8cbdcd6fe5d4208722cd1dbb0c29276a",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       517,
+       523,
+       "DISEASE"
+      ],
+      [
+       973,
+       994,
+       "DISEASE"
+      ],
+      [
+       1168,
+       1169,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1305,
+       1311,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_d8b0580d945d095717c5285240d51dd61c13a74a2bf329af1efb1fa8ad9dd7cf",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       415,
+       424,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_e10e1294181b70e53f30714cd45913afdb6a84a9195dee00e06f45c8d82f203d",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       21,
+       25,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       92,
+       97,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       111,
+       128,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       179,
+       196,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       390,
+       399,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       475,
+       480,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       517,
+       528,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       616,
+       633,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       648,
+       668,
+       "DISEASE"
+      ],
+      [
+       738,
+       743,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       780,
+       791,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       892,
+       907,
+       "DISEASE"
+      ],
+      [
+       911,
+       953,
+       "DISEASE"
+      ],
+      [
+       955,
+       959,
+       "DISEASE"
+      ],
+      [
+       1030,
+       1035,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1070,
+       1081,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1257,
+       1272,
+       "DISEASE"
+      ],
+      [
+       1276,
+       1280,
+       "DISEASE"
+      ],
+      [
+       1356,
+       1361,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1398,
+       1409,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_e4514af989505341dc559605f93b6de31085485958064513719ead3134e5a5f0",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_ea6bd3644211acdfff01ed8f44759ce82e122ae5b57677d16b920965c3aa1e38",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       367,
+       369,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       392,
+       395,
+       "DISEASE"
+      ],
+      [
+       1098,
+       1101,
+       "DISEASE"
+      ],
+      [
+       1148,
+       1151,
+       "DISEASE"
+      ],
+      [
+       1193,
+       1196,
+       "DISEASE"
+      ],
+      [
+       1238,
+       1241,
+       "DISEASE"
+      ],
+      [
+       1352,
+       1355,
+       "DISEASE"
+      ],
+      [
+       1511,
+       1514,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_eb81f345cfe6782ba28ff16330dffa225bdc86be3b75d85804911393472ade6c",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       917,
+       926,
+       "DISEASE"
+      ],
+      [
+       931,
+       937,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_efaa46f52b3e486c16252f4df350d576f94f15ceaec1757202b86c88633bd28f",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_f5cfae4242d3a6744221959b2663f40e16ef65c3aa3979f1de784ad92628073b",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       96,
+       117,
+       "DISEASE"
+      ],
+      [
+       119,
+       122,
+       "DISEASE"
+      ],
+      [
+       137,
+       153,
+       "DISEASE"
+      ],
+      [
+       1479,
+       1494,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_fb2593d894b7cbe4abf76b301070f1ce9c1a64ea2176d26718febbf7b0f91418",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       844,
+       854,
+       "DISEASE"
+      ],
+      [
+       859,
+       866,
+       "DISEASE"
+      ],
+      [
+       1089,
+       1096,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_fbe7409164aa4ca71c02c4906243199bfebd14889814630cbf532dc7831e4e37",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    }
+   ],
+   "n_items": 31,
+   "run_file": "reports/w8/runs/extract/clf/held_out/run_0d117e92fc74cc1232bee6aa0c8c1ddf.jsonl",
+   "run_ref": "run:run_0d117e92fc74cc1232bee6aa0c8c1ddf",
+   "subsample": false,
+   "summary": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "listed_entity_notes": {},
+    "mention_f1_exact": 0.49670329670329677,
+    "mention_f1_exact_ci95": [
+     0.41295546558704455,
+     0.5805369127516778
+    ],
+    "mention_f1_partial": 0.6505494505494505,
+    "mention_f1_partial_ci95": [
+     0.5728900255754477,
+     0.72
+    ],
+    "mention_f1_typed_exact": 0.4,
+    "mention_f1_typed_exact_ci95": [
+     0.3125,
+     0.5012048192771084
+    ],
+    "n": 31,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  },
+  "tuning": {
+   "items": [
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_15dc35af685dbdc170b16463c6fb19ec02fe6958c39e524596e51959908b4628",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       74,
+       93,
+       "DISEASE"
+      ],
+      [
+       342,
+       344,
+       "DISEASE"
+      ],
+      [
+       436,
+       438,
+       "DISEASE"
+      ],
+      [
+       442,
+       445,
+       "DISEASE"
+      ],
+      [
+       527,
+       534,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       757,
+       759,
+       "DISEASE"
+      ],
+      [
+       787,
+       794,
+       "DISEASE"
+      ],
+      [
+       885,
+       887,
+       "DISEASE"
+      ],
+      [
+       1076,
+       1078,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_1ecb1b30f8907b4c7779a728e11316bdfd76365a72f14f70eae8ba190cd112c4",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       441,
+       488,
+       "DISEASE"
+      ],
+      [
+       766,
+       789,
+       "DISEASE"
+      ],
+      [
+       795,
+       818,
+       "DISEASE"
+      ],
+      [
+       1111,
+       1129,
+       "DISEASE"
+      ],
+      [
+       1218,
+       1225,
+       "DISEASE"
+      ],
+      [
+       1453,
+       1474,
+       "DISEASE"
+      ],
+      [
+       1639,
+       1656,
+       "DISEASE"
+      ],
+      [
+       1674,
+       1793,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_286c5b352ee50df72ea4a5d50880ff4e1294502ad9ca450cc95daf37fd5d3a77",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_32335d1bbd1eca6bce7093d073588ac677560c86e64881ab0426cc6b3e917ff3",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       592,
+       605,
+       "DISEASE"
+      ],
+      [
+       908,
+       913,
+       "DISEASE"
+      ],
+      [
+       1052,
+       1060,
+       "DISEASE"
+      ],
+      [
+       1184,
+       1190,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_32fa8acfe2e26a1ed514866ba7c25ff94a929d0871199bd95ff4f7ad035c7b61",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       1143,
+       1151,
+       "DISEASE"
+      ],
+      [
+       1391,
+       1395,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1462,
+       1466,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1525,
+       1544,
+       "DISEASE"
+      ],
+      [
+       1566,
+       1570,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1631,
+       1638,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1661,
+       1672,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_33428fae6487ea419f1191906701fab1ea199afacf10c032c666e077499873ad",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       1224,
+       1231,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1360,
+       1372,
+       "DISEASE"
+      ],
+      [
+       1621,
+       1639,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_358fd8861205802cba3d073caa27e0c60c793690b981fa5bf308987372626603",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       283,
+       298,
+       "DISEASE"
+      ],
+      [
+       1007,
+       1011,
+       "DISEASE"
+      ],
+      [
+       1057,
+       1065,
+       "DISEASE"
+      ],
+      [
+       1171,
+       1178,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_38dbdf806acb9132bb5b546be9f7530f6060dddaefd8519aea91e0be60843509",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       266,
+       272,
+       "DISEASE"
+      ],
+      [
+       759,
+       765,
+       "DISEASE"
+      ],
+      [
+       918,
+       924,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_3dbb11195b28d8f2462c1fe06a2054e5ba4ca150829df87bda5bd5ae4d9164d2",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       170,
+       179,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       212,
+       220,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       225,
+       239,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       417,
+       427,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       448,
+       456,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       623,
+       631,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_42a90a23654c1dec75609e0b39d858fe176d5db5670b80968a14dd450a5c2eff",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       103,
+       106,
+       "DISEASE"
+      ],
+      [
+       119,
+       127,
+       "DISEASE"
+      ],
+      [
+       1358,
+       1361,
+       "DISEASE"
+      ],
+      [
+       1568,
+       1571,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_4374636f4169d86937c71e26cb7d6cdb555361eb4a6cb34a58e988f45874ebc5",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       202,
+       207,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       239,
+       251,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_4f6f1abad13374ea69b350a24c75d4852225c685f8d6076b0b91cf36d22bcdda",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       396,
+       398,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       550,
+       553,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       888,
+       904,
+       "DISEASE"
+      ],
+      [
+       1279,
+       1281,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1340,
+       1343,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1516,
+       1518,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1520,
+       1523,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_6f124f63f4fe1f11b3fb975a34855f6c0f07ecab9c72fd7c2b4a7dd2eb0203f8",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       355,
+       362,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_7a78fc015ddbc28b5c138b092897d8d2308628a693eef4eb995e1d10e393fc11",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       212,
+       214,
+       "DISEASE"
+      ],
+      [
+       301,
+       303,
+       "DISEASE"
+      ],
+      [
+       372,
+       375,
+       "DISEASE"
+      ],
+      [
+       414,
+       420,
+       "DISEASE"
+      ],
+      [
+       433,
+       441,
+       "DISEASE"
+      ],
+      [
+       458,
+       461,
+       "DISEASE"
+      ],
+      [
+       471,
+       478,
+       "DISEASE"
+      ],
+      [
+       501,
+       503,
+       "DISEASE"
+      ],
+      [
+       508,
+       511,
+       "DISEASE"
+      ],
+      [
+       571,
+       574,
+       "DISEASE"
+      ],
+      [
+       644,
+       650,
+       "DISEASE"
+      ],
+      [
+       718,
+       724,
+       "DISEASE"
+      ],
+      [
+       757,
+       760,
+       "DISEASE"
+      ],
+      [
+       822,
+       824,
+       "DISEASE"
+      ],
+      [
+       829,
+       833,
+       "DISEASE"
+      ],
+      [
+       838,
+       845,
+       "DISEASE"
+      ],
+      [
+       963,
+       966,
+       "DISEASE"
+      ],
+      [
+       1057,
+       1060,
+       "DISEASE"
+      ],
+      [
+       1087,
+       1090,
+       "DISEASE"
+      ],
+      [
+       1121,
+       1124,
+       "DISEASE"
+      ],
+      [
+       1162,
+       1173,
+       "DISEASE"
+      ],
+      [
+       1346,
+       1352,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_818de2a07b128ba52ad4deee118f78a6c5ce1f57bd7fc828f636b8172ec049c6",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       1055,
+       1060,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1287,
+       1291,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_82896c5c94b53de72e1d2c4ca1f5c9a5afc4396323e5008a719e6e59f05d1213",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       147,
+       149,
+       "DISEASE"
+      ],
+      [
+       351,
+       354,
+       "DISEASE"
+      ],
+      [
+       930,
+       947,
+       "DISEASE"
+      ],
+      [
+       1133,
+       1150,
+       "DISEASE"
+      ],
+      [
+       1531,
+       1554,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_8e31822811f112ab1819a3268813e817ff5de589fd38403dd6d9907c68393526",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_9606fd84f0ada3c3e8b77fb4ea0d274d01ff3373de65d2b5af5b8839ba196668",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       86,
+       92,
+       "DISEASE"
+      ],
+      [
+       878,
+       890,
+       "DISEASE"
+      ],
+      [
+       1010,
+       1016,
+       "DISEASE"
+      ],
+      [
+       1040,
+       1046,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_9e28f944c4d41bd190af570c3a07bb8b1f83004c9ebacc4ae1b93cb7cae1a0f3",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       675,
+       683,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       867,
+       880,
+       "DISEASE"
+      ],
+      [
+       963,
+       983,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_a8e998dd93d217dbc48954335456b32e18b9c3212d2825093914d1f69d433c97",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       169,
+       174,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       541,
+       546,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_b9ea25cd05ed9c319fb524aeced9e55d193ea4c10236d700289f552e35af8d07",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_bfbca565a8c88013e162de6f381558819de26895180f870e823bb2be2b4a2e40",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       10,
+       17,
+       "DISEASE"
+      ],
+      [
+       55,
+       67,
+       "DISEASE"
+      ],
+      [
+       69,
+       93,
+       "DISEASE"
+      ],
+      [
+       226,
+       233,
+       "DISEASE"
+      ],
+      [
+       242,
+       252,
+       "DISEASE"
+      ],
+      [
+       257,
+       264,
+       "DISEASE"
+      ],
+      [
+       307,
+       319,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_c0be80c35a971055a1426828e53fb133329a3d427e64b24fe17ed74a4fcd3e72",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       41,
+       46,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       126,
+       128,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       323,
+       328,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       342,
+       344,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       555,
+       557,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       687,
+       689,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1059,
+       1061,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1181,
+       1243,
+       "DISEASE"
+      ],
+      [
+       1248,
+       1265,
+       "DISEASE"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_c7092555e037b55830175c7ec01743eae3f530f604b0b8c55ad6ed361997e4d0",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": [
+      [
+       13,
+       32,
+       "DISEASE"
+      ],
+      [
+       34,
+       36,
+       "DISEASE"
+      ],
+      [
+       354,
+       362,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       439,
+       454,
+       "DISEASE"
+      ],
+      [
+       505,
+       507,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       527,
+       535,
+       "DISEASE"
+      ],
+      [
+       607,
+       624,
+       "DISEASE"
+      ],
+      [
+       649,
+       656,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       721,
+       738,
+       "DISEASE"
+      ],
+      [
+       769,
+       777,
+       "DISEASE"
+      ],
+      [
+       875,
+       883,
+       "DISEASE"
+      ],
+      [
+       1121,
+       1128,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1230,
+       1237,
+       "CHEMICAL/DRUG"
+      ],
+      [
+       1553,
+       1560,
+       "CHEMICAL/DRUG"
+      ]
+     ]
+    },
+    {
+     "calls": 0,
+     "cost_usd": 0.0,
+     "floor": null,
+     "input_tokens": 0,
+     "item_id": "c2_fa21741ab6bc23ca0e0d42671cab01c14658a0643777e413a35fa0c7be6bd1c6",
+     "notes": {},
+     "output_tokens": 0,
+     "provider_ok": true,
+     "reason": "ok",
+     "router_failed": false,
+     "truncated": false,
+     "valid": true,
+     "value": []
+    }
+   ],
+   "n_items": 25,
+   "run_file": "reports/w8/runs/extract/clf/tuning/run_5b54db5b158d853ce5ff76193c0eefdd.jsonl",
+   "run_ref": "run:run_5b54db5b158d853ce5ff76193c0eefdd",
+   "subsample": false,
+   "summary": {
+    "calls": 0,
+    "cost_per_query_usd": 0.0,
+    "cost_usd": 0.0,
+    "failure_taxonomy": {},
+    "fallback_rate": 0.0,
+    "floor_decided": 0,
+    "input_tokens": 0,
+    "listed_entity_notes": {},
+    "mention_f1_exact": 0.44984802431610943,
+    "mention_f1_exact_ci95": [
+     0.3522727272727272,
+     0.5476190476190476
+    ],
+    "mention_f1_partial": 0.6226799185726261,
+    "mention_f1_partial_ci95": [
+     0.5163636363636364,
+     0.7142072816828499
+    ],
+    "mention_f1_typed_exact": 0.27355623100303955,
+    "mention_f1_typed_exact_ci95": [
+     0.16993464052287582,
+     0.37500000000000006
+    ],
+    "n": 25,
+    "output_tokens": 0,
+    "provider_failure_rate": 0.0,
+    "structured_validity": 1.0,
+    "truncated": 0
+   }
+  }
+ },
+ "status": "MEASURED"
+}

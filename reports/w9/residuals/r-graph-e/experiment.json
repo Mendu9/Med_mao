@@ -1,0 +1,665 @@
+{
+ "arena": "graph",
+ "candidate_by_rule": false,
+ "candidates": [
+  "component:package/mao-retrieval@1.0.0#b00a8ef71ab0",
+  "component:graph/graph-w9-bounded-2-hop@1.0.0#c1322eb004e5"
+ ],
+ "code_sha": "f31d20ef7d2a96781cc5b0dc95b00897119e4f89",
+ "component_evidence": {
+  "judged_edge_precision_overall": 0.4335,
+  "judged_edge_precision_traversed": 0.432,
+  "overall_ci95": [
+   0.3619,
+   0.508
+  ],
+  "provenance_completeness": 1.0,
+  "rebuild_byte_identical": true,
+  "traversed_judged": 169,
+  "unsupported_edges": 0
+ },
+ "dataset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d/held_out",
+ "decision": "REJECT",
+ "environment": {
+  "device": "cpu",
+  "host_class": "win-cpu-12c",
+  "omp_num_threads": "unset",
+  "platform": "win32",
+  "python": "3.10.10",
+  "torch_num_threads": 6
+ },
+ "experiment_id": "exp:graph/w9.r-graph-e@1",
+ "graph_identity": "bdcb15e2f05b9be3f8a403f2313a047996aee8d55f73ac26e3ed33cc3d7f7049",
+ "latency_resources_cost": {
+  "destination": "Group-D Join serial measurement window (S1)",
+  "reason": "latency/resource/cost numbers only from the Join serial window (S1)",
+  "status": "NOT_MEASURED"
+ },
+ "limitations": [
+  "authors wrote questions from gold passages (favours entity/lexical matching) - the W7-S1 S1-E2 caveat persists",
+  "relevance = gold + blind pooled judgments of the top-10 of A and the SELECTED arms; unpooled documents count as not relevant",
+  "AI annotators and judges, not clinicians",
+  "relation questions only (C-DPD/C-MDC/C-GPT/C-BDI/C-MH)",
+  "one rebuild iteration, no repair (budget)",
+  "edge-precision sample judged by one blind judge",
+  "NER/linking measured on the 60-passage W7-S1 gold"
+ ],
+ "manifests": {
+  "evalset": "dataset:w9-evalset@1.0.0#3c1ff99d5098dc79bb62cc142c0defaaf72f57967ba079fe8986550aebdf333d",
+  "package": "component:package/mao-retrieval@1.0.0#b00a8ef71ab0"
+ },
+ "metrics": {
+  "A": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.7241,
+      0.9138
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8276,
+     "n": 29
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.6034,
+      0.8276
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7241,
+     "n": 29
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.7118,
+      0.9195
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8268,
+     "n": 29
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.5172,
+      0.8621
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6897,
+     "n": 29
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.3448,
+      0.6897
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5172,
+     "n": 29
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.616,
+      0.783
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7019,
+     "n": 29
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.6556,
+      0.8469
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7545,
+     "n": 29
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.8801,
+      0.9865
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9405,
+     "n": 29
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.6486,
+      0.8333
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7477,
+     "n": 37
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.482,
+      0.7117
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5991,
+     "n": 37
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.5477,
+      0.7885
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6695,
+     "n": 37
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.3784,
+      0.7027
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5405,
+     "n": 37
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.2432,
+      0.5405
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.3784,
+     "n": 37
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.4494,
+      0.6389
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5431,
+     "n": 37
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.5405,
+      0.7272
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6371,
+     "n": 37
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9326,
+      0.9923
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9651,
+     "n": 37
+    }
+   }
+  },
+  "E": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.7414,
+      0.931
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.8448,
+     "n": 29
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.569,
+      0.7759
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6724,
+     "n": 29
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.619,
+      0.8563
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7463,
+     "n": 29
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.5517,
+      0.8621
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7241,
+     "n": 29
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.2414,
+      0.5862
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.4138,
+     "n": 29
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.5636,
+      0.7466
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6577,
+     "n": 29
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.6667,
+      0.8682
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7705,
+     "n": 29
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.8736,
+      0.9828
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9356,
+     "n": 29
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.6712,
+      0.8649
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.7748,
+     "n": 37
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      0.527,
+      0.7432
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6396,
+     "n": 37
+    },
+    "mrr_at_10": {
+     "ci95": [
+      0.53,
+      0.7577
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6447,
+     "n": 37
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.4324,
+      0.7568
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5946,
+     "n": 37
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      0.2432,
+      0.5676
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.4054,
+     "n": 37
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      0.4667,
+      0.6357
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.5509,
+     "n": 37
+    },
+    "recall_at_10": {
+     "ci95": [
+      0.5786,
+      0.7613
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.6713,
+     "n": 37
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.9434,
+      0.9932
+     ],
+     "interval": "bootstrap95",
+     "mean": 0.9705,
+     "n": 37
+    }
+   }
+  },
+  "delta_vs_incumbent": {
+   "held_out": {
+    "hop_recall_at_10": {
+     "ci95": [
+      0.0,
+      0.0517
+     ],
+     "delta": 0.0172,
+     "n": 29,
+     "verdict": "inconclusive"
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      -0.1207,
+      0.0172
+     ],
+     "delta": -0.0517,
+     "n": 29,
+     "verdict": "inconclusive"
+    },
+    "mrr_at_10": {
+     "ci95": [
+      -0.1839,
+      0.023
+     ],
+     "delta": -0.0805,
+     "n": 29,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      0.0,
+      0.1034
+     ],
+     "delta": 0.0345,
+     "n": 29,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      -0.2414,
+      0.0345
+     ],
+     "delta": -0.1034,
+     "n": 29,
+     "verdict": "inconclusive"
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      -0.0956,
+      0.0036
+     ],
+     "delta": -0.0442,
+     "n": 29,
+     "verdict": "inconclusive"
+    },
+    "recall_at_10": {
+     "ci95": [
+      -0.0209,
+      0.0603
+     ],
+     "delta": 0.016,
+     "n": 29,
+     "verdict": "inconclusive"
+    },
+    "recall_at_50": {
+     "ci95": [
+      -0.0148,
+      0.0
+     ],
+     "delta": -0.0049,
+     "n": 29,
+     "verdict": "inconclusive"
+    }
+   },
+   "w7s1_confirmation": {
+    "hop_recall_at_10": {
+     "ci95": [
+      -0.0405,
+      0.0946
+     ],
+     "delta": 0.027,
+     "n": 37,
+     "verdict": "inconclusive"
+    },
+    "hop_recall_at_5": {
+     "ci95": [
+      -0.027,
+      0.1081
+     ],
+     "delta": 0.0405,
+     "n": 37,
+     "verdict": "inconclusive"
+    },
+    "mrr_at_10": {
+     "ci95": [
+      -0.1264,
+      0.0749
+     ],
+     "delta": -0.0248,
+     "n": 37,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_10": {
+     "ci95": [
+      -0.0811,
+      0.1892
+     ],
+     "delta": 0.0541,
+     "n": 37,
+     "verdict": "inconclusive"
+    },
+    "multihop_success_at_5": {
+     "ci95": [
+      -0.0541,
+      0.1351
+     ],
+     "delta": 0.027,
+     "n": 37,
+     "verdict": "inconclusive"
+    },
+    "ndcg_at_10": {
+     "ci95": [
+      -0.045,
+      0.0602
+     ],
+     "delta": 0.0078,
+     "n": 37,
+     "verdict": "inconclusive"
+    },
+    "recall_at_10": {
+     "ci95": [
+      -0.027,
+      0.0964
+     ],
+     "delta": 0.0342,
+     "n": 37,
+     "verdict": "inconclusive"
+    },
+    "recall_at_50": {
+     "ci95": [
+      0.0,
+      0.0162
+     ],
+     "delta": 0.0054,
+     "n": 37,
+     "verdict": "inconclusive"
+    }
+   }
+  }
+ },
+ "origin": "native",
+ "question": "Does arm E (bounded 2-hop expansion over the rebuilt graph_w9) improve held-out multi-hop retrieval over the frozen control on the W9 relation questions, with a graph that meets the component bars?",
+ "rationale": "judged edge precision 0.432 < 0.9 for traversed edge types",
+ "residual": "R_GRAPH",
+ "residual_destination": "graph stays off the request path; destination: a further GraphRAG extraction line (P2 backlog) only with a new blind edge sample",
+ "rule_inputs": {
+  "component": {
+   "judged_edge_precision_overall": 0.4335,
+   "judged_edge_precision_traversed": 0.432,
+   "overall_ci95": [
+    0.3619,
+    0.508
+   ],
+   "provenance_completeness": 1.0,
+   "rebuild_byte_identical": true,
+   "traversed_judged": 169,
+   "unsupported_edges": 0
+  },
+  "held_out": {
+   "hop_recall_at_10": {
+    "base": 0.8276,
+    "candidate": 0.8448,
+    "ci95": [
+     0.0,
+     0.0517
+    ],
+    "delta": 0.0172,
+    "improved": 1,
+    "metric": "hop_recall_at_10",
+    "n": 29,
+    "verdict": "inconclusive",
+    "worse": 0
+   },
+   "hop_recall_at_5": {
+    "base": 0.7241,
+    "candidate": 0.6724,
+    "ci95": [
+     -0.1207,
+     0.0172
+    ],
+    "delta": -0.0517,
+    "improved": 1,
+    "metric": "hop_recall_at_5",
+    "n": 29,
+    "verdict": "inconclusive",
+    "worse": 4
+   },
+   "multihop_success_at_10": {
+    "base": 0.6897,
+    "candidate": 0.7241,
+    "ci95": [
+     0.0,
+     0.1034
+    ],
+    "delta": 0.0345,
+    "improved": 1,
+    "metric": "multihop_success_at_10",
+    "n": 29,
+    "verdict": "inconclusive",
+    "worse": 0
+   },
+   "ndcg_at_10": {
+    "base": 0.7019,
+    "candidate": 0.6577,
+    "ci95": [
+     -0.0956,
+     0.0036
+    ],
+    "delta": -0.0442,
+    "improved": 6,
+    "metric": "ndcg_at_10",
+    "n": 29,
+    "verdict": "inconclusive",
+    "worse": 10
+   }
+  },
+  "rule": "graph_arm_decision",
+  "selection": {
+   "rule": "w9_rules.weight_select_key",
+   "tuning_gold_hop_recall_at_10": {
+    "0.25": 0.88,
+    "0.5": 0.8467,
+    "1.0": 0.7533
+   },
+   "weight": 0.25
+  },
+  "w7s1": {
+   "hop_recall_at_10": {
+    "base": 0.7477,
+    "candidate": 0.7748,
+    "ci95": [
+     -0.0405,
+     0.0946
+    ],
+    "delta": 0.027,
+    "improved": 4,
+    "metric": "hop_recall_at_10",
+    "n": 37,
+    "verdict": "inconclusive",
+    "worse": 2
+   },
+   "hop_recall_at_5": {
+    "base": 0.5991,
+    "candidate": 0.6396,
+    "ci95": [
+     -0.027,
+     0.1081
+    ],
+    "delta": 0.0405,
+    "improved": 5,
+    "metric": "hop_recall_at_5",
+    "n": 37,
+    "verdict": "inconclusive",
+    "worse": 2
+   },
+   "multihop_success_at_10": {
+    "base": 0.5405,
+    "candidate": 0.5946,
+    "ci95": [
+     -0.0811,
+     0.1892
+    ],
+    "delta": 0.0541,
+    "improved": 4,
+    "metric": "multihop_success_at_10",
+    "n": 37,
+    "verdict": "inconclusive",
+    "worse": 2
+   },
+   "ndcg_at_10": {
+    "base": 0.5431,
+    "candidate": 0.5509,
+    "ci95": [
+     -0.045,
+     0.0602
+    ],
+    "delta": 0.0078,
+    "improved": 16,
+    "metric": "ndcg_at_10",
+    "n": 37,
+    "verdict": "inconclusive",
+    "worse": 14
+   }
+  }
+ },
+ "rule_outcome": {
+  "candidate": false,
+  "decision": "REJECT",
+  "gate": {
+   "better_on": [],
+   "passes": false,
+   "worse_on": []
+  },
+  "reason": "judged edge precision 0.432 < 0.9 for traversed edge types",
+  "replicated": false
+ },
+ "run_refs": [
+  "run:e5ae16b30f5240dd9989f392079ea0d3",
+  "run:6809ac4dc44a425c86f2bb147e6fc239"
+ ],
+ "schema": "mao.evallab.experiment/1.0.0",
+ "selection_rule_declared_at": "6eff252371ef20a67b8e6c720f6e7a1e5561ff74"
+}

@@ -1,0 +1,58 @@
+{
+  "build_parameters": {
+    "build_environment": {
+      "batch_size": 32,
+      "device": "cpu",
+      "numpy": "1.26.4",
+      "omp_num_threads": "10",
+      "sentence_transformers": "5.4.1",
+      "torch": "2.9.1+cpu",
+      "torch_num_threads": 10,
+      "transformers": "4.57.1"
+    },
+    "chunk_digest": "95b9e6193dd253f457fd21ae39cc43884bcb974f7b0454f61929149301804d88",
+    "chunks_sha256": "e548969b4289e613791e9a9eb9ad4a01cd080c8fa99a2fa5350008a8449bf71d",
+    "collection_schema": "a replay of the artifact per mao.rag.vector_topology (Wave 5 B2)",
+    "dense_index_identity": "cab986a1b1b74b37479088506bfe4da96fa7f00e73e20759faecb9e2e8f4afef",
+    "dense_index_schema": "mao.rag.dense_index/1.0.0",
+    "distance": "cosine",
+    "document_format": "{text}",
+    "dtype": "float32",
+    "embedding_spec": "medcpt",
+    "max_seq_length": 512,
+    "pooling": "cls",
+    "query_format": "{text}",
+    "query_model_id": "ncbi/MedCPT-Query-Encoder",
+    "query_revision": "d83a36cc6b8e3a5c5e9d9d6ba156808c1643dcbc",
+    "query_weights_sha256": "19d78c0d5eaee2f81e6c47c5425bbadcc0c6af016cbb5da4a000d64e59d6e342",
+    "weights_sha256": "a5d5ffe4d8666c1d0aa15f371b94fc3492ca8f927e5621abd4b3ee9fc845b0f3"
+  },
+  "chunker_id": "whole-document@1.0.0",
+  "index_kind": "vector",
+  "manifest_id": "mao-vector-candidate-medcpt-whole-document-v1",
+  "model": {
+    "dimension": 768,
+    "model_id": "ncbi/MedCPT-Article-Encoder",
+    "normalization": "cosine-normalised",
+    "revision": "d05a736da4bb84ee4057b7f7999485be6ed85465"
+  },
+  "notes": "P2-5 CANDIDATE dense index (Wave 5). Not read by any loader: shipped manifests load by fixed filename from manifests/. The file lives in the artifact cache under its identity directory and is re-verified (identity, both content digests, C2 ids, unit norms) on every load by mao.rag.dense_index. Rebuild with scripts/run_dense_benchmark.py under the recorded build_environment. Promotion is P2-12.",
+  "output": {
+    "bytes": 1794176,
+    "integrity": "content_digest",
+    "items": 584,
+    "kind": "file",
+    "name": "mao-dense/dx_cab986a1b1b74b37479088506bfe4da96fa7f00e73e20759faecb9e2e8f4afef/vectors.f32.npy",
+    "observed_utc": "2026-09-24T12:33:37+00:00",
+    "sha256": "615c86a7c3cdef0ac8b1c494e58363a32092bced87616a023fecee339974eee8"
+  },
+  "schema": "mao.artifacts.index_manifest/1.0.0",
+  "source": {
+    "artifact_id": "mao-corpus-source",
+    "file": "documents.parquet",
+    "repo": "ArunMendu/mao-corpus-source",
+    "revision": "5a74767a457d2c07fdb116d0070f3ffe65d84338",
+    "sha256": "1a06ca1b6a22ae28b320c4462d337ce706337379dabbd80f5b91287c2ea60290"
+  },
+  "status": "candidate"
+}
