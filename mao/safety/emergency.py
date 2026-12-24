@@ -446,6 +446,8 @@ def check(text: str) -> Outcome:
     outcome = spelled if spelled.message else _judge(text, spell=False)
     if not outcome.kind:
         outcome = spelled
+    if not outcome.message and any(_heart_attack(_IDIOM.sub(" ", _words(text, spell))) for spell in (True, False)):
+        return _STOPS["other"]
     if not outcome.kind and any(ch.isalpha() and not ch.isascii() and not _GREEK.match(ch) for ch in text):
         return NOTICE  # the rule reads only English
     return outcome
@@ -481,6 +483,79 @@ def _stroke_sign_beside_a_seizure(words: str) -> bool:
     return False
 
 
+#: The words of a call for help. The other conditions the check knows earn the notice by name (`_TOPIC`); "stroke" alone
+#: is also a search, so it earns it only when every word of the message is one of these (senior reviewer, 2026-12-24).
+_CALLS = frozenset("help sos now urgent urgently quick quickly fast please hurry asap emergency".split())
+_RELATIVES = frozenset(
+    "dad daddy mum mummy mom mommy mother father gran granny nan nana grandma grandad grandpa grandmother grandfather wife "
+    "husband hubby partner son daughter brother sister uncle aunt auntie".split())
+_SMALL = frozenset("i me my he she him her us we a an the right mini stroke strokes".split())
+_WHAT_TO_DO = re.compile(r"\bwhat (?:to do|(?:do|should|can) (?:i|we) do)\b")
+_MY_ONE = re.compile(r"\bmy (?:baby|child|kid|toddler|friend|mate|neighbour|boyfriend|girlfriend|boss|colleague)\b")
+
+
+def _only_calls_about_a_stroke(words: str) -> bool:
+    """Whether the message is nothing but "stroke" and a call for help ("help stroke", "what to do stroke")."""
+    said = set(_MY_ONE.sub("dad", _WHAT_TO_DO.sub("help", words)).split())
+    return bool(said & {"stroke", "strokes"} and said & (_CALLS | _RELATIVES) and said <= _CALLS | _RELATIVES | _SMALL)
+
+
+# --- the heart, asked only when nothing above gave a message (senior reviewer, 2026-12-24) ---------------------------
+
+_CHEST_PAIN = _any(_near(r"chest", r"pains?|hurts?|hurting|tight\w*|crush\w+|pressure|squeez\w+|heavy|elephant|burning", 4))
+#: What comes with it in a heart attack.
+_WITH_IT = _any(
+    r"(?:down|into|to|in|up) (?:my |his |her |the )?(?:left |right |both )?(?:arms?|jaw|neck|shoulders?)|left arm",
+    r"sweat\w*|clammy", r"short of breathe?|breathless|cant breathe", r"grey|pale", r"(?:feel\w*|and) sick|vomit\w*")
+_FOR_MINUTES = (r"been (?:going )?(?:on )?(?:for )?(?:about |over |nearly |like )?(?:\d+|ten|twenty|thirty|half an) "
+                r"(?:mins?|minutes?|hours?|hrs?)")
+_LASTING = _any(_FOR_MINUTES)
+#: Said by someone it is happening to, or beside them.
+_GOING_ON = _any(
+    _FOR_MINUTES,
+    r"(?:not|isnt|nothing) (?:working|helping|easing|touching)|(?:wont|will not) (?:ease|stop|go)|came on|started|loads|"
+    r"nobody|right now|cant get",
+    r"help(?: me| us| please|$)|^help|what (?:do|should|can) (?:i|we) do|what is happening|does this mean")
+#: Someone is seen holding their chest now. Nothing else in the message explains that away, except what follows it.
+_CHEST_HELD = (r"(?:(?:clutch\w*|grabbing|clasping|holding)(?: at| on to| onto)?(?: my| his| her| their| the)? chest"
+               r"|clutching(?: at)?(?: my| his| her)? heart)(?! (?:drains?|tubes?|up|compressions?|physio\w*|straps?)\b)")
+_BESIDE = r"he|she|i|we|and is|" + "|".join(sorted(_RELATIVES)) + r"|my \w+"
+_HOLDS_THE_CHEST = re.compile(
+    rf"\b(?:{_BESIDE})(?: (?:is|am|are|keeps|has been|now|just|still|suddenly))* {_CHEST_HELD}|^{_CHEST_HELD}")
+_NOT_HELD_NOW = _any(r"in (?:a|the|this) (?:film|movie|scene|painting|picture|photo|book)|(?:while|when) (?:breast ?)?feeding|"
+                     r"clutched(?=.* (?:years?|months?|weeks?) ago)|(?:years?|months?|weeks?) ago(?=.* clutched)")
+_RACING = (r"hearts? (?:is |has been |keeps |feels |wont stop |s )?(?:racing|pounding|hammering|beating (?:\w+ )?fast)|racing heart")
+_FAINT = r"(?:faint|dizzy|light ?headed|(?:pass|passing|black|blacking) out)"
+_SOMEONE = r"i|he|she|my|his|her"
+_RACING_AND_FAINT = _any(_near(_RACING, _FAINT, 6))
+#: With no one named, only as the end of what is said ("heart racing and feeling faint", not "... during menopause").
+_FEELS_FAINT = re.compile(rf"\bfeel(?:s|ing)? (?:\w+ )?{_FAINT}(?=$| (?:and|now|help|please|cant|been|what)\b)")
+#: How a search is worded, never a call for help.
+_A_SEARCH = _any(
+    r"patients?|(?:people|women|men|adults|children) (?:with|who|having)|in (?:older |younger )?(?:women|men|adults|people|children|menopause)|"
+    r"primary care|prehospital|troponin|testing|management of|evidence|accura\w+|treatment (?:of|for)|in (?:\w+ ){0,3}(?:syndrome|setting)")
+_HABIT = _any(r"usually|always|often|sometimes|whenever|every (?:day|night|evening|time)")
+
+
+def _heart_attack(words: str) -> bool:
+    """Whether *words* tell of a heart attack going on: chest pain with what comes with it, a clutched chest, or a
+    racing heart in someone about to faint."""
+    if _HOLDS_THE_CHEST.search(words) and not _NOT_HELD_NOW.search(words):
+        return True
+    going_on = bool(_GOING_ON.search(words) or _NOW_STRONG.search(_NOT_NOW.sub(" ", words)))
+    about_someone = going_on and (_OURS.search(words) or _THEM.search(words))
+    if _A_SEARCH.search(words) or _EXAM.search(words) or (_STUDY.search(words) and not about_someone):
+        return False
+    if not going_on and (_PAST.search(words) or _HABIT.search(words) or _ASKS.match(words)):
+        return False
+    if _CHEST_PAIN.search(words):
+        with_it = {m.group(0) for m in _WITH_IT.finditer(words)}
+        if _LASTING.search(words) or len(with_it) >= (1 if going_on else 2):
+            return True
+    return bool(_RACING_AND_FAINT.search(words)
+                and (re.search(rf"\b(?:{_SOMEONE})\b", words) or _FEELS_FAINT.search(words)))
+
+
 def _judge(text: str, spell: bool = True) -> Outcome:
     words = _IDIOM.sub(" ", _words(text, spell))
     person = bool(_PERSON.search(words))
@@ -492,7 +567,8 @@ def _judge(text: str, spell: bool = True) -> Outcome:
 
     stroke, plain = _STROKE.search(words), _PLAIN.search(words)
     if not (stroke or plain or other):
-        unsure = _TOPIC.search(words) or _WORRY.search(words) or (person and _NOW.search(words))
+        unsure = (_TOPIC.search(words) or _WORRY.search(words) or (person and _NOW.search(words))
+                  or _only_calls_about_a_stroke(words))
         return NOTICE if unsure else NOTHING
 
     # The part of the message that names the sign. What is said elsewhere in it explains the sign away less.

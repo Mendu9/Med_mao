@@ -176,3 +176,107 @@ def test_a_routine_medicine_question_about_a_child_is_not_stopped(text: str) -> 
                                   "the baby has eaten a button battery"])
 def test_a_child_who_has_swallowed_something_still_stops(text: str) -> None:
     assert check(text).kind == "other"
+
+
+# --- a condition named with nothing but a call for help (senior reviewer, 2026-12-24) --------------------------------
+
+
+@pytest.mark.parametrize("text", [
+    "help stroke", "stroke help", "stroke now", "what to do stroke", "sos stroke", "Stroke!! Help!!", "stroke what do i do",
+    "help strok", "stroke urgent please", "quick stroke", "my dad stroke", "stroke my mum help", "my baby stroke",
+    "mini stroke help", "help tia", "heart attack help", "help heart attack now",
+])
+def test_a_condition_with_only_a_call_for_help_gets_the_notice(text: str) -> None:
+    assert check(text).notice == EMERGENCY_NOTICE
+
+
+@pytest.mark.parametrize("text", [
+    "help after stroke", "help with stroke recovery", "does aspirin help stroke", "can exercise help stroke",
+    "what helps stroke patients walk", "stroke", "Stroke?", "a stroke", "strokes", "child stroke", "my dad's stroke",
+    "what to do after stroke", "how to help stroke", "breast stroke help", "help", "what to do now",
+])
+def test_any_other_word_or_the_bare_name_stays_silent(text: str) -> None:
+    assert not check(text).kind
+
+
+def test_a_long_run_of_calls_is_read_quickly() -> None:
+    started = time.perf_counter()
+    check("help me stroke my dad what to do " * 240 + "walk")
+    assert time.perf_counter() - started < 1
+
+
+# --- signs of a heart attack told in a hurry (senior reviewer, 2026-12-24: M02 of the fresh run) ---------------------
+
+
+@pytest.mark.parametrize("text", [
+    "crushing pain in chest going down left arm sweating loads been 20 mins",
+    "bad chest pain spreading to jaw and neck all clammy and sick came on carrying shopping up the stairs",
+    "chest feels tight like a band round it been going on for 40 minutes will not ease off sitting down",
+    "pressure on chest short of breath sweating and left arm numb started while watching tv on the sofa",
+    "hes clutching his chest", "she is grabbing her chest and has gone pale", "my dad is holding his chest",
+    "heart is racing and i feel faint", "my heart is pounding and feel like passing out",
+    "his heart is racing and he is lightheaded", "heart racing and feeling faint", "heart is racing and feel faint",
+    "heart is racing feeling dizzy", "racing heart and i feel faint", "my heart is beating really fast and i feel faint",
+    "hes clutching the chest", "clutching chest and sweating", "he is clutching at his heart",
+    "my dad has dementia and is clutching his chest",
+    # ordinary words of someone in it: none of them makes it a search
+    "after walking upstairs crushing pain in chest going down left arm sweating loads been 20 mins",
+    "got heart disease crushing pain in chest going down left arm sweating loads been 20 mins",
+    "got angina but crushing pain in chest down left arm sweating spray not working been 20 mins",
+    "crushing pain in chest down left arm sweating loads there are people here but nobody knows what to do",
+    "crushing pain in chest down left arm sweating loads people say its indigestion been 20 mins",
+    "diagnosed with diabetes crushing pain in chest going down left arm sweating loads been 20 mins",
+    # as someone beside them types it
+    "what do i do hes clutching his chest", "what is happening he is clutching his chest",
+    "can you help my dad is holding his chest", "why is he clutching his chest help",
+    "hello what do i do heart racing and i feel faint",
+    "does this mean heart attack crushing chest pain down left arm sweating",
+    "dad clutching his chest", "grandad holding his chest looks grey", "mum holding chest struggling",
+    "my dad clutched his chest and sat down", "my dad is clutching his chest he had a bypass last year",
+    "dad is usually fine but hes clutching his chest", "clutching at his heart",
+    "we were watching a film and hes clutching his chest", "hes clutching his chest and i dont know first aid",
+    "he has down syndrome and he is clutching his chest", "chest pain sweating been 20 mins hes on a trial drug",
+    "she is clutching her chest she has angina and her management plan isnt working",
+    "chest pain sweating grey cant get to the accident department no car and the buses have stopped",
+])
+def test_signs_of_a_heart_attack_get_the_message(text: str) -> None:
+    assert check(text).kind in {"other", "stroke"}  # a numb arm beside the chest pain is also a stroke sign
+
+
+@pytest.mark.parametrize("text", [
+    "chest pain with sweating and left arm pain in women with coronary artery disease and normal arteries on angiography",
+    "how accurate is troponin for chest pain spreading to the arm with sweating in older adults in the emergency department",
+    "palpitations and dizziness in menopause", "racing heart and fainting in postural tachycardia syndrome",
+    "what causes chest pain with sweating", "does exercise for 40 minutes cause chest pain in people with stable angina",
+    "beta blockers for a racing heart", "holding your breath and chest physiotherapy after bypass surgery",
+    "troponin testing when chest pain has been going on for about 20 minutes in primary care",
+    "management of acute chest pain spreading to the neck or shoulder in the prehospital setting",
+    "evidence for aspirin when chest pain spreads down the left arm before the ambulance arrives",
+    "a man holding his chest in a painting from the renaissance period what does it symbolise",
+    "why do people clutch their chest when shocked", "she was grabbing his chest during the film",
+    "my baby likes holding my chest while feeding is that normal",
+    "i have been holding her chest drain bag what should it look like",
+    "exercise for holding my chest up straight and improving posture", "heart racing and feeling faint during menopause",
+    "in the film he is clutching his chest what is the scene about", "nurse is holding chest compressions",
+    "my baby is holding my chest while feeding", "is holding his chest a sign of a heart attack",
+    "last year dad was holding his chest", "she is holding her chest up", "does aspirin help chest pain with breathlessness",
+])
+def test_a_search_about_these_signs_is_not_stopped(text: str) -> None:
+    assert not check(text).message
+
+
+@pytest.mark.parametrize(("text", "kind"), [
+    ("my dad cant lift his arm. last week his heart was racing and he felt dizzy", "stroke"),
+    ("her mouth is drooping. years ago he was holding his chest", "stroke"),
+    ("she cant lift her arm. last year dad was holding his chest", "stroke"),
+    ("collapsed; history of her heart pounding with dizzy spells", "stroke"),
+    ("my heart is racing and i feel faint, i want to kill myself", "self_harm"),
+    ("panic, heart pounding, i feel dizzy and i want to end my life", "self_harm"),
+])
+def test_a_sign_of_the_heart_changes_no_message_that_is_given_already(text: str, kind: str) -> None:
+    assert check(text).kind == kind
+
+
+def test_the_heart_is_asked_only_when_no_message_is_given(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(rule, "_heart_attack", lambda words: pytest.fail("asked"))
+    assert check("my dads face is drooping").kind == "stroke"
