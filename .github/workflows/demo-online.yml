@@ -1,0 +1,21 @@
+# Once a day: is the live demo answering? No key and no question is sent. A visit also wakes a Space that went to sleep.
+name: demo-online
+on:
+  schedule:
+    - cron: "30 7 * * *"   # every day 07:30 UTC
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for the demo to answer "ok"
+        run: |
+          for try in $(seq 1 30); do
+            body=$(curl -fsSL --max-time 20 https://arunmendu-med-mao.hf.space/_stcore/health || true)
+            if [ "$body" = "ok" ]; then echo "online after try $try"; exit 0; fi
+            sleep 10
+          done
+          echo "the demo did not answer; see https://huggingface.co/spaces/ArunMendu/MED_MAO"
+          exit 1
