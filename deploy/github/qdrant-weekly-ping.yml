@@ -1,10 +1,10 @@
 # The weekly read-only Qdrant ping (deploy/QDRANT_RECOVERY.md, owner OD-P11-5, 2026-12-13).
-# NOT INSTALLED: GitHub runs only files under .github/workflows/. Copy it there only with the owner's GitHub GO,
-# after adding the repository secrets QDRANT_URL and QDRANT_READ_KEY (a read-only Qdrant key made for this alone).
+# GitHub runs only the installed copy, .github/workflows/qdrant-weekly-ping.yml. Change both together. It needs the
+# repository secrets QDRANT_URL and QDRANT_READ_KEY (a read-only Qdrant key made for this alone).
 name: qdrant-weekly-ping
 on:
   schedule:
-    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+    - cron: "0 6 * * 1,4"   # Mondays and Thursdays 06:00 UTC: a late or missed run still leaves no idle week
   workflow_dispatch: {}
 permissions: {}
 jobs:

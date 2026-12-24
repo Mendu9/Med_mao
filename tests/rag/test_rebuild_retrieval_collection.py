@@ -74,12 +74,15 @@ def test_the_cluster_is_written_only_with_the_explicit_flag(monkeypatch, tmp_pat
     assert called == []
 
 
-def test_the_prepared_weekly_ping_is_read_only_and_not_installed() -> None:
-    """OD-P11-5: prepared, installed only with the owner's GitHub GO; one GET with the read-only key."""
+def test_the_weekly_ping_is_read_only_and_an_installed_copy_matches_it() -> None:
+    """OD-P11-5: one GET with the read-only key. An installed copy may differ from the prepared file in its header only."""
     path = REPO / "deploy" / "github" / "qdrant-weekly-ping.yml"
     text = path.read_text(encoding="utf-8")
-    assert not (REPO / ".github" / "workflows" / path.name).exists()
-    assert '- cron: "0 6 * * 1"' in text and "\npermissions: {}\n" in text
+    installed = REPO / ".github" / "workflows" / path.name
+    if installed.exists():
+        body = "name: qdrant-weekly-ping\n"
+        assert installed.read_text(encoding="utf-8").partition(body)[1:] == text.partition(body)[1:]
+    assert '- cron: "0 6 * * 1,4"' in text and "\npermissions: {}\n" in text
     assert "QDRANT_READ_KEY: ${{ secrets.QDRANT_READ_KEY }}" in text and "QDRANT_URL: ${{ secrets.QDRANT_URL }}" in text
     assert "-X GET" in text and text.count("curl ") == 1 and "mao_knowledge__hx_73380376ef0e" in text
     for verb in ("POST", "PUT", "PATCH", "DELETE", "QDRANT_API_KEY"):

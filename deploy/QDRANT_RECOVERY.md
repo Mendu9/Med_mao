@@ -8,15 +8,15 @@ the tier-3 refusal (`evidence_service_unavailable`, `mao/agents/evidence_refusal
 generated and no other source is consulted. A lost cluster therefore stops the demo's searches until
 it is rebuilt. This page covers the two things that keep the cluster itself healthy.
 
-## 1. Weekly read-only ping (prepared, not installed)
+## 1. Read-only ping, twice a week
 
 The Space pings Qdrant every 23 hours (`deploy/huggingface/space_entrypoint.py`), but only while the
 Space is awake. A sleeping Space sends nothing, and Qdrant Cloud suspends a free cluster that has
-been idle too long (check Qdrant's current policy for the exact limits). The proposal is a ping from
+been idle too long (check Qdrant's current policy for the exact limits). So a ping also runs from
 outside the Space:
 
-* **Where:** a scheduled GitHub Actions workflow on the public repository, run weekly (for example
-  Mondays 06:00 UTC), plus `workflow_dispatch` so it can be run by hand.
+* **Where:** a scheduled GitHub Actions workflow on the public repository, run on
+  Mondays and Thursdays at 06:00 UTC, plus `workflow_dispatch` so it can be run by hand.
 * **Key:** a **read-only** Qdrant API key made for this purpose only, stored as the repository secret
   `QDRANT_READ_KEY`, with the URL in `QDRANT_URL`. Never the read-write key.
 * **What it does:** one `GET {QDRANT_URL}/collections/mao_knowledge__hx_73380376ef0e` with header
@@ -24,14 +24,14 @@ outside the Space:
   `result.points_count` is 584. A failed run emails the repository owner, which is the alert.
 * **What it never does:** write, create, delete or change anything; send any question text.
 
-The workflow is prepared at `deploy/github/qdrant-weekly-ping.yml` (owner decision OD-P11-5,
-2026-12-13), and `tests/rag/test_rebuild_retrieval_collection.py` checks that it is read-only and
-not installed. Its core:
+The workflow is kept at `deploy/github/qdrant-weekly-ping.yml` (owner decision OD-P11-5, 2026-12-13) and
+installed as `.github/workflows/qdrant-weekly-ping.yml`. `tests/rag/test_rebuild_retrieval_collection.py`
+checks that it is read-only and that both copies match. Its core:
 
 ```yaml
 name: qdrant-weekly-ping
 on:
-  schedule: [{cron: "0 6 * * 1"}]
+  schedule: [{cron: "0 6 * * 1,4"}]
   workflow_dispatch: {}
 permissions: {}
 jobs:
@@ -49,8 +49,8 @@ jobs:
           test "$count" = "584" || { echo "points_count=$count, expected 584"; exit 1; }
 ```
 
-Installing it needs the owner's GitHub GO: a new read-only key on Qdrant Cloud, the two
-repository secrets, then copying the file to `.github/workflows/` and pushing.
+It needs a read-only key on Qdrant Cloud and the two repository secrets. GitHub stops a scheduled
+workflow after 60 days without activity in the repository; re-enable it on the Actions page.
 
 ## 2. Rebuilding the 1.0.0 collection from local files
 
