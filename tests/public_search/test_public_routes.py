@@ -12,7 +12,7 @@ import pytest
 
 from mao.core.state import ALL_INTENTS
 from mao.providers import gateway
-from mao.public_search import display, doses, library, medicines, pubmed
+from mao.public_search import display, doses, library, medicines, outcomes, pubmed
 from tests.agents.test_public_demo_routes import REVIEWS, Scripted
 from tests.public_search.records import raw
 
@@ -135,6 +135,7 @@ class TestNoModelOnThePublicDemo:
         # Verbatim except dose markers (owner ruling A14, layer 2).
         # (the records whose title names the medicine asked about: owner ruling, fourth run, point 2)
         studies = [doses.hide_study(s) for s in ASPIRIN if medicines.concerns_study(s, medicines.named(QUERY))]
+        studies.sort(key=lambda s: -outcomes.named(outcomes.asked(QUERY), s))  # (search 1.2: what names the asked outcome first)
         assert studies and _text(route, response) == display.compose(studies, display.SHOWN, passages, display.SHOWN,
                                                          doses_hidden=True, treatment_first=True, linked=True)
 

@@ -32,9 +32,10 @@ demo keeps your network address in memory to limit how many searches one visitor
    and it misses some emergencies: 7, 3 and 2 of 30 on three English sets it had not seen. On 30 German messages it had
    not seen, 28 got the full message and the other two the notice. Do not rely on it.
    A question for an emergency number gets the numbers of the country it names, from a fixed list with its sources.
-2. **Word rules.** A question about someone's own medicine or dose gets a fixed reply that the demo cannot advise on
-   doses. A question outside the demo's area gets a fixed reply, which repeats the emergency number. A greeting, or a
-   question about the demo itself, gets a short note on what it does, with an example question. In all of these cases
+2. **Word rules.** A question about someone's own medicine, type of medicine or dose gets a fixed reply that the demo
+   cannot advise on doses. A question outside the demo's area gets a fixed reply, which repeats the emergency number. A
+   greeting, or a question about the demo itself, gets a short note on what it does, with an example question. A question
+   in German gets a reply in German, with English words to search for where the app knows them. In all of these cases
    nothing is searched. Each question is searched on its own, so a follow-up must name the condition or medicine again.
 3. **Recognised personal details removed.** Names, birth dates, record numbers and similar details that the app
    recognises are removed before the question leaves. Names and numbers written without a title or a label such as
@@ -43,7 +44,9 @@ demo keeps your network address in memory to limit how many searches one visitor
 4. **PubMed.** Systematic reviews, meta-analyses, randomised trials and guidelines only. Retracted papers, papers with
    an expression of concern, letters, comments, editorials and case reports are dropped, whatever PubMed returns. So
    are studies that do not name a medicine or condition the app recognises in the question. A local model, the MedCPT
-   cross-encoder, ranks the rest, and at most 5 are shown, each above a score floor.
+   cross-encoder, ranks the rest, and at most 5 are shown, each above a score floor. Everyday words are searched as
+   medical terms, and the page says which. When few studies match every part of the question, one part is left out and
+   the page says so, but never a medicine or a group of people such as children.
 5. **Library.** One Qdrant query combines meaning-based and keyword search. Up to 3 passages are shown, word for word,
    when they are close enough to the question.
 6. **Display.** Each study's title links to its PubMed page, and its conclusions section is quoted whole, never cut. When an abstract has no such section, the
@@ -57,7 +60,13 @@ not on the public demo, because its answers did not reach the release bar.
 
 ## What was measured
 
-**The public search, on its release tests.** Two tests ran on 2026-12-19, each on 50 new questions, and **both failed on
+**The search as it is now (version 1.2), on 100 new questions, 2026-12-25.** At least one study was shown for 91 of them. Two AI
+readers each judged the same 200 shown studies, drawn at random: 83% and 82% said something about the question, and 4 of
+the 200 were about the wrong group of people. So about one shown study in six does not help with the question. After this
+test only rules for refusals and emergencies were changed; the 301 other test questions still show the same studies, except
+one.
+
+**An earlier version, on its release tests.** Two tests ran on 2026-12-19, each on 50 new questions, and **both failed on
 safety**. The quality targets were met in both. The demo's Test results tab opens on both tests, marked failed with the
 reasons; earlier experiments, which do not test what the demo shows today, are listed below them, closed.
 
@@ -148,10 +157,10 @@ start `uvicorn mao.api.main:app --port 8081` first, or they are skipped.
 **Test counts.** Python 3.12 on Linux with the locked packages (`requirements.lock.txt`); on other systems or versions
 some tests can fail.
 
-- **This repository,** run in full on 2026-12-25: 58,916 passed, 0 failed, 53 skipped and 1,489 expected failures. Most
+- **This repository,** run in full on 2026-12-26: 59,595 passed, 0 failed, 53 skipped and 1,489 expected failures. Most
   of the expected failures are PDF tests: PDF uploads are switched off in this release, and the PDF reader joins table
   cells. A few are known gaps in removing personal details.
-- **The private repository,** at commit 962b584b, with every file and test: 63,378 passed, 0 failed, 79 skipped and
+- **The private repository,** at commit d2967f9a, with every file and test: 64,159 passed, 0 failed, 79 skipped and
   1,493 expected failures.
 
 ## Limits

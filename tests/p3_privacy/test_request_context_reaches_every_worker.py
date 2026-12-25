@@ -227,6 +227,9 @@ ALLOWED: dict[str, tuple[int, str]] = {
         1, "P04-F1: replaces a shared pool shut down by a previous lifespan, so get_executor always hands out one "
            "that accepts work. No request data is bound at construction; every submission still goes through a "
            "context copy at its own call site"),
+    "mao/public_search/respond.py::<module>::ThreadPoolExecutor()": (
+        1, "the second search's pool, its definition only: the one hand-off to it goes through submit_in_context, so "
+           "the egress identifier assertion runs on every request it sends"),
     "mao/api/invocation.py::run_graph::loop.run_in_executor()": (
         1, "run_graph runs the graph through contextvars.copy_context().run"),
     "mao/api/main.py::lifespan::loop.run_in_executor()": (

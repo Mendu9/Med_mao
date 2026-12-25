@@ -175,6 +175,52 @@
     "adult women",
     "adult men"
    ]
+  },
+  "cluster headache": {
+   "kind": "condition",
+   "names": [
+    "cluster headache",
+    "cluster headaches",
+    "cluster headache attacks"
+   ]
+  },
+  "tension-type headache": {
+   "kind": "condition",
+   "names": [
+    "tension headache",
+    "tension headaches",
+    "tension type headache",
+    "tension-type headache",
+    "tension type headaches"
+   ],
+   "broader_meets": true
+  },
+  "relapsing multiple sclerosis": {
+   "kind": "condition",
+   "names": [
+    "relapsing multiple sclerosis",
+    "relapsing remitting multiple sclerosis",
+    "relapsing-remitting multiple sclerosis",
+    "relapsing forms of multiple sclerosis",
+    "relapsing ms",
+    "relapsing remitting ms",
+    "rrms"
+   ],
+   "broader_meets": true
+  },
+  "progressive multiple sclerosis": {
+   "kind": "condition",
+   "names": [
+    "progressive multiple sclerosis",
+    "primary progressive multiple sclerosis",
+    "secondary progressive multiple sclerosis",
+    "progressive ms",
+    "primary progressive ms",
+    "secondary progressive ms",
+    "ppms",
+    "spms"
+   ],
+   "broader_meets": true
   }
  },
  "extra_names": {
@@ -299,7 +345,13 @@
    "cardiovascular disease"
   ],
   "headache": [
-   "migraine"
+   "migraine",
+   "cluster headache",
+   "tension-type headache"
+  ],
+  "multiple sclerosis": [
+   "relapsing multiple sclerosis",
+   "progressive multiple sclerosis"
   ]
  },
  "conflicts": [
@@ -336,6 +388,15 @@
   [
    "type 2 diabetes",
    "type 1 diabetes"
+  ],
+  [
+   "migraine",
+   "cluster headache",
+   "tension-type headache"
+  ],
+  [
+   "relapsing multiple sclerosis",
+   "progressive multiple sclerosis"
   ]
  ],
  "age_conflicts": {

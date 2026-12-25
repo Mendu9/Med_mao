@@ -42,6 +42,41 @@ def test_a_dose_beside_a_subtype_list_is_still_hidden(text: str, hidden: str) ->
     assert no_dose.amounts(shown) == []
 
 
+# --- the subtype list in brackets (OPEN_ISSUES A24 follow-up, C2 ruling 5, 2026-12-24) ---------------------------------
+
+@pytest.mark.parametrize("name", ["5-HT(1B/1D)", "5-HT(1D)", "5-HT(2A/2C)", "5-HT(1B/1D/1F)", "5-ht(1B/1D)"])
+def test_a_receptor_subtype_list_in_brackets_is_a_name(name: str) -> None:
+    shown = doses.hide(f"The {name} receptor agonist sumatriptan 50 mg reduced headache")
+    assert shown == f"The {name} receptor agonist sumatriptan {M} reduced headache"
+    assert no_dose.amounts(shown) == []
+
+
+@pytest.mark.parametrize("name", ["5-HT(1B/1D)", "5-HT(1D)", "5-HT1B/1D", "5-HT2A/2C"])
+@pytest.mark.parametrize("mark", [".", ",", ";", ")", ". Sumatriptan", ", an agonist"])
+def test_a_subtype_list_before_punctuation_is_a_name(name: str, mark: str) -> None:
+    shown = doses.hide(f"Sumatriptan 50 mg acts on {name}{mark}")
+    assert shown == f"Sumatriptan {M} acts on {name}{mark}"
+    assert no_dose.amounts(shown) == []
+
+
+@pytest.mark.parametrize("text, hidden", [
+    ("sumatriptan 5-HT(1B/1D).5 mg", "5 mg"),
+    ("sumatriptan 5-HT(1B/1D),50 mg", "50"),
+    ("sumatriptan 5-HT1B/2.5 mg", "2.5"),
+    ("sumatriptan 5-HT(1B/1D) (50/100 mg)", "50"),
+    ("sumatriptan 5-HT(1B/1D) 100", "100"),
+    ("5-HT(50/100 mg) sumatriptan", "50"),
+    ("sumatriptan 5-HT(50/100)", "50"),
+    ("sumatriptan 5-HT(1b/2d) daily", "2"),       # a subtype is a capital letter
+    ("sumatriptan 5-HT(1B/100)", "100"),
+    ("sumatriptan 5-HT(1B/1D)25 mg", "25"),
+    ("sumatriptan 5 mg-HT(1B/1D)", "5 mg"),
+])
+def test_a_dose_in_or_beside_the_brackets_is_still_hidden(text: str, hidden: str) -> None:
+    shown = doses.hide(text)
+    assert M in shown and hidden not in shown.replace(M, "")
+
+
 QUESTION = "Are ARBs better than ACE inhibitors at preventing strokes?"
 TITLE = ("Are ACE-inhibitors or ARB's still needed for cardiovascular prevention in high risk patients? Insights from "
          "profess and transcend.")
@@ -104,14 +139,14 @@ def test_only_the_first_candidates_in_best_match_order_are_scored(monkeypatch) -
     seen = []
     monkeypatch.setattr(rerank, "_score", lambda q, texts: seen.append(len(texts)) or [0.0] * len(texts))
     rerank.chosen("q", _studies(rerank.CANDIDATES + 7))
-    assert seen == [rerank.CANDIDATES]
+    assert seen == [rerank.FIRST_READ]  # (none has a published comment, so none is read again)
 
 
 def test_the_chosen_setting_and_floors() -> None:
     """Owner ruling on the tuning (2026-12-18), point 1: 40 candidates, 192 tokens, fp32, floors 1.5 / 12.0."""
     assert (rerank.CANDIDATES, rerank.MAX_LENGTH, rerank.PRECISION) == (40, 192, "fp32")
     assert (rerank.LOW_FLOOR, rerank.HIGH_FLOOR) == (1.5, 12.0)
-    assert rerank.CANDIDATES == pubmed.MAX_CANDIDATES  # every candidate PubMed returns is scored
+    assert rerank.CANDIDATES == pubmed.MAX_CANDIDATES == 40  # the texts scored for a question, both readings together
 
 
 def _blocking_scorer(monkeypatch) -> tuple[threading.Event, threading.Event]:
@@ -199,7 +234,7 @@ def test_a_busy_reranker_shows_the_busy_message(monkeypatch) -> None:
     reached" (tests/public_search/test_busy_and_start_up.py)."""
     from mao.public_search import display, respond
 
-    def busy(question, studies):
+    def busy(question, studies, *_):
         raise rerank.RerankBusy("busy")
 
     monkeypatch.setattr(rerank, "chosen", busy)

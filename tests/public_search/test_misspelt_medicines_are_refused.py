@@ -29,12 +29,12 @@ def test_a_misspelt_word_that_is_no_medicine_changes_nothing(text) -> None:
     assert rules.refusal(text) is None
 
 
-def test_the_search_reads_the_question_as_typed(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_search_reads_the_corrected_question(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: list[str] = []
     monkeypatch.setattr(respond, "_search_pubmed", lambda q: seen.append(q) or [])
     monkeypatch.setattr(respond.library, "passages", lambda q: [])
     respond.answer("Does warfrin prevent strokes?")
-    assert seen == ["Does warfrin prevent strokes?"]
+    assert seen == ["Does warfarin prevent strokes?"]
 
 
 def _typo(word: str, rng: random.Random) -> str:

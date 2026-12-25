@@ -23,8 +23,12 @@ import json
 import re
 from functools import cache
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from mao.public_search import concepts, medicines
+
+if TYPE_CHECKING:
+    from mao.public_search import pubmed
 
 GATE_PATH = Path(__file__).resolve().parents[1] / "data" / "population_gate.json"
 #: The kinds of concept that gate: what the question says about the people or their condition, not the treatment.
@@ -120,6 +124,15 @@ def _siblings() -> dict[str, frozenset[str]]:
 def _regex() -> re.Pattern[str]:
     phrases = sorted(_direct(), key=len, reverse=True)
     return re.compile(r"\b(" + "|".join(re.escape(p) for p in phrases) + r")(?:s|es)?\b")
+
+
+#: "Child-Pugh class A" is a liver score, not a child.
+_LIVER_SCORE = re.compile(r"\bChild(?:s|'s)?(?=[\s-]+(?:Turcotte|Pugh)\b)", re.IGNORECASE)
+
+
+def _read(text: str) -> str:
+    # ("don't have diabetes" is read as "do not have diabetes")
+    return concepts._read(_CONTRACTION.sub(" not", _LIVER_SCORE.sub(" ", text)))
 
 
 @cache
@@ -230,7 +243,7 @@ def _phrases_in(text: str) -> list[tuple[str, bool, bool]]:
     """The phrases of *text*, read whole, the longest first, each with whether it is negated and whether it is an
     outcome; and, where two qualifiers share a noun ("episodic and chronic migraine"), the phrase of the first one
     with it ("episodic migraine")."""
-    read = concepts._read(text)
+    read = _read(text)
     matches = list(_regex().finditer(read))
     found = [(m.group(1), _negated(read, m.start()), o is not None) for m, o in zip(matches, _outcomes(read, matches))]
     direct, words = _direct(), read.split()
@@ -261,7 +274,7 @@ _PEOPLE_BEFORE = (["after"], ["after", "a"], ["after", "an"], ["post"], ["follow
 
 def _people(text: str) -> frozenset[str]:
     """The gating concepts *text* marks as the people studied (not negated), each by its own phrase only."""
-    read, direct = concepts._read(text), _direct()
+    read, direct = _read(text), _direct()
     out: set[str] = set()
     for m in _regex().finditer(read):
         before, after = read[:m.start()].split(), read[m.end():].split()
@@ -286,9 +299,10 @@ def named(text: str) -> frozenset[str]:
 @cache
 def _specific() -> frozenset[str]:
     """The subtypes: the gate file's concepts and every concept with a conflicting sibling. Only their own names
-    match them; a broader concept does not."""
+    match them; a broader concept does not. A kind marked `broader_meets` is met by a study of the whole condition, and
+    only a study of its sibling is dropped (search 1.2: relapsing and progressive multiple sclerosis)."""
     gate = _gate()
-    return frozenset(gate["concepts"]).union(*(frozenset(g) for g in gate["conflicts"]))
+    return frozenset(k for k, entry in gate["concepts"].items() if not entry.get("broader_meets")).union(*(frozenset(g) for g in gate["conflicts"]))
 
 
 def asked(question: str) -> tuple[frozenset[str], ...]:
@@ -296,7 +310,7 @@ def asked(question: str) -> tuple[frozenset[str], ...]:
     own, and, unless it is a subtype, each broader one (a study of a broader group includes the group asked: "after
     stroke or TIA" for an ischaemic stroke, "dementia" for Alzheimer's disease)."""
     direct, specific, broader = _direct(), _specific(), _broader()
-    read = concepts._read(question)
+    read = _read(question)
     out: list[frozenset[str]] = []
     last_end = None
     matches = list(_regex().finditer(read))
@@ -325,6 +339,9 @@ def asked(question: str) -> tuple[frozenset[str], ...]:
             if frozenset({"women"}) not in out and "women" not in keys:
                 out.append(frozenset({"women"}))
         last_end = match.end()
+    # "diabetes drugs in people who do not have diabetes": the people asked about are those without it (search 1.2)
+    without = {k[len(ABSENT):] for keys in out for k in keys if k.startswith(ABSENT)}
+    out = [keys for keys in out if not keys <= without]
     # the ninth-run ruling: the qualifiers and the medicines of the question, each named or excluded
     positive, negated = _qualifiers_in(question)
     out += [frozenset({QUALIFIER + g}) for g in sorted(positive)]
@@ -342,9 +359,50 @@ def _shown_text(title: str, conclusions: list[str], abstract: list[str]) -> str:
     return " ".join([title, *(conclusions or abstract)])
 
 
+#: A note of who paid ("(Funded by the National Institute of Neurological Disorders and Stroke; ...)"): the whole
+#: bracket, or the sentence. "Supported by" needs a grant or a proper name after it ("supported by trials in stroke"
+#: is a finding).
+_PAID = (r"(?:funded\s+(?:in\s+(?:part|full)\s+)?by\b|(?:supported|sponsored|financed)\s+(?:in\s+(?:part|full)\s+)?by\s+"
+         r"(?:(?:an?|the|unrestricted|research|funding|from)\s+)*(?:grants?\b|(?-i:[A-Z])))")
+_FUNDING = re.compile(
+    r"\((?:[^()]*[^()\w])?" + _PAID + r"[^()]*(?:\([^()]*\)[^()]*)*(?:\)|$)"
+    r"|(?:^|(?<=[.;:]\s)|\b(?:study|trial|work|research|review|project|analysis)\s+(?:was|were|is)\s+)"
+    + _PAID + r".*?(?:\.(?=\s+[A-Z(]|\s*$)|$)", re.IGNORECASE | re.DOTALL)
+
+
 def admits_text(asked_phrases: tuple[frozenset[str], ...], text: str, title: str | None = None) -> bool:
     """Whether *text* names something for every phrase asked, and no subtype that conflicts with one asked. *title* is
-    the study's title, where it has one (a library passage has not: its text stands for it)."""
+    the study's title, where it has one (a library passage has not: its text stands for it).
+
+    A funder's name says nothing about who was studied, so the text must pass without its funding note too. It must
+    still pass with it: leaving the note out can only drop a study, never admit one."""
+    if not _admits_as_written(asked_phrases, text, title):
+        return False
+    unfunded = _FUNDING.sub(" ", text)
+    return unfunded == text or _admits_as_written(asked_phrases, unfunded, title)
+
+
+#: Search 1.2 (ruling of 2026-12-24): a group asked that a study of a wider one meets as well. The page says so
+#: (`display.also_counted`). Children, adolescents, pregnancy, kidney and liver disease are not here and stay strict.
+MET_BY = {"memory loss": frozenset({"mild cognitive impairment", "dementia"}),
+          "pulmonary embolism": frozenset({"venous thromboembolism"}),
+          # a kind of what is asked, so nothing is said of it: seizures that come back, a hole in the heart
+          "seizures": frozenset({"epilepsy"}), "congenital heart disease": frozenset({"patent foramen ovale"})}
+
+
+#: The group stands right after these words: "with or without metformin in patients with diabetes" says nothing of diabetes.
+_BOTH_KINDS = re.compile(r"\b(?:with (?:and|or) without|without (?:and|or) with|regardless of|irrespective of|independent(?:ly)? of|whether or not)"
+                         r"(?: (?:a|an|the|their|any|prior|previous|past|history|of|type|1|2|i|ii|known|baseline|pre|existing|preexisting|established|concomitant|"
+                         r"concurrent|coexisting|comorbid|underlying|diagnosed|chronic|presence|or|absence|whether|they|patients|had|have|has|with)){0,6} ?$")
+
+
+def _of_both(text: str) -> frozenset[str]:
+    """The groups *text* says it has people with and without of ("in patients with and without diabetes")."""
+    read, direct = _read(text), _direct()
+    return frozenset().union(*(direct[m.group(1)] for m in _regex().finditer(read) if _BOTH_KINDS.search(read[:m.start()])))
+
+
+def _admits_as_written(asked_phrases: tuple[frozenset[str], ...], text: str, title: str | None) -> bool:
     if not asked_phrases:
         return True
     found = _named_both(text)[0]
@@ -355,13 +413,13 @@ def admits_text(asked_phrases: tuple[frozenset[str], ...], text: str, title: str
     absent = frozenset(k[len(ABSENT):] for keys in asked_phrases for k in keys if k.startswith(ABSENT))
     ages = _age_conflicts()
     for keys in required:
-        if found & keys:
+        if found & keys or any(found & MET_BY.get(k, frozenset()) for k in keys):
             continue
         # ruling (a): an age group is met by a study with no age restriction, not by one of a conflicting age group
         against = frozenset().union(*(ages.get(k, frozenset()) for k in keys))
         if not (keys & ages.keys()) or found & against:
             return False
-    if found & absent:
+    if found & absent and not absent <= _of_both(text):
         return False
     wanted = _widened(set().union(*required))  # (a broader concept has no conflicting sibling)
     conflicts = frozenset().union(*(_conflicting().get(k, frozenset()) for k in wanted)) - wanted
@@ -378,6 +436,11 @@ def admits_text(asked_phrases: tuple[frozenset[str], ...], text: str, title: str
     # trials after an event in it (a patent foramen ovale: trials after a stroke), so there it does not apply.
     if prior and all(keys <= _age_conflicts().keys() for keys in required) and _people(title or text) & prior:
         return False
+    # (search 1.2: a title that names only the sibling is of the sibling, whatever its text compares it with: oxygen "for
+    # acute migraine" is no study of cluster headache)
+    titled = _population(title) if title else frozenset()
+    if any(titled & _siblings().get(k, frozenset()) and k not in titled for k in wanted):
+        return False
     population = _population(text)
     return not any(population & _siblings().get(k, frozenset()) and k not in found for k in wanted)
 
@@ -385,6 +448,45 @@ def admits_text(asked_phrases: tuple[frozenset[str], ...], text: str, title: str
 def admits(asked_phrases: tuple[frozenset[str], ...], title: str, conclusions: list[str], abstract: list[str]) -> bool:
     """Whether a study with this title and these conclusions (or, with none, this abstract) may be shown."""
     return admits_text(asked_phrases, _shown_text(title, conclusions, abstract), title)
+
+
+_YOUNG = frozenset({"children", "adolescents"})
+_AGE_OF_HEADING = {"Infant, Newborn": "children", "Infant": "children", "Child, Preschool": "children",
+                   "Child": "children", "Adolescent": "adolescents", "Young Adult": "young adults", "Adult": "adults",
+                   "Middle Aged": "middle-aged adults", "Aged": "older people", "Aged, 80 and over": "very old people"}
+
+_SEVERITY = frozenset({"mild", "moderate", "severe"})
+
+
+def severity_admits(asked_phrases: tuple[frozenset[str], ...], study: pubmed.Study) -> bool:
+    """Whether *study* may be shown for the severity asked (search 1.2): where its shown text names none, the one its
+    whole abstract names decides ("565 patients with mild to moderate Alzheimer's disease" is not of the severe stage).
+    A study that names none may be shown."""
+    wanted = {k[len(QUALIFIER):] for keys in asked_phrases for k in keys if k.startswith(QUALIFIER)} & _SEVERITY
+    if not wanted:
+        return True
+    named_ = _qualifiers_in(" ".join([study.title, *(text for _, text in study.abstract)]))[0] & _SEVERITY
+    return not named_ or bool(named_ & wanted)
+
+
+def age_admits(asked_phrases: tuple[frozenset[str], ...], study: pubmed.Study) -> bool:
+    """Whether *study* may be shown for the age asked (senior reviewer's ruling, 2026-12-24): a study of adults only is
+    not for a question about children, nor the reverse. Its age is the one its shown text names, which `admits` judges;
+    else the one its whole abstract names; else its MeSH age headings. For a question about adults the headings are read
+    beside the abstract. A study that gives no age may be shown."""
+    conflicts = _age_conflicts()
+    asked_ages = frozenset().union(*asked_phrases) & conflicts.keys()
+    if not asked_ages or asked_ages & _YOUNG and asked_ages - _YOUNG:
+        return True
+    abstract = [text for _, text in study.abstract]
+    if named(_shown_text(study.title, [text for _, text in study.conclusions], abstract)) & conflicts.keys():
+        return True
+    ages = named(" ".join(abstract)) & conflicts.keys()
+    if not ages or not asked_ages & _YOUNG:  # ("children" may be the babies of the women studied: the headings too)
+        ages |= frozenset(_AGE_OF_HEADING[a] for a in study.ages)
+    other_side = ages - _YOUNG if asked_ages & _YOUNG else ages & _YOUNG
+    against = frozenset().union(*(conflicts[a] for a in asked_ages))
+    return not ages or ages != other_side or not ages <= against
 
 
 # ---- Owner ruling on the ninth run (2026-12-19): the qualifier categories and the negation of what is asked ----
@@ -456,8 +558,8 @@ _MEDICINE_EXCLUDED_AFTER = re.compile(
     re.IGNORECASE)
 _BOTH = re.compile(r"\bwith\s+(?:or|and)\s+without\s*$", re.IGNORECASE)
 #: People on a medicine ("in patients receiving statins", "statin-treated"): what a question excluding it rules out.
-_MEDICINE_TAKEN_BEFORE = re.compile(r"\b(?:on|receiving|taking|take|takes|treated\s+with|using|already\s+on|users\s+of)\s+"
-                                    r"(?:background\s+|concomitant\s+|ongoing\s+|existing\s+|a\s+|an\s+)?$",
+_MEDICINE_TAKEN_BEFORE = re.compile(r"\b(?:on|receiving|taking|take|takes|treated\s+with|using|already\s+on|users\s+of|added\s+to|on\s+top\s+of)\s+"
+                                    r"(?:background\s+|concomitant\s+|ongoing\s+|existing\s+|stable\s+|maximally[\s-]+tolerated\s+|a\s+|an\s+)?$",
                                     re.IGNORECASE)
 #: Contractions, written out before reading ("don't take", "aren't taking").
 _CONTRACTION = re.compile(r"n[’']t\b", re.IGNORECASE)

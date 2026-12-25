@@ -97,7 +97,9 @@ _ANY_FIGURE = re.compile(rf"[{_DIGITS}]+(?:[.,·][{_DIGITS}]+)*|\b(?:{_WORDS})(?
 _MARKERS = re.compile(r"\b(?:SGLT2|GLP-1|omega-3|IL-\d+|COVID-19|P2Y12|CYP2C19|CHA2DS2|PCSK9|APOE4|ACE2)"
                       # dev-benchmark ruling 5: a serotonin receptor and its subtypes ("5-HT1B/1D"), each subtype one
                       # digit and one capital A-F
-                      r"|\b5-HT(?-i:\d[A-F]?(?:/\d[A-F])*)(?![\w.,·])"
+                      r"|\b5-HT(?-i:\d[A-F]?(?:/\d[A-F])*)(?!\w|[.,·]\d)"
+                      # C2 ruling 5: the same list in brackets ("5-HT(1B/1D)")
+                      r"|\b5-HT\((?-i:\d[A-F](?:/\d[A-F])*)\)(?!\w|[.,·]\d)"
                       # third-run ruling, point 5: trial ids, citations, interval bounds, P in powers of ten
                       # (review round 8: ids in their own shapes, "% CI" only, a power of ten only with its sign)
                       r"|\b(?:NCT\d{8}|ISRCTN\d+|ACTRN\d{14}|DRKS\d+|UMIN\d+)\b|\bChiCTR-?(?:[A-Z]{2,4}-?)?\d{6,}\b"

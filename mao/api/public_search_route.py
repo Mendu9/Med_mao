@@ -6,14 +6,16 @@ NCBI (and to the library's own read-only index) and nowhere else. Only the local
 """
 from __future__ import annotations
 
+import asyncio
 import time
 from typing import Any
 
 from fastapi.responses import StreamingResponse
 
 from mao.api import emergency, sse
+from mao.core.context_pool import submit_in_context
 from mao.monitoring.metrics import record_request
-from mao.public_search import respond
+from mao.public_search import respond, spelling
 
 
 async def _result(query: str, request_id: str, start: float) -> tuple[dict[str, Any], float]:
@@ -28,8 +30,29 @@ async def _result(query: str, request_id: str, start: float) -> tuple[dict[str, 
     return result, latency_ms
 
 
+def flagged_after_correction(query: str, flagged: Any) -> Any:
+    """The emergency check read again on the corrected question (ruling on C3, condition b). It adds a message or a
+    notice and never takes one away; *flagged* is what it said of the text as typed."""
+    corrected = spelling.correct(query)
+    if corrected == query:
+        return flagged
+    again = emergency.check(corrected)
+    return again if again.message or (again.notice and not flagged.notice) else flagged
+
+
+async def _flagged(query: str, flagged: Any) -> Any:
+    """`flagged_after_correction` in the executor, with this request's context (P3 privacy guard)."""
+    from mao.api.executor import get_executor
+
+    return await asyncio.wrap_future(submit_in_context(get_executor(), flagged_after_correction, query, flagged))
+
+
 async def buffered(query: str, request_id: str, start: float, flagged: Any, redaction: list) -> dict[str, Any]:
     """The keyword arguments of the `/chat` route's `ChatResponse`."""
+    flagged = await _flagged(query, flagged)
+    if flagged.message:
+        return {**emergency.stopped(flagged, query), "request_id": request_id, "sources": [], "web_sources": [],
+                "redaction_notice": redaction}
     result, latency_ms = await _result(query, request_id, start)
     return {"response": emergency.with_notice(flagged, result["response"]), "agent_used": result["agent_used"],
             "intent": result["intent"], "metadata": result["metadata"], "request_id": request_id,
@@ -38,6 +61,9 @@ async def buffered(query: str, request_id: str, start: float, flagged: Any, reda
 
 async def streamed(query: str, request_id: str, start: float, flagged: Any, redaction: list) -> StreamingResponse:
     """The `/chat/stream` response: the notice, the whole text in one frame, then the metadata frame."""
+    flagged = await _flagged(query, flagged)
+    if flagged.message:
+        return emergency.stopped_stream(flagged, query)
     result, _ = await _result(query, request_id, start)
     result["metadata"]["redaction_notice"] = redaction
 

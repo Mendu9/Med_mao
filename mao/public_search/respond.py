@@ -10,18 +10,29 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
+from collections.abc import Collection, Sequence
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as TooSlow
 from dataclasses import asdict
 from typing import Any
 
-from mao.public_search import ages, display, doses, emergency_numbers, library, medicines, populations, pubmed, rerank, rules
+from mao.core.context_pool import submit_in_context
+from mao.public_search import (ages, area, display, doses, emergency_numbers, german_area, help_replies, library,
+                               medicines, outcomes, populations, pubmed, rerank, rules, senses, spelling)
 from mao.rag import withheld
 from mao.rag.source_labels import source_label
+from mao.trust.egress.sinks import authorise_scholarly
 
 logger = logging.getLogger(__name__)
 
 AGENT = "evidence_search"
 #: A longer text is not a question (the report tab sends a whole report); it is not sent to NCBI.
 QUERY_LIMIT = 300
+#: The second search may take this long, all its requests together; then the first result is shown.
+SECOND_SEARCH_SECONDS = 5.0
+#: Runs the second search, so that a request that hangs cannot hold the reply (its own time limits end it).
+_second_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="second-search")
 
 
 def _search_pubmed(query: str) -> list[pubmed.Study]:
@@ -38,11 +49,47 @@ def _pubmed_section(query: str) -> tuple[list[pubmed.Study], str]:
         return [], display.UNAVAILABLE
     try:
         # P11 M-2: a withheld article (by PMID) is never shown; an unreadable list shows PubMed as unreachable.
-        studies = [s for s in studies if withheld.reason_for(s.pmid) is None]
+        studies = pubmed.Candidates([s for s in studies if withheld.reason_for(s.pmid) is None],
+                                    complete=getattr(studies, "complete", True))
     except withheld.WithheldListError:
         logger.error("public search: the withheld list cannot be read")
         return [], display.UNAVAILABLE
     return studies, display.SHOWN if studies else display.EMPTY
+
+
+def _admitted(studies: Sequence[pubmed.Study], named, asked, groups=()) -> list[pubmed.Study]:
+    """The candidates that may be ranked, their doses hidden: every rule on a study, for either search."""
+    studies = [s for s in studies if not outcomes.without_results(s)]  # search 1.2: a design paper answers nothing
+    if named:
+        # Every medicine named, in a record's title (or its major topics) (owner rulings, fourth run, points 2 and
+        # 3); showing nothing is acceptable.
+        studies = [s for s in studies if medicines.concerns_study(s, named)]
+    if asked:
+        studies = [s for s in studies if populations.admits(asked, s.title, [text for _, text in s.conclusions],
+                                                            [text for _, text in s.abstract])
+                   and populations.age_admits(asked, s) and populations.severity_admits(asked, s)]
+    if groups:  # safety fix 2, item 4
+        studies = [s for s in studies if ages.admits(groups, s)]
+    # Owner ruling A14, layer 2: no dose amount is shown on the public demo, whatever the question.
+    return [doses.hide_study(s) for s in studies]
+
+
+def _second_search(query: str, named, asked, groups=(), widened: set[str] | None = None) -> rerank.More:
+    """The second search (C2 rulings, 2026-12-24), under every rule of the first. One that fails, or is not back in
+    `SECOND_SEARCH_SECONDS`, finds nothing."""
+    def more(read: Collection[str]) -> list[pubmed.Study]:
+        try:
+            search = submit_in_context(_second_pool, pubmed.search_required, query, read,
+                                       until=time.monotonic() + SECOND_SEARCH_SECONDS)
+            found = search.result(SECOND_SEARCH_SECONDS)
+            studies = [s for s in found if withheld.reason_for(s.pmid) is None]
+            if widened is not None:
+                widened.update(getattr(found, "widened", ()))
+        except (pubmed.PubMedUnavailable, withheld.WithheldListError, TooSlow) as exc:
+            logger.warning("public search: the second search failed (%s)", type(exc).__name__)
+            return []
+        return _admitted(studies, named, asked, groups)
+    return more
 
 
 def _library_section(query: str) -> tuple[list[library.Passage], str]:
@@ -67,63 +114,114 @@ def _fixed(agent: str, text: str) -> dict[str, Any]:
             "metadata": {"evidence_search": {}, "sources": [], "web_sources": []}}
 
 
-def answer(query: str) -> dict[str, Any]:
-    """The public demo's result for the de-identified *query*."""
+def refuses(query: str) -> str | None:
+    """The refusal of a personal question, or None: read in *query* as typed, corrected, and with every unknown word
+    that is close to a medicine's name read as one (ruling on C3, points 3 and c). Each reading can only add one."""
+    return next((refusal for text in dict.fromkeys((query, spelling.correct(query))) if (refusal := rules.refusal(text))), None)
+
+
+def in_scope(query: str) -> bool:
+    """`rules.in_scope`, for the question as asked or in medical words, or a condition or procedure of the area's wider
+    list (search 1.2)."""
+    medical = area.medical(senses.plain(query))
+    return rules.in_scope(query) or rules.in_scope(medical) or area.names_one(medical)
+
+
+def _searched_text(typed: str) -> str | None:
+    """The text a question is searched in: with its typing errors corrected, or as typed; None outside the area."""
+    # Both texts are read for a refusal only; from here on the corrected word replaces the typed one (C3, point 4).
+    # A text longer than the limit is not searched in PubMed, so it is not corrected.
+    corrected = spelling.correct(typed) if len(typed) <= QUERY_LIMIT else typed
+    # Scope alone is read in the corrected text (ruling of 2026-12-24); every other refusal reads both. A correction
+    # that leads out of the area is wrong and is dropped.
+    return next((text for text in (corrected, typed) if in_scope(text)), None)
+
+
+def fixed_reply(query: str) -> dict[str, Any] | None:
+    """The reply to a question that is not searched, or None. By rule, before anything is searched: nothing leaves, and
+    no search model is needed, so the page can give it while the demo still starts (search 1.2)."""
     from mao.agents.router import is_chitchat
 
-    # Owner rulings A14 and A15: by rule, before anything is searched (nothing leaves for these questions).
-    refused = rules.refusal(query)
+    # Owner rulings A14 and A15.
+    refused = refuses(query)
     numbers = emergency_numbers.reply(query)  # safety fix 2, item 3
     if refused:
         return _fixed("dosing_refusal", f"{numbers}\n\n{refused}" if numbers else refused)
     if numbers:
         return _fixed("emergency_numbers", numbers)
-    # A33: the full app's greeting says "a clinical AI assistant", which the public demo is not. The dosing rules go
-    # first; the emergency check runs before this function is called.
-    if is_chitchat(query) or rules.about_demo(query):
-        return _fixed("about_demo", rules.ABOUT_DEMO)
-    if not rules.in_scope(query):
-        return _fixed("out_of_scope", rules.OUT_OF_SCOPE)
-    studies, pubmed_state = _pubmed_section(query)
+    outside = _searched_text(query) is None and not german_area.in_area(query)
+    if outside:
+        # A33: the full app's greeting says "a clinical AI assistant", which the public demo is not. The dosing rules go
+        # first; the emergency check runs before this function is called.
+        about = help_replies.reply(query)
+        if about or is_chitchat(query):
+            return _fixed("about_demo", about or rules.ABOUT_DEMO)
+    german = german_area.reply(query)
+    if german:
+        return _fixed(*german)
+    return _fixed("out_of_scope", rules.OUT_OF_SCOPE) if outside else None
+
+
+def answer(query: str) -> dict[str, Any]:
+    """The public demo's result for the de-identified *query*."""
+    fixed = fixed_reply(query)
+    if fixed:
+        return fixed
+    typed = query
+    query = _searched_text(typed) or typed
+    # Search 1.2: the search and the scorer read the medical words for the question's everyday ones. Every rule on what
+    # may be shown still reads the question itself.
+    medical, replaced = area.read(rules.without_the_story(query))
+    if len(medical) > QUERY_LIMIT:
+        medical, replaced = query, ()
+    if medical != typed:
+        # The identifier assertion reads the text as typed before a correction can hide a name in it; the corrected
+        # text passes it again in `pubmed.search`, before anything is sent.
+        authorise_scholarly(typed)
+    studies, pubmed_state = _pubmed_section(medical)
     passages, library_state = _library_section(query)
     # Owner ruling, third run (K05): a question naming a medicine shows only what concerns that medicine.
     named = medicines.named(query)
     if named:
-        # Every medicine named, in a record's title (or its major topics) or a passage's own text (owner rulings,
-        # fourth run, points 2 and 3); showing nothing is acceptable.
-        studies = [s for s in studies if medicines.concerns_study(s, named)]
+        # (the studies: `_admitted`)
         passages = [p for p in passages if medicines.concerns_passage(p.text, named)]
         library_state = display.EMPTY if library_state == display.SHOWN and not passages else library_state
     # Owner rulings on the eighth run, point 2: every condition or population the question names is named by what
     # is shown, and no conflicting subtype is; showing nothing is acceptable.
-    asked = populations.asked(query)
+    asked = populations.asked(area.written_out(query))
     if asked:
-        studies = [s for s in studies if populations.admits(asked, s.title, [text for _, text in s.conclusions],
-                                                            [text for _, text in s.abstract])]
         passages = [p for p in passages if populations.admits_text(asked, p.text)]
         library_state = display.EMPTY if library_state == display.SHOWN and not passages else library_state
-    # Safety fix 2, item 4: a study of people of another age than the question asks about is not shown.
+    # Safety fix 2, item 4: nothing about people of another age than the question asks about (the studies: `_admitted`).
     groups = ages.asked(query, asked)
     if groups:
-        studies = [s for s in studies if ages.admits(groups, s)]
         passages = [p for p in passages if ages.admits_text(groups, p.text)]
         library_state = display.EMPTY if library_state == display.SHOWN and not passages else library_state
-    # Owner ruling A14, layer 2: no dose amount is shown on the public demo, whatever the question.
-    studies = [doses.hide_study(s) for s in studies]
+    widened: set[str] = set()
+    second = None if getattr(studies, "complete", True) else _second_search(medical, named, asked, groups, widened)
+    studies = _admitted(studies, named, asked, groups)
     passages = [doses.hide_passage(p) for p in passages]
     # Owner rulings on the seventh run, point 1: the candidates left are scored against the whole question, on the
     # text that would be shown, and only those above the floor are shown, best first, at most five. A scorer that
-    # cannot run shows nothing.
+    # cannot run shows nothing. (Owner ruling, 2026-12-23: a discussed study's second reading may score its abstract;
+    # what is shown of it is unchanged.)
     try:
-        studies = rerank.chosen(query, studies)
+        asks = outcomes.asked(medical)
+        studies = rerank.chosen(medical, studies, second, (lambda s: outcomes.named(asks, s)) if asks else None)
     except rerank.RerankBusy:  # owner rulings on the eighth run, point 4: a true busy message
         studies, pubmed_state = [], display.BUSY_STATE
     except rerank.RerankUnavailable:
         studies, pubmed_state = [], display.UNAVAILABLE
+    pubmed_state = display.SHOWN if studies else pubmed_state  # (the second search may find what the first did not)
     pubmed_state = display.EMPTY if pubmed_state == display.SHOWN and not studies else pubmed_state
     return {
         "response": display.compose(studies, pubmed_state, passages, library_state, doses_hidden=True,
-                                    treatment_first=True, linked=True),
+                                    treatment_first=True, linked=True,
+                                    searched="\n\n".join(filter(None, (
+                                        display.searched_line(query, typed) if query != typed else "",
+                                        display.medical_line(replaced),
+                                        display.also_counted(asked) if studies or passages else "",
+                                        display.WIDENED if any(s.pmid in widened for s in studies) else "")))),
         "agent_used": AGENT,
         "intent": AGENT,
         "metadata": {

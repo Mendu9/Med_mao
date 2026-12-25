@@ -125,6 +125,8 @@ def _study(pmid: str, title: str, conclusion: str = "It helped.") -> Study:
 
 
 def test_the_text_scored_is_the_title_with_the_conclusion_or_else_the_abstract() -> None:
+    """The first reading. Owner ruling, 2026-12-23: a discussed study's second reading may score its abstract, for
+    ranking only (test_discussed_studies.py)."""
     assert rerank.text_of(_study("1", "A trial.", "It worked.")) == "A trial. It worked."
     bare = Study("2", "B trial.", "J", "2020", ("Meta-Analysis",), (), (("", "Background."), ("", "Results.")))
     assert rerank.text_of(bare) == "B trial. Background. Results."
@@ -205,7 +207,7 @@ def test_all_forty_ids_are_fetched_as_candidates() -> None:
         return b"<PubmedArticleSet></PubmedArticleSet>"
 
     pubmed.search(E07, get=get)
-    fetched = parse_qs(urlsplit(sent[1]).query)["id"][0].split(",")
+    fetched = parse_qs(urlsplit(sent[-1]).query)["id"][0].split(",")  # (after the discussed search)
     assert fetched == ids[:pubmed.MAX_CANDIDATES]
 
 

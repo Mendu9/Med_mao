@@ -2,7 +2,8 @@
 
 Every line of a result is one of: a constant below, a study's title line or detail line built from its record
 fields, a section label, a section of the record quoted whole, a library source line, or a library passage quoted
-whole. Nothing from the question and nothing from a model is inserted.
+whole. Nothing from a model is inserted, and nothing from the question but `searched_line`: the protected question,
+escaped, when a typing error in it was corrected.
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ PUBMED_DOWN = "PubMed cannot be reached right now."
 PUBMED_TOO_LONG = "PubMed is searched only for questions of up to 300 characters."
 LIBRARY_DOWN = "The library cannot be reached right now."
 NO_CONCLUSION = ("This abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is "
-                 "also below the answer, collapsed.")
+                 "also shown below the answer.")
 NO_ABSTRACT = "This record has no abstract in PubMed. Read it at the link."
 #: Owner, 2026-12-13: on the search path the research disclaimer is replaced by this one, since no model writes here.
 #: RESEARCH_DISCLAIMER stays wherever a model writes text (the local build).
@@ -62,6 +63,52 @@ def escape(text: str) -> str:
 def quote(text: str) -> str:
     """A whole section or passage as one block quote, every line of it, escaped."""
     return "> " + escape(text).replace("\n", "\n> ")
+
+
+#: What a wider group shown is said to be (search 1.2). Young adults are met by a study of adults of no stated age.
+_ALSO_COUNTED = {
+    "memory loss": "Studies of cognitive impairment or dementia count here as studies of memory loss.",
+    "pulmonary embolism": "Studies of venous thromboembolism (clots in the veins or the lungs) count here as studies of pulmonary embolism.",
+    "young adults": "Studies of adults in general are shown here too, not only studies of young adults.",
+}
+
+
+def also_counted(asked) -> str:
+    """The lines for the wider groups that the question's groups may be met by."""
+    keys = frozenset().union(*asked) if asked else frozenset()
+    return " ".join(line for key, line in _ALSO_COUNTED.items() if key in keys)
+
+
+def searched_line(searched: str, typed: str) -> str:
+    """What was searched and what was typed (ruling on C3, 2026-12-24): both the protected text, never the raw one,
+    and no dose in either. A bare number is known as a dose only beside a medicine's name, which the typed text may
+    misspell; where the two texts do not hide the same, only the words that were corrected are shown as typed."""
+    ours, theirs = doses.hide(searched).split(), doses.hide(typed).split()
+    if len(ours) != len(theirs) or any(a != b and not _WORDS_ONLY.fullmatch(a + b) for a, b in zip(ours, theirs)):
+        # one word is corrected to one word, so the letter runs of the two texts stand in pairs
+        theirs = [b for a, b in zip(_LETTERS.findall(searched), _LETTERS.findall(typed)) if a != b]
+    return f"We searched for: {_plain(_no_address(ours))}  \nYou typed: {_plain(_no_address(theirs))}"
+
+
+def medical_line(replaced: Sequence[tuple[str, str]]) -> str:
+    """Which everyday words were searched as which medical ones (search 1.2). Both sides come from the frozen list's
+    phrases, so neither can hold a name or a dose."""
+    pairs = "; ".join(f"\u201c{_plain(typed)}\u201d as {_plain(words)}" for typed, words in replaced
+                      if typed.lower() != words.lower())
+    return f"We searched for these words in medical terms: {pairs}." if pairs else ""
+
+
+WIDENED = ("Few studies matched every part of your question, so the search was widened: some of the studies below may not be "
+           "about every part of it.")
+
+_LETTERS = re.compile(r"[^\W\d_]+")
+#: A word with its punctuation: no figure, no bracket.
+_WORDS_ONLY = re.compile(r"[^\W\d_](?:[^\W\d_]|[-'’.,;:?!/])*")
+
+
+def _no_address(words: list[str]) -> str:
+    """A bare web address would become a link on the page."""
+    return " ".join("[URL]" if "www." in w.lower() else w for w in words)
 
 
 def _plain(text: str) -> str:
@@ -106,17 +153,17 @@ def _study(n: int, study: Study, linked: bool = False) -> list[str]:
 
 
 def compose(studies: Sequence[Study], pubmed: str, passages: Sequence[Passage], library: str, *,
-            doses_hidden: bool = False, treatment_first: bool = False, linked: bool = False) -> str:
+            doses_hidden: bool = False, treatment_first: bool = False, linked: bool = False, searched: str = "") -> str:
     """The whole result. *pubmed* is one of SHOWN, EMPTY, UNAVAILABLE, TOO_LONG, BUSY_STATE; *library* one of the
     first four.
 
     With *doses_hidden* (the public demo, ruling A14) the studies and passages given are already masked by
     `doses`, and doses.NOTE follows the opening whenever any is shown. With *treatment_first* (the public demo, after
     the third run) TREATMENT follows the opening, before the note. With *linked* (the public demo, A33) each title is
-    its record's link and FEW_STUDIES follows one or two studies. Earlier runs and the saved searches were composed
+    its record's link and FEW_STUDIES follows one or two studies. *searched* is `searched_line`, if any. Earlier runs and the saved searches were composed
     without it, and are checked against this function without it.
     """
-    blocks = [OPENING]
+    blocks = [OPENING, searched] if searched else [OPENING]
     if treatment_first:
         blocks.append(TREATMENT)
     if doses_hidden and (studies or passages):

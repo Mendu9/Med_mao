@@ -113,3 +113,57 @@ def test_a_refused_connection_after_the_start_is_still_the_service_error(down, m
     monkeypatch.setenv("SPACE_ID", "owner/space")
     answer = _ask(False, monkeypatch)
     assert SERVICE_ERROR in answer and STARTING not in answer
+
+
+# Search 1.2: what is answered by rule is answered while the demo starts; only a search waits.
+
+@pytest.mark.parametrize("question,said", (
+    ("What is the emergency number in Germany?", "112"), ("Should I take aspirin after my stroke?", "pharmacist"),
+    ("What is Med MAO?", "This demo searches"), ("How do I bake a cake?", "nothing was searched"),
+    ("My father cannot speak and his face is drooping right now", "emergency"),
+))
+def test_a_fixed_reply_is_given_while_the_api_starts(question, said, down, monkeypatch) -> None:
+    monkeypatch.setenv("SPACE_ID", "owner/space")
+    at = _page(True, monkeypatch)
+    at.chat_input[0].set_value(question).run()
+    text = at.session_state["messages"][-1]["content"]
+    assert said in text and STARTING not in text
+
+
+def test_library_results_stay_on_the_page_when_pubmed_fails(monkeypatch) -> None:
+    from mao.public_search import display, library, pubmed, respond
+
+    def failed(*_args, **_kwargs):
+        raise pubmed.PubMedUnavailable("down")
+
+    passage = "Exercise after a stroke improved walking speed in the reviewed trials."
+    kept = library.Passage(text=passage, source_line="Reviewed library", closeness=0.95)
+    monkeypatch.setenv("SPACE_ID", "owner/space")
+    monkeypatch.setattr(respond, "_search_pubmed", failed)
+    monkeypatch.setattr(respond, "_library_section", lambda _q: ([kept], display.SHOWN))
+    out = respond.answer("Does exercise after a stroke improve walking?")
+
+    class Reply:
+        status_code = 200
+
+        def raise_for_status(self): ...
+        def json(self): return out
+        def iter_lines(self):
+            import json
+            return iter([f"data: {json.dumps(out['response'])}", f"data: __meta__:{json.dumps(out)}", "data: [DONE]"])
+        def __enter__(self): return self
+        def __exit__(self, *_): ...
+
+    monkeypatch.setattr(requests, "post", lambda *a, **k: Reply())
+    at = _page(False, monkeypatch)
+    at.chat_input[0].set_value("Does exercise after a stroke improve walking?").run()
+    text = at.session_state["messages"][-1]["content"]
+    assert display.PUBMED_DOWN in text and passage in text
+
+
+def test_a_saved_search_does_not_call_its_open_abstract_collapsed() -> None:
+    from app.streamlit_app import _as_saved
+    from mao.public_search import saved
+
+    texts = [_as_saved(e["response"]) for e in saved.load().searches]
+    assert any("also shown below the answer" in t for t in texts) and not any("collapsed" in t for t in texts)

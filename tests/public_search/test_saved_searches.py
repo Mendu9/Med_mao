@@ -47,14 +47,22 @@ def test_eight_to_ten_searches_of_the_committed_questions_with_their_date(store)
     assert re.fullmatch(r"[0-9a-f]{40}", store["code"])
 
 
+#: What these texts said of an abstract without a conclusion before search 1.2; the stored runs are not changed.
+_SAID_BEFORE = "in the app it is also below the answer, collapsed."
+
+
+def _as_then(shown: str) -> str:
+    return shown.replace("in the app it is also shown below the answer.", _SAID_BEFORE)
+
+
 def test_each_stored_text_is_the_layout_compose_gives_for_its_stored_records(store) -> None:
     for entry in store["searches"]:
         search = entry["evidence_search"]
         studies = [_study(r) for r in search["studies"]]
         passages = [Passage(**p) for p in search["passages"]]
         assert search["doses_hidden"] is True
-        assert entry["response"] == display.compose(studies, search["pubmed"], passages, search["library"],
-                                                    doses_hidden=True, treatment_first=True)
+        assert entry["response"] == _as_then(display.compose(studies, search["pubmed"], passages, search["library"],
+                                                             doses_hidden=True, treatment_first=True))
         assert search["pubmed"] == display.SHOWN and search["library"] in (display.SHOWN, display.EMPTY)
 
 

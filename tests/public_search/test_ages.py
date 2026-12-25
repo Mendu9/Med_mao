@@ -83,7 +83,7 @@ def test_the_answer_leaves_the_study_out(monkeypatch: pytest.MonkeyPatch) -> Non
     study = dataclasses.replace(_study(WALKING), pmid="38134254")
     monkeypatch.setattr(respond, "_search_pubmed", lambda q: [study])
     monkeypatch.setattr(respond.library, "passages", lambda q: [])
-    monkeypatch.setattr(respond.rerank, "chosen", lambda q, studies: studies)
+    monkeypatch.setattr(respond.rerank, "chosen", lambda q, studies, *_: studies)
     assert "38134254" not in str(respond.answer("Does walking help children after a stroke?"))
     assert "38134254" in str(respond.answer("Does walking help after a stroke?"))
 

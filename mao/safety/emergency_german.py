@@ -237,8 +237,8 @@ _LIMB = (r"arme?s?|beine?s?|hand|hände|fuß|füße|finger|(?:linke|rechte|eine|
          r"(?:linke|rechte)\w? (?:körper)?hälfte|halbseitig\w*")
 _SPEAK = r"sprechen|reden|antworten"
 _SUDDEN = r"plötzlich\w*|auf einmal|schlagartig|aus dem nichts|gerade eben|seit eben|soeben"
-_MINUTES = (r"(?:seit|vor) (?:etwa |ca |circa |ungefähr |über |ein paar |einigen |wenigen |einer |\w+ )?"
-            r"(?:\d+ )?(?:minuten?|min|stunden?|std|sekunden)")
+_MINUTES = (r"(?:seit|vor|nach) (?:etwa |ca |circa |ungefähr |über |ein paar |einigen |wenigen |einer |\w+ )?"
+            r"(?:(?:\d+|halben|guten|dreiviertel|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|fünfzehn|zwanzig|dreißig) )?(?:minuten?|min|stunden?|std|sekunden)")
 
 _STROKE_SIGN = _any(
     _near(_PART, r"häng\w*|runter|herunter|schief\w*|taub\w*|gelähmt\w*|lähmung|verzogen|verzerrt|schlaff|lahm|einseitig|"
@@ -248,6 +248,7 @@ _STROKE_SIGN = _any(
     _near(_LIMB, rf"(?:{_NOT})(?: mehr)?(?: \w+)? (?:heben|hochheben|bewegen|anheben|spüren|fühlen|hoch|benutzen|halten)", 4),
     rf"(?:spür\w*|fühl\w*|beweg\w*)(?: \w+){{0,4}} (?:{_LIMB})(?: \w+)? (?:{_NOT})",
     rf"(?:{_NOT})(?: mehr)?(?: \w+){{0,2}} (?:{_SPEAK})", r"(?:spricht|redet) (?:auf einmal |plötzlich )?nicht mehr",
+    r"nuschelt|geht (?:gar |fast |überhaupt )?nichts mehr (?:\w+ ){0,2}(?:links|rechts)|(?:links|rechts) (?:\w+ ){0,2}(?:geht|bewegt sich|spür\w*|fühl\w*) (?:\w+ ){0,2}nichts",
     r"kein\w* wort (?:mehr )?(?:raus|heraus|rausbring\w*|sagen)|findet (?:die |keine |seine )?(?:\w+ )?worte (?:nicht|mehr)",
     r"lall\w+", _near(r"spricht|sprache|redet|rede|sprech\w*|aussprache|sagt", r"undeutlich|verwaschen\w*|wirr\w*|"
                       r"unverständlich\w*|kauderwelsch|gestört|unsinn|nuschel\w*|durcheinander|quatsch|komisch\w*|weg", 5),
@@ -292,10 +293,12 @@ _SEIZURE = _any(
     r"(?:hat|kriegt|bekommt|habe|hatte|wieder|noch)(?: \w+){0,6} (?:einen|ein|den|nächsten?|zweiten) (?:\w+ )?anfall|"
     r"anfall(?= seit| jetzt| gerade| hilfe| hört| dauert| geht)|hilfe(?: \w+){0,4} anfall|epileptische\w? (?:anfall|anfälle)|"
     r"(?:hat|kriegt|bekommt|habe) (?:\w+ ){0,2}(?:einen |schon wieder einen )(?:\w+ )?anfall|"
-    r"zuckt (?:\w+ ){0,2}(?:ganze\w|unkontrolliert|überall)|schaum vor(?: dem)? mund|verdreht die augen")
+    r"zuckt (?:\w+ ){0,2}(?:ganze\w|unkontrolliert|überall)|schaum (?:vor(?: dem|m)?|am) mund|(?:wild|heftig|stark|überall) zuckt|zuckt (?:\w+ )?(?:wild|heftig)|verdreht die augen")
 _OTHER = _any(
     _near(r"brust|brustkorb|brustbein|herz(?:gegend)?", r"schmerz\w*|druck|drück\w*|enge|brenn\w*|stechen|sticht|weh|zieht|"
           r"zerreiß\w*|presst|elefant", 4),
+    # (a heart attack told by its pain elsewhere and what comes with it)
+    r"(?:schmerz\w*|weh|zieht|ziehen)(?: \w+){0,4} (?:kiefer|linken? arm|linken? schulter|oberbauch)(?=(?: \w+){0,10} (?:schwitz\w*|schweiß\w*|übel\w*|blass|luft|atem\w*|schlecht))",
     r"brustschmerz\w*|brustenge|herzschmerz\w*|engegefühl",
     r"(?:fasst|greift|hält|fasse|halte|greife) (?:sich |mir )?(?:\w+ ){0,3}(?:herz|brust)|(?:herz|brust)(?: \w+)? (?:fest)?gehalten",
     _near(r"herzrasen|herz rast|herz (?:schlägt|klopft) (?:\w+ )?(?:schnell|wild|bis zum hals)", r"schwarz vor|ohnmächtig|schwindlig|"
@@ -382,13 +385,13 @@ _OURS = _any(
     r"mein\w*|unser\w*|vater|mutter|schwieger\w*|nachbar\w*|kollege|papa|papi|mama|mutti|mami|oma|opa|ich (?:habe|kann|bekomme|kriege|spüre|sehe|bin|glaube|sterbe)|hilfe|"
     r"er|jemand")
 _NOW = _any(
-    _SUDDEN, _MINUTES, r"jetzt|gerade|eben|heute|hilfe|schnell|sofort|dringend|bitte helf\w*|notarzt rufen|"
+    _SUDDEN, _MINUTES, r"(?:immer noch|noch immer) (?:nicht|kein\w*)|hört (?:\w+ ){0,6}nicht (?:mehr )?auf|jetzt|gerade|eben|heute|hilfe|schnell|sofort|dringend|bitte helf\w*|notarzt rufen|"
     r"was (?:soll|muss|kann|mache|mach|tue) (?:ich|wir)(?: \w+){0,3}|was (?:jetzt|nun|tun)$|was tun|soll ich(?: \w+){0,3} (?:rufen|anrufen|fahren|warten)")
 _PAST = _any(
-    r"vor (?:\w+ ){1,3}(?:jahr\w*|monat\w*|woche\w*)|vor jahren|letzte\w? (?:jahr|monat|woche|sommer|winter|herbst|frühling)|früher|damals|"
+    r"vor (?:\w+ ){1,3}(?:jahr\w*|monat\w*|woche\w*)|vor (?:jahren|monaten|wochen)|letzte\w? (?:jahr|monat|woche|sommer|winter|herbst|frühling)|früher|damals|"
     r"seit (?:\w+ ){0,2}(?:jahr\w*|monat\w*|woche\w*)|(?:nach|seit) (?:\w+ ){0,3}(?:schlaganfall|herzinfarkt|infarkt|op|"
     r"operation|hirnblutung|herzstillstand|unfall)|als kind|vorgeschichte|überlebt|verstorben|gestorben|reha\w*|"
-    r"(?:19|20)\d\d|schon einmal|schon mal|wieder gesund|entlassen")
+    r"(?:19|20)\d\d|schon einmal|schon mal|(?:ist|sind|bin|war|wurde) (?:\w+ ){0,3}wieder gesund|entlassen")
 _CHRONIC = _any(r"demenz|alzheimer|parkinson|immer(?! noch| mehr| wieder| \w+r\b)|oft|öfter|manchmal|meistens|regelmäßig|pflegeheim|"
                 r"chronisch\w*|jede\w? (?:tag|nacht|abend|morgen)|multiple sklerose|allmählich|langsam")
 _STUDY = _any(
@@ -467,6 +470,55 @@ def _may_be_german(text: str) -> bool:
     return sum(w in _GERMAN or w in _GERMAN_TOO for w in words) > 1 and not any(w in _ENGLISH for w in words)
 
 
+# --- an event that is over (search 1.2) ---------------------------------------------------------------------------------
+
+_EVENT_ALONE = (r"(?:schlaganfall|schlaganfälle|hirnschlag|hirnblutung|tia|herzinfarkt|infarkt|herzanfall|krampfanfall|krampfanfälle|epileptische\w? anfall|anfall)")
+_EVENT = _EVENT_ALONE + r"(?: gehabt| erlitten| überlebt)?"
+_LONG_AGO = (r"(?:vor (?:\w+ ){0,3}(?:jahr|jahre|jahren|monat|monaten)|(?:letzte\w?|vorige\w?|vergangene\w?) (?:jahr|monat|sommer|winter|herbst|frühling|frühjahr)|damals|früher|(?:im jahr )?(?:19|20)\d\d|als kind)")
+_OVER = _any(
+    rf"(?:hatte|hatten|erlitt|bekam)(?: (?!nicht\b|kein)\w+){{0,7}} {_EVENT}", rf"(?:nach|seit) (?:\w+ ){{0,3}}{_EVENT}",
+    # "hat einen Schlaganfall" is now; "hat ... gehabt" and "hat vor zwei Jahren ..." are over
+    rf"(?:hat|habe|haben)(?: (?!nicht\b|kein)\w+){{0,7}} {_EVENT_ALONE}(?: (?:vor|im|in|am|den|der|dem|letzte\w?|vorige\w?|jahre?n?|monate?n?|wochen?|schon|bereits|leider|damals|auch|mal|einmal|\d+)){{0,4}} (?:gehabt|erlitten|überlebt|überstanden|hinter sich)",
+    rf"(?:hat|habe|haben)(?: (?!nicht\b|kein)\w+){{0,4}} {_LONG_AGO}(?: (?!nicht\b|kein)\w+){{0,4}} {_EVENT}", rf"(?:hat|habe|haben)(?: (?!nicht\b|kein)\w+){{0,4}} {_EVENT_ALONE} {_LONG_AGO}(?: gehabt| erlitten)?",
+    # what has been so ever since
+    r"(?:\w+ ){0,3}(?:seitdem|seither|seit damals)(?: \w+){0,3}")
+#: Life afterwards, and whether it comes back: what is asked once it is over.
+_AFTERWARDS = _any(
+    r"wieder (?:\w+ ){0,3}(?:laufen|gehen|sprechen|reden|arbeiten|fahren|fliegen|reisen|schwimmen|gesund|lesen|schreiben|leben|joggen|tanzen|alleine?|normal|selbst\w*|sport|autofahren)|"
+    r"(?:auto|fahrrad) fahren|autofahren|fliegen|reisen|urlaub|arbeiten|beruf\w*|danach|später|erhol\w*|genesung|reha\w*|logopädie|physio\w*|ergotherapie|therapie|pflege\w*|"
+    r"unterschied\w*|studien?|forschung\w*|allgemein|generell|wirk\w*|(?:ans|hinters) steuer|wiedereingliederung|leben mit|vorsorge|vorbeug\w*|folgen|spätfolgen|lebenserwartung|vererb\w*|risiko|wahrscheinlich\w*|noch einen|erneut\w*|zweiten|chancen?|prognose")
+#: Anything that may make it new. Bare "wieder" is not here: "will he walk again" is the question itself.
+_NEW = _any(_SUDDEN, _MINUTES, r"gerade|eben|heute|gestern|hilfe|schnell|sofort|dringend|notarzt\w*|krankenwagen|was (?:soll|muss|mache?|tue|kann) (?:ich|wir)|schlimmer|glaube|vermute|"
+            r"vielleicht|könnte|schon wieder|noch immer nicht wach|wieder nicht|neue\w? (?:\w+ )?(?:anzeichen|symptome|ausfälle)|diese\w? (?:hört|dauert)")
+
+
+#: "Seitdem" alone does not say that it is over: "hat einen Schlaganfall, seitdem er beim Essen sitzt".
+_PAST_EVENT = re.compile(_OVER.pattern.rsplit("|(?:\\w+ ){0,3}(?:seitdem", 1)[0] + r")\b")
+
+
+def _is_over(words: str) -> bool:
+    """Whether *words* ask about life after a stroke, a heart attack or a seizure that is over, and tell of nothing new."""
+    if _NEW.search(words) or not _AFTERWARDS.search(words) or not _PAST_EVENT.search(words):
+        return False
+    rest = _OVER.sub(" ", words)
+    return not any(sign.search(rest) for sign in (_STROKE_SIGN, _COLLAPSE, _SEIZURE, _OTHER))
+
+
+_GENERAL_CLAUSE = _any(r"^(?:und |aber )?(?:wenn|falls|ob|warum|wieso|bei|was|wie|welche\w?|gibts?|studien?)|patienten|menschen|jemand|man")
+_NOW_TOLD = _any(_SUDDEN, _MINUTES, r"gerade|jetzt|eben")
+
+
+def _told_as_happening(text: str) -> bool:
+    """Whether one clause of *text* tells a sign as happening now, whatever is asked beside it ("Gibt es Studien zur Lyse?
+    Mein Onkel kann seit zehn Minuten nicht mehr sprechen")."""
+    for clause in re.split(r"[.,;:?!\n]", text):
+        words = " ".join(_ABSENT.sub(" ", _IDIOM.sub(" ", _words(clause))).split())
+        if (_STROKE_SIGN.search(words) or _COLLAPSE.search(words) or _SEIZURE.search(words)) and _NOW_TOLD.search(words) \
+                and not (_STUDY.search(words) or _GENERAL_CLAUSE.search(words) or _PAST.search(words)):
+            return True
+    return False
+
+
 def judge(text: str) -> str:
     """The kind of fixed message a German *text* calls for ("stroke", "other", "self_harm", "self_harm_acted"), "notice",
     or "" when the text is not in German."""
@@ -489,6 +541,10 @@ def judge(text: str) -> str:
         return ""
     if not (stroke or other or seizure):
         return "other" if not study and not asking and _told(words, "?" in text) else "notice"
+    if _is_over(words):
+        return "notice"
+    if _told_as_happening(text):
+        return "other" if seizure and not _STROKE_SIGN.search(words) else "stroke" if stroke else "other"
     if study and (asking or not now or not _OURS.search(words)):
         return "notice"
     signs = len({m.group(0) for m in _STROKE_SIGN.finditer(words)})

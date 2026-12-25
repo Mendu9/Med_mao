@@ -249,14 +249,15 @@ def as_medicines(text: str) -> str:
     dosing refusal only: which medicine it is does not matter there. In a text with a German
     sentence an ordinary German word is never read as one, and a listed name counts as typed too
     ("Amitriptylin"), for the German names are not in our vocabulary."""
+    from mao.public_search import refusals_german
     from mao.safety.emergency_german import is_german
 
     german = is_german(text) or any(is_german(part) for part in re.split(r"[.?!\n]", text))
 
     def read(match: re.Match[str]) -> str:
         word = match.group(0).lower()
-        if german and word in german_words():
-            return match.group(0)
+        if german and (word in german_words() or refusals_german.names_a_class(word)):
+            return match.group(0)  # (a class is read by the German rule itself)
         if german and word in any_medicine() and word not in english_words():
             return "warfarin"
         near = frozenset() if _known(word) else one_error_from(word)

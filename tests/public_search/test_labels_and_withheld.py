@@ -12,7 +12,7 @@ import pytest
 
 from mao.public_search import display, library, pubmed, respond
 from mao.rag import source_labels, withheld
-from mao.public_search import medicines
+from mao.public_search import medicines, outcomes
 from tests.public_search.test_respond import ASPIRIN, GUIDELINE, NEAR, _chunk, _embed
 
 WITHHELD_PMID = "35446890"          # PMC9022811, Expression of Concern (mao/data/withheld_articles.json)
@@ -31,11 +31,17 @@ def shown(monkeypatch):
     withheld.clear_cache()
 
 
+def _outcome_first(question, studies, key=lambda s: s):
+    """The order shown (search 1.2): the studies that name more of what is asked come first, else as they came."""
+    return sorted(studies, key=lambda s: -outcomes.named(outcomes.asked(question), key(s)))
+
+
 def test_a_withheld_pubmed_record_is_never_shown(shown) -> None:
     out = respond.answer("Does aspirin prevent recurrent stroke?")
     pmids = [s["pmid"] for s in out["metadata"]["evidence_search"]["studies"]]
     concerned = [s.pmid for s in ASPIRIN  # (those whose title names aspirin: owner ruling, fourth run, point 2)
                  if medicines.concerns_study(s, medicines.named("Does aspirin prevent recurrent stroke?"))]
+    concerned = _outcome_first("Does aspirin prevent recurrent stroke?", concerned, key=lambda pmid: next(s for s in ASPIRIN if s.pmid == pmid))
     assert WITHHELD_PMID not in pmids and concerned and pmids == concerned
     assert shown.title not in out["response"] and WITHHELD_PMID not in out["response"]
 
@@ -60,7 +66,7 @@ def test_a_withheld_library_passage_is_never_shown(monkeypatch) -> None:
 def test_each_pubmed_study_carries_its_year_and_kind(shown) -> None:
     question = "Does aspirin prevent recurrent stroke?"
     out = respond.answer(question)
-    concerned = [s for s in ASPIRIN if medicines.concerns_study(s, medicines.named(question))]
+    concerned = _outcome_first(question, [s for s in ASPIRIN if medicines.concerns_study(s, medicines.named(question))])
     assert len(out["metadata"]["evidence_search"]["studies"]) == len(concerned) > 0
     for record, study in zip(out["metadata"]["evidence_search"]["studies"], concerned):
         label = source_labels.source_label(study.pmid, year=study.year, publication_types=study.shown_types)

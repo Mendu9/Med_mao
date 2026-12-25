@@ -1,10 +1,17 @@
 """Which PubMed candidates the public demo shows (owner rulings on the seventh run, 2026-12-17, point 1).
 
-PubMed returns about forty candidates in its Best Match order (`pubmed.search`). The first `CANDIDATES` of them are
-scored against the whole question by a cross-encoder, from its title with its conclusion, or its whole abstract when it
-has no labelled conclusion. The top one is shown if it reaches `LOW_FLOOR`, each further one only if it reaches
+`pubmed.search` returns the candidates: the discussed studies, then about forty in PubMed's Best Match order. The first
+`FIRST_READ` that pass the route's rules are scored against the whole question by a cross-encoder, from its title with
+its conclusion, or its whole abstract when it has no labelled conclusion. A discussed one (`DISCUSSED` published
+comments or more) below the floor is scored once more, from its title with its abstract, and keeps the better score: a
+trial's conclusion often leaves out what the question asks about (reports/p11_evidence_quality). The owner ruled on
+2026-12-23 that this second reading may score the abstract, beside the seventh-run ruling that a study is ranked on the
+text shown: it decides the ranking only, and the text shown is unchanged. At most `CANDIDATES`
+texts are scored for a question. The top one is shown if it reaches `LOW_FLOOR`, each further one only if it reaches
 `HIGH_FLOOR`, best first, at most `pubmed.MAX_STUDIES` (owner rulings on the dev benchmark, 2026-12-18); showing
-fewer, or none, is acceptable. One rerank runs at a time, and a question waits behind at most one: a further one is
+fewer, or none, is acceptable. When fewer than `FEW` would be, a second search's candidates are scored too, within
+what `CANDIDATES` leaves (C2 rulings, 2026-12-24; the turn is given back while PubMed is asked): a study shown at `HIGH_FLOOR` stays and only others at
+it are added; otherwise the same two floors are applied to all of them together. One rerank runs at a time, and a question waits behind at most one: a further one is
 refused as busy at once, and so is a wait past `MAX_WAIT_SECONDS` (owner ruling on the tuning, 2026-12-18).
 
 The scorer is a registered, pinned model (`mao.rag.reranker_registry`): its weights are checked against the pinned
@@ -18,7 +25,8 @@ import math
 import os
 import threading
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Collection, Iterator, Sequence
+from contextlib import contextmanager
 from pathlib import Path
 
 from mao.public_search import pubmed
@@ -31,9 +39,13 @@ SPEC_ID = "medcpt-cross-encoder"
 #: Names the directory the image ships the pinned model in.
 MODEL_DIR_ENV = "MAO_RERANK_MODEL_DIR"
 #: Owner ruling on the tuning (2026-12-18), point 1: the setting that meets every dev target
-#: (reports/p11_dev_benchmark/TUNING.md), its rerank compute p95 capped at 9 s in the Space image. Candidates scored,
-#: first in PubMed's order (all of them):
+#: (reports/p11_dev_benchmark/TUNING.md), its rerank compute p95 capped at 9 s in the Space image. Texts scored for a
+#: question, both readings together:
 CANDIDATES = 40
+#: Candidates scored on what would be shown, first in the order given; the rest of `CANDIDATES` is for second readings.
+FIRST_READ = 34
+#: Published comments that make a study a discussed one, read again when it scored below `HIGH_FLOOR`.
+DISCUSSED = 3
 #: Tokens scored per candidate, question included.
 MAX_LENGTH = 192
 #: "int8" (dynamic quantisation of the linear layers) or "fp32".
@@ -44,6 +56,8 @@ THREADS = 2
 #: most `pubmed.MAX_STUDIES` (the cross-encoder's raw logit), calibrated on the dev benchmark (TUNING.md).
 LOW_FLOOR = 1.5
 HIGH_FLOOR = 12.0
+#: Fewer studies than this start the second search (C2 rulings, 2026-12-24, point 1).
+FEW = 3
 #: One rerank at a time; at most this many questions wait behind it, and a further one is refused as busy at once.
 MAX_WAITING = 1
 #: A bound on that wait: one rerank at the 9 s cap, with margin. Past it the question is refused as busy.
@@ -68,6 +82,11 @@ def text_of(study: pubmed.Study) -> str:
     """What is scored: the title, then the conclusion sections, or every abstract section when there is none."""
     sections = study.conclusions or study.abstract
     return " ".join([study.title, *(text for _, text in sections)]).strip()
+
+
+def abstract_of(study: pubmed.Study) -> str:
+    """What a second reading scores: the title, then the whole abstract (owner ruling, 2026-12-23: for ranking only)."""
+    return " ".join([study.title, *(text for _, text in study.abstract)]).strip()
 
 
 def _load() -> tuple:
@@ -138,28 +157,113 @@ def scored(question: str, studies: Sequence[pubmed.Study]) -> list[tuple[pubmed.
     return [(studies[i], scores[i]) for i in order]
 
 
-def chosen(question: str, studies: Sequence[pubmed.Study]) -> list[pubmed.Study]:
-    """The candidates shown: the first `CANDIDATES` in PubMed's order scored, then the top one if it reaches
-    `LOW_FLOOR` and each further one if it reaches `HIGH_FLOOR`, best first, at most `pubmed.MAX_STUDIES`."""
-    candidates = list(studies[:CANDIDATES])
-    if not candidates:
-        return []
+#: Candidates with their scores, best first.
+Ranked = list[tuple[pubmed.Study, float]]
+#: The second search: the candidates every rule of the route admits, given the PMIDs read already.
+More = Callable[[Collection[str]], Sequence[pubmed.Study]]
+
+
+def _read(question: str, studies: Sequence[pubmed.Study], most: int) -> tuple[Ranked, int]:
+    """*studies* scored, the discussed ones below the floor read again, and how many texts that took, at most *most*."""
+    ranked = scored(question, studies)
+    ranked, again = _read_again(question, ranked, most - len(ranked))
+    return ranked, len(ranked) + again
+
+
+def _read_again(question: str, ranked: Ranked, most: int) -> tuple[Ranked, int]:
+    """*ranked* with each discussed study below `HIGH_FLOOR` scored on its abstract too, the closest to the floor
+    first, at most *most*; each keeps its better score. Best first again, with how many were read."""
+    again = [i for i, (study, score) in enumerate(ranked)
+             if score < HIGH_FLOOR and study.comments >= DISCUSSED and study.conclusions][:max(0, most)]
+    if not again:
+        return ranked, 0
+    out = list(ranked)
+    for i, score in zip(again, _score(question, [abstract_of(ranked[i][0]) for i in again])):
+        study, first = ranked[i]
+        out[i] = (study, score if not math.isfinite(score) else max(first, score))
+    return sorted(out, key=lambda pair: -pair[1]), len(again)
+
+
+def _finite(ranked: Ranked) -> bool:
+    return all(math.isfinite(score) for _, score in ranked)
+
+
+def _above_the_floors(ranked: Ranked) -> Ranked:
+    """The top one if it reaches `LOW_FLOOR`, each further one if it reaches `HIGH_FLOOR`, at most five."""
+    shown: Ranked = []
+    for study, score in ranked[:pubmed.MAX_STUDIES]:
+        if score < (HIGH_FLOOR if shown else LOW_FLOOR):
+            break
+        shown.append((study, score))
+    return shown
+
+
+@contextmanager
+def _my_turn() -> Iterator[None]:
+    """One rerank at a time, at most `MAX_WAITING` waiting, none longer than `MAX_WAIT_SECONDS`: else `RerankBusy`."""
     if not _slots.acquire(blocking=False):
         raise RerankBusy("busy")
     try:
         if not _turn.acquire(timeout=MAX_WAIT_SECONDS):
             raise RerankBusy("busy")
         try:
-            ranked = scored(question, candidates)
+            yield
         finally:
             _turn.release()
     finally:
         _slots.release()
-    if not all(math.isfinite(score) for _, score in ranked):  # review LOW-1: NaN passes no floor test
+
+
+def _ranked(question: str, studies: Sequence[pubmed.Study], most: int) -> tuple[Ranked, int]:
+    """`_read` in this question's turn; nothing to read takes none."""
+    if not studies:
+        return [], 0
+    with _my_turn():
+        ranked, used = _read(question, studies, most)
+    if not _finite(ranked):  # review LOW-1: NaN passes no floor test
         raise RerankUnavailable("the scorer failed")
-    shown: list[pubmed.Study] = []
-    for i, (study, score) in enumerate(ranked):
-        if score < (LOW_FLOOR if i == 0 else HIGH_FLOOR) or len(shown) == pubmed.MAX_STUDIES:
-            break
-        shown.append(study)
+    return ranked, used
+
+
+def _with_more(question: str, ranked: Ranked, used: int, more: More, also: Ranked | None = None) -> Ranked:
+    """What is shown when the first search shows too few: *ranked* and the second search's candidates together. The
+    turn is not held while *more* asks PubMed. When the new candidates cannot be ranked, the first result is shown;
+    with none to show, the reason is raised, so that "busy" is never read as "nothing found". When fewer than `FEW` are
+    shown even so, what the first search would have shown stays, last. *also* takes the second search's ranking."""
+    first = _above_the_floors(ranked)
+    left = CANDIDATES - used
+    if len(first) >= FEW or left <= 0:
+        return first
+    read = {study.pmid for study, _ in ranked}
+    new = [study for study in more(read) if study.pmid not in read][:left]
+    try:
+        extra, _ = _ranked(question, new, left)
+    except RerankUnavailable:
+        if first:
+            return first
+        raise
+    if also is not None:
+        also += extra
+    if first and first[0][1] >= HIGH_FLOOR:
+        added = [pair for pair in extra if pair[1] >= HIGH_FLOOR][:pubmed.MAX_STUDIES - len(first)]
+        return sorted(first + added, key=lambda pair: -pair[1])
+    shown = _above_the_floors(sorted(ranked + extra, key=lambda pair: -pair[1]))
+    if len(shown) < FEW:  # ruling on C2, 2026-12-24: a second search never makes a thin result thinner
+        shown += [pair for pair in first if pair not in shown]
     return shown
+
+
+def chosen(question: str, studies: Sequence[pubmed.Study], more: More | None = None,
+           first: Callable[[pubmed.Study], int] | None = None) -> list[pubmed.Study]:
+    """The candidates shown: the first `FIRST_READ` in the order given scored, the discussed ones below the floor read
+    again, then the top one if it reaches `LOW_FLOOR` and each further one if it reaches `HIGH_FLOOR`, best first, at
+    most `pubmed.MAX_STUDIES`. *more* is the second search, called at most once, when these would be fewer than
+    `FEW`. *first* counts what a study says of the outcomes asked: among the studies above the floors, those that say
+    more of them come first (search 1.2; order only)."""
+    ranked, used = _ranked(question, studies[:FIRST_READ], CANDIDATES)
+    also: Ranked = []
+    shown = _with_more(question, ranked, used, more, also) if more else _above_the_floors(ranked)
+    if first:
+        pool = [pair for pair in ranked + also if pair[1] >= HIGH_FLOOR and pair not in shown]
+        shown = sorted(shown + pool, key=lambda pair: (-first(pair[0]), -pair[1]))[:pubmed.MAX_STUDIES]
+    return [study for study, _ in shown]

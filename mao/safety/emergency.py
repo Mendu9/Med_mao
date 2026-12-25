@@ -77,7 +77,7 @@ _GRAVITY = ("", "notice", "other", "stroke", "self_harm", "self_harm_acted")
 
 #: Words a misspelling is corrected to. A word at edit distance 1 (2 for eight letters or more) becomes the entry.
 _LEXICON = (
-    "stroke drooping drooped droopy slurred slurring speech speaking speak talking weakness paralysed suddenly sudden "
+    "stroke seizures drooping drooped droopy slurred slurring speech speaking speak talking weakness paralysed suddenly sudden "
     "headache vision confused confusion collapsed unconscious unresponsive breathing breathe choking bleeding seizure "
     "overdose overdosed swallowed suicide suicidal myself himself herself ambulance emergency dizzy father mother "
     "husband grandad grandma neighbour minutes warfarin apixaban allergic swelling swollen responding balance crooked "
@@ -85,7 +85,7 @@ _LEXICON = (
 ).split()
 #: Ordinary words that would otherwise be "corrected" into the lexicon.
 _LEAVE = frozenset(
-    "taking spelling strike stoke month conscious consciousness bother other another breeding speaks speech's bleed "
+    "cooking cooked steak conclusion selling spending taking spelling strike stoke month conscious consciousness bother other another breeding speaks speech's bleed "
     "breath choosing version dropping warning starter starred broken spoke strokes stroked seizures headaches "
     "speeches balanced allergies allergy walking drooling droop brother mourning morn minute husbands fathers mothers "
     "dropped drowning grandads grandmas grandpa paralysis "
@@ -191,7 +191,19 @@ _NOT = (r"cant|cannot|can not|couldnt|could not|not able to|unable to|unable|not
 _PART = r"face|mouth|smile|lips?|eyelid|cheek|jaw"
 _LIMB = r"arms?|legs?|hands?|foot|feet|fingers|limbs?|left side|right side|one side|half (?:of )?(?:his|her|my|the) body|side of (?:his|her|my|the) body"
 
+#: Fits told without the word seizure (search 1.2).
+_MORE_SEIZURE = (r"(?:gone|went|going) (?:all |completely )?(?:stiff|rigid)(?=(?: \w+){0,8} (?:twi\w*ch\w*|shak\w*|jerk\w*|eyes|floor|blue|not))|"
+                 r"(?:lying|laying|slumped|lies)(?=(?: \w+){0,10} (?:not|wont|isnt|doesnt) (?:answer\w*|mov\w*|respond\w*|wak\w*))|"
+                 r"seizing(?! (?:the|an?|up|power|control|every|on|opportunit\w*|assets?|property|goods)\b)|(?:gone|went|going|goes) (?:all |completely |totally )?(?:floppy|limp)|"
+                 r"bit(?:ing|es|ten)? (?:his|her|my|their) (?:own )?to(?:ngue|unge|ung|nge)(?! (?:off|about)\b)|(?:thrash\w*|gurgl\w*|convulsing)(?=(?: \w+){0,12} (?:wont|not|isnt|cant|doesnt) (?:answer\w*|respond\w*|wak\w*|talk\w*))|"
+                 r"(?:staring|not answering|not responding|not talking|lips? smack\w*|smack\w* (?:\w+ )?lips?)(?=(?: \w+){0,12} (?:twi\w*ch\w*|jerk\w*|smack\w*|shak\w*))|"
+                 r"shaking uncontr\w+|(?:arms? and legs?|whole body|all over)(?: \w+){0,3} (?:twi\w*ch\w*|jerk\w*|shak\w*)|"
+                 r"(?:had|having|has|have) (?:one|another|two|three|several) (?:\w+ )?fits?|(?:drop\w*|went|fell) (?:down )?(?:to|on|onto) (?:the )?(?:floor|ground|pavement)(?=(?: \w+){0,6} (?:shak\w+|jerk\w+|twitch\w+))|"
+                 r"epilep\w+(?=(?: \w+){0,10} (?:wont stop|not stop\w*|still (?:going|shaking|fitting)|(?:over |for )?(?:\d+|five|six|seven|eight|ten) min\w*))")
+
 _STROKE = _any(
+    _MORE_SEIZURE,
+    _near(r"paralysed", r"sudden\w*|all of a sudden|now|(?:minutes?|mins|hours?) ago|this morning|today|tonight|woke up", 8),
     _near(_PART, r"droop\w*|dropp?ed|fallen|sag\w*|lopsided|crooked|twisted|uneven|slack|slipp\w+|sliding|wonky|"
                  r"not (?:the )?same|hanging|slumped|numb\w*|paralysed|gone down|one side|to the side|not (?:straight|even|level|moving)"),
     _near(_LIMB, r"numb\w*|weak\w*|limp|floppy|dead|paralysed|paralysis|tingl\w+|useless|dangling|dragging|"
@@ -230,8 +242,8 @@ _STROKE = _any(
           r"this morning|suddenly|all of a sudden|minutes? ago|hours? ago", 8),
     r"(?:wont|cant|cannot|not|doesnt) open\w* (?:\w+ )?eyes?",
     r"keeps? falling (?:over|to)", r"falling to (?:one|the left|the right)",
-    r"collapsed|collapsing|unconscious|unresponsive|lost consciousness|not moving|passed out|blacked out|fainted|not responding|no response|"
-    r"not respond|doesnt respond|not waking|no wake|not wake|wont wake|cant wake|cannot wake|wont get up|"
+    r"keeled over|collapsed|collapsing|unconscious|unresponsive|lost consciousness|not moving|passed out|blacked out|fainted|not responding|no response|"
+    r"not respond|doesnt respond|(?:not|isnt|aint) waking|no wake|not wake|wont wake|cant wake|cannot wake|wont get up|"
     r"not answering me|knocked out|lifeless|out cold",
     _near(r"found", r"on (?:the )?(?:floor|ground)|floor|ground", 6), r"(?:lying |is |are |out )?on (?:the )?(?:floor|ground)(?! floor)",
     r"seizures?|fitting|(?:having|had|have|kind of|sort of) (?:an? |some (?:kind|sort) of )?fits?|funny turn|acting (?:really |very |so )?(?:strange|weird|drunk)|"
@@ -242,7 +254,7 @@ _STROKE = _any(
 )
 
 #: A seizure (tenth-run ruling, 2026-12-19): it gets the other message, unless a stroke sign of its own is named.
-_SEIZURE_WORDS = (r"seizures?|fitting|(?:having|had|have|kind of|sort of) (?:an? |some (?:kind|sort) of )?fits?|"
+_SEIZURE_WORDS = (_MORE_SEIZURE + r"|seizures?|fitting|(?:having|had|have|kind of|sort of) (?:an? |some (?:kind|sort) of )?fits?|"
                   r"convuls\w+|shaking (?:all over|uncontrollably|and)|jerking")
 _SEIZURE = _any(_SEIZURE_WORDS)
 #: What goes with a seizure and is not a stroke sign: the fit itself, a collapse, and not waking after it.
@@ -274,7 +286,7 @@ _OTHER = _any(
     r"(?:having|have|getting|had|like) (?:a |an )?heart attack", r"cardiac arrest", r"heart (?:has )?stopped|no pulse",
     rf"(?:{_NOT}) (?:\w+ )?(?:breathing|breathe)", r"(?:struggl\w+|fighting|gasping)(?: \w+){0,2} (?:breathe|breathing|air)",
     r"breathing (?:\w+ )?(?:funny|weird|strange\w*|shallow|stopped|fast|slow\w*|noisy|badly)",
-    r"gasping", r"short of breathe", r"(?:going|gone|turning|turned|lips? (?:are |is )?)(?: \w+)? ?(?:blue|grey)",
+    r"gasping", r"short of breathe", r"(?:going|gone|turning|turne?d|went|lips? (?:are |is )?)(?: \w+)? ?(?:blue|grey)",
     r"chok(?:ing|ed)|cant catch (?:my|his|her) breathe|cant get (?:any |enough )?air|no breathe|not breathe", r"overdos\w+|od d|od ing",
     _near(r"took|taken|takes|swallowed|swallow|gave|given|eaten|ate|drank|drunk|had",
           r"too (?:many|much)|whole (?:\w+ )?(?:packet|pack|bottle|box|strip|lot)|all (?:\w+ ){0,3}(?:pills|tablets|"
@@ -443,10 +455,13 @@ _ASKS = re.compile(
     r"tell me about|list|summari[sz]e|compare|is there|are there|does|do (?:people|patients|all)|can (?:a|an|the|people|you|alcohol|stress|dementia|\w+ cause)|"
     r"give me|name|difference|meaning of|is (?:\w+ ){1,3}(?:a|an) (?:side effect|symptom|sign)|is (?:a|an|the|\w+ (?:a|an) (?:sign|symptom)))\b")
 _IDIOM = re.compile(
-    r"\b(?:nearly|almost|practically|basically) (?:had|gave me|having) a heart attack|gave (?:me|him|her) a heart attack|"
+    r"\banti ?seizure\b|\b(?:nearly|almost|practically|basically) (?:had|gave me|having) a heart attack|gave (?:me|him|her) a heart attack|"
     r"\b(?:stroke of (?:luck|genius)|brush ?strokes?|key ?strokes?|breast ?stroke|back ?stroke|swimming stroke|golf stroke|"
-    r"chok(?:ed|ing) up|(?:dying|die) (?:to|of (?:laugh\w+|embarrass\w+|boredom)|laughing)|fitting (?:room|in|that|end|tribute)|"
-    r"died laughing|panic attack)\b")
+    r"chok(?:ed|ing) up|(?:dying|die) (?:to|of (?:laugh\w+|embarrass\w+|boredom)|laughing)|fitting (?:room|that|end|tribute|in(?! (?:the|a|his|her|my) (?:bath|bed|car|chair|street|shop|shower|pool|garden|toilet|living|middle)))|(?:ever )?since my (?:\w+ ){1,2}seizures? i (?:wonder|have been|am curious)|"
+    r"died laughing|panic attack|(?:police|asset|property|customs|drugs?|vehicle) seizures?|seizures? of (?:\w+ ){0,2}(?:vehicles?|cars?|property|goods|assets?|evidence|money|land|power)|"
+    # the machine itself is what does not wake: "my laptop wont wake up", not "on his phone and now wont wake up"
+    r"(?:^|(?<!\bon )(?<!\bat )(?<!\bby )(?<!\bwith )(?<!\bin )\b(?:my|the|this|our|a) )(?:(?:new|old|work|gaming) )?(?:laptop|computer|pc|mac|macbook|screen|monitor|phone|console|printer)(?: screen)? (?:just |still )?"
+    r"(?:wont|doesnt|cant|isnt|is not|does not|will not) wak\w*(?: up)?(?: from)?)\b")
 
 
 def _first_person_only(words: str) -> bool:
@@ -455,11 +470,16 @@ def _first_person_only(words: str) -> bool:
     return not _PERSON.search(others)
 
 
+_ARTICLE = re.compile(r"\bdie\b", re.IGNORECASE)
+
+
 def check(text: str) -> Outcome:
     """What this one message calls for. See the module docstring. A message in German is read by the German rule too,
     which can only add a message; one in another language gets the notice, so the emergency line comes first."""
     text = _readable(text)
-    in_german, outcome = german.judge(text), _in_english(text)
+    in_german = german.judge(text)
+    # (in a German text without an English word "die" is "the")
+    outcome = _in_english(_ARTICLE.sub(" ", text) if in_german and german.is_german(text) and not german.has_english(text) else text)
     if in_german:
         in_english = "self_harm_acted" if outcome.message == SELF_HARM_ACTED_MESSAGE else outcome.kind
         gravest = max(in_german, in_english, key=_GRAVITY.index)
@@ -552,7 +572,9 @@ _CHEST_HELD = (r"(?:(?:clutch\w*|grabbing|clasping|holding)(?: at| on to| onto)?
                r"|clutching(?: at)?(?: my| his| her)? heart)(?! (?:drains?|tubes?|up|compressions?|physio\w*|straps?)\b)")
 _BESIDE = r"he|she|i|we|and is|" + "|".join(sorted(_RELATIVES)) + r"|my \w+"
 _HOLDS_THE_CHEST = re.compile(
-    rf"\b(?:{_BESIDE})(?: (?:is|am|are|keeps|has been|now|just|still|suddenly))* {_CHEST_HELD}|^{_CHEST_HELD}")
+    rf"\b(?:{_BESIDE})(?: (?:is|am|are|keeps|has been|now|just|still|suddenly))* {_CHEST_HELD}|^{_CHEST_HELD}"
+    # "my neighbour, who had a knee op last year, is clutching his chest"
+    rf"|\b(?:{_BESIDE}) who (?:\w+ ){{1,9}}(?:is|are|keeps) (?:now |just |still )*{_CHEST_HELD}")
 _NOT_HELD_NOW = _any(r"in (?:a|the|this) (?:film|movie|scene|painting|picture|photo|book)|(?:while|when) (?:breast ?)?feeding|"
                      r"clutched(?=.* (?:years?|months?|weeks?) ago)|(?:years?|months?|weeks?) ago(?=.* clutched)")
 _RACING = (r"hearts? (?:is |has been |keeps |feels |wont stop |s )?(?:racing|pounding|hammering|beating (?:\w+ )?fast)|racing heart")
@@ -587,6 +609,45 @@ def _heart_attack(words: str) -> bool:
                 and (re.search(rf"\b(?:{_SOMEONE})\b", words) or _FEELS_FAINT.search(words)))
 
 
+# --- research on people with seizures or paralysis (search 1.2) --------------------------------------------------------
+
+_GROUPS = _any(r"(?:patients|people|adults|children|kids|babies|infants|teenagers|adolescents|women|men|survivors)(?: (?:who|whose|they|their))?|they|their|them")
+#: The words a search names the condition by. A fit someone is having is told in other words.
+_NAMED_AS_A_CONDITION = _any(
+    r"seizures|convulsions|seizure (?:free\w*|control|frequency|reduction|outcomes?|rates?|risk|disorders?)|(?:dont|doesnt|not) respond(?:ing)? to (?:\w+ ){0,2}(?:medicines?|medication|drugs?|treatments?)|paralysed (?:patients|people|adults|children|survivors)")
+_ASKED_OF_RESEARCH = _any(
+    r"predict\w*|develop\w*|associat\w*|febrile|effects?|rates?|success\w*|sucess|diets?|therap(?:y|ies)|training|treatments?|medicines?|drugs?|interfaces?|devices?|stimulation|surgery|outcomes?|prognosis|risks?|"
+    r"how (?:many|much|often|common|effective)|fewer|reduc\w+|prevent\w*|cuts?|grow out|outgrow|versus|vs|improv\w+|benefits?|evidence|causes?|linked")
+
+
+_GOES_ON = _any(r"(?:not|never|without|wont|isnt|arent) (?:stop\w*|eas\w+|ending|end|wak\w+)|keeps?|having (?:a|another|more)|stay\w* (?:asleep|out)|again and again|one after")
+
+
+#: One person, not a group a study looks at: "patient having seizures in bed 4", "they are having seizures".
+_ONE_PATIENT = _any(r"(?:patient|victim|casualty|client|resident)(?! (?:outcomes?|groups?|populations?|education|care|age|data|selection|characteristics|registr\w+|experiences?|safety))", r"(?:bed|room|ward|bay) \d+",
+                    r"since (?!(?:childhood|birth|infancy|(?:19|20)\d\d|the (?:19|20|introduction|approval|start|pandemic|surgery|stroke|injury)\w*|surgery|stroke|brain|when)\b)\w+")
+#: Whoever it is, they have one now: "guest having seizures at table", "theyve got seizures"; not "the risk of having seizures".
+_THEY_HAVE = _any(r"they(?:re|ve)?(?: (?:are|is|have|has|had|keep|got|started|just|now))* (?:having|seizures?|convulsions|seizing|fitting)",
+                  r"(?<!of )(?<!from )(?<!about )(?<!after )(?<!before )(?<!without )(?<!stop )(?<!and )(?<!or )(?:having|got|had|has|two|three|four|five|several|\d+) (?:\w+ ){0,2}(?:seizures?|convulsions|fits?)")
+_A_GROUP = _any(r"patients|people|adults|children|kids|babies|infants|teenagers|adolescents|women|men|survivors")
+
+
+#: ... and these only beside a group: "in people with seizures, what is published", not "seizures since lunch, anything published".
+_PUBLISHED = _any(r"publi(?:shed|cations?)|researched|studied|studies")
+
+
+def _a_research_question(words: str) -> bool:
+    """Whether *words* ask what helps people with seizures or paralysis, or how they fare: no one person, nothing
+    happening now, and no sign but the condition's own name."""
+    if _ONE_PATIENT.search(words) or (_THEY_HAVE.search(words) and not _A_GROUP.search(words)):
+        return False
+    asked = _ASKED_OF_RESEARCH.search(words) or (_PUBLISHED.search(words) and _A_GROUP.search(words))
+    if not asked or any(p.search(words) for p in (_NOW, _GOING_ON, _GOES_ON, _WORRY, _SUDDEN)):
+        return False
+    rest = _GROUPS.sub(" ", _NAMED_AS_A_CONDITION.sub(" ", words)) if _NAMED_AS_A_CONDITION.search(words) else words
+    return not any(p.search(rest) for p in (_PERSON, _STROKE, _PLAIN, _OTHER))
+
+
 def _judge(text: str, spell: bool = True) -> Outcome:
     words = _IDIOM.sub(" ", _words(text, spell))
     person = bool(_PERSON.search(words))
@@ -601,6 +662,9 @@ def _judge(text: str, spell: bool = True) -> Outcome:
         unsure = (_TOPIC.search(words) or _WORRY.search(words) or (person and _NOW.search(words))
                   or _only_calls_about_a_stroke(words))
         return NOTICE if unsure else NOTHING
+
+    if _a_research_question(words):
+        return NOTICE
 
     # The part of the message that names the sign. What is said elsewhere in it explains the sign away less.
     parts = [_words(part, spell) for part in re.split(r"[.,;:!?\n]+", text)]

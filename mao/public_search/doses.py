@@ -290,7 +290,10 @@ _NAMED = re.compile(
     r"PMC\d+|\b(?:SGLT2|GLP-1|omega-3|n-3|IL-\d+|COVID-19|SARS-CoV-2|CHA2DS2|P2Y12|CYP2C19|CYP3A4|APOE4|ApoE4"
     # Dev-benchmark ruling 5: a serotonin receptor subtype list ("5-HT1B/1D", "5-HT2A/2C") is a name; each subtype
     # after a slash is one digit and one capital A-F, read case-sensitively, so "/2mg" or "/5 mg" is never one.
-    r"|PCSK9|HER2|ACE2|Lp\(a\)|NT-proBNP|5-HT\d\w*(?:/(?-i:\d[A-F])(?![\w.,·]))*)", re.IGNORECASE)
+    r"|PCSK9|HER2|ACE2|Lp\(a\)|NT-proBNP|5-HT\d\w*(?:/(?-i:\d[A-F])(?!\w|[.,·]\d))*"
+    # C2 ruling 5: the same list in brackets ("5-HT(1B/1D)"), each subtype one digit and one capital A-F, no more.
+    # A full stop or comma may follow either form; a figure after it may not.
+    r"|5-HT\((?-i:\d[A-F](?:/\d[A-F])*)\)(?!\w|[.,·]\d))", re.IGNORECASE)
 #: Owner ruling, third run, point 5: kept in a dose field as well: a trial id, a citation in square brackets (not one
 #: followed by a unit or a frequency), a confidence interval's bounds, a P value in scientific notation.
 #: Review round 8 tightened these: ChiCTR and ACTRN in their own shapes (MEDIUM-11), an interval only after "% CI"
@@ -423,7 +426,6 @@ def _medicine_names() -> tuple[str, ...]:
     return tuple(sorted({*medicines._entries(), *(medicines._flat(n) for n in medicines._unlisted_names())}))
 
 
-@functools.cache
 def _begins_a_medicine(letters: str) -> bool:
     """Whether three or more letters begin the name of a medicine of the vocabulary or the lexicon."""
     if len(letters) < 3:

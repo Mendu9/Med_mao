@@ -1,7 +1,8 @@
 """The public demo's capacity (P11 section 1; owner, 2026-12-13): NCBI, not a model provider.
 
 The public path makes no model call. Its one outside service is PubMed (NCBI E-utilities), at most 3 requests a
-second without an API key; a question needs about 2 (a search and a fetch). The PubMed client
+second without an API key; a question needs 2 or 3 (one or two searches and a fetch), and
+at most 3 more when few studies would be shown (the second search). The PubMed client
 (``mao.public_search.pubmed``) is the one place that paces requests to that rate. A visitor whose turn is too far off
 is not kept waiting.
 

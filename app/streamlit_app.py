@@ -177,6 +177,14 @@ def _stream_response(
     if emergency.message:
         yield emergency.message
         return
+    if _api_starting():
+        # Search 1.2: what is answered by rule needs no search model, so a visitor need not wait for it.
+        from mao.public_search import respond
+
+        fixed = respond.fixed_reply(query)
+        if fixed:
+            yield fixed["response"]
+            return
     payload = {
         "query": query,
         "user_id": user_id,
@@ -532,7 +540,9 @@ def _as_saved(response: str) -> str:
     from mao.rag.source_labels import UNKNOWN_KIND
 
     return (response.replace(f"**{PUBMED_HEADING}**", f"**{public_page.SAVED_PUBMED_HEADING}**")
-            .replace(f" · {UNKNOWN_KIND}", ""))
+            .replace(f" · {UNKNOWN_KIND}", "")
+            # In a saved search the abstract is written out, not folded.
+            .replace("in the app it is also below the answer, collapsed.", "in the app it is also shown below the answer."))
 
 
 def _render_saved_searches() -> None:

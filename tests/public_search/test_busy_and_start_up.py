@@ -22,7 +22,7 @@ def _studies(n: int) -> list[pubmed.Study]:
 
 
 def _answer_when(monkeypatch, error: Exception) -> dict:
-    def chosen(question, studies):
+    def chosen(question, studies, *_):
         raise error
 
     monkeypatch.setattr(rerank, "chosen", chosen)
