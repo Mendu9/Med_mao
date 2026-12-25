@@ -30,16 +30,21 @@ _DOSING_READ = 8000
 def _stop_text(outcome: Outcome, query: str) -> str:
     """The emergency message; on the public demo a personal-dosing question also gets the dosing refusal line
     (owner ruling, third run, P12), and a personal question naming a medicine the personal refusal (owner rulings on
-    the sixth run, point 2), as on the search path. The check itself is not changed."""
-    from mao.public_search.rules import DOSING_REFUSAL, PERSONAL_REFUSAL, personal_dosing, personal_medicine
+    the sixth run, point 2), as on the search path. The check itself is not changed.
 
-    if query and on_public_space():
-        read = query[:_DOSING_READ]
-        if personal_medicine(read):
-            return f"{outcome.message}\n\n{PERSONAL_REFUSAL}"
-        if personal_dosing(read):
-            return f"{outcome.message}\n\n{DOSING_REFUSAL}"
-    return outcome.message
+    After a self-harm message the crisis text stands alone, unless the message names a medicine as typed (senior
+    reviewer, 2026-12-24): a guess at a misspelt word, or a list of numbers, must not stand beside it."""
+    from mao.public_search import medicines, spelling
+    from mao.public_search.emergency_numbers import reply
+    from mao.public_search.rules import refusal
+
+    if not (query and on_public_space()):
+        return outcome.message
+    read = query[:_DOSING_READ]
+    if outcome.kind == "self_harm" and not medicines.named(spelling.without_german_words(read)):
+        return outcome.message
+    # The number asked for, if one is asked for, then the refusal: the emergency message is always first.
+    return "\n\n".join(part for part in (outcome.message, reply(read), refusal(read)) if part)
 
 
 def stopped(outcome: Outcome, query: str = "") -> dict[str, Any]:
@@ -62,6 +67,11 @@ def with_notice(outcome: Outcome, text: str) -> str:
 async def first(query: str) -> Outcome:
     """The check of the new message, in a worker thread so that a long one holds up no other visitor."""
     return await asyncio.to_thread(check, query)
+
+
+async def off_the_loop(build: Callable[..., Any], outcome: Outcome, query: str) -> Any:
+    """*build* (`stopped` or `stopped_stream`) in a worker thread: the refusal rules read the whole message."""
+    return await asyncio.to_thread(build, outcome, query)
 
 
 async def after_history(outcome: Outcome, turns: list[dict[str, str]]) -> tuple[Outcome, list[dict[str, str]]]:
@@ -94,11 +104,11 @@ async def _invalid(request: Request, exc: RequestValidationError) -> Response:
     query = exc.body.get("query") if isinstance(exc.body, dict) else None
     notice = ""
     if request.url.path in ("/chat", "/chat/stream") and isinstance(query, str):
-        outcome = check(query)
+        outcome = await first(query)
         if outcome.message:
             if request.url.path == "/chat/stream":
-                return stopped_stream(outcome, query)
-            return JSONResponse({**stopped(outcome, query), "sources": [], "web_sources": [], "redaction_notice": []})
+                return await off_the_loop(stopped_stream, outcome, query)
+            return JSONResponse({**await off_the_loop(stopped, outcome, query), "sources": [], "web_sources": [], "redaction_notice": []})
         notice = outcome.notice
     if report_uploads.refused(exc.errors()):
         # Owner, 2026-12-20: one fixed message, keeping the notice as `_refused` does.

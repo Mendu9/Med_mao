@@ -215,6 +215,9 @@ ALLOWED: dict[str, tuple[int, str]] = {
     "mao/api/emergency.py::first::asyncio.to_thread()": (
         1, "P10-D2: the emergency check of the new message is pure text matching that reaches no egress sink; "
            "asyncio.to_thread copies the caller's context (Python >= 3.9)"),
+    "mao/api/emergency.py::off_the_loop::asyncio.to_thread()": (
+        1, "safety fix 2 (senior reviewer, 2026-12-24): builds the fixed emergency answer, pure text matching that "
+           "reaches no egress sink; asyncio.to_thread copies the caller's context (Python >= 3.9)"),
     "mao/api/emergency.py::after_history::asyncio.to_thread()": (
         1, "P10-D2: the emergency check of the last 20 history turns is pure text matching that reaches no egress "
            "sink; asyncio.to_thread copies the caller's context (Python >= 3.9)"),

@@ -163,7 +163,13 @@ def _medicine(word: str) -> Medicine:
     return Medicine(name, "unlisted", _pattern([name]), (name,))
 
 
+#: A run of hyphenated words longer than any medicine's name. A lookalike may hold hyphens, so such a run is searched
+#: from each of its words to its end: its hyphens are read as spaces, and every name in it is still found.
+_LONG_RUN = re.compile(r"[\w-]{80,}")
+
+
 def _vitamins_apart(question: str) -> str:
+    question = _LONG_RUN.sub(lambda m: m.group(0).replace("-", " "), question)
     for _ in range(3):
         question = _VITAMIN_LIST.sub(lambda m: f"{m.group(1)}{m.group(2)}vitamin {m.group(3)}", question)
     return question

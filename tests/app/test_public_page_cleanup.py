@@ -433,6 +433,14 @@ def test_r2_a_refused_attachment_gets_the_general_line_and_keeps_an_emergency_no
     assert noticed is ("signs of a stroke" in query) and shown.startswith(EMERGENCY_NOTICE) is noticed
 
 
+def test_a_refusal_keeps_a_german_emergency_notice(monkeypatch) -> None:
+    from mao.safety.emergency_german import EMERGENCY_NOTICE as GERMAN_NOTICE
+
+    reply = _api_reply(monkeypatch, {"query": "Was sind Anzeichen für einen Schlaganfall?", "metadata": {"report_b64": "JVBERi0="}})
+    assert reply.status_code == 422 and reply.body["detail"].startswith(GERMAN_NOTICE)
+    assert _shown(monkeypatch, reply).startswith(GERMAN_NOTICE)
+
+
 def test_5_an_invalid_request_is_explained_on_the_public_page(monkeypatch) -> None:
     import app.streamlit_app as module
 

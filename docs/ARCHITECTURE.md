@@ -153,5 +153,5 @@ Code asks for a role, not a model name; `mao/providers/registry.py` maps one to 
 ## Evaluation
 
 Ideas are compared with the current package on held-out questions, and the rule for accepting one is written down before
-the result is seen. Records are in [`reports/`](../reports/). The dashboard in `app/dashboard/` shows a checked summary of
-them and never recomputes anything.
+the result is seen. The dashboard in `app/dashboard/` shows a checked summary of the
+results and never recomputes anything.

@@ -297,7 +297,7 @@ async def chat(request: ChatRequest, req: Request) -> ChatResponse:
     # First, before anything that can refuse or run out. Never logged.
     flagged = await emergency.first(request.query)
     if flagged.message:
-        return ChatResponse(**emergency.stopped(flagged, request.query))
+        return ChatResponse(**await emergency.off_the_loop(emergency.stopped, flagged, request.query))
     req.state.emergency_notice = flagged.notice
     emergency.refuse_public_attachments(request.metadata)
     # SR-02/D-04: see mao/api/client_address.py for which address this counts by.
@@ -590,7 +590,7 @@ async def chat_stream_endpoint(request: ChatRequest, req: Request) -> StreamingR
     # First, before anything that can refuse or run out. Never logged.
     flagged = await emergency.first(request.query)
     if flagged.message:
-        return emergency.stopped_stream(flagged, request.query)
+        return await emergency.off_the_loop(emergency.stopped_stream, flagged, request.query)
     req.state.emergency_notice = flagged.notice
     emergency.refuse_public_attachments(request.metadata)
     # SR-02/D-04: see mao/api/client_address.py for which address this counts by.

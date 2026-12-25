@@ -74,7 +74,7 @@ so a build cannot resolve a different version than the one that was audited.
 | `requirements-dev.txt` | developers and CI (never an image) | pytest, ruff, playwright |
 
 The licence and vulnerability audit of the locked set is
-`reports/dashboard/DEPENDENCY_LICENCES_312.md`. It covers what the live Space installs, because
+`deploy/DEPENDENCY_LICENCES_312.md`. It covers what the live Space installs, because
 the Space branch installs exactly `requirements.lock.txt`.
 
 `tests/deploy/test_deployment_manifests.py` reconciles these against an AST

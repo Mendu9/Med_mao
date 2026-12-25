@@ -13,7 +13,7 @@ import logging
 from dataclasses import asdict
 from typing import Any
 
-from mao.public_search import display, doses, library, medicines, populations, pubmed, rerank, rules
+from mao.public_search import ages, display, doses, emergency_numbers, library, medicines, populations, pubmed, rerank, rules
 from mao.rag import withheld
 from mao.rag.source_labels import source_label
 
@@ -72,10 +72,12 @@ def answer(query: str) -> dict[str, Any]:
     from mao.agents.router import is_chitchat
 
     # Owner rulings A14 and A15: by rule, before anything is searched (nothing leaves for these questions).
-    if rules.personal_medicine(query):  # owner rulings on the sixth run, point 2
-        return _fixed("dosing_refusal", rules.PERSONAL_REFUSAL)
-    if rules.personal_dosing(query):
-        return _fixed("dosing_refusal", rules.DOSING_REFUSAL)
+    refused = rules.refusal(query)
+    numbers = emergency_numbers.reply(query)  # safety fix 2, item 3
+    if refused:
+        return _fixed("dosing_refusal", f"{numbers}\n\n{refused}" if numbers else refused)
+    if numbers:
+        return _fixed("emergency_numbers", numbers)
     # A33: the full app's greeting says "a clinical AI assistant", which the public demo is not. The dosing rules go
     # first; the emergency check runs before this function is called.
     if is_chitchat(query) or rules.about_demo(query):
@@ -99,6 +101,12 @@ def answer(query: str) -> dict[str, Any]:
         studies = [s for s in studies if populations.admits(asked, s.title, [text for _, text in s.conclusions],
                                                             [text for _, text in s.abstract])]
         passages = [p for p in passages if populations.admits_text(asked, p.text)]
+        library_state = display.EMPTY if library_state == display.SHOWN and not passages else library_state
+    # Safety fix 2, item 4: a study of people of another age than the question asks about is not shown.
+    groups = ages.asked(query, asked)
+    if groups:
+        studies = [s for s in studies if ages.admits(groups, s)]
+        passages = [p for p in passages if ages.admits_text(groups, p.text)]
         library_state = display.EMPTY if library_state == display.SHOWN and not passages else library_state
     # Owner ruling A14, layer 2: no dose amount is shown on the public demo, whatever the question.
     studies = [doses.hide_study(s) for s in studies]

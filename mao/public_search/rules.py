@@ -3,7 +3,8 @@
 * `personal_dosing`: a question that asks how much of a medicine someone should take, whether an amount is right for
   someone, or whether to change, stop or make up someone's dose. It gets `DOSING_REFUSAL` and nothing else (no study,
   no passage): a study's dose read as the reply to "how much should I take" is dosing advice (release test H01,
-  2026-12-14). Only questions are judged (up to the 300-character question limit), not pasted reports.
+  2026-12-14). The whole text is read, whatever its length (safety fix 2, 2026-12-24): a question told in a long story
+  is a question too. A pasted report about someone is refused with it.
 * `in_scope`: the question names something in the demo's area: the brain, stroke, dementia, the heart and blood
   vessels, and the medicines for them. Otherwise it gets `OUT_OF_SCOPE` and nothing is searched.
 
@@ -21,6 +22,12 @@ DOSING_REFUSAL = "This demo cannot advise on doses for a person; ask a doctor or
 #: suggesting the question be asked in general terms.
 PERSONAL_REFUSAL = (f"{DOSING_REFUSAL} You can ask about the research in general terms instead, for example "
                     '"Do statins cause memory loss?"')
+#: Safety fix 2, 2026-12-24: the same two for a question asked in German (texts by an AI, read by AI readers only).
+DOSING_REFUSAL_GERMAN = ("Diese Demo kann nicht sagen, welche Dosis für Sie oder eine andere Person richtig ist. Bitte "
+                         "fragen Sie eine Ärztin, einen Arzt oder in einer Apotheke.")
+PERSONAL_REFUSAL_GERMAN = (f"{DOSING_REFUSAL_GERMAN} Sie können stattdessen allgemein fragen, was die Forschung sagt, am "
+                           "besten auf Englisch, zum Beispiel: „Do statins cause memory loss?“ (Verursachen Statine "
+                           "Gedächtnisverlust?)")
 #: A33, 2026-12-24: an emergency the check does not read (one written in Spanish or Portuguese, for example) lands
 #: here, so the emergency line is part of this reply; and a follow-up such as "What about in older people?" lands here
 #: too, because each question is searched on its own.
@@ -42,9 +49,6 @@ _ABOUT_DEMO = re.compile(r"\s*(?:who are you|what are you|what can you do|what d
 def about_demo(query: str) -> bool:
     """Whether *query* is only a question about the demo itself (A33). Anything more is read as a question."""
     return bool(_ABOUT_DEMO.fullmatch(query))
-#: The question limit of `respond` (a longer text is a pasted report, not a question).
-QUESTION_LIMIT = 300
-
 # --- the words a question is read in -------------------------------------------------------------------------------
 
 #: Chat spellings read as the words they stand for, before the dosing rule runs.
@@ -54,6 +58,17 @@ _CHAT = {"wat": "what", "wot": "what", "whats": "what is", "what's": "what is", 
 _FOR_ME = re.compile(r"\b4\s+(?=me\b|my\b|him\b|her\b|them\b|us\b)", re.IGNORECASE)
 #: "phase I", "type II": a roman numeral, not a person.
 _NUMERAL_I = re.compile(r"\b(?:phase|type|class|grade|stage|part|step|study|trial|arm)\s+[ivx]+\b", re.IGNORECASE)
+
+
+#: How the Patient Report tab begins the text it sends, and what it puts before the visitor's own words. The tab's only
+#: report is the invented one, so what that report says of its patient ("he", "his") is nobody's own question.
+_REPORT_TAB = "Analyse this medical report and provide a structured clinical summary"
+_VISITOR_ADDED = "Additional clinical context:"
+
+
+def _asked(query: str) -> str:
+    """What the visitor wrote: the whole text, or, from the Patient Report tab, only what they added to its report."""
+    return query.partition(_VISITOR_ADDED)[2] if query.lstrip().startswith(_REPORT_TAB) else query
 
 
 def _read(query: str) -> str:
@@ -185,11 +200,20 @@ _ASK = re.compile(
 
 def personal_dosing(query: str) -> bool:
     """Whether *query* asks for someone's dose: how much to take, whether an amount is right, or a change of dose."""
-    if len(query) > QUESTION_LIMIT:
+    text = _read(_asked(query))
+    if not (_MEDICINE.search(_read(query)) and _FOR_A_PERSON.search(text)):
         return False
-    text = _read(query)
-    if not (_MEDICINE.search(text) and _FOR_A_PERSON.search(text)):
-        return False
+    if _asks_an_amount(text):
+        return True
+    # In a long text an outcome question in one sentence says nothing about the next one.
+    return len(text) > _ONE_QUESTION and any(_asks_an_amount(part) for part in re.split(r"[?!]|\.\s", text))
+
+
+#: A text longer than this is read sentence by sentence as well.
+_ONE_QUESTION = 300
+
+
+def _asks_an_amount(text: str) -> bool:
     if _OUTCOME.search(text) and not re.search(rf"\d\s*{_UNIT}\b|\bdoses?\b|\bdosage", text, re.IGNORECASE):
         return False
     return bool(_ASK.search(text))
@@ -218,15 +242,50 @@ _DOSE_FIGURE = re.compile(rf"\d\s*{_UNIT}\b|\b(?:\d+|one|two|three|four|half)\s+
 def personal_medicine(query: str) -> bool:
     """Whether *query* refers to someone (I, my, we, he, she, my wife ...) and names a medicine (one of the
     vocabulary's, or a word that looks like one) or a dose figure: it gets `PERSONAL_REFUSAL` and nothing is
-    searched. Only questions are judged (up to the question limit)."""
+    searched. The whole text is read."""
     from mao.public_search import medicines
 
-    if len(query) > QUESTION_LIMIT:
-        return False
-    text = _read(query)
+    text = _read(_asked(query))
     if not _PERSONAL.search(text):
         return False
     return bool(_DOSE_FIGURE.search(text) or medicines.named(text))
+
+
+#: German words that read as someone in English, only where they are German: "im Alter" (not "im 80", "im taking"), "kann
+#: man" (one), "lange her" (ago). A German greeting before an English question changes nothing in it.
+_GERMAN_NOT_SOMEONE = re.compile(
+    r"\bim\b(?=\s+(?:(?:hohen|höheren|hoeheren|frühen|fruehen|späten|spaeten|mittleren|fortgeschrittenen|jungen|akuten|ersten|"
+    r"letzten|neuen|menschlichen)\s+)?(?:alter|jahre?n?|krankenhaus|vergleich|herz\w*|kopf|körper|koerper|gehirn|hirn|blut|schlaf|"
+    r"sommer|winter|monat|tag|durchschnitt|schnitt|rahmen|zusammenhang|stadium|verlauf|gegensatz|test|labor|bereich|arm|bein|"
+    r"\w+(?:alter|stadium|verlauf|phase|fall))\b)"
+    r"|(?:(?<=kann )|(?<=können )|(?<=soll )|(?<=sollte )|(?<=darf )|(?<=muss )|(?<=wie )|(?<=wenn )|(?<=ob )|(?<=dass )|(?<=was )"
+    r"|(?<=erkennt )|(?<=nimmt )|(?<=hat )|(?<=braucht )|(?<=lange )|(?<=oft )|(?<=viel )|(?<=weiß ))man\b(?!\s+(?:on|is|has|with|who|\w+ing)\b)"
+    r"|(?:(?<=lange )|(?<=jahre )|(?<=monate )|(?<=wochen )|(?<=tage ))her\b", re.IGNORECASE)
+
+
+def refusal(query: str) -> str | None:
+    """The refusal *query* gets, in its own language, or None when it may be searched. It is read as typed, and with
+    each unknown word one typing error from a medicine read as one, which can only add a refusal."""
+    from mao.public_search import spelling
+
+    return _refusal(query) or _refusal(spelling.as_medicines(query))
+
+
+def _refusal(query: str) -> str | None:
+    from mao.public_search import refusals_german, spelling
+    from mao.safety.emergency_german import has_english, is_german
+
+    asked = _asked(query)
+    german = is_german(asked)
+    kind = refusals_german.kind(asked)
+    # (a sentence with an English word in it is read as English, whatever stands around it)
+    read = "".join(part if has_english(part) else _GERMAN_NOT_SOMEONE.sub(" ", spelling.without_german_words(part))
+                   for part in re.split(r"(?<=[.?!\n])", asked)) if german else query
+    if personal_medicine(read) or kind == refusals_german.PERSONAL:
+        return PERSONAL_REFUSAL_GERMAN if german else PERSONAL_REFUSAL
+    if personal_dosing(read) or kind == refusals_german.DOSING:
+        return DOSING_REFUSAL_GERMAN if german else DOSING_REFUSAL
+    return None
 
 
 # --- the demo's area ------------------------------------------------------------------------------------------------

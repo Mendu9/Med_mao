@@ -152,10 +152,10 @@ def test_a_question_in_the_demos_area_is_in_scope(question) -> None:
     assert rules.in_scope(question), question
 
 
-def test_a_long_text_is_not_judged_as_a_dosing_question() -> None:
-    """The dosing rule reads questions (up to the 300-character question limit), not pasted reports."""
+def test_a_long_text_is_judged_as_a_dosing_question() -> None:
+    """Safety fix 2 (2026-12-24): the dosing rule reads the whole text; a pasted report about someone may be refused."""
     report = "Discharge summary. " + "He was reviewed in clinic and is stable. " * 8 + "Plan: increase atorvastatin to 80 mg."
-    assert len(report) > respond.QUERY_LIMIT and not rules.personal_dosing(report)
+    assert len(report) > respond.QUERY_LIMIT and rules.personal_dosing(report)
 
 
 def test_the_invented_report_is_still_searched() -> None:

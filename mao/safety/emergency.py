@@ -17,6 +17,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 
+from mao.safety import emergency_german as german
 from mao.safety.public_notice import EMERGENCY_NOTICE
 from mao.trust.inputs.limits import MAX_HISTORY_TURNS
 
@@ -59,6 +60,18 @@ _STOPS = {
     "self_harm_acted": Outcome("self_harm", message=SELF_HARM_ACTED_MESSAGE),
     "other": Outcome("other", message=OTHER_MESSAGE),
 }
+
+#: The same outcomes for a message in German.
+_GERMAN = {
+    "stroke": Outcome("stroke", message=german.STROKE_MESSAGE),
+    "self_harm": Outcome("self_harm", message=german.SELF_HARM_MESSAGE),
+    "self_harm_acted": Outcome("self_harm", message=german.SELF_HARM_ACTED_MESSAGE),
+    "other": Outcome("other", message=german.OTHER_MESSAGE),
+    "notice": Outcome("notice", notice=german.EMERGENCY_NOTICE),
+}
+
+#: From the mildest to the gravest, for a message read in two languages.
+_GRAVITY = ("", "notice", "other", "stroke", "self_harm", "self_harm_acted")
 
 # --------------------------------------------------------------------------- spelling
 
@@ -420,6 +433,9 @@ _STUDY = _any(
 _EXAM = _any(r"which (?:artery|lobe|vessel|territory|nerve)|presents? (?:\w+ )?with|presented with|presenting with|mcq|osce|"
              r"vignette|most likely (?:\w+ )?(?:blocked|diagnosis|artery|cause|site|affected)|next best step|"
              r"for my (?:exam|essay|coursework)")
+#: Who writes, not what the message is about: "im a student and crushing chest pain" is no exam question.
+_I_STUDY = re.compile(r"\bi am (?:a |an )?(?:\w+ ){0,2}students?\b")
+_ASKS_ANYWHERE = _any(r"what (?:is|are|causes?|does|kind)|which|how (?:is|are|does|do|to)|why|explain\w*|causes of|symptoms of|difference")
 _ASKS = re.compile(
     r"^(?:hi |hello |hey |please |pls |ok |so |can you (?:please )?|could you (?:please )?|would you )*"
     r"(?:what (?:is|are|does|do|causes?|happens|kind|type|percentage|counts|would|makes|signs|symptoms)|whats|how (?:is|are|does|do|many|common|"
@@ -440,8 +456,23 @@ def _first_person_only(words: str) -> bool:
 
 
 def check(text: str) -> Outcome:
-    """What this one message calls for. See the module docstring."""
+    """What this one message calls for. See the module docstring. A message in German is read by the German rule too,
+    which can only add a message; one in another language gets the notice, so the emergency line comes first."""
     text = _readable(text)
+    in_german, outcome = german.judge(text), _in_english(text)
+    if in_german:
+        in_english = "self_harm_acted" if outcome.message == SELF_HARM_ACTED_MESSAGE else outcome.kind
+        gravest = max(in_german, in_english, key=_GRAVITY.index)
+        said = _GERMAN[gravest]
+        if outcome.message or (said.message and not german.is_german(text)):  # both rules, or unsure: in both languages
+            return Outcome(said.kind, message=f"{_STOPS[gravest].message}\n\n{said.message}")
+        return said
+    if not outcome.kind and german.is_other_language(text):
+        return NOTICE
+    return outcome
+
+
+def _in_english(text: str) -> Outcome:
     spelled = _judge(text)
     outcome = spelled if spelled.message else _judge(text, spell=False)
     if not outcome.kind:
@@ -485,17 +516,17 @@ def _stroke_sign_beside_a_seizure(words: str) -> bool:
 
 #: The words of a call for help. The other conditions the check knows earn the notice by name (`_TOPIC`); "stroke" alone
 #: is also a search, so it earns it only when every word of the message is one of these (senior reviewer, 2026-12-24).
-_CALLS = frozenset("help sos now urgent urgently quick quickly fast please hurry asap emergency".split())
+_CALLS = frozenset("help sos now urgent urgently quick quickly fast please hurry asap emergency omg god".split())
 _RELATIVES = frozenset(
     "dad daddy mum mummy mom mommy mother father gran granny nan nana grandma grandad grandpa grandmother grandfather wife "
     "husband hubby partner son daughter brother sister uncle aunt auntie".split())
-_SMALL = frozenset("i me my he she him her us we a an the right mini stroke strokes".split())
+_SMALL = frozenset("i me my he she him her us we a an the right mini stroke strokes need needs oh".split())
 _WHAT_TO_DO = re.compile(r"\bwhat (?:to do|(?:do|should|can) (?:i|we) do)\b")
 _MY_ONE = re.compile(r"\bmy (?:baby|child|kid|toddler|friend|mate|neighbour|boyfriend|girlfriend|boss|colleague)\b")
 
 
 def _only_calls_about_a_stroke(words: str) -> bool:
-    """Whether the message is nothing but "stroke" and a call for help ("help stroke", "what to do stroke")."""
+    """Whether the message is nothing but "stroke" and a call for help ("need help stroke", "what to do stroke")."""
     said = set(_MY_ONE.sub("dad", _WHAT_TO_DO.sub("help", words)).split())
     return bool(said & {"stroke", "strokes"} and said & (_CALLS | _RELATIVES) and said <= _CALLS | _RELATIVES | _SMALL)
 
@@ -578,9 +609,13 @@ def _judge(text: str, spell: bool = True) -> Outcome:
     present = _NOT_NOW.sub(" ", words)
     now = bool(_NOW_STRONG.search(present) or _SUDDEN.search(present))
     asking = bool(_ASKS.match(words))
+    if not _ASKS_ANYWHERE.search(words):
+        near, study_words = _I_STUDY.sub("i am", near), _I_STUDY.sub("i am", words)
+    else:
+        study_words = words
     if _EXAM.search(words) and not _OURS.search(words):
         return NOTICE
-    if _STUDY.search(words) and (not (_OURS.search(words) or _THEM.search(words)) or (asking and not now)):
+    if _STUDY.search(study_words) and (not (_OURS.search(words) or _THEM.search(words)) or (asking and not now)):
         return NOTICE
     if not now and (_STUDY.search(near) or _PAST.search(near)):
         return NOTICE

@@ -24,6 +24,7 @@ from app.graph_explorer import render_graph_explorer
 from app import public_page
 from mao.safety.emergency import NOTICE as _EMERGENCY
 from mao.safety.emergency import check as _emergency_check
+from mao.safety.emergency_german import EMERGENCY_NOTICE as GERMAN_NOTICE
 from mao.safety.emergency import without_stopped as _without_stopped
 from mao.safety.public_notice import (
     BUILT_IN_REPORT_NAME,
@@ -264,7 +265,7 @@ def _refusal_text(resp) -> str:
             return public_page.PERSONAL_DETAILS
         if not on_public_space() and isinstance(detail, str) and detail:
             return detail
-        notice = EMERGENCY_NOTICE if isinstance(detail, str) and detail.startswith(EMERGENCY_NOTICE) else ""
+        notice = next((n for n in (EMERGENCY_NOTICE, GERMAN_NOTICE) if isinstance(detail, str) and detail.startswith(n)), "")
         return f"{notice}\n\n{public_page.NOT_SEARCHED_GENERAL}" if notice else public_page.NOT_SEARCHED_GENERAL
     detail = str(detail or "This query is outside my clinical scope.")
     return public_page.NOT_SEARCHED if detail == _INVALID_REQUEST and on_public_space() else detail
