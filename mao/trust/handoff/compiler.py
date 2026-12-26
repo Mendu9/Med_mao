@@ -37,8 +37,12 @@ Two conditions refuse:
 from __future__ import annotations
 
 import logging
+import re
+import unicodedata
 import uuid
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from types import MappingProxyType
 
 from mao.trust.classes import (
     ProtectedCaseContext,
@@ -49,7 +53,7 @@ from mao.core.deident.report import RedactionEvent
 from mao.trust.handoff.accounting import CompletenessReport
 from mao.trust.handoff.effective import EffectiveProjection
 from mao.trust.handoff.extract import ExtractedFacts, extract
-from mao.trust.handoff.schema import ADVICE, admit
+from mao.trust.handoff.schema import ADVICE, AdmittedFields, admit
 
 logger = logging.getLogger(__name__)
 
@@ -307,7 +311,7 @@ def compile_evidence_query(
 
 
 def compile_synthesis_context(
-    context: ProtectedCaseContext, facts: ExtractedFacts
+    context: ProtectedCaseContext, facts: ExtractedFacts, *, sex: str = ""
 ) -> SafeSynthesisContext:
     """The minimum needed to APPLY evidence to this case.
 
@@ -329,6 +333,7 @@ def compile_synthesis_context(
         context_id=uuid.uuid4().hex,
         clinical_question=context.clinical_question or "clinical decision support",
         age_group=context.demographics.get("age_group", ""),
+        sex_if_relevant=sex,
         conditions=context.conditions,
         medications_and_doses=context.medications,
         allergies=context.allergies,
@@ -372,6 +377,26 @@ def compile_handoff(
     `extract` for why they are optional and why omitting them can only make the
     account more pessimistic, never less.
     """
+    facts, case, _ = _accounted_case(
+        protected_text, question=question, structured=structured, jurisdiction=jurisdiction, provenance=provenance, events=events)
+    return SafeHandoff(
+        facts=facts,
+        case=case,
+        evidence_query=compile_evidence_query(case, facts),
+        synthesis_context=compile_synthesis_context(case, facts),
+    )
+
+
+def _accounted_case(
+    protected_text: str,
+    *,
+    question: str,
+    structured: Mapping[str, str] | None,
+    jurisdiction: str,
+    provenance: tuple[str, ...],
+    events: tuple[RedactionEvent, ...],
+) -> tuple[ExtractedFacts, ProtectedCaseContext, AdmittedFields]:
+    """The steps that `compile_handoff` and `compile_slice_handoff` share."""
     facts = extract(protected_text, question=question, events=events)
     # AR18-2: the caller's structured fields pass the schema before the case is
     # built — identifier keys are used for removal and dropped, honoured values
@@ -389,10 +414,129 @@ def compile_handoff(
     # the extractor's intermediate view. Without this the response metadata, the
     # Redis cache and the trace would keep reporting the pre-override account
     # even though the projection itself no longer does.
-    facts = accounted_projection(case, facts)
-    return SafeHandoff(
-        facts=facts,
-        case=case,
-        evidence_query=compile_evidence_query(case, facts),
-        synthesis_context=compile_synthesis_context(case, facts),
-    )
+    return accounted_projection(case, facts), case, admitted
+
+
+# --- the slice (architecture s.1.3) ---------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class SearchGrammar:
+    """What an item must be to leave in a search. The slice hands it in, because this package does not import the slice or the engine."""
+
+    #: The form in which an item is searched and compared: lower case, single spaces.
+    form: Callable[[str], str]
+    #: Conditions of the slice vocabulary; each is sent as it stands.
+    terms: frozenset[str]
+    #: Drug terms that hold a digit, such as `glp-1`; no other digit leaves with a medicine.
+    digit_bearing: tuple[str, ...]
+    #: Whether a normalised value is one name, by the engine's own rule.
+    is_name: Callable[[str], bool]
+    max_interventions: int
+
+
+#: An item that is no vocabulary term: 1 to 6 words of letters, hyphens and apostrophes.
+_PHRASE = re.compile(r"[^\W\d_][^\W\d_'\u2019-]*(?:['\u2019-][^\W\d_]*)*(?: [^\W\d_][^\W\d_'\u2019-]*(?:['\u2019-][^\W\d_]*)*){0,5}")
+_MAX_PHRASE, _MAX_NAME_WORDS = 60, 4
+_LOOKALIKE = frozenset({"LATIN", "GREEK", "CYRILLIC"})
+_PHONETIC = re.compile("[\u0250-\u02af\u1d00-\u1dbf]")
+
+
+def one_alphabet(item: str) -> bool:
+    """Whether no word mixes Latin, Greek or Cyrillic letters with those of another alphabet, or holds a phonetic letter. Such a word reads as a
+    name and matches none: `z\u043ervanek` with a Cyrillic letter."""
+    for word in re.findall(r"[^\W\d_]+", item):
+        alphabets = {unicodedata.name(letter, "").partition(" ")[0] for letter in word}
+        if len(alphabets) > 1 and alphabets & _LOOKALIKE or _PHONETIC.search(word):
+            return False
+    return True
+
+
+def digits_outside(item: str, digit_bearing: tuple[str, ...]) -> int | None:
+    """Where the first digit stands that is not part of a listed term, in an item in its search form."""
+    kept = [found.span() for term in digit_bearing for found in re.finditer(rf"(?<!\S){re.escape(term)}(?!\S)", item)]
+    return next((at for at, character in enumerate(item)
+                 if unicodedata.category(character).startswith("N") and not any(a <= at < b for a, b in kept)), None)
+
+
+def searchable_phrase(item: str, grammar: SearchGrammar) -> str | None:
+    """A condition or finding as it is sent, or None if it stays here. It is never cut or repaired."""
+    form = grammar.form(item)
+    return form if form in grammar.terms or len(form) <= _MAX_PHRASE and _PHRASE.fullmatch(form) and one_alphabet(form) else None
+
+
+def searchable_name(item: str, grammar: SearchGrammar) -> str | None:
+    """The name of a medicine, without its dose: what stands before the first bracket or loose digit."""
+    form = grammar.form(item)
+    ends = [at for at in (digits_outside(form, grammar.digit_bearing), form.find("(")) if at is not None and at >= 0]
+    head = form[:min(ends, default=len(form))].rstrip(" -")
+    return head if grammar.is_name(head) and len(head.split()) <= _MAX_NAME_WORDS and one_alphabet(head) else None
+
+
+def plan_evidence_query(
+    context: ProtectedCaseContext,
+    *,
+    admitted: AdmittedFields,
+    grammar: SearchGrammar,
+    question_type: str,
+    intent_names: tuple[str, ...] = (),
+    jurisdiction: str = "",
+    freshness: str = "",
+) -> tuple[SafeEvidenceQuery, Mapping[str, int]]:
+    """The query of the slice, and for each field how many of its items were not sent.
+
+    It holds closed words and items of the caller that pass a grammar. The question, the note, lines taken from the note, doses and
+    readings are never in it. Treatments of the intent come first and are never cut.
+    """
+    listed = {name: tuple(dict.fromkeys(part.strip() for part in admitted.honoured.get(name, "").split(";") if part.strip()))
+              for name in ("conditions", "medications", "findings")}
+    sent = {name: [searchable_phrase(item, grammar) for item in listed[name]] for name in ("conditions", "findings")}
+    names = [searchable_name(item, grammar) for item in listed["medications"]]
+    intents = tuple(dict.fromkeys(map(grammar.form, intent_names)))
+    medicines = sorted({name for name in names if name} - set(intents))
+    treatments = (*intents, *medicines)[:grammar.max_interventions]
+    unsent = {name: sum(item is None for item in items) for name, items in sent.items()}
+    unsent["medications"] = sum(name not in treatments for name in names)
+    band = context.demographics.get("age_group", "")
+    conditions, findings = (tuple(sorted({item for item in sent[name] if item})) for name in ("conditions", "findings"))
+    present = (("research_intent", intents), ("demographics", band), ("conditions", conditions), ("medications", medicines),
+               ("findings", findings))
+    query = SafeEvidenceQuery(
+        query_id=uuid.uuid4().hex, search_intent=question_type, population={"age_group": band} if band else {},
+        condition=conditions, intervention=treatments, findings=findings, jurisdiction=jurisdiction, freshness=freshness,
+        provenance=tuple(name for name, value in present if value))
+    return query, MappingProxyType({name: count for name, count in sorted(unsent.items()) if count})
+
+
+@dataclass(frozen=True, repr=False)
+class SliceHandoff:
+    """Local only. `not_searched` is field name -> number of items of the caller that are not in the query."""
+
+    facts: ExtractedFacts
+    case: ProtectedCaseContext
+    admitted: AdmittedFields
+    evidence_query: SafeEvidenceQuery
+    synthesis_context: SafeSynthesisContext
+    not_searched: Mapping[str, int]
+
+
+def compile_slice_handoff(
+    protected_text: str,
+    *,
+    question: str,
+    structured: Mapping[str, str],
+    grammar: SearchGrammar,
+    question_type: str,
+    intent_names: tuple[str, ...] = (),
+    sex: str = "",
+    jurisdiction: str = "",
+    freshness: str = "",
+    events: tuple[RedactionEvent, ...] = (),
+) -> SliceHandoff:
+    """The only handoff of the slice. It never calls `compile_evidence_query`, so no query with the question or a line of the note exists."""
+    facts, case, admitted = _accounted_case(
+        protected_text, question=question, structured=structured, jurisdiction=jurisdiction, provenance=(), events=events)
+    synthesis = compile_synthesis_context(case, facts, sex=sex)
+    query, not_searched = plan_evidence_query(
+        case, admitted=admitted, grammar=grammar, question_type=question_type, intent_names=intent_names, jurisdiction=jurisdiction,
+        freshness=freshness)
+    return SliceHandoff(facts, case, admitted, query, synthesis, not_searched)

@@ -53,8 +53,8 @@ def configure_environment() -> None:
     # published (app_port 8501 on publish/medmao-space-evals), so its one reachable caller is the
     # Streamlit half of this same process, over loopback - and that is what forwards the
     # browser-facing X-Forwarded-For chain, unchanged, in X-MAO-Forwarded-For (the API alone
-    # applies MAO_TRUSTED_PROXY_HOPS to it). The bind is 0.0.0.0, not 127.0.0.1: the containment is the
-    # container's published ports, not the bind address. Without this setting the API keeps the
+    # applies MAO_TRUSTED_PROXY_HOPS to it). The bind is 127.0.0.1, so that nothing outside the
+    # container reaches it even on a network where its ports are not filtered. Without this setting the API keeps the
     # peer address, every caller on the Space shares the one `ip:127.0.0.1` bucket, and
     # MAX_PER_IP becomes a 60/min throttle on the whole Space.
     #
@@ -105,7 +105,7 @@ def _serve_api() -> None:
 
     config = uvicorn.Config(
         fastapi_app,
-        host="0.0.0.0",
+        host="127.0.0.1",
         port=API_PORT,
         log_level="warning",
         loop="asyncio",  # explicit loop — avoids uvloop import issues on HF
@@ -188,6 +188,13 @@ def main() -> None:
     """Boot the Space: FastAPI in a background thread, then Streamlit in-process."""
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
+    from streamlit import runtime
+
+    from app import serve
+
+    if runtime.exists() and not serve.installed():
+        runtime.get_instance().stop()  # not only the page: the server itself
+        raise RuntimeError("Start this page with: python -m app.serve run app.py (see app/serve.py)")
     configure_environment()
     import_page_modules()  # before the API thread exists, so no page can see one half-imported
     start_background_services()

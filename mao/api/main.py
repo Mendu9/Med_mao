@@ -466,7 +466,7 @@ async def chat(request: ChatRequest, req: Request) -> ChatResponse:
             )
             raise HTTPException(
                 status_code=422,
-                detail=(
+                detail=getattr(exc, "message", "") or (
                     "The patient header in this report could not be de-identified "
                     "unambiguously, so it was not processed. Send the patient "
                     "identifiers as structured metadata fields instead of relying "
@@ -673,7 +673,7 @@ async def chat_stream_endpoint(request: ChatRequest, req: Request) -> StreamingR
             )
             raise HTTPException(
                 status_code=422,
-                detail=(
+                detail=getattr(exc, "message", "") or (
                     "The patient header in this report could not be de-identified "
                     "unambiguously, so it was not processed. Send the patient "
                     "identifiers as structured metadata fields instead of relying "

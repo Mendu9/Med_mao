@@ -1,0 +1,60 @@
+# Twice a day: keep the titles, dates and links of EMA, ECDC and ClinicalTrials.gov for the Medical updates tab, in one file on a
+# branch of its own (scripts/keep_updates_history.py says what is kept, and when it stops). GitHub runs only the
+# installed copy, .github/workflows/updates-history.yml. Change both together.
+#
+# Red means that nothing was written: the old file is damaged or full, no source answered, or somebody else wrote to the branch.
+# One source that fails is a warning, and its entries stay.
+name: updates-history
+on:
+  schedule:
+    - cron: "20 5,17 * * *"   # every day 05:20 and 17:20 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: write   # to commit the file to its branch; nothing else
+concurrency:
+  group: updates-history
+env:
+  BRANCH: updates-history
+  FILE: updates-history.json
+jobs:
+  keep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the reader's packages, each checked by its hash
+        run: |
+          pip install --require-hashes --only-binary :all: -r deploy/github/updates-history.lock.txt
+      - name: Read the sources and add to the history
+        run: |
+          found=0
+          git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" || found=$?
+          case $found in
+            0) git fetch --depth 1 origin "refs/heads/$BRANCH"
+               git rev-parse FETCH_HEAD > "$RUNNER_TEMP/parent"
+               git show "FETCH_HEAD:$FILE" > "$RUNNER_TEMP/old.json"
+               python scripts/keep_updates_history.py "$RUNNER_TEMP/old.json" "$RUNNER_TEMP/new.json" ;;
+            2) python scripts/keep_updates_history.py --first "$RUNNER_TEMP/new.json" ;;   # no such branch yet
+            *) exit 1 ;;
+          esac
+      - name: Commit the file when it changed
+        env:
+          TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          if cmp -s "$RUNNER_TEMP/old.json" "$RUNNER_TEMP/new.json"; then echo "nothing changed"; exit 0; fi
+          file=$(git hash-object -w "$RUNNER_TEMP/new.json")
+          tree=$(printf '100644 blob %s\t%s\n' "$file" "$FILE" | git mktree)
+          parent=$(cat "$RUNNER_TEMP/parent" 2>/dev/null || true)
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "data: medical updates of $(date -u +%F)")
+          # Never forced: when somebody else wrote to the branch meanwhile, this fails and the next run starts from theirs.
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            push origin "$commit:refs/heads/$BRANCH"

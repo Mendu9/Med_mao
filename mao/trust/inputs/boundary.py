@@ -54,6 +54,7 @@ from mao.core.deident.ambiguity import (
 )
 from mao.core.deident.report import RedactionEvent, ScrubResult
 from mao.core.deident.text import split_lines
+from mao.core.deident.unread_fields import UnreadFields, unread_fields
 from mao.core.pii_scrubber import scrub_with_report
 from mao.trust.classes import (
     InputChannel,
@@ -139,11 +140,20 @@ def _decide_once(
     unresolved = unresolved_from(result.events)
     if unresolved and refuse_ambiguity:
         raise AmbiguousDocument(unresolved)
+    if refuse_ambiguity and channel is InputChannel.REPORT:
+        _refuse_unread_fields(text, result.text)
     _record(result, channel, protection)
     return (
         SafeDerivedText(text=result.text, origin=channel, events=result.events),
         ambiguities_from(result.events),
     )
+
+
+def _refuse_unread_fields(text: str, hidden: str) -> None:
+    """Refuse a report in which a name, birth date or address field has no value that was found (A27)."""
+    missing = unread_fields(text, hidden)
+    if missing:
+        raise UnreadFields(missing)
 
 
 #: How a structured identifier is spelled once it has been removed by name.
@@ -418,6 +428,9 @@ def protect_channel(
         unresolved = unresolved_from(result.events)
         if unresolved:
             raise AmbiguousDocument(unresolved)
+    restored, events = _restore(result.text, fields, result.events)
+    if refuse_ambiguity and channel is InputChannel.REPORT:
+        _refuse_unread_fields(text, restored)
 
     if protection is None:
         logger.debug(
@@ -426,7 +439,6 @@ def protect_channel(
         )
     else:
         _record(result, channel, protection)
-    restored, events = _restore(result.text, fields, result.events)
     return SafeDerivedText(text=restored, origin=channel, events=events)
 
 

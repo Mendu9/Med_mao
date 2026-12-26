@@ -33,6 +33,16 @@ question leaves it, but it uses fixed rules and it will miss some.
 4. **Text of more than 300 characters** is not sent to PubMed, only to the library. The question box takes at most
    8,000 characters. The public demo has no report tab for now: it returns when PDF uploads do.
 
+## The Medical updates tab
+
+This tab lists new titles from the World Health Organization, the European Medicines Agency, the European Centre for
+Disease Prevention and Control and ClinicalTrials.gov. While somebody has the demo open, its server asks these sources
+for new titles about twice a day, with the same fixed requests for everyone. Nothing about you is sent to them: not your
+question, not the filters you choose, not your network address. In the same way the server, not your browser, asks GitHub
+for one public file in which we keep older entries and earlier titles from the last three of these sources; that file holds
+nothing about visitors. The titles are not used in the search or its answers. If you open a link, your browser goes to that
+source's own website, and its privacy terms apply there.
+
 ## What is kept, and for how long
 
 - **Your question and the results.** The demo does not save them to a file, a database or a log. While your browser tab
@@ -49,8 +59,8 @@ question leaves it, but it uses fixed rules and it will miss some.
 - **Saved example searches** were stored by the people who built the demo, not from visitors.
 
 The demo's own code sets no cookies. Streamlit, the web framework it is built on, may set the technical cookies it
-needs to work. There are no accounts, and the demo takes no files or recordings. Streamlit's usage statistics are
-switched off.
+needs to work. There are no accounts, and the demo takes no files or recordings: its server refuses a file that is sent
+to it and does not keep it. Streamlit's usage statistics are switched off.
 
 **Another setup.** Someone running the code with a Redis database attached gets a different limiter. It counts in
 Redis, and when a visitor goes over the per-minute limit it writes that visitor's address to the log. The public demo

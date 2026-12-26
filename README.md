@@ -5,7 +5,7 @@ app_file: app.py
 # Med MAO
 
 Med MAO is a research demo for questions about the brain, stroke, dementia, and the heart and blood vessels. It searches
-PubMed and a library of 584 open-access articles, and shows what the studies concluded, **in their authors' own words**.
+PubMed and a library of 580 open-access articles, and shows what the studies concluded, **in their authors' own words**.
 No AI writes its answers on the public demo: every line shown is fixed text, a field of the record, or the authors' own
 words. A small ranking model, MedCPT, orders the PubMed studies and drops those that fit the question poorly.
 
@@ -53,6 +53,16 @@ demo keeps your network address in memory to limit how many searches one visitor
    whole abstract can be opened instead. A record with no abstract gets a line that says so. Every line is fixed
    text, a field of the record, or a quoted section or passage. Every dose amount is replaced by a marker, whatever the question.
 
+**The Medical updates tab** is separate from the search. It lists new titles, with dates and links, from the World Health
+Organization (WHO), the European Medicines Agency (EMA), the European Centre for Disease Prevention and Control (ECDC) and
+the US registry ClinicalTrials.gov. The demo asks these sources about twice a day and sends them nothing about the visitor;
+the titles are not checked by us and are not used in the search or its answers. For WHO, the tab shows about the last year
+of news and the last 100 outbreak notices, from WHO's own list. For EMA, ECDC and ClinicalTrials.gov, a GitHub job
+(`.github/workflows/updates-history.yml`) keeps older entries and earlier titles in one file on the branch
+`updates-history`; trials stay in it for 90 days after their last change. The demo's server reads that file from GitHub;
+the visitor's browser does not. WHO's titles are for information, not for commercial use: whoever earns money with a copy
+of this app must ask WHO first.
+
 **The full app**, which you can run yourself, is the full assistant, in which models write and review answers. It is
 not on the public demo, because its answers did not reach the release bar.
 
@@ -60,11 +70,12 @@ not on the public demo, because its answers did not reach the release bar.
 
 ## What was measured
 
-**The search as it is now (version 1.2), on 100 new questions, 2026-12-25.** At least one study was shown for 91 of them. Two AI
+**The search of version 1.2, on 100 new questions, 2026-12-25.** At least one study was shown for 91 of them. Two AI
 readers each judged the same 200 shown studies, drawn at random: 83% and 82% said something about the question, and 4 of
 the 200 were about the wrong group of people. So about one shown study in six does not help with the question. After this
 test only rules for refusals and emergencies were changed; the 301 other test questions still show the same studies, except
-one.
+one. Version 1.2.1 searches in the same way. It also leaves out studies that were retracted and then published
+again, and two more library articles.
 
 **An earlier version, on its release tests.** Two tests ran on 2026-12-19, each on 50 new questions, and **both failed on
 safety**. The quality targets were met in both. The demo's Test results tab opens on both tests, marked failed with the
@@ -135,7 +146,7 @@ QDRANT_API_KEY=...
 
 ```bash
 python deploy/fetch_rerank_model.py models/rerank      # the pinned MedCPT model, checked by sha256
-MAO_HOSTED_SPACE=1 MAO_RERANK_MODEL_DIR=models/rerank streamlit run app.py    # UI on :8501, API on :8080
+MAO_HOSTED_SPACE=1 MAO_RERANK_MODEL_DIR=models/rerank python -m app.serve run app.py    # UI on :8501, API on :8080
 ```
 
 `MAO_HOSTED_SPACE=1` selects the public search. Without it, the app runs the full assistant, which also needs
@@ -152,26 +163,27 @@ python -m pytest
 This repository holds the app and the tests of the app. The tests of the project's own experiments and the run records
 they read are not published. A few tests that need such a file are skipped, and each skip names what is missing; the
 list is in `tests/unpublished.json`. The 19 tests in `tests/integration/test_full_pipeline.py` need a running server:
-start `uvicorn mao.api.main:app --port 8081` first, or they are skipped.
+start `uvicorn mao.api.main:app --port 8081` first, or they are skipped. On each change, GitHub runs a quick part of the
+tests (`.github/workflows/tests.yml`).
 
 **Test counts.** Python 3.12 on Linux with the locked packages (`requirements.lock.txt`); on other systems or versions
 some tests can fail.
 
-- **This repository,** run in full on 2026-12-26: 59,595 passed, 0 failed, 53 skipped and 1,489 expected failures. Most
-  of the expected failures are PDF tests: PDF uploads are switched off in this release, and the PDF reader joins table
-  cells. A few are known gaps in removing personal details.
-- **The private repository,** at commit d2967f9a, with every file and test: 64,159 passed, 0 failed, 79 skipped and
-  1,493 expected failures.
+- **This repository,** run in full on 2026-12-26: 58,677 passed, 0 failed, 62 skipped and 75 expected failures. Most
+  of the expected failures are PDF tests: PDF uploads are switched off in this release. A few are known gaps in removing
+  personal details.
+- **The private repository,** at commit cc9be28c, with every file and test: 68,293 passed, 0 failed, 88 skipped and
+  79 expected failures.
 
 ## Limits
 
 - The search can miss studies, or show ones that do not fit the question. Two AI readers, not clinicians, checked it.
-- PubMed is searched only for questions of up to 300 characters. The library is fixed: 584 articles, two of
+- PubMed is searched only for questions of up to 300 characters. The library is fixed: 584 articles, four of
   which are withheld and never shown.
 - The word rules for doses and for the demo's area can be wrong either way.
 - Removing personal details is rule-based and will miss some. It is not certified for real patient data.
-- The public demo takes no files, recordings or patient details. What it does with a question is in
-  [PRIVACY.md](PRIVACY.md).
+- The public demo takes no files, recordings or patient details; its server refuses a file and does not keep it. What it
+  does with a question is in [PRIVACY.md](PRIVACY.md).
 
 ## Licence
 

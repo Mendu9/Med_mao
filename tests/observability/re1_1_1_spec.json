@@ -1,0 +1,28 @@
+{
+  "_source": "SUCCESSOR_CONTRACT_MAO-P2-GD-S2 terms T1 to T3 with revision 1.0.1 (reports/groupd), transcribed by hand; the implementation is compared against this file, not against itself. The 1.0.0 part is re1_frozen_spec.json",
+  "schema_id": "mao.observability.run_event/1.1.0",
+  "accepted_schema_ids": ["mao.observability.run_event/1.0.0", "mao.observability.run_event/1.1.0"],
+  "new_vocabulary": {
+    "case.protected": ["completeness", "n_unresolved", "n_identifiers"],
+    "safe_query.ready": ["fields", "question_type"],
+    "applicability.completed": ["n_assessed", "rule_version"],
+    "verification.started": ["n_claims"],
+    "answer.ready": ["status", "n_released", "n_withheld"]
+  },
+  "values": {
+    "completeness": ["complete", "incomplete", "not_established"],
+    "question_type": ["clinical_evidence", "therapy_choice", "intensification", "deintensification", "drug_safety", "monitoring"],
+    "rule_version": ["0.3.0"],
+    "status": ["answered", "answered_with_gaps", "abstained"]
+  },
+  "field_names": ["search_intent", "population", "condition", "intervention", "comparator", "outcomes", "findings", "jurisdiction", "freshness"],
+  "counts": ["n_unresolved", "n_identifiers", "n_assessed", "n_claims", "n_released", "n_withheld"],
+  "absent_when": {"n_unresolved": {"completeness": "not_established"}},
+  "client": {
+    "case.protected": ["completeness"],
+    "safe_query.ready": ["question_type"],
+    "applicability.completed": ["n_assessed"],
+    "verification.started": ["n_claims"],
+    "answer.ready": ["status", "n_released", "n_withheld"]
+  }
+}

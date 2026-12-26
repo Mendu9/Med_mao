@@ -221,6 +221,9 @@ ALLOWED: dict[str, tuple[int, str]] = {
     "mao/api/emergency.py::after_history::asyncio.to_thread()": (
         1, "P10-D2: the emergency check of the last 20 history turns is pure text matching that reaches no egress "
            "sink; asyncio.to_thread copies the caller's context (Python >= 3.9)"),
+    "mao/medical_updates.py::start::threading.Thread()": (
+        1, "the updates tab (2026-12-26): each thread is handed one entry of the fixed FEEDS, or HISTORY, and asks only that "
+           "entry's own address; no request data and no visitor text is bound or read"),
     "mao/api/executor.py::<module>::ThreadPoolExecutor()": (1, "the shared pool's definition"),
     "mao/api/executor.py::restart_executor::ThreadPoolExecutor()": (1, "the shared pool, rebuilt after a fork"),
     "mao/api/executor.py::get_executor::ThreadPoolExecutor()": (

@@ -34,7 +34,7 @@ import pytest
 
 from mao.core.deident.ambiguity import unresolved_from
 from mao.core.pii_scrubber import scrub_pii, scrub_with_report
-from tests.trust.pypdf_glued_cells import params as glued_cells
+from tests.trust.unread_pages import NAMED_BY_ANOTHER_LABEL, is_unread
 
 from .pdf_layout_generator import (
     ALLOWED_PLACEHOLDERS,
@@ -84,8 +84,12 @@ def _is_refused(document: Document) -> bool:
 #: different and stricter contract in `TestAmbiguityIsRefusedNotGuessed`.
 REFUSED: list[Document] = [d for d in _ALL if _is_refused(d)]
 
-#: Everything the system will actually process. Both invariants hold here.
+#: Everything the scrubber can process without a guess.
 DOCUMENTS: list[Document] = [d for d in _ALL if not _is_refused(d)]
+
+#: Of these, the pages that somebody gets to see: the upload path also refuses a page with a field whose value was not
+#: found (`tests/trust/unread_pages.py`; A27). That third population is asserted in `tests/trust/test_refusal_integrity.py`.
+SEEN: list[Document] = [d for d in DOCUMENTS if not is_unread(d)]
 
 _PLACEHOLDER = re.compile(r"\[([A-Z_]+)\]")
 
@@ -204,7 +208,7 @@ class TestAmbiguityIsRefusedNotGuessed:
 class TestNoRawIdentifierSurvives:
     """Invariant (a)."""
 
-    @pytest.mark.parametrize("document", glued_cells(DOCUMENTS, _ids(DOCUMENTS), "TestNoRawIdentifierSurvives::test_every_identifier_is_removed"))
+    @pytest.mark.parametrize("document", SEEN, ids=_ids(SEEN))
     def test_every_identifier_is_removed(self, document: Document) -> None:
         scrubbed = scrub_pii(document.extracted)
         survivors = [
@@ -222,7 +226,7 @@ class TestNoRawIdentifierSurvives:
 class TestNoClinicalContentIsDestroyed:
     """Invariant (b1) and (b2)."""
 
-    @pytest.mark.parametrize("document", glued_cells(DOCUMENTS, _ids(DOCUMENTS), "TestNoClinicalContentIsDestroyed::test_every_clinical_line_survives_verbatim"))
+    @pytest.mark.parametrize("document", SEEN, ids=_ids(SEEN))
     def test_every_clinical_line_survives_verbatim(self, document: Document) -> None:
         scrubbed = scrub_pii(document.extracted)
         lost = [line for line in document.clinical_lines if line not in scrubbed]
@@ -291,7 +295,9 @@ class TestNoPlaceholderWithoutARemoval:
 class TestThePlaceholderNamesTheRightType:
     """Invariant (b4) — the type of the placeholder matches what was removed."""
 
-    @pytest.mark.parametrize("document", glued_cells(DOCUMENTS, _ids(DOCUMENTS), "TestThePlaceholderNamesTheRightType::test_each_removed_value_is_replaced_by_its_own_type"))
+    @pytest.mark.parametrize("document", [
+        pytest.param(d, id=d.id, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=NAMED_BY_ANOTHER_LABEL[d.id]))
+        if d.id in NAMED_BY_ANOTHER_LABEL else pytest.param(d, id=d.id) for d in SEEN])
     def test_each_removed_value_is_replaced_by_its_own_type(
         self, document: Document
     ) -> None:
@@ -341,7 +347,7 @@ class TestScrubbingIsStable:
     announced by `find_ambiguities` rather than hidden.
     """
 
-    @pytest.mark.parametrize("document", glued_cells(DOCUMENTS, _ids(DOCUMENTS), "TestScrubbingIsStable::test_a_second_pass_never_leaks"))
+    @pytest.mark.parametrize("document", SEEN, ids=_ids(SEEN))
     def test_a_second_pass_never_leaks(self, document: Document) -> None:
         once = scrub_pii(document.extracted)
         twice = scrub_pii(once)

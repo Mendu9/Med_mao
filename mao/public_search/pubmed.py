@@ -67,7 +67,9 @@ NEVER_TYPES = frozenset({"Retracted Publication", "Retraction of Publication", "
 #: CommentsCorrections links that mark a record as retracted, under concern, superseded, or itself a comment.
 NEVER_LINKS = frozenset({"RetractionIn", "RetractionOf", "PartialRetractionIn", "PartialRetractionOf",
                          "RetractionAndReplacementIn", "RetractionAndReplacementOf", "ExpressionOfConcernIn",
-                         "ExpressionOfConcernFor", "CommentOn", "UpdateIn"})
+                         "ExpressionOfConcernFor", "CommentOn", "UpdateIn",
+                         # Both sides: the republished record can still carry the abstract from before (seen 2026-12-26).
+                         "RetractedandRepublishedIn", "RetractedandRepublishedFrom", "CorrectedandRepublishedIn"})
 _ALLOWED = " OR ".join(f"{t.lower()}[pt]" for t in SHOWN_TYPES)
 _BANNED = " OR ".join(f"{t.lower()}[pt]" for t in sorted(NEVER_TYPES))
 _CONCLUSION_RE = re.compile(r"CONCLUSION|INTERPRETATION|IMPLICATION")

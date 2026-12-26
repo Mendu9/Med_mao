@@ -1,0 +1,56 @@
+# A quick part of the tests on each change. Installed copy of deploy/github/tests.yml.
+#
+# A green mark means: the exact locked packages install, and the parts named below pass. It is not the release test. Not run
+# here, because they need more time, files or history than this check has: tests/core, tests/p3_privacy, tests/integration,
+# tests/hermeticity, tests/dashboard, tests/artifacts and the smaller parts not named below. No test may use the network
+# (scripts/w8_repro/pytest_guard.py), so no live search, library or model is tried.
+name: quick-tests
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+permissions:
+  contents: read
+concurrency:
+  group: quick-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: search and page
+            paths: >-
+              tests/public_search tests/public_safety tests/app tests/api tests/deploy tests/rag tests/corpus
+              tests/entailment tests/medical_updates
+          - part: safety and privacy
+            paths: >-
+              tests/safety tests/guardrails tests/trust tests/trust_structured_schema tests/trust_handoff_contract
+              tests/control tests/egress_registry
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.lock.txt
+            deploy/test_container/requirements-test.txt
+      - name: Install the locked packages and test tools, each checked by its hash
+        run: |
+          pip install --require-hashes --only-binary :all: -r requirements.lock.txt
+          python scripts/check_lock_exact.py --constraints requirements.lock.txt > "$RUNNER_TEMP/constraints.txt"
+          pip install --require-hashes --only-binary :all: -c "$RUNNER_TEMP/constraints.txt" \
+            -r deploy/test_container/requirements-test.txt
+          python scripts/check_lock_exact.py requirements.lock.txt
+      - name: Run the tests
+        env:
+          TEST_PATHS: ${{ matrix.paths }}
+        # Split into words on purpose: the paths above, one argument each.
+        run: python -m pytest -p scripts.w8_repro.pytest_guard -q -p no:cacheprovider -rfE $TEST_PATHS

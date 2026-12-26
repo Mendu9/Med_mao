@@ -57,6 +57,8 @@ REGISTRY_VERSION = "mao.rag.retrieval_strategy_registry/1.0.0"
 MANIFEST_DIR: Path = Path(__file__).resolve().parents[2] / "manifests"
 PROMOTED_PACKAGE_PATH: Path = MANIFEST_DIR / "retrieval_package.manifest.json"
 CANDIDATE_GLOB = "candidates/package.*.json"
+#: P08B B1.9: packages promoted for a surface other than chat (contract MAO-CORPUS-V2@0.1.0 s.6.1).
+PACKAGES_GLOB = "packages/retrieval_package.*.manifest.json"
 
 COMPONENTS: tuple[str, ...] = (
     "corpus", "chunking", "sparse", "dense", "fusion", "reranker", "graph", "ontology", "benchmark",
@@ -350,7 +352,7 @@ def strategy_registry(manifest_dir: Path = MANIFEST_DIR) -> Mapping[str, Retriev
 
     Refuses (rather than skips) a file that does not verify, and two files claiming one label.
     """
-    paths = sorted(manifest_dir.glob(CANDIDATE_GLOB))
+    paths = sorted(manifest_dir.glob(CANDIDATE_GLOB)) + sorted(manifest_dir.glob(PACKAGES_GLOB))
     promoted = manifest_dir / PROMOTED_PACKAGE_PATH.name
     if promoted.exists():
         paths.insert(0, promoted)
@@ -367,6 +369,7 @@ __all__ = [
     "CANDIDATE_GLOB",
     "COMPONENTS",
     "DenseSearch",
+    "PACKAGES_GLOB",
     "PACKAGE_SCHEMA",
     "PROMOTED_PACKAGE_PATH",
     "REGISTRY_VERSION",

@@ -45,7 +45,7 @@ from mao.trust.classes import NEVER_EXTERNAL, TrustClass
 #: Bumped whenever a row changes. A trace citing a version must be able to
 #: reconstruct the decision that was made, which means the version has to move
 #: when the decision does.
-EGRESS_POLICY_VERSION = "2026.09-4"
+EGRESS_POLICY_VERSION = "2026.09-5"
 
 
 class Destination(str, Enum):
@@ -81,6 +81,10 @@ class EgressPurpose(str, Enum):
     #: exists to record: what is sent, when, and on whose behalf. See the row.
     CORPUS_ACQUISITION = "corpus_acquisition"
     SAFETY_VERIFICATION = "safety_verification"
+    #: Grading (need, document) pairs for the corpus-v2 gold set: BUILD time, on
+    #: behalf of nobody (contract amendment P08-A2). Not GENERAL_SYNTHESIS, which
+    #: runs on the request path and admits request-derived text.
+    BENCHMARK_JUDGING = "benchmark_judging"
     ROUTING = "routing"
     EXTRACTION = "extraction"
     IMAGE_ANALYSIS = "image_analysis"
@@ -205,6 +209,16 @@ _ALLOWED: dict[tuple[Destination, EgressPurpose], frozenset[TrustClass]] = {
     ),
     (Destination.VECTOR_STORE, EgressPurpose.EVIDENCE_SEARCH): frozenset(
         {TrustClass.SAFE_EVIDENCE_QUERY, TrustClass.SAFE_DERIVED_TEXT}
+    ),
+    # P08-A2 (owner ratification 2026-12-13). Two bulk judges grade the corpus-v2
+    # gold pool: open-access article text and the public test queries, which the
+    # owner ruled are public evidence. PUBLIC_EVIDENCE ALONE, for the reason the
+    # CORPUS_ACQUISITION row gives: admitting any request-minted class would let
+    # a future call site route a patient's text out through a build-time flow.
+    # The hosts and model ids are pinned in `mao.corpus.judge_client`, not here,
+    # because this table records kinds of destination, not hostnames.
+    (Destination.MODEL_PROVIDER, EgressPurpose.BENCHMARK_JUDGING): frozenset(
+        {TrustClass.PUBLIC_EVIDENCE}
     ),
     # (VECTOR_STORE, EMBEDDING) was here and is REMOVED — AR17-5b / ADV17-4,
     # deferred from Phase 1 and closed in P2-1.
@@ -353,6 +367,22 @@ _HISTORY: dict[str, tuple[tuple[str, str, tuple[str, ...]], ...]] = {
     "2026.09-4": (
         ("external_memory", "memory_read", ("safe_derived_text", "safe_evidence_query",)),
         ("external_memory", "memory_write", ("safe_derived_text",)),
+        ("model_provider", "clinical_synthesis", ("safe_synthesis_context",)),
+        ("model_provider", "extraction", ("safe_derived_text",)),
+        ("model_provider", "general_synthesis", ("public_evidence", "safe_derived_text",)),
+        ("model_provider", "health_probe", ()),
+        ("model_provider", "routing", ("safe_derived_text",)),
+        ("model_provider", "safety_verification", ("public_evidence", "safe_derived_text", "verified_output",)),
+        ("scholarly_api", "corpus_acquisition", ("public_evidence",)),
+        ("scholarly_api", "evidence_search", ("safe_derived_text", "safe_evidence_query",)),
+        ("vector_store", "evidence_search", ("safe_derived_text", "safe_evidence_query",)),
+        ("web_search", "evidence_search", ("safe_derived_text", "safe_evidence_query",)),
+    ),
+    # P08-A2: build-time benchmark judging, public evidence only
+    "2026.09-5": (
+        ("external_memory", "memory_read", ("safe_derived_text", "safe_evidence_query",)),
+        ("external_memory", "memory_write", ("safe_derived_text",)),
+        ("model_provider", "benchmark_judging", ("public_evidence",)),
         ("model_provider", "clinical_synthesis", ("safe_synthesis_context",)),
         ("model_provider", "extraction", ("safe_derived_text",)),
         ("model_provider", "general_synthesis", ("public_evidence", "safe_derived_text",)),

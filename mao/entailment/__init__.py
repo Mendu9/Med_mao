@@ -1,4 +1,4 @@
-"""Citation entailment (P07 Task 3). Standalone: nothing on the request path imports it.
+"""Citation entailment (P07 Task 3). Used by the claims and the gate of the case-to-evidence slice (S5); the public demo does not reach it.
 
 **It does not judge context. The caller owns the choice of span.** ``entails`` asks whether the span states the claim,
 so a whole quoted sentence is ENTAILED even when a neighbouring sentence retracts or limits it: "The study was done in

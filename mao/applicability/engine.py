@@ -1,4 +1,4 @@
-"""The MAO-P3-APPLICABILITY@0.2.0 rules: population, jurisdiction, alignment, relevance, precedence and codes.
+"""The MAO-P3-APPLICABILITY@0.3.0 rules: population, jurisdiction, alignment, relevance, precedence and codes.
 
     assess(case, profile, intent) -> ApplicabilityAssessment
 
@@ -11,6 +11,9 @@ The related-term map R is the frozen `related-terms@rule-0.2`, read once at impo
 shipped as package data (`mao/applicability/related_terms_rule_0_2.json`, SR-05), and refused unless its bytes have
 the pinned sha256 and every term is already stored after F0 (s.5). The frozen EV-3 evidence copy stays in the
 repository's report tree; tests/applicability/test_packaged_map.py holds the two byte-identical.
+
+Amendment 0.3.0 adds the directed map `narrower-terms@0.2`, loaded the same way from its own package copy. Its rules
+are marked N1 to N11 below. The engine follows no chain of pairs: the file is closed and holds every decision.
 
 This is synthetic rule conformance only: not clinical validation, a treatment recommendation, a
 treatment-suitability rating or a safety assessment (L1, L2).
@@ -58,6 +61,80 @@ def _load_related_terms() -> frozenset[frozenset[str]]:
 RELATED_TERMS = _load_related_terms()
 
 
+NARROWER_TERMS_RESOURCE = resources.files("mao.applicability").joinpath("narrower_terms_0_2.json")
+NARROWER_TERMS_SHA256 = "976c2f68a2d61b31f23f7f0ce71fd4e7096d83cc5bd1fa32f3ebb16f78b59235"
+
+
+def _load_narrower_terms() -> dict:
+    data = NARROWER_TERMS_RESOURCE.read_bytes()
+    if hashlib.sha256(data).hexdigest() != NARROWER_TERMS_SHA256:
+        raise RuntimeError("the narrower-terms map is not the frozen narrower-terms@0.2 bytes")
+    document = json.loads(data.decode("utf-8"))
+    for entry in (*document["pairs"], *document["doubtful"]):
+        if any(normalise.N(entry[side]) != entry[side] for side in ("narrower", "broader")):
+            raise RuntimeError("the narrower-terms map is not stored after F0")
+        if entry["narrower"] == entry["broader"]:
+            raise RuntimeError("the narrower-terms map lists a reflexive pair")
+    return document
+
+
+def _pairs(document: dict, listed_in: str, kind: str) -> frozenset[tuple[str, str]]:
+    return frozenset((entry["narrower"], entry["broader"]) for entry in document[listed_in] if entry["kind"] == kind)
+
+
+def _by_case_field(document: dict) -> tuple[dict[str, frozenset], dict[str, frozenset]]:
+    """The two kinds are never mixed: conditions use `condition` pairs, allergies use `drug_class` pairs."""
+    narrower = {"conditions": _pairs(document, "pairs", "condition"),
+                "allergies": _pairs(document, "pairs", "drug_class")}
+    doubtful = {"conditions": _pairs(document, "doubtful", "condition"),
+                "allergies": _pairs(document, "doubtful", "drug_class")}
+    return narrower, {field: frozenset(map(frozenset, pairs)) for field, pairs in doubtful.items()}
+
+
+#: NARROWER: (narrower, broader), true by definition. DOUBTFUL: unordered; it only ever stops a rating (N2b, N9, N10).
+NARROWER, DOUBTFUL = _by_case_field(_load_narrower_terms())
+#: N6 reads the drug class pairs from the question to the study: (class asked about, member studied). A member asked
+#: about and a class studied is not in it (N7).
+CLASS_OF_MEMBER = frozenset((broader, narrower) for narrower, broader in NARROWER["allergies"])
+
+
+def _excluded(kind: str, excluded: str, recorded: frozenset[str]) -> str:
+    """Whether a recorded term falls under a study's exclusion: `yes`, `possible` or `no` (N1, N2, N2b, N3)."""
+    pairs = NARROWER[kind]
+    if any(term == excluded or (term, excluded) in pairs for term in recorded):
+        return "yes"
+    if any((excluded, term) in pairs or frozenset((term, excluded)) in DOUBTFUL[kind] for term in recorded):
+        return "possible"
+    return "no"
+
+
+def _near(kind: str, near: str, recorded: frozenset[str], own: frozenset[str]) -> str:
+    """N10: whether a clause that `near` meets only in part may reach this patient: `yes`, `own` or `no`.
+
+    It may for that term, a narrower, a broader or a doubtful one. `own`: only a condition of the study itself is
+    broader or in doubt, so the study enrolled such patients. That does not stop the rating, and is always reported.
+    """
+    if any(term == near or (term, near) in NARROWER[kind] for term in recorded):
+        return "yes"
+    wider = {term for term in recorded
+             if (near, term) in NARROWER[kind] or frozenset((term, near)) in DOUBTFUL[kind]}
+    if wider - own:
+        return "yes"
+    return "own" if wider else "no"
+
+
+def _matches_allergy(names: frozenset[str], allergies: frozenset[str]) -> bool:
+    """s.10 rank 5, and N8: the question names the recorded allergy, its class or a member of it."""
+    pairs = NARROWER["allergies"]
+    return bool(names & allergies) or any(
+        (name, allergy) in pairs or (allergy, name) in pairs for name in names for allergy in allergies)
+
+
+def _may_match_allergy(names: frozenset[str], allergies: frozenset[str]) -> bool:
+    """N9: the question and a recorded allergy name a doubtful drug pair, such as a sulfonylurea and sulfonamide."""
+    return any(frozenset((name, allergy)) in DOUBTFUL["allergies"] for name in names for allergy in allergies)
+
+
 def related(left: str, right: str) -> bool:
     return left != right and frozenset((left, right)) in RELATED_TERMS
 
@@ -66,13 +143,17 @@ def related(left: str, right: str) -> bool:
 # s.7 set relations
 # ---------------------------------------------------------------------------------------------------------------
 
-def _accounted(element: str, other: frozenset[str]) -> bool:
-    return element in other or any(related(element, candidate) for candidate in other)
+def _linked(case_term: str, study_term: str, accounted: frozenset[tuple[str, str]]) -> bool:
+    return case_term == study_term or related(case_term, study_term) or (case_term, study_term) in accounted
 
 
-def compare(case_set: frozenset[str], study_set: frozenset[str], *, sex: bool = False,
-            interventions: bool = False) -> str:
-    """The s.7 rules 0-5; `interventions` applies the s.8 restriction (rule 2 is only equality)."""
+def compare(case_set: frozenset[str], study_set: frozenset[str], *, sex: bool = False, interventions: bool = False,
+            accounted: frozenset[tuple[str, str]] = frozenset()) -> str:
+    """The s.7 rules 0-5; `interventions` applies the s.8 restriction (rule 2 is only equality).
+
+    `accounted` holds further (case term, study term) pairs that rule 4 accepts beside R (N4, N6), in that direction
+    only, so a match through one is never better than `indirect`.
+    """
     if sex and study_set == {"any"}:
         return "direct"                                                        # rule 0
     if not case_set or not study_set:
@@ -81,7 +162,8 @@ def compare(case_set: frozenset[str], study_set: frozenset[str], *, sex: bool = 
         return "direct"                                                        # rule 2
     if case_set < study_set or study_set < case_set:
         return "partial"                                                       # rule 3
-    if all(_accounted(c, study_set) for c in case_set) and all(_accounted(s, case_set) for s in study_set):
+    if (all(any(_linked(c, s, accounted) for s in study_set) for c in case_set)
+            and all(any(_linked(c, s, accounted) for c in case_set) for s in study_set)):
         if (case_set - study_set) or (study_set - case_set):
             return "indirect"                                                  # rule 4
     return "mismatch"                                                          # rule 5
@@ -110,7 +192,7 @@ def population(case: _Case, study: M.Study) -> Population:
     """s.7 population: age, sex and conditions, combined; a conditions mismatch is `unmatched` (C-pop)."""
     age = compare(case.age, study.age_groups or frozenset())
     sex = compare(case.sex, study.sex or frozenset(), sex=True)
-    conditions = compare(case.conditions, study.conditions or frozenset())
+    conditions = compare(case.conditions, study.conditions or frozenset(), accounted=NARROWER["conditions"])
     unmatched = conditions == "mismatch"
     subs = (age, sex, conditions)
     if "mismatch" in (age, sex):
@@ -126,12 +208,12 @@ def population(case: _Case, study: M.Study) -> Population:
 # s.9 relevance
 # ---------------------------------------------------------------------------------------------------------------
 
-def _side(values: frozenset[str], study_set: frozenset[str]) -> str:
+def _side(values: frozenset[str], study_set: frozenset[str], accounted: frozenset[tuple[str, str]]) -> str:
     if not values:
         return "empty"
     if values & study_set:
         return "exact"
-    if any(related(v, s) for v in values for s in study_set):
+    if any(_linked(v, s, accounted) for v in values for s in study_set):
         return "related"
     return "no"
 
@@ -139,7 +221,8 @@ def _side(values: frozenset[str], study_set: frozenset[str]) -> str:
 def relevance(case_conditions: frozenset[str], intent: frozenset[str], study: M.Study) -> str:
     if not study.conditions or not study.interventions:
         return "unknown"                                                       # rule 1
-    sides = (_side(case_conditions, study.conditions), _side(intent, study.interventions))
+    sides = (_side(case_conditions, study.conditions, NARROWER["conditions"]),
+             _side(intent, study.interventions, CLASS_OF_MEMBER))
     if sides == ("empty", "empty"):
         return "unknown"                                                       # rule 2
     if "empty" in sides:
@@ -227,8 +310,10 @@ def _without_profile(case: _Case, intent: frozenset[str], ref: str) -> tuple[M.A
     codes = {M.RC_NO_STUDY_PROFILE, M.RC_CONTRADICTION_NOT_ASSESSED}
     if case.incomplete:
         codes.add(M.RC_CASE_INCOMPLETE)
-    if intent & case.allergies:
+    if _matches_allergy(intent, case.allergies):
         codes.add(M.RC_INTENT_MATCHES_RECORDED_ALLERGY)
+    if _may_match_allergy(intent, case.allergies):
+        codes.add(M.RC_INTENT_ALLERGY_POSSIBLE)
     assessment = _assemble(
         evidence_ref=ref, question_alignment="unknown", patient_applicability="abstain",
         overall_applicability="abstain", relevance="unknown", population_directness="unknown",
@@ -246,7 +331,7 @@ def _alignment(intent: frozenset[str] | None, study: M.Study) -> tuple[str, set[
         codes.add(M.RC_STUDY_INTERVENTION_ABSENT)
     if codes:
         return "unknown", codes
-    alignment = _ALIGNMENT[compare(intent, study.interventions, interventions=True)]
+    alignment = _ALIGNMENT[compare(intent, study.interventions, interventions=True, accounted=CLASS_OF_MEMBER)]
     if alignment in _ALIGNMENT_CODE:
         codes.add(_ALIGNMENT_CODE[alignment])
     return alignment, codes
@@ -255,22 +340,29 @@ def _alignment(intent: frozenset[str] | None, study: M.Study) -> tuple[str, set[
 def _with_profile(case: _Case, study: M.Study, intent: frozenset[str] | None,
                   ref: str) -> tuple[M.ApplicabilityAssessment, dict]:
     names = intent or frozenset()
-    excluded = any(term in (case.allergies if kind == "allergies" else case.conditions)
-                   for kind, term in (study.exclusions or ()))
+    recorded = {"allergies": case.allergies, "conditions": case.conditions}
+    exclusions = {_excluded(kind, term, recorded[kind]) for kind, term in (study.exclusions or ())}
+    excluded = "yes" in exclusions
+    own = {"allergies": frozenset(), "conditions": study.conditions or frozenset()}
+    near = {_near(kind, term, recorded[kind], own[kind]) for kind, term in (study.possible_exclusions or ())}
+    possible = "possible" in exclusions or "yes" in near
     pop = population(case, study)
     alignment, codes = _alignment(intent, study)
     jurisdiction = compare(case.jurisdiction, study.jurisdiction or frozenset())
-    allergy = bool(names & case.allergies)
+    allergy = _matches_allergy(names, case.allergies)
+    allergy_possible = _may_match_allergy(names, case.allergies)
 
     codes.add(M.RC_CONTRADICTION_NOT_ASSESSED)
     triggers = (
         (excluded, M.RC_EXCLUDED_POPULATION),
+        (possible, M.RC_EXCLUSION_POSSIBLE),
         (pop.directness == "mismatch", M.RC_POPULATION_MISMATCH),
         (pop.directness == "unknown" and pop.any_absent, M.RC_INSUFFICIENT_POPULATION),
         (pop.conditions_unmatched, M.RC_CONDITIONS_UNMATCHED),
         (pop.directness == "partial", M.RC_POPULATION_PARTIAL),
         (pop.directness == "indirect", M.RC_POPULATION_INDIRECT),
         (allergy, M.RC_INTENT_MATCHES_RECORDED_ALLERGY),
+        (allergy_possible, M.RC_INTENT_ALLERGY_POSSIBLE),
         (jurisdiction == "mismatch", M.RC_JURISDICTION_DIFFERENT),
         (study.published_year is not None and study.published_year < REFERENCE_YEAR - OLD_EVIDENCE_YEARS,
          M.RC_OLD_EVIDENCE),
@@ -283,6 +375,8 @@ def _with_profile(case: _Case, study: M.Study, intent: frozenset[str] | None,
         patient, patient_rank = "not_applicable", "P3"
     elif pop.directness == "mismatch":
         patient, patient_rank = "not_applicable", "P4"
+    elif possible:
+        patient, patient_rank = "abstain", "P4b"
     elif pop.directness == "unknown":
         patient, patient_rank = "abstain", "P5"
     else:
@@ -292,7 +386,9 @@ def _with_profile(case: _Case, study: M.Study, intent: frozenset[str] | None,
         overall, rank = "not_applicable", "3"
     elif pop.directness == "mismatch":
         overall, rank = "not_applicable", "4"
-    elif allergy:
+    elif possible:
+        overall, rank = "abstain", "4b"
+    elif allergy or allergy_possible:
         overall, rank = "abstain", "5"
     elif pop.directness == "unknown" or alignment in ("unknown", "misaligned"):
         overall, rank = "abstain", "6"
@@ -301,8 +397,12 @@ def _with_profile(case: _Case, study: M.Study, intent: frozenset[str] | None,
         overall, rank = _capped(worse, case.incomplete), "7" + cap
 
     uncertainty = {M.MEDICATION_EXPOSURE_NOT_ASSESSED, M.SAFETY_NOT_ASSESSED}
-    if study.exclusions is not None:
+    if study.exclusions is not None or study.possible_exclusions is not None:
         uncertainty.add(M.EXCLUSIONS_ASSESSED_ON)
+    if study.untyped_exclusions:
+        uncertainty.add(M.EXCLUSIONS_NOT_COMPARED)
+    if "own" in near:
+        uncertainty.add(M.EXCLUSION_POSSIBLE_ON_STUDY_CONDITION)
     assessment = _assemble(
         evidence_ref=ref, question_alignment=alignment, patient_applicability=patient,
         overall_applicability=overall, relevance=relevance(case.conditions, names, study),
@@ -331,6 +431,8 @@ def assess_ranked(case: SafeSynthesisContext, profile: M.StudyProfile | None, in
                   *, evidence_ref: str = "") -> tuple[M.ApplicabilityAssessment, dict[str, str]]:
     """The assessment and its winning ranks (overall 1-7, patient P1-P6; '+cap' when the cap applies there).
 
+    `4b` and `P4b` are the possible exclusion of amendment 0.3.0 (N2, N2b, N10), after rank 4 and before every rating.
+
     The rank is not an output field (s.3); it is exposed beside the assessment so conformance can check it.
     """
     checked_case, study, names, ref = _validated(case, profile, intent, evidence_ref)
@@ -341,7 +443,7 @@ def assess_ranked(case: SafeSynthesisContext, profile: M.StudyProfile | None, in
 
 def assess(case: SafeSynthesisContext, profile: M.StudyProfile | None, intent: M.ResearchIntent | None,
            *, evidence_ref: str = "") -> M.ApplicabilityAssessment:
-    """MAO-P3-APPLICABILITY@0.2.0 for one evidence item and one case (s.2)."""
+    """MAO-P3-APPLICABILITY@0.3.0 for one evidence item and one case (s.2)."""
     return assess_ranked(case, profile, intent, evidence_ref=evidence_ref)[0]
 
 

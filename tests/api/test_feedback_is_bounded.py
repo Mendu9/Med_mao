@@ -43,7 +43,7 @@ def _api_port() -> int:
 
 def _is_the_space_image(dockerfile_text: str) -> bool:
     """True for the Space branch's root Dockerfile: one process, `streamlit run app.py`."""
-    return bool(re.search(r'CMD\s*\[\s*"streamlit"\s*,\s*"run"\s*,\s*"app\.py"',
+    return bool(re.search(r'CMD\s*\[\s*(?:"streamlit"|"python"\s*,\s*"-m"\s*,\s*"app\.serve")\s*,\s*"run"\s*,\s*"app\.py"',
                           dockerfile_text))
 
 

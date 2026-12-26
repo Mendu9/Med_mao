@@ -1,7 +1,7 @@
 # Public demo launch runbook
 
-This runbook is for the person who runs the public Med MAO demo (the Hugging Face Space, deployed from
-the branch `publish/medmao-space-evals`; see `deploy/README.md`). The demo is evidence search: it
+This runbook is for the person who runs the public Med MAO demo (the Hugging Face Space, built from
+the `main` branch of the Space's own repository). The demo is evidence search: it
 shows the authors' conclusions from PubMed word for word, plus passages from the demo's library, and
 calls no language model on the public path.
 
@@ -67,13 +67,13 @@ need a pause. Record them, and fix them in the next release.
 
 ## How to roll back
 
-The Space builds whatever is at the head of `publish/medmao-space-evals`. To roll back:
+The Space builds whatever is at the head of `main` in its own repository on Hugging Face. To roll back:
 
 1. Pause the Space.
-2. Find the last good commit on `publish/medmao-space-evals` (the launch log records the commit that
-   was live on each day).
-3. Make a new commit that restores that state (`git revert` of the bad commits, never a force push
-   or a history rewrite), and push it to the Space branch. Hugging Face rebuilds from it.
+2. Find the last good commit on that `main` (the launch log records the commit that was live on each
+   day). Versions before 1.2.1 lack later safety fixes: go back to one only after a review has agreed.
+3. Make a new commit on top that holds the files of the good one (never a force push or a history
+   rewrite), and push it to that `main`. Hugging Face rebuilds from it.
 4. Restart the Space and run the daily check above before you announce that it is back.
 
 If the problem is the library rather than the code, see `deploy/QDRANT_RECOVERY.md`. The Space has

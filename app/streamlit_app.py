@@ -72,6 +72,8 @@ API_URL: str = os.getenv("MAO_API_URL", "http://localhost:8080")
 # Intent badge colours are derived from the backend's canonical intent list —
 # see app/intent_badges.py. The UI does not keep its own copy.
 from app.intent_badges import colour_for as _intent_colour
+from app import medical_updates
+from app import report_upload
 
 # Node-type color palette is owned by graph_explorer.py (_NODE_TYPE_PALETTE).
 # streamlit_app.py no longer duplicates it.
@@ -595,6 +597,7 @@ def _public_chat_top() -> tuple[str | None, Any]:
     st.caption(f"**{NO_REAL_PATIENT_DATA}**")
     user_input = st.chat_input("Type a research question", max_chars=QUESTION_MAX_CHARS)
     st.caption(public_page.QUESTION_HINT)
+    user_input = report_upload.render() or user_input  # nothing while uploads are off (A27)
     if _api_starting():
         st.info(public_page.STARTING)
     slot = st.container()
@@ -1326,6 +1329,7 @@ def _render_clinical_app() -> None:
         public = {"Chat", "Eval Dashboard"} | ({"Patient Report"} if public_page.REPORT_TAB_ON_PUBLIC_PAGE else set())
         tabs = [(public_page.RESULTS_TAB_LABEL if label == "Eval Dashboard" else label, render)
                 for label, render in tabs if label in public]
+    tabs += medical_updates.tabs()  # none while it is off (owner, 2026-12-26)
     for tab, (_, render) in zip(st.tabs([label for label, _ in tabs]), tabs, strict=True):
         with tab:
             render()

@@ -112,6 +112,23 @@ class TestOnlyTheAllowedKindsAreEverShown:
         bad = with_pmid(with_link(ASPIRIN[0], link), "22222222")
         assert [s.pmid for s in pubmed.parse_records(article_set(bad, ASPIRIN[1]))] == [pmid(ASPIRIN[1])]
 
+    @pytest.mark.parametrize("record", [
+        # PubMed 25271544, retracted and republished.
+        '<CommentsCorrections RefType="RetractedandRepublishedIn"><RefSource>JAMA. 2017 Apr 18;317(15):1583-1584. '
+        'doi: 10.1001/jama.2017.1282.</RefSource><PMID Version="1">28418487</PMID></CommentsCorrections>',
+        # PubMed 39260821, the republished one: on 2026-12-26 PubMed still had the abstract from before the correction.
+        '<CommentsCorrections RefType="RetractedandRepublishedFrom"><RefSource>J Educ Eval Health Prof. 2024;21:41. '
+        'doi: 10.3352/jeehp.2024.21.41.</RefSource><PMID Version="1">39814472</PMID></CommentsCorrections>',
+        # Superseded by a corrected text, as with UpdateIn.
+        '<CommentsCorrections RefType="CorrectedandRepublishedIn"><RefSource>J X. 2026;1:1</RefSource>'
+        '<PMID Version="1">1</PMID></CommentsCorrections>'])
+    def test_a_replaced_record_is_never_shown_from_either_side(self, record) -> None:
+        listed = with_link(ASPIRIN[0], "UpdateOf")  # a link that does not matter, for the place in the record
+        whole = re.sub(r'<CommentsCorrections RefType="UpdateOf">.*?</CommentsCorrections>', record, listed, flags=re.S)
+        assert record in whole and pubmed.parse_records(article_set(listed))
+        bad = with_pmid(whole, "33333333")
+        assert [s.pmid for s in pubmed.parse_records(article_set(bad, ASPIRIN[1]))] == [pmid(ASPIRIN[1])]
+
     @pytest.mark.parametrize("kind", ["Letter", "Case Reports", "Journal Article", "Review", "Clinical Trial"])
     def test_a_record_with_no_allowed_type_is_never_shown(self, kind) -> None:
         assert pubmed.parse_records(article_set(with_only_type(ASPIRIN[0], kind))) == []

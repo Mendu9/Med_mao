@@ -43,9 +43,11 @@ CONTRACT_REF = "MAO-P2-W9D3@1.0.0"
 #: 4704754): owner rulings 2026-12-20 on the privacy stop, six files revised at 1db8ad7.
 #: phase1-privacy-corpus@1.3.0 supersedes 1.2.0 (its record is kept, its revision at 1db8ad7): owner ruling
 #: 2026-12-20 (PDF uploads off for release 1), the pypdf 7.3.0 clinical_interleaved cases strict xfail at 4ab71d7.
+#: phase1-privacy-corpus@1.4.0 supersedes 1.3.0 (its record is kept, its revision at 4ab71d7): senior reviewer's rulings
+#: 2026-12-24/25 (A27), the corrected page generator, 3 of 1,417 expected failures left, the unread pages apart, at 935400b.
 SUCCESSORS: dict[str, tuple[str, str, str]] = {
-    "phase1-privacy-corpus": ("1.3.0", "4ab71d734de1eb01b8df301fe487c2404951cd1c",
-                              "reports/p3/datasets/phase1-privacy-corpus@1.3.0.json"),
+    "phase1-privacy-corpus": ("1.4.0", "935400bcc944b907ec349e0e6d51e12c17a5135c",
+                              "reports/p3/datasets/phase1-privacy-corpus@1.4.0.json"),
     "phase1-safety-corpus": ("1.1.0", "f11d4d537d4b98d4e8522084a2e59425f40e2613",
                              "reports/p3/datasets/phase1-safety-corpus@1.1.0.json"),
     "phase1-injection-corpus": ("1.1.0", "f11d4d537d4b98d4e8522084a2e59425f40e2613",

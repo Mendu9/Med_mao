@@ -23,7 +23,7 @@ One source tree, three published artifacts. Only the first is deployed anywhere:
   `Dockerfile` of that branch**: a two-stage, digest-pinned `python:3.12.16-slim-bookworm` image
   that installs `requirements.lock.txt` with `--require-hashes --only-binary :all:`, carries no
   compiler, runs as UID 1000, `EXPOSE`s 8501 only, and runs one process,
-  `streamlit run app.py`. It is that branch's root Dockerfile — not this branch's, which is the
+  `python -m app.serve run app.py`. It is that branch's root Dockerfile — not this branch's, which is the
   API-only self-hosted image — that sets `MAO_TRUST_LOOPBACK_CLIENT_IP=1`, because there the UI
   and the API genuinely share one process. The SR-12 hardening therefore does reach production.
 * **`publish/medmao-evals` — the GitHub lineage.** It is the only artifact that still carries
@@ -44,10 +44,15 @@ lineage, where nothing installs it either.
 
 | Target | Entrypoint | Processes | Ports | Notes |
 |---|---|---|---|---|
-| **HuggingFace Space (live)** | the Space branch's root `Dockerfile` → `streamlit run app.py` → `deploy/huggingface/space_entrypoint.py` | one: Streamlit, with FastAPI on a background thread | UI 8501 (`app_port`), API 8080 (in-process, published by nothing) | **This is what actually runs today**, from `publish/medmao-space-evals`. HF reads `sdk: docker` and `app_port: 8501` from the README front matter, builds that branch's root `Dockerfile`, and installs `requirements.lock.txt` with `pip install --require-hashes --only-binary :all:`. `requirements.txt` and `packages.txt` are installed by nothing here. |
+| **HuggingFace Space (live)** | the Space branch's root `Dockerfile` → `python -m app.serve run app.py` → `deploy/huggingface/space_entrypoint.py` | one: Streamlit, with FastAPI on a background thread | UI 8501 (`app_port`), API 8080 (in-process, published by nothing) | **This is what actually runs today**, from `publish/medmao-space-evals`. HF reads `sdk: docker` and `app_port: 8501` from the README front matter, builds that branch's root `Dockerfile`, and installs `requirements.lock.txt` with `pip install --require-hashes --only-binary :all:`. `requirements.txt` and `packages.txt` are installed by nothing here. |
 | **HuggingFace Space (Docker SDK, two-process)** | `deploy/huggingface/Dockerfile` → `deploy/huggingface/start_hf.sh` | two: uvicorn + Streamlit | UI 7860 (`PORT`), API 8080 | Alternative, deployed by nothing. Installs `requirements.lock.txt` with `--require-hashes --only-binary :all:`. HF's Docker SDK expects the Dockerfile at the repo root, so this file would have to be copied or symlinked there to be used. |
 | **Self-hosted API** | root `Dockerfile` → `gunicorn` + `gunicorn.conf.py` | N gunicorn workers | API 8080 | API only, no UI. Installs `requirements.api.lock.txt` with `--require-hashes --only-binary :all:`. Workers default to `2 * CPU + 1`; override with `MAO_WORKERS`. **Set `MAO_WORKERS=1` or attach a Redis**: without Redis the rate limiter is in-process, so N workers multiply every limit by N (SR-02/D-04). Set `MAO_DISABLE_RERANKER=1` to drop ~568 MB per worker. |
 | **Local dev services** | `docker-compose.yml` | Postgres | 5432 | Backing services only; run the app from your own shell. |
+
+Both page images start Streamlit through [`app/serve.py`](../app/serve.py), which limits what its server takes (request
+bodies, files, message size) before the first visitor. A plain `streamlit run` of the Space page stops the server at the first visit; a
+local `streamlit run app/streamlit_app.py` works, for your own computer only. After a Streamlit update, run
+`tests/deploy/test_upload_door.py` with it and add the version to `TESTED` there.
 
 `app.py` must stay at the repo root — HF resolves `app_file` relative to the
 repo. It is a shim and nothing else; the HF-specific toggles, the FastAPI

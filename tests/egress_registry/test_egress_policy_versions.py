@@ -18,16 +18,18 @@ def test_the_live_version_dereferences_to_the_live_table() -> None:
 def test_every_recorded_version_reconstructs_its_documented_decision() -> None:
     """The deltas between versions are the decisions the history records, not merely different strings."""
     tables = {v: {(d, p): c for d, p, c in P.table_for(v)} for v in P.policy_versions()}
-    assert P.policy_versions() == ["2026.09-1", "2026.09-2", "2026.09-3", "2026.09-4"]
-    v1, v2, v3, v4 = (tables[v] for v in P.policy_versions())
+    assert P.policy_versions() == ["2026.09-1", "2026.09-2", "2026.09-3", "2026.09-4", "2026.09-5"]
+    v1, v2, v3, v4, v5 = (tables[v] for v in P.policy_versions())
     assert ("model_provider", "image_analysis") in v1 and ("model_provider", "image_analysis") not in v2  # M-2
     assert ("external_memory", "memory_read") in v2 and ("external_memory", "memory_read") not in v1
     assert ("vector_store", "embedding") in v2 and ("vector_store", "embedding") not in v3  # AR17-5b
     assert v4[("scholarly_api", "corpus_acquisition")] == ("public_evidence",)  # P2-1-1
     assert ("scholarly_api", "corpus_acquisition") not in v3
+    assert v5[("model_provider", "benchmark_judging")] == ("public_evidence",)  # P08-A2
+    assert ("model_provider", "benchmark_judging") not in v4
 
 
-@pytest.mark.parametrize("version", ["2026.09-5", "2026.08-1", "latest", "2026.09-4 "])
+@pytest.mark.parametrize("version", ["2026.09-6", "2026.08-1", "latest", "2026.09-5 "])
 def test_an_unknown_version_is_refused_not_answered_with_the_current_table(version: str) -> None:
     with pytest.raises(KeyError, match="unknown egress policy version"):
         P.table_for(version)

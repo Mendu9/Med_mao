@@ -18,10 +18,10 @@ from __future__ import annotations
 
 import contextlib
 import logging
-from collections.abc import Iterable, Iterator, MutableMapping
+from collections.abc import Callable, Iterable, Iterator, MutableMapping, Sequence
 from typing import Any, NoReturn
 
-from mao.rag.retrieval import replica
+from mao.rag.retrieval import articles, replica
 from mao.rag.retrieval.hybrid import PackageUnavailable, _record, classify_failure, native_hybrid_search
 from mao.rag.retrieval_package import RetrievalPackage
 
@@ -87,16 +87,30 @@ def serve_candidates(query: str, package: RetrievalPackage, depth: int) -> tuple
 
     with package_failures():
         withheld.entries()
-    candidates, tier, reason = _serve_candidates(query, package, depth)
+    candidates, tier, reason = _first_tier(lambda: native_hybrid_search(query, package, depth),
+                                           lambda: replica.replica_search(query, package, depth))
     with package_failures():
         return withheld.drop(candidates), tier, reason
 
 
-def _serve_candidates(query: str, package: RetrievalPackage, depth: int) -> tuple[list[dict[str, Any]], str, str]:
+def serve_articles(doc_ids: Sequence[str], package: RetrievalPackage) -> tuple[list[dict[str, Any]], str, str]:
+    """``(passages, tier, reason)`` of the named articles, in no order, from the first tier that can serve. As above otherwise."""
+    from mao.rag import withheld
+
+    with package_failures():
+        withheld.entries()
+    found, tier, reason = _first_tier(lambda: articles.cloud_articles(doc_ids, package),
+                                      lambda: replica.replica_articles(doc_ids, package))
+    with package_failures():
+        return withheld.drop(found), tier, reason
+
+
+def _first_tier(cloud_leg: Callable[[], list[dict[str, Any]]],
+                replica_leg: Callable[[], list[dict[str, Any]]]) -> tuple[list[dict[str, Any]], str, str]:
     from mao.trust.egress.gateway import EgressRefused
 
     try:
-        return native_hybrid_search(query, package, depth), TIER_CLOUD, ""
+        return cloud_leg(), TIER_CLOUD, ""
     except EgressRefused:
         raise
     except Exception as exc:  # noqa: BLE001 - every cloud failure is typed here, never passed on as []
@@ -104,7 +118,7 @@ def _serve_candidates(query: str, package: RetrievalPackage, depth: int) -> tupl
     kind = classify_failure(cloud)
     logger.error("retrieval.cloud failed (%s): %s", kind, type(cloud).__name__)
     try:
-        return replica.replica_search(query, package, depth), TIER_REPLICA, kind
+        return replica_leg(), TIER_REPLICA, kind
     except EgressRefused:
         raise
     except replica.ReplicaRefused as exc:
@@ -152,4 +166,4 @@ def note_tier(state: MutableMapping[str, Any], chunks: Any) -> None:
 
 
 __all__ = ["RetrievalFault", "ServedChunks", "TIER_CLOUD", "TIER_REPLICA", "note_tier", "package_failures",
-           "ranking_faults", "serve_candidates", "weakest_of"]
+           "ranking_faults", "serve_articles", "serve_candidates", "weakest_of"]

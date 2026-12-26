@@ -7,6 +7,9 @@ tests/fixtures/corpus/source_text/** -text
 # The sparse vocabulary is checked by digest on load (mao/rag/retrieval/sparse.py).
 mao/data/corpus_v1_vocabulary.txt -text
 
+# The article cards are checked by digest on load (mao/rag/article_cards.py).
+mao/data/article_cards_1_0_0.json -text
+
 # The licence is checked by digest against LICENSES.md (tests/deploy/test_licence_provenance.py).
 LICENSE -text
 

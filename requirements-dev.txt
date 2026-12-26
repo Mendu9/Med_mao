@@ -5,6 +5,8 @@
 pytest>=8.0
 pytest-asyncio>=0.23.0
 ruff>=0.5
+# tests/deploy/test_quick_workflow.py reads the workflow file; the runtime lock already carries it.
+pyyaml>=6.0
 
 # End-to-end browser tests (tests/e2e/) — also needs `playwright install`.
 playwright>=1.44

@@ -13,7 +13,8 @@ e-mail addresses have been removed.
 
 ## The articles the assistant searches
 
-The assistant searches 584 open-access PubMed Central articles. Their texts are not in this repository. Their licences
+The assistant searches 584 open-access PubMed Central articles, of which four are withheld and never shown. Their texts are
+not in this repository. Their licences
 are 468 CC BY, 108 CC BY-NC and 8 CC BY-NC-SA, counted in `manifests/corpus.manifest.json`.
 
 One of them, [PMC13111897](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13111897/), names no authors. It is the
@@ -30,3 +31,11 @@ sources, library passages and the conclusions of PubMed abstracts, as the demo s
 Each passage keeps its article's licence, and each abstract its publisher's.
 
 Some article titles are used word for word as benchmark questions in `mao/data/benchmark_v1.json`.
+
+## Titles in the Medical updates tab
+
+The tab shows titles, dates and links from WHO (for information, not for sale or commercial use), EMA (reuse allowed when EMA
+is named), ECDC ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened by us) and ClinicalTrials.gov (source
+named, with the date of its data). `tests/medical_updates/data/` holds short samples of these lists for the tests, and
+`updates-history.json` on the branch `updates-history` keeps older entries of EMA, ECDC and ClinicalTrials.gov, none of WHO.
+These texts are not under this repository's licence. Whoever earns money with a copy of this app must ask WHO first.

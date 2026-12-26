@@ -34,6 +34,7 @@ from typing import Any
 from mao.observability.run_event import (
     EVENT_ATTRS,
     REQUIRED_CORE_ATTRS,
+    SCHEMA_ID,
     Event,
     Run,
     RunEventError,
@@ -235,6 +236,8 @@ def normalise_lines(lines: Sequence[Mapping[str, Any]], source: Mapping[str, Any
     original = str(header.get("run_id"))
     canonical = canonical_run_id(original)
     checked = validate_header({**header, "run_id": canonical})
+    if checked.schema != SCHEMA_ID:             # no legacy run was written under 1.1.0
+        raise CompatError(f"schema must be {SCHEMA_ID!r} for the compatibility extension")
     dataset_identity = str(header.get("identities", {}).get("dataset", "")).rsplit("/", 1)
     base = dataset_identity[0] if len(dataset_identity) == 2 and dataset_identity[1] in DATASET_SPLITS else \
         str(header.get("identities", {}).get("dataset", ""))

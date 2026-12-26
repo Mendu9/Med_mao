@@ -1,0 +1,666 @@
+{
+"studies": [
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT03729817",
+"briefTitle": "REstoring Flow by REvascularization With Submaximal Angioplasty in Hemodynamic IntraCranial Atherosclerotic Stenosis"
+},
+"statusModule": {
+"overallStatus": "NOT_YET_RECRUITING",
+"startDateStruct": {
+"date": "2028-10"
+},
+"studyFirstPostDateStruct": {
+"date": "2018-11-05"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Intracranial Atherosclerotic Disease",
+"Stroke",
+"Angioplasty, Balloon",
+"Hemodynamics",
+"Device Safety"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United States"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT07127159",
+"briefTitle": "Music Listening for Mental Health Recovery After Stroke"
+},
+"statusModule": {
+"overallStatus": "COMPLETED",
+"startDateStruct": {
+"date": "2025-07-01"
+},
+"studyFirstPostDateStruct": {
+"date": "2025-08-17"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Stroke"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United States"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT07785492",
+"briefTitle": "Artificial Intelligence Support for Stroke"
+},
+"statusModule": {
+"overallStatus": "ACTIVE_NOT_RECRUITING",
+"startDateStruct": {
+"date": "2026-08-26"
+},
+"studyFirstPostDateStruct": {
+"date": "2026-08-25"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Ischemic Stroke, Acute"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "China"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT07369648",
+"briefTitle": "Repetitive Transcranial Magnetic Stimulation for Motor Recovery After Ischemic Stroke (rTMS-MOTOR)"
+},
+"statusModule": {
+"overallStatus": "RECRUITING",
+"startDateStruct": {
+"date": "2026-02-01"
+},
+"studyFirstPostDateStruct": {
+"date": "2026-01-27"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Ischemic Stroke",
+"Hemiplegia",
+"Motor Function Impairment"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "Vietnam"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT08006726",
+"briefTitle": "Plasma Phosphorylated Tau-181 : A Pilot Biomarker Study"
+},
+"statusModule": {
+"overallStatus": "NOT_YET_RECRUITING",
+"startDateStruct": {
+"date": "2027-03-01"
+},
+"studyFirstPostDateStruct": {
+"date": "2026-12-22"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Alzheimer s Disease",
+"Progressive Supranuclear Palsy(PSP)",
+"Corticobasal Degeneration (CBD)",
+"Frontotemporal Dementia (FTD)",
+"Traumatic Brain Injury (TBI) Patients"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United Kingdom"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT07099053",
+"briefTitle": "PET Imaging in the Baltimore Longitudinal Study of Aging (BLSA)"
+},
+"statusModule": {
+"overallStatus": "RECRUITING",
+"startDateStruct": {
+"date": "2026-12-20"
+},
+"studyFirstPostDateStruct": {
+"date": "2025-08-01"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Aging"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United States"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT06027294",
+"briefTitle": "Blood Flow Regulation and Neuromuscular Function Post-Stroke"
+},
+"statusModule": {
+"overallStatus": "RECRUITING",
+"startDateStruct": {
+"date": "2026-12-15"
+},
+"studyFirstPostDateStruct": {
+"date": "2023-09-07"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Stroke"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United States"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT06809725",
+"briefTitle": "Software Validation Study-Cognitive Status Indicator"
+},
+"statusModule": {
+"overallStatus": "TERMINATED",
+"startDateStruct": {
+"date": "2025-03-31"
+},
+"studyFirstPostDateStruct": {
+"date": "2025-02-05"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Alzheimer Disease",
+"Mild Cognitive Impairment",
+"Dementia"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United States"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT07349121",
+"briefTitle": "OPTION-EMEA Clinical Trial"
+},
+"statusModule": {
+"overallStatus": "RECRUITING",
+"startDateStruct": {
+"date": "2026-06-18"
+},
+"studyFirstPostDateStruct": {
+"date": "2026-01-16"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Atrial Fibrillation (AF)",
+"Stroke Prevention in Patients With Atrial Fibrillation",
+"Left Atrial Appendage Closure",
+"Pulsed Field Ablation",
+"Atrial Fibrillation Ablation Procedure",
+"Concomitant Procedures"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "Belgium"
+},
+{
+"country": "Croatia"
+},
+{
+"country": "France"
+},
+{
+"country": "Italy"
+},
+{
+"country": "Spain"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT06402838",
+"briefTitle": "A Study to Evaluate the Safety and Biomarker Effects of RO7269162 in Participants at Risk for or at the Prodromal Stage of Alzheimer's Disease (AD)"
+},
+"statusModule": {
+"overallStatus": "COMPLETED",
+"startDateStruct": {
+"date": "2024-05-02"
+},
+"studyFirstPostDateStruct": {
+"date": "2024-05-07"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Alzheimer's Disease"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "Chile"
+},
+{
+"country": "Denmark"
+},
+{
+"country": "France"
+},
+{
+"country": "Germany"
+},
+{
+"country": "Italy"
+},
+{
+"country": "Poland"
+},
+{
+"country": "South Korea"
+},
+{
+"country": "Spain"
+},
+{
+"country": "United Kingdom"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT05777772",
+"briefTitle": "Deprescribing to Reduce Injurious Falls Among Older Adults With Dementia"
+},
+"statusModule": {
+"overallStatus": "COMPLETED",
+"startDateStruct": {
+"date": "2023-02-22"
+},
+"studyFirstPostDateStruct": {
+"date": "2023-03-21"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Dementia"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United States"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT06661876",
+"briefTitle": "Cardiac RadiothErapy For hEart faiLure"
+},
+"statusModule": {
+"overallStatus": "RECRUITING",
+"startDateStruct": {
+"date": "2025-01-01"
+},
+"studyFirstPostDateStruct": {
+"date": "2024-10-28"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Heart Failure",
+"Non-ischemic Cardiomyopathy",
+"Ischemic Cardiomyopathy"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "Belgium"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT06307652",
+"briefTitle": "Study to Evaluate the Effect of Balcinrenone/Dapagliflozin in Patients With Heart Failure and Impaired Kidney Function"
+},
+"statusModule": {
+"overallStatus": "ACTIVE_NOT_RECRUITING",
+"startDateStruct": {
+"date": "2024-04-12"
+},
+"studyFirstPostDateStruct": {
+"date": "2024-03-13"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Heart Failure and Impaired Kidney Function"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United States"
+},
+{
+"country": "Argentina"
+},
+{
+"country": "Australia"
+},
+{
+"country": "Austria"
+},
+{
+"country": "Brazil"
+},
+{
+"country": "Bulgaria"
+},
+{
+"country": "Canada"
+},
+{
+"country": "Chile"
+},
+{
+"country": "China"
+},
+{
+"country": "Colombia"
+},
+{
+"country": "Czechia"
+},
+{
+"country": "Finland"
+},
+{
+"country": "France"
+},
+{
+"country": "Germany"
+},
+{
+"country": "Greece"
+},
+{
+"country": "Hungary"
+},
+{
+"country": "India"
+},
+{
+"country": "Israel"
+},
+{
+"country": "Italy"
+},
+{
+"country": "Japan"
+},
+{
+"country": "Malaysia"
+},
+{
+"country": "Mexico"
+},
+{
+"country": "Netherlands"
+},
+{
+"country": "Peru"
+},
+{
+"country": "Philippines"
+},
+{
+"country": "Poland"
+},
+{
+"country": "Romania"
+},
+{
+"country": "Saudi Arabia"
+},
+{
+"country": "Slovakia"
+},
+{
+"country": "South Africa"
+},
+{
+"country": "South Korea"
+},
+{
+"country": "Spain"
+},
+{
+"country": "Sweden"
+},
+{
+"country": "Taiwan"
+},
+{
+"country": "Thailand"
+},
+{
+"country": "Turkey (Türkiye)"
+},
+{
+"country": "Ukraine"
+},
+{
+"country": "United Kingdom"
+},
+{
+"country": "Vietnam"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT06038136",
+"briefTitle": "Post-Stroke Enhancement of Delirium Outcomes With Reduction in Neuro-checks"
+},
+"statusModule": {
+"overallStatus": "SUSPENDED",
+"startDateStruct": {
+"date": "2027-11"
+},
+"studyFirstPostDateStruct": {
+"date": "2023-09-14"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Stroke, Acute",
+"Stroke, Ischemic",
+"Delirium",
+"Neuro: Cerebrovascular Accident"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "United States"
+}
+]
+}
+}
+},
+{
+"protocolSection": {
+"identificationModule": {
+"nctId": "NCT06503016",
+"briefTitle": "The Effect of phoSPHocreatine on mEdical Emergency Team (Met) tREated Patients"
+},
+"statusModule": {
+"overallStatus": "RECRUITING",
+"startDateStruct": {
+"date": "2024-10-08"
+},
+"studyFirstPostDateStruct": {
+"date": "2024-07-16"
+},
+"lastUpdatePostDateStruct": {
+"date": "2026-12-22"
+}
+},
+"conditionsModule": {
+"conditions": [
+"Hypotension",
+"Consciousness, Level Altered",
+"Airway Disease",
+"Respiratory Failure",
+"Tachypnea",
+"Bradypnea",
+"Tachycardia",
+"Bradycardia",
+"Cardiac Failure",
+"Cardiac Arrest"
+]
+},
+"contactsLocationsModule": {
+"locations": [
+{
+"country": "Italy"
+}
+]
+}
+}
+}
+],
+"nextPageToken": "ZVd75sGOmvk2wRk2CJf6_LLhwYqWP8cod7KrgP4bmzeVsPw9L3vIFvHRzo5F0CaRbMAES74"
+}

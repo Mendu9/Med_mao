@@ -43,7 +43,8 @@ from mao.trust.egress.policy import Destination, EgressPurpose
 
 
 def _authorise(
-    destination: Destination, purpose: EgressPurpose, texts: Sequence[str]
+    destination: Destination, purpose: EgressPurpose, texts: Sequence[str],
+    trust_class: TrustClass = TrustClass.SAFE_DERIVED_TEXT,
 ) -> None:
     """Authorise one non-model call, or raise `EgressRefused`.
 
@@ -56,7 +57,7 @@ def _authorise(
     authorise(
         destination=destination,
         purpose=purpose,
-        trust_class=TrustClass.SAFE_DERIVED_TEXT,
+        trust_class=trust_class,
         texts=tuple(text for text in texts if text),
     )
 
@@ -98,8 +99,19 @@ def authorise_corpus_acquisition(url: str) -> None:
     )
 
 
+class EvidenceQueryText(str):
+    """The text of a search that was planned as a `SafeEvidenceQuery`, already expanded and checked.
+
+    The type names the class of the text and nothing else: the same identifier scan runs on it. Only the slice's
+    retrieval makes one. Any operation on it gives a plain `str`, which is declared `SAFE_DERIVED_TEXT` like every
+    other text.
+    """
+
+    __slots__ = ()
+
+
 def authorise_vector_query(texts: Sequence[str]) -> None:
-    """A chroma query.
+    """A search of the vector store: `SAFE_EVIDENCE_QUERY` for `EvidenceQueryText`, else `SAFE_DERIVED_TEXT`.
 
     Authorised unconditionally rather than only when `chroma_host` names a
     remote. A local store is not an external sink, but the call site cannot
@@ -107,7 +119,9 @@ def authorise_vector_query(texts: Sequence[str]) -> None:
     silently become an unguarded egress. The identifier assertion costs nothing
     when the store is local.
     """
-    _authorise(Destination.VECTOR_STORE, EgressPurpose.EVIDENCE_SEARCH, texts)
+    planned = bool(texts) and all(type(text) is EvidenceQueryText for text in texts)
+    _authorise(Destination.VECTOR_STORE, EgressPurpose.EVIDENCE_SEARCH, texts,
+               TrustClass.SAFE_EVIDENCE_QUERY if planned else TrustClass.SAFE_DERIVED_TEXT)
 
 
 # `authorise_vector_embedding` was here and is REMOVED — AR17-5b / ADV17-4,

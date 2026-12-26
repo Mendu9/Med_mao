@@ -23,7 +23,7 @@ import shutil
 import stat
 import threading
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -252,6 +252,21 @@ def replica_search(query: str, package: RetrievalPackage, depth: int) -> list[di
     image, work = _configured()
     authorise_vector_query([query])
     dense, sparse = _query_vectors(query, package)
+    return _chunks(_read(package, image, work, lambda client: _query(client, package, dense, sparse, depth)), package)
+
+
+def replica_articles(doc_ids: Sequence[str], package: RetrievalPackage) -> list[dict[str, Any]]:
+    """The whole stored text of the named articles from the verified local copy, or :class:`ReplicaRefused`."""
+    from mao.rag.retrieval.articles import read_articles
+    from mao.trust.egress.sinks import authorise_vector_query
+
+    image, work = _configured()
+    authorise_vector_query(doc_ids)
+    return _read(package, image, work, lambda client: read_articles(client, package.collection, doc_ids))
+
+
+def _read(package: RetrievalPackage, image: Path, work: Path, step: Callable[[Any], Any]) -> Any:
+    """``step`` on the verified copy, under the one lock."""
     if not _lock.acquire(timeout=wait_s()):
         raise ReplicaRefused("busy")
     try:
@@ -259,12 +274,11 @@ def replica_search(query: str, package: RetrievalPackage, depth: int) -> list[di
             _reopen_and_verify(package, image, work)
         assert _handle is not None  # _reopen_and_verify set it or raised
         try:
-            hits = _query(_handle.client, package, dense, sparse, depth)
+            return step(_handle.client)
         except Exception as exc:  # noqa: BLE001 - this request only; the type, never the message
             raise ReplicaRefused(f"query failed: {type(exc).__name__}") from None
     finally:
         _lock.release()
-    return _chunks(hits, package)
 
 
 def _query_vectors(query: str, package: RetrievalPackage) -> tuple[list[float], Any]:
@@ -298,4 +312,4 @@ def _chunks(hits: Sequence[Any], package: RetrievalPackage) -> list[dict[str, An
              RETRIEVER_ID_KEY: f"fusion.{package.fusion.method}"} for hit in ordered]
 
 
-__all__ = ["ReplicaRefused", "recheck_ttl", "replica_search", "stage_replica", "wait_s"]
+__all__ = ["ReplicaRefused", "recheck_ttl", "replica_articles", "replica_search", "stage_replica", "wait_s"]

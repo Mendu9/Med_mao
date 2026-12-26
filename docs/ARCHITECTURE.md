@@ -17,7 +17,7 @@ flowchart TD
     R -->|no| S{In the demo's area?}
     S -->|no| OS[Fixed scope reply]
     S -->|yes| PM[(PubMed: reviews, trials,<br/>guidelines; retracted dropped)]
-    S -->|yes| LB[(Qdrant library: 584 articles)]
+    S -->|yes| LB[(Qdrant library: 584 articles,<br/>4 of them withheld)]
     PM --> H[Hide every dose amount]
     LB --> H
     H --> RR[MedCPT ranks the studies;<br/>at most 5 above the floors]
@@ -34,6 +34,8 @@ flowchart TD
 | ranking and the two floors | `mao/public_search/rerank.py`, model pinned in `mao/rag/reranker_registry.py` |
 | display | `mao/public_search/display.py` |
 | saved example searches | `mao/public_search/saved.py`, `mao/data/saved_searches.json` |
+| the Medical updates tab, kept apart from the search | `app/medical_updates.py`, `mao/medical_updates.py` |
+| start of the page, with limits on what its server takes | `app/serve.py` |
 | privacy notice and other fixed page text | `app/public_page.py`, `mao/safety/public_notice.py` |
 
 ## The full assistant (local only)

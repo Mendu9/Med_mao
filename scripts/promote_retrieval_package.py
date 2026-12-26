@@ -23,6 +23,7 @@ import json
 import os
 import sys
 from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -38,6 +39,51 @@ ALIAS = "mao_retrieval"
 PACKAGE_ID = "mao-retrieval"
 PACKAGE_VERSION = "1.0.0"
 LEGACY = "mao_knowledge"
+
+
+@dataclass(frozen=True)
+class PromotionTarget:
+    """What a promotion run writes and switches (P08B B1.7). The module constants above are V1's."""
+
+    version: str
+    alias: str
+    out: Path
+    selected: Path
+    frozen: Path
+    manifest: Path
+
+
+def _promoted_path() -> Path:
+    from mao.rag.retrieval_package import PROMOTED_PACKAGE_PATH
+
+    return PROMOTED_PACKAGE_PATH
+
+
+#: Wave 7: package 1.0.0, served to chat through ``mao_retrieval``. Exactly the constants above.
+V1 = PromotionTarget(version=PACKAGE_VERSION, alias=ALIAS, out=OUT, selected=SELECTED, frozen=FROZEN,
+                     manifest=_promoted_path())
+#: MAO-CORPUS-V2@0.1.0: package 2.0.0, served to the slice through ``mao_retrieval_v2`` (GO-3), never to chat.
+V2 = PromotionTarget(version="2.0.0", alias="mao_retrieval_v2",
+                     out=_REPO_ROOT / "reports" / "p3" / "corpus_v2" / "promotion",
+                     selected=_REPO_ROOT / "reports" / "p3" / "corpus_v2" / "eval" / "selected_lists.json",
+                     frozen=_REPO_ROOT / "manifests" / "candidates" / "fusion.corpus_v2.json",
+                     manifest=_REPO_ROOT / "manifests" / "packages" / "retrieval_package.2.0.0.manifest.json")
+TARGETS = {V1.version: V1, V2.version: V2}
+
+
+def plan(target: PromotionTarget) -> dict[str, Any]:
+    return {"version": target.version, "alias": target.alias, "out": target.out, "selected": target.selected,
+            "frozen": target.frozen, "manifest": target.manifest}
+
+
+def manifest_path(target: PromotionTarget) -> Path:
+    """Where *target*'s manifest step may write. Only 1.0.0 owns the promoted (chat) manifest and alias."""
+    promoted = _promoted_path()
+    if target.version != V1.version and target.manifest.resolve() == promoted.resolve():
+        raise SystemExit(f"package {target.version} may not write the 1.0.0 (chat) manifest; refusing")
+    if target.version != V1.version and target.alias == V1.alias:
+        raise SystemExit(f"package {target.version} may not use alias {V1.alias!r}; refusing")
+    return target.manifest
 
 
 class _NoCache:
@@ -420,7 +466,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=("replay", "equivalence", "manifest", "alias", "drill", "reproduce"))
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--target", choices=sorted(TARGETS), default=V1.version)
     args = parser.parse_args(argv)
+    if args.target != V1.version:
+        manifest_path(TARGETS[args.target])
+        raise SystemExit(f"package {args.target}: the steps need its B4 inputs (dense artifact, frozen fusion "
+                         "candidate, selected lists); they are implemented in B5/B6 under GO-2/GO-3")
     os.environ["OMP_NUM_THREADS"] = str(args.threads)
     import torch
 

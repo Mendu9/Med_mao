@@ -1,3 +1,6 @@
 # A33: the public page's menu offered Rerun and Record a screencast. "minimal" shows only what the app adds.
 [client]
 toolbarMode = "minimal"
+# A27: the reader refuses more than 10 MB (mao/public_search/report_reader.py), so the page says the same.
+[server]
+maxUploadSize = 10

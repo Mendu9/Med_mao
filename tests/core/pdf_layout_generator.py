@@ -518,9 +518,11 @@ def _draw(
         pending_header = list(head_iter)
         pending_clinical = [t for _, _, t in clin_iter]
         while pending_header or pending_clinical:
-            for _ in range(2):
+            for taken in range(2):
                 if pending_header:
                     x, _old, text = pending_header.pop(0)
+                    if taken and x == placements[-1][0]:
+                        yy -= 18  # the same column: a line of its own, never two strings on one spot (A27)
                     placements.append((x, yy, text))
             yy -= 18
             if pending_clinical:

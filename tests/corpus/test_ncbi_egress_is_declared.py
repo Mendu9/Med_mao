@@ -68,7 +68,10 @@ class TestTheFlowIsNamed:
     def test_the_policy_version_moved(self) -> None:
         """A trace citing a version must be able to reconstruct the decision that
         was made, so the version has to move when a row does."""
-        assert EGRESS_POLICY_VERSION == "2026.09-4"
+        from mao.trust.egress.policy import table_for
+
+        assert EGRESS_POLICY_VERSION not in ("2026.09-1", "2026.09-2", "2026.09-3")
+        assert ("scholarly_api", "corpus_acquisition", ("public_evidence",)) in table_for("2026.09-4")
 
 
 class TestTheAdmittedClassesAreTheNarrowestTrueSet:

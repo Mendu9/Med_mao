@@ -63,7 +63,7 @@ class RunWriter:
             stage_id=stage_id, attrs=dict(attrs or {}),
         )
         event = validate_event(candidate.as_dict(), run_id=self._header.run_id, expected_seq=candidate.seq,
-                               kind=self._header.kind)
+                               kind=self._header.kind, schema=self._header.schema)
         check_event_order([*self._events, event])
         self._sink(canonical_json(event.as_dict()))
         self._events.append(event)
@@ -82,7 +82,8 @@ def render_lines(header: RunHeader | Mapping[str, Any], events: Iterable[Mapping
     lines = [canonical_json(checked.as_dict())]
     parsed: list[Event] = []
     for i, event in enumerate(events, start=1):
-        parsed.append(validate_event(event, run_id=checked.run_id, expected_seq=i, kind=checked.kind))
+        parsed.append(validate_event(event, run_id=checked.run_id, expected_seq=i, kind=checked.kind,
+                                     schema=checked.schema))
         lines.append(canonical_json(parsed[-1].as_dict()))
     check_event_order(parsed)
     return lines

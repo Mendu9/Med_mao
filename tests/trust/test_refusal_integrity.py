@@ -45,10 +45,13 @@ import pytest
 
 from mao.core.deident.ambiguity import AmbiguityReport, unresolved_from
 from mao.core.deident.text import split_lines
+from mao.core.deident.unread_fields import UnreadFields
 from mao.core.pii_scrubber import scrub_pii, scrub_with_report
+from mao.trust.classes import InputChannel
+from mao.trust.inputs.boundary import protect_channel
 
 from tests.core.pdf_layout_generator import Document, generate
-from tests.trust.pypdf_glued_cells import params as glued_cells
+from tests.trust.unread_pages import is_unread
 
 #: Rendered once: generating dominates the cost and nothing varies per test.
 _ALL: list[Document] = generate()
@@ -86,6 +89,10 @@ def _refusal_report(text: str) -> AmbiguityReport:
 
 REFUSED: list[Document] = [d for d in _ALL if _is_refused(d)]
 PROCESSED: list[Document] = [d for d in _ALL if not _is_refused(d)]
+#: The third population (A27): not ambiguous, but refused because a field's value was not found. The guards on the size of
+#: the quarantine and on its axes read `REFUSED` and `PROCESSED`, as before; what somebody gets to see is `SEEN`.
+UNREAD: list[Document] = [d for d in PROCESSED if is_unread(d)]
+SEEN: list[Document] = [d for d in PROCESSED if not is_unread(d)]
 
 
 def _ids(documents: list[Document]) -> list[str]:
@@ -198,7 +205,7 @@ class TestTheAccountingIsReported:
 class TestTheRefusalDoesNotHideFailures:
     """The correlation guard. This is the assertion the predecessor lacked."""
 
-    @pytest.mark.parametrize("document", glued_cells(PROCESSED, _ids(PROCESSED), "TestTheRefusalDoesNotHideFailures::test_no_processed_document_violates_an_invariant"))
+    @pytest.mark.parametrize("document", SEEN, ids=_ids(SEEN))
     def test_no_processed_document_violates_an_invariant(
         self, document: Document
     ) -> None:
@@ -209,7 +216,7 @@ class TestTheRefusalDoesNotHideFailures:
             f"--- scrubbed ---\n{scrub_pii(document.extracted)}"
         )
 
-    @pytest.mark.parametrize("document", glued_cells(REFUSED, _ids(REFUSED), "TestTheRefusalDoesNotHideFailures::test_no_refused_document_leaks_an_identifier"))
+    @pytest.mark.parametrize("document", REFUSED, ids=_ids(REFUSED))
     def test_no_refused_document_leaks_an_identifier(
         self, document: Document
     ) -> None:
@@ -227,7 +234,7 @@ class TestTheRefusalDoesNotHideFailures:
             f"--- scrubbed ---\n{scrub_pii(document.extracted)}"
         )
 
-    @pytest.mark.parametrize("document", glued_cells(REFUSED, _ids(REFUSED), "TestTheRefusalDoesNotHideFailures::test_a_refusal_is_caused_by_what_it_names"))
+    @pytest.mark.parametrize("document", REFUSED, ids=_ids(REFUSED))
     def test_a_refusal_is_caused_by_what_it_names(self, document: Document) -> None:
         """Every failure the refusal removes must be at the line it names.
 
@@ -251,6 +258,29 @@ class TestTheRefusalDoesNotHideFailures:
             f"--- extracted ---\n{document.extracted}\n"
             f"--- scrubbed ---\n{scrub_pii(document.extracted)}"
         )
+
+
+class TestThePagesWithAnUnreadField:
+    """The third population. A refused page shows nothing and sends nothing: the caller gets a fixed message, and no text of
+    the page goes further. So a value that the scrubber missed on such a page reaches nobody. The population is still
+    bounded below, so that it cannot become a place to hide failures."""
+
+    def test_the_upload_path_refuses_every_one_of_them(self) -> None:
+        assert UNREAD and SEEN
+        print(f"\nseen {len(SEEN)}  unread {len(UNREAD)}  ambiguous {len(REFUSED)}  of {len(_ALL)}")
+        for document in UNREAD:
+            with pytest.raises(UnreadFields) as refusal:
+                protect_channel(document.extracted, InputChannel.REPORT)
+            assert not [value for value in document.identifiers if value in str(refusal.value)], document.id
+
+    def test_the_upload_path_lets_the_seen_pages_through(self) -> None:
+        for document in SEEN:
+            protect_channel(document.extracted, InputChannel.REPORT)
+
+    def test_it_is_not_shaped_by_what_fails(self) -> None:
+        """An oracle refuses what fails and little else. Here nearly every refused page would have passed."""
+        broken = [document.id for document in UNREAD if _violations(document)]
+        assert len(broken) <= 0.03 * len(UNREAD), f"{len(broken)} of {len(UNREAD)}: {broken[:10]}"
 
 
 class TestTheRefusalSwallowsNoAxis:

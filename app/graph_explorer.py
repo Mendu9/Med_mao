@@ -272,6 +272,10 @@ def _build_plotly_figure(
         plotly.graph_objects.Figure
     """
     import plotly.graph_objects as go
+    import plotly.io as pio
+
+    # Python's own json: Plotly would pick orjson, whose 3.13.0 can write past its memory (no fixed version yet).
+    pio.json.config.default_engine = "json"
 
     nodes = list(g.nodes())
     degrees = dict(g.degree())

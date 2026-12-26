@@ -17,9 +17,15 @@ than against `inspect.getsource` string matching.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
+
+# The product loads the repository's `.env` when it is imported. No guarded session may hold the owner's keys, nor may a child process.
+# Before the first import of the product. A network session (NETWORK_OPT_IN, below) keeps them.
+if os.environ.get("MAO_ALLOW_NETWORK_TESTS") != "1":
+    os.environ["PYTHON_DOTENV_DISABLED"] = "1"
 
 import pytest
 
@@ -164,6 +170,18 @@ def _public_search_reranker_keeps_pubmed_order(monkeypatch):
 
     monkeypatch.setattr(rerank, "_score", lambda question, texts: [
         max(rerank.LOW_FLOOR, rerank.HIGH_FLOOR) + float(len(texts) - i) for i in range(len(texts))])
+    yield
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _no_test_asks_the_update_sources():
+    """The page asks the sources of the Medical updates tab in threads of their own, which can outlive a test, so the
+    network is replaced for the whole session. tests/medical_updates puts its own answers in its place."""
+    import httpx
+
+    from mao import medical_updates
+
+    medical_updates._transport = httpx.MockTransport(lambda request: httpx.Response(503))
     yield
 
 

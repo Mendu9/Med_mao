@@ -111,6 +111,7 @@ from enum import Enum
 
 from mao.trust.classes import ProtectedCaseContext
 from mao.trust.handoff.extract import _LABS, _VITALS, ExtractedFacts, age_group_for
+from mao.trust.handoff.readings import CONTRADICTORY, FORM, GLUCOSE, Reader, Unread, Value, is_own_unit, settled
 
 
 class FieldSource(str, Enum):
@@ -294,12 +295,13 @@ _UNITS = (
     "%", "bpm", "/min", "breaths/min", "mmHg", "kg", "g", "mg", "mcg", "ug", "ng", "pg", "mL", "L", "s", "cm",
     "C", "F", "mmol/L", "umol/L", "nmol/L", "pmol/L", "mol/L", "g/L", "g/dL", "mg/dL", "mg/L", "ug/L", "ng/mL",
     "ng/L", "U/L", "IU/L", "mU/L", "mIU/L", "fL", "mm/hr", "mm/h", "x10^9/L", "10^9/L", "x10^12/L", "mL/min",
-    "mL/min/1.73m2", "/30", "/100",
+    "mL/min/1.73m2", "/30", "/100", "mmol/mol",
 )
 #: The same vocabulary under a PUBLIC name: `mao.api.protected_input` decides with it what counts as a quantity
 #: rather than an identifier, and a private cross-package import would let an edit here move the registration
 #: boundary of the egress wall silently (review R2-7). One object, pinned by a test.
 UNITS = _UNITS
+_UNIT_NAMES = {unit.lower(): unit for unit in UNITS}
 
 #: One caller-stated reading: up to three letter-led name tokens, a number of at
 #: most four digits (a ratio such as `128/76` or `22/30` allowed), and at most one
@@ -308,7 +310,7 @@ UNITS = _UNITS
 #: carry a telephone number, an NHS number or a date of birth.
 _READING = re.compile(
     r"(?P<name>[A-Za-z][A-Za-z0-9-]{0,11}(?: [A-Za-z][A-Za-z0-9-]{0,11}){0,2})\s*[:=]?\s*"
-    r"(?P<number>[<>]?\d{1,4}(?:\.\d{1,3})?(?:/\d{1,4}(?:\.\d{1,3})?)?)"
+    r"(?P<number>[<>]?\d{1,4}(?:\.\d{1,3}|,\d{1,2})?(?:/\d{1,4}(?:\.\d{1,3})?)?)"
     r"(?:\s*(?P<unit>" + "|".join(re.escape(unit) for unit in sorted(_UNITS, key=len, reverse=True)) + r"))?",
     re.IGNORECASE,
 )
@@ -390,7 +392,7 @@ CANONICAL_READINGS: dict[str, dict[str, str]] = {
 def _stated_readings(
     structured: dict[str, str],
     key: str,
-    known: tuple[tuple[str, re.Pattern[str]], ...],
+    known: tuple[Reader, ...],
 ) -> tuple[str, ...]:
     """A caller's vitals or labs as the projection carries them: `name=value` readings.
 
@@ -410,26 +412,77 @@ def _stated_readings(
     does, so a surname can no longer ride into the projection as a measurement
     name. The first reading of a name wins, as in the extractor.
     """
-    patterns = dict(known)
+    return _pairs(stated_readings(structured, key, known)[0])
+
+
+def stated_readings(
+    structured: dict[str, str], key: str, known: tuple[Reader, ...]
+) -> tuple[dict[str, str], tuple[tuple[str, str], ...]]:
+    """The readings of `_stated_readings`, and (name, why) of every entry of a known name that is not used, never its value.
+
+    A name with two different values is not used at all: the caller did not say which one is current.
+    """
+    readers = {reader.name: reader for reader in known}
     aliases = CANONICAL_READINGS[key]
     readings: dict[str, str] = {}
+    unread: list[tuple[str, str]] = []
+    places: dict[str, list[tuple[str, Value]]] = {}
     for entry in _listed(structured, key):
         whole = _READING.fullmatch(entry)
         if whole is None:
+            unread.append(("", FORM))
             continue
         name, number, unit = " ".join(whole["name"].split()), whole["number"], whole["unit"]
         canonical = aliases.get(name.lower())
         if canonical is not None:
-            found = patterns[canonical].search(f"{name} {number}{f' {unit}' if unit else ''}")
-            if found is None:
+            line = f"{name} {number}{f' {unit}' if unit else ''}"
+            found = next(iter(readers[canonical].all(line)), None)
+            if not isinstance(found, Value):
+                unread.append((canonical, found.why if isinstance(found, Unread) else FORM))
                 continue
-            name, value = canonical, found.group(1)
+            places.setdefault(canonical, []).append((line, found))
+            readings.setdefault(canonical, found.number)
         elif name.lower() in READING_NAMES:
-            value = f"{number} {unit}" if unit else number
+            number = number.replace(",", ".")
+            readings.setdefault(name, f"{number} {unit}" if unit else number)
         else:
-            continue
-        readings.setdefault(name, value)
-    return _pairs(readings)
+            unread.append(("", FORM))
+    for name, found in places.items():
+        if settled(readers[name], found) is None:
+            del readings[name]
+            unread.append((name, CONTRADICTORY))
+    return readings, tuple(sorted(unread))
+
+
+def shown_readings(structured: dict[str, str]) -> tuple[tuple[tuple[str, str, str, str], ...], int]:
+    """(field, name, number, unit) of the caller's readings with a known name, for the evidence brief, and how many entries are not among them.
+
+    The unit is "" if none was written; it is never guessed. Two different values of one name are both left out.
+    """
+    shown: list[tuple[str, str, str, str]] = []
+    entries = 0
+    for key, readers in (("vitals", _VITALS), ("labs", (*_LABS, GLUCOSE))):
+        places: dict[str, list[tuple[str, Value]]] = {}
+        units: dict[str, str] = {}
+        by_name = {reader.name: reader for reader in readers}
+        for entry in _listed(structured, key):
+            entries += 1
+            whole = _READING.fullmatch(entry)
+            name = " ".join(whole["name"].split()).lower() if whole else ""
+            reader = by_name.get(CANONICAL_READINGS[key].get(name, name if name == GLUCOSE.name else ""))
+            if whole is None or reader is None:
+                continue
+            stated = _UNIT_NAMES.get((whole["unit"] or "").lower(), "")
+            line = f"{name} {whole['number']}{' ' + whole['unit'] if whole['unit'] else ''}"
+            found = next(iter(reader.all(line)), None)
+            if isinstance(found, Value) and is_own_unit(reader.name, stated) and ("/" in found.number or reader.is_possible(found.number)):
+                places.setdefault(reader.name, []).append((line, found))
+                units.setdefault(reader.name, found.unit or stated)
+        for name, found in places.items():
+            one = settled(by_name[name], found)
+            if one is not None:
+                shown.append((key, name, one.number, one.unit or units[name]))
+    return tuple(shown), entries - len(shown)
 
 
 def _pairs(mapping: dict[str, str]) -> tuple[str, ...]:

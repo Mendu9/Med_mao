@@ -13,7 +13,7 @@ from app.dashboard.spec import VIEWS
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = str(ROOT / "app" / "streamlit_app.py")
-TABS = ["Chat", "Graph Explorer", "Patient Report", "System Health", "Eval Dashboard"]
+TABS = ["Chat", "Graph Explorer", "Patient Report", "System Health", "Eval Dashboard", "Medical updates"]
 
 
 def _app(monkeypatch, key=None):

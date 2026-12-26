@@ -14,6 +14,20 @@
       "reason": "A 2026 congress abstract supplement held as one 854,560-character chunk; a published case report in it names a 12-year-old patient by initials. Withheld by owner ruling A17 (2026-12-16); splitting it is Phase 3 work.",
       "source": "P11 hand check of the six abstracts without a PubMed id (2026-12-14)",
       "checked": "2026-12-14"
+    },
+    {
+      "id": "PMC10635373",
+      "pmid": "37961532",
+      "reason": "A preprint, not peer reviewed; the reviewed version has appeared (NPJ Digital Medicine 2024, PubMed 38760474). The live PubMed search shows no preprints, so the library shows none either (senior reviewer, 2026-12-26).",
+      "source": "PubMed (NCBI E-utilities), article ids only",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "PMC11213156",
+      "pmid": "38947922",
+      "reason": "A preprint, not peer reviewed; the reviewed version has appeared (Journal of Neural Engineering 2025, PubMed 40961977). The live PubMed search shows no preprints, so the library shows none either (senior reviewer, 2026-12-26).",
+      "source": "PubMed (NCBI E-utilities), article ids only",
+      "checked": "2026-12-26"
     }
   ]
 }

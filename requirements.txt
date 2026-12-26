@@ -110,6 +110,8 @@ reportlab>=4.0,<5.0
 # --- Streamlit UI (app/streamlit_app.py, app/graph_explorer.py) ---
 # Floor kept at 1.40 to match the sdk_version in the README front-matter.
 streamlit>=1.40,<2.0
+# Streamlit's own web server, which app/serve.py sets limits on. Same range as Streamlit asks for.
+tornado>=6.0.3,<7
 plotly>=5.18.0
 pandas>=2.0,<3.0
 

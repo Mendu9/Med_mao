@@ -14,7 +14,7 @@ ISSUES_URL = "https://github.com/Mendu9/Med_mao/issues"
 
 RESULTS_TAB_LABEL = "Test results"
 
-#: The public page has two tabs, Chat and Test results (OPEN_ISSUES A33, 2026-12-24). The graph tab is not shown there:
+#: The public page shows Chat, Test results and Medical updates (OPEN_ISSUES A33, 2026-12-24 and 26). No graph tab there:
 #: graph search was rejected, and its result stays in Test results. The Patient Report tab is hidden there until PDF
 #: uploads return (owner, 2026-12-24); its code and its tests stay, so setting this to True brings it back. The full
 #: app shows every tab whatever this says.

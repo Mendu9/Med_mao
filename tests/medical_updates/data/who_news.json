@@ -1,0 +1,285 @@
+{
+"@odata.context": "http://www.who.int/api/news/$metadata#newsitems(Id,Title,PublicationDateAndTime,ItemDefaultUrl,NewsType)",
+"value": [
+{
+"Id": "ec7321ac-b985-4ba0-8386-248b744d8395",
+"Title": "Statement of the WHO Technical Advisory Group on Virus Evolution (TAG-VE) on MERS-Coronavirus",
+"ItemDefaultUrl": "/24-12-2026-statement-of-the-who-technical-advisory-group-on-virus-evolution-(tag-ve)-on-mers-coronavirus",
+"PublicationDateAndTime": "2026-12-24T11:52:56Z",
+"NewsType": "Statement"
+},
+{
+"Id": "1e10b9a2-eaf4-4207-8dc1-8d2f1949fc5c",
+"Title": "Update to COVID-19 vaccine composition",
+"ItemDefaultUrl": "/23-12-2026-update-to-covid-19-vaccine-composition",
+"PublicationDateAndTime": "2026-12-23T08:55:24Z",
+"NewsType": "Note for Media"
+},
+{
+"Id": "501a6a93-64fd-4cd7-b4d1-7557b6527f41",
+"Title": "IPC South Sudan food insecurity and malnutrition analysis",
+"ItemDefaultUrl": "/22-12-2026-ipc-south-sudan-food-insecurity-and-malnutrition--analysis",
+"PublicationDateAndTime": "2026-12-22T13:09:52Z",
+"NewsType": "Note for Media"
+},
+{
+"Id": "365d7f1b-ad69-4e72-8b65-08966a5d365e",
+"Title": "WHO and the University of New South Wales strengthen collaboration to improve health emergency preparedness",
+"ItemDefaultUrl": "/22-12-2026-who-and-the-university-of-new-south-wales-strengthen-collaboration-to-improve-health-emergency-preparedness",
+"PublicationDateAndTime": "2026-12-22T13:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "d31890ee-6b79-46d0-83e0-09b688c6d92b",
+"Title": "New foresight report explores future of dual-use research",
+"ItemDefaultUrl": "/21-12-2026-new-foresight-report-explores-future-of-dual-use-research",
+"PublicationDateAndTime": "2026-12-21T15:25:54Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "21b86717-147e-48ad-9013-7703ada2d1bc",
+"Title": "Approaching evaluation as a tool for change",
+"ItemDefaultUrl": "/21-12-2026-approaching-evaluation-as-a-tool-for-change",
+"PublicationDateAndTime": "2026-12-21T14:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "c8fed930-b12e-4200-9b53-7dcdb8705b13",
+"Title": "Evaluation of WHO's contribution in Armenia 2020–2024",
+"ItemDefaultUrl": "/21-12-2026-evaluation-of-who-s-contribution-in-armenia-2020-2024",
+"PublicationDateAndTime": "2026-12-21T14:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "70120bf7-40b8-4942-b7dc-bbf8e43520b5",
+"Title": "Statement on the antigen composition of COVID-19 vaccines",
+"ItemDefaultUrl": "/21-12-2026-statement-on-the-antigen-composition-of-covid-19-vaccines",
+"PublicationDateAndTime": "2026-12-21T13:48:43Z",
+"NewsType": "Statement"
+},
+{
+"Id": "fff7a9f8-d3dd-4545-a4ac-e93bf76acaf4",
+"Title": "Statement by WHO Director-General, Dr Tedros Adhanom Ghebreyesus, after meeting Ugandan Vice President Jessica Alupo",
+"ItemDefaultUrl": "/21-12-2026-statement-by-who-director-general--dr-tedros-adhanom-ghebreyesus--after-meeting-ugandan-vice-president-jessica-alupo",
+"PublicationDateAndTime": "2026-12-21T12:58:15Z",
+"NewsType": "Statement"
+},
+{
+"Id": "7be19d97-d4b1-417e-a76d-858290238fa3",
+"Title": "WHO chief concludes DR Congo visit with urgent appeal for peace to stop Ebola",
+"ItemDefaultUrl": "/20-12-2026-who-chief-concludes-dr-congo-visit-with-urgent-appeal-for-peace-to-stop-ebola",
+"PublicationDateAndTime": "2026-12-20T20:00:22Z",
+"NewsType": "News release"
+},
+{
+"Id": "ef69673f-250b-4589-93ac-559cbfa40bf1",
+"Title": "Tokyo Forum advances country-led reforms towards universal health coverage",
+"ItemDefaultUrl": "/18-12-2026-tokyo-forum-advances-country-led-reforms-towards-universal-health-coverage",
+"PublicationDateAndTime": "2026-12-18T14:55:51Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "2c3694f9-0fa8-4517-84df-c306c143be94",
+"Title": "WHO Director-General returns to the Democratic Republic of the Congo to stress need for peace to support the fight against Ebola",
+"ItemDefaultUrl": "/17-12-2026-who-director-general-returns-to-the-democratic-republic-of-the-congo-to-stress-need-for-peace-to-support-the-fight-against-ebola",
+"PublicationDateAndTime": "2026-12-17T19:17:22Z",
+"NewsType": "News release"
+},
+{
+"Id": "9f57ca55-b498-42a3-ab55-4aa4fdf60dd3",
+"Title": "WHO global assessment reveals stronger health information systems",
+"ItemDefaultUrl": "/17-12-2026-who-global-assessment-reveals-stronger-health-information-systems",
+"PublicationDateAndTime": "2026-12-17T13:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "d9f396a8-b88a-441f-b231-46f3c34dca29",
+"Title": "Strengthening health security and building resilience together: the Netherlands and WHO",
+"ItemDefaultUrl": "/16-12-2026-strengthening-health-security-and-building-resilience-together-the-netherlands-and-who",
+"PublicationDateAndTime": "2026-12-16T11:35:13Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "98bfa164-2730-4893-bd2d-c483006ee728",
+"Title": "Bhutan certified malaria-free by WHO",
+"ItemDefaultUrl": "/16-12-2026-bhutan-certified-malaria-free-by-who",
+"PublicationDateAndTime": "2026-12-16T09:00:00Z",
+"NewsType": "News release"
+},
+{
+"Id": "3f2e1ef1-2152-40f2-890c-46efd319e13d",
+"Title": "WHO launches first global report on food safety, highlighting progress and priorities for action towards 2030",
+"ItemDefaultUrl": "/15-12-2026-who-launches-first-global-report-on-food-safety--highlighting-progress-and-priorities-for-action-towards-2030",
+"PublicationDateAndTime": "2026-12-15T23:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "44173c71-da4e-4e1d-bfd3-e4209acdcde3",
+"Title": "Zimbabwe makes history in medicines and vaccines regulation as Kenya reaches major milestone",
+"ItemDefaultUrl": "/15-12-2026-zimbabwe-makes-history-in-medicines-and-vaccines-regulation-as-kenya-reaches-major-milestone",
+"PublicationDateAndTime": "2026-12-15T23:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "19c529f3-6d0c-43b8-af4d-650557e656d7",
+"Title": "WHO launches HorizonX to test health emergency preparedness before the next crisis strikes",
+"ItemDefaultUrl": "/15-12-2026-who-launches-horizonx-to-test-health-emergency-preparedness-before-the-next-crisis-strikes",
+"PublicationDateAndTime": "2026-12-15T13:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "2de94179-043d-4571-8500-82b20ba705e7",
+"Title": "WHO redesignates Institut Pasteur as a Collaborating Centre for Salmonella",
+"ItemDefaultUrl": "/14-12-2026-who-redesignates-institut-pasteur-as-a-collaborating-centre-for-salmonella",
+"PublicationDateAndTime": "2026-12-14T09:57:56Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "b3a64056-690b-4ffd-bab3-04bd3579b880",
+"Title": "World Rehabilitation Alliance launches Global Champions Programme on Universal Health Coverage Day",
+"ItemDefaultUrl": "/11-12-2026-world-rehabilitation-alliance-launches-global-champions-programme-on-universal-health-coverage-day",
+"PublicationDateAndTime": "2026-12-11T10:09:12Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "ebccf35e-c890-49e3-97be-79d16ea2899f",
+"Title": "High-income countries spend over 300 times more on health per person than low-income countries – new WHO report",
+"ItemDefaultUrl": "/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report",
+"PublicationDateAndTime": "2026-12-11T08:00:00Z",
+"NewsType": "News release"
+},
+{
+"Id": "2bc319e5-c7fc-4b18-b891-14a475daa719",
+"Title": "WHO publishes first global mifepristone quality standards",
+"ItemDefaultUrl": "/09-12-2026-who-publishes-first-global-mifepristone-quality-standards",
+"PublicationDateAndTime": "2026-12-09T10:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "2e9ff56b-007e-4bbc-ba04-fe115fdbdfa6",
+"Title": "Malaria gains under pressure as disease changes and progress slows",
+"ItemDefaultUrl": "/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows",
+"PublicationDateAndTime": "2026-12-09T08:46:59Z",
+"NewsType": "News release"
+},
+{
+"Id": "34a27662-7d24-4b59-b94b-d234c0fe58ba",
+"Title": "First World Rehabilitation Alliance policy dialogue examines rehabilitation in emergency preparedness and response",
+"ItemDefaultUrl": "/08-12-2026-first-world-rehabilitation-alliance-policy-dialogue-examines-rehabilitation-in-emergency-preparedness-and-response",
+"PublicationDateAndTime": "2026-12-08T15:34:13Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "2500b72a-626f-4244-b0e3-fbe7834025e0",
+"Title": "Water, sanitation and hygiene improvements saved 3.8 million lives since 2000, yet the most vulnerable continue to bear the greatest burden",
+"ItemDefaultUrl": "/08-12-2026-water-sanitation-and-hygiene-improvements-saved-3.8-million-lives-since-2000-yet-the-most-vulnerable-continue-to-bear-the-greatest-burden",
+"PublicationDateAndTime": "2026-12-08T11:30:00Z",
+"NewsType": "News release"
+},
+{
+"Id": "8ddcbe1e-b275-467c-94c0-b34ede37fc28",
+"Title": "New independent scientific panel to inform global response to antimicrobial resistance threat",
+"ItemDefaultUrl": "/08-12-2026-new-independent-scientific-panel-to-inform-global-response-to-antimicrobial-resistance-threat",
+"PublicationDateAndTime": "2026-12-08T10:10:41Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "916164f4-4aa0-48e7-9792-a2f6cdbe6464",
+"Title": "From global strategy to country action: WHO advances traditional medicine cooperation at European congress",
+"ItemDefaultUrl": "/08-12-2026-from-global-strategy-to-country-action--who-advances-traditional-medicine-cooperation-at-european-congress",
+"PublicationDateAndTime": "2026-12-08T06:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "39f6fd90-6baf-4a11-8ea0-c636de0e12ab",
+"Title": "Global road safety leaders meet to turn UN Declaration into action",
+"ItemDefaultUrl": "/08-12-2026-global-road-safety-leaders-meet-to-turn-un-declaration-into-action",
+"PublicationDateAndTime": "2026-12-08T03:07:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "77e60984-5108-4ec5-930c-28dad6c5ba7c",
+"Title": "Advancing AI for health: from innovation to impact through global collaboration",
+"ItemDefaultUrl": "/07-12-2026-advancing-ai-for-health--from-innovation-to-impact-through-global-collaboration",
+"PublicationDateAndTime": "2026-12-07T13:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "28f04e31-a92e-4fe7-a4bd-d49646acb7db",
+"Title": "Traditional medicine experts chart path for stronger evidence and regulation at WHO advisory meeting",
+"ItemDefaultUrl": "/07-12-2026-traditional-medicine-experts-chart-path-for-stronger-evidence-and-regulation-at-who-advisory-meeting",
+"PublicationDateAndTime": "2026-12-07T06:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "c7adf13b-a3a7-4c8b-9023-df4078240e54",
+"Title": "Partners strengthen collaboration for more resilient health product markets",
+"ItemDefaultUrl": "/04-12-2026-partners-strengthen-collaboration-for-more-resilient-health-product-markets",
+"PublicationDateAndTime": "2026-12-04T23:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "5dd82269-3cb0-4b45-a195-ebcc881f3884",
+"Title": "One Health High-Level Expert Panel and Quadripartite organizations discuss One Health priorities for action",
+"ItemDefaultUrl": "/04-12-2026-one-health-high-level-expert-panel-and-quadripartite-organizations-discuss-one-health-priorities-for-action",
+"PublicationDateAndTime": "2026-12-04T09:19:24Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "d3ebfdc9-72e4-4025-a583-584de4837c7a",
+"Title": "WHO, WIPO, WTO Symposium explores enabling ecosystems for local and regional manufacturing of health technologies",
+"ItemDefaultUrl": "/03-12-2026-who-wipo-wto-symposium-explores-enabling-ecosystems-for-local-and-regional-manufacturing-of-health-technologies",
+"PublicationDateAndTime": "2026-12-03T16:00:12Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "ebbfdd60-56bd-4694-b3aa-0bb3d0aac194",
+"Title": "WHO teams come together to strengthen One Health coordination",
+"ItemDefaultUrl": "/03-12-2026-who-teams-come-together-to-strengthen-one-health-coordination",
+"PublicationDateAndTime": "2026-12-03T09:38:50Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "f89c39a3-6bad-4054-9b20-3db9a71d576f",
+"Title": "WHO releases Self-Care Wheel to bring evidence-based health guidance closer to people.",
+"ItemDefaultUrl": "/02-12-2026-who-releases-self-care-wheel-to-bring-evidence-based-health-guidance-closer-to-people",
+"PublicationDateAndTime": "2026-12-02T23:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "3427aff3-a8e8-437a-b884-545f72c2af4a",
+"Title": "Ending violence against women means including women with disabilities",
+"ItemDefaultUrl": "/02-12-2026-ending-violence-against-women-means-including-women-with-disabilities",
+"PublicationDateAndTime": "2026-12-02T23:00:00Z",
+"NewsType": "Feature story"
+},
+{
+"Id": "3c604539-c35c-488b-9f15-23e2baa0dc2a",
+"Title": "Namibia eliminates trachoma as a public health problem",
+"ItemDefaultUrl": "/02-12-2026-namibia-eliminates-trachoma-as-a-public-health-problem",
+"PublicationDateAndTime": "2026-12-02T08:00:57Z",
+"NewsType": "News release"
+},
+{
+"Id": "dd4c6ee4-790d-407a-99a0-be3b1ba50d0c",
+"Title": "Global review identifies what is needed to strengthen traditional medicine research",
+"ItemDefaultUrl": "/02-12-2026-global-review-identifies-what-is-needed-to-strengthen-traditional-medicine-research",
+"PublicationDateAndTime": "2026-12-02T06:00:00Z",
+"NewsType": "Departmental update"
+},
+{
+"Id": "6a14dff1-c653-4f1b-b9c8-ba4d7e66add9",
+"Title": "Guyana's innovative approach helps eliminate mother-to-child transmission of HIV and syphilis",
+"ItemDefaultUrl": "/01-12-2026-guyana-s-innovative-approach-helps-eliminate-mother-to-child-transmission-of-hiv-and-syphilis",
+"PublicationDateAndTime": "2026-12-01T18:00:00Z",
+"NewsType": "News release"
+},
+{
+"Id": "1b676b53-04f3-472c-9814-7442a2ef8193",
+"Title": "WHO launches new learning programme on heat and other environmental risks for health",
+"ItemDefaultUrl": "/01-12-2026-who-launches-new-learning-programme-on-heat-and-other-environmental-risks-for-health",
+"PublicationDateAndTime": "2026-12-01T15:27:13Z",
+"NewsType": "Departmental update"
+}
+]
+}

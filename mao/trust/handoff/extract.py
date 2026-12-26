@@ -54,38 +54,36 @@ from mao.trust.handoff.accounting import (
     SourceAccounting,
     account,
 )
+from mao.trust.handoff.readings import CONTRADICTORY, GLUCOSE, LABS, OUTSIDE, VITALS, Unread, Value, settled
 
-#: A dose: a number, a unit, and optionally a frequency.
+#: A dose: a number, a unit, and optionally a frequency. `Creatinine 1.2 mg/dL` holds none, see `_is_medicine`.
 _DOSE = re.compile(
     r"\b(\d+(?:\.\d+)?)\s*(mg|mcg|microgram|g|ml|units?|iu)\b"
     r"(?:\s*(od|bd|tds|qds|prn|once daily|twice daily|nocte|mane|daily|weekly))?",
     re.IGNORECASE,
 )
 
-#: A vital sign written the way a clinician writes it.
-_VITALS = (
-    ("heart_rate", re.compile(r"\b(?:hr|heart rate|pulse)\D{0,4}(\d{2,3})\b", re.I)),
-    ("blood_pressure", re.compile(r"\b(?:bp|blood pressure)\D{0,4}(\d{2,3}/\d{2,3})\b", re.I)),
-    ("temperature", re.compile(r"\b(?:temp|temperature)\D{0,4}(\d{2}(?:\.\d)?)\b", re.I)),
-    ("oxygen_saturation", re.compile(r"\b(?:sats?|spo2|o2 sat\w*)\D{0,4}(\d{2,3})\s*%?", re.I)),
-    ("respiratory_rate", re.compile(r"\b(?:rr|resp rate|respiratory rate)\D{0,4}(\d{1,2})\b", re.I)),
-    ("weight", re.compile(r"\bweight\D{0,4}(\d{2,3}(?:\.\d)?)\s*kg\b", re.I)),
+#: What a laboratory measures in mg/L or g/L. After such a name the number is a result; `Dextrose 50 g/L iv` is a medicine.
+_MEASURED = re.compile(
+    r"\b(?:crp|c-reactive protein|albumin|protein|h[ab]?|ha?emoglobin|ferritin|glucose|creatinine|urea|bilirubin|calcium|sodium|cholesterol|"
+    r"triglycerides|lactate)\b(?!\s+(?:chloride|gluconate|bicarbonate|carbonate|phosphate|citrate|lactate|valproate))[^\d]{0,20}$",
+    re.IGNORECASE,
 )
+_PER_VOLUME = re.compile(r"\s?/\s?(d?)l\b", re.IGNORECASE)
 
-#: A laboratory or cognitive score. The named instruments are the ones a memory
-#: clinic letter reports numerically, where the NUMBER is the clinical fact.
-_LABS = (
-    ("mmse", re.compile(r"\bmmse\D{0,4}(\d{1,2})\s*(?:/\s*30)?\b", re.I)),
-    ("moca", re.compile(r"\bmoca\D{0,4}(\d{1,2})\s*(?:/\s*30)?\b", re.I)),
-    ("acer", re.compile(r"\bace-?(?:iii|3|r)?\D{0,4}(\d{1,3})\s*(?:/\s*100)?\b", re.I)),
-    ("inr", re.compile(r"\binr\D{0,4}(\d\.\d)\b", re.I)),
-    ("egfr", re.compile(r"\begfr\D{0,4}(\d{1,3})\b", re.I)),
-    ("hba1c", re.compile(r"\bhba1c\D{0,4}(\d{1,3})\b", re.I)),
-    ("b12", re.compile(r"\b(?:b12|vitamin b12)\D{0,4}(\d{2,4})\b", re.I)),
-    ("tsh", re.compile(r"\btsh\D{0,4}(\d+(?:\.\d+)?)\b", re.I)),
-    ("creatinine", re.compile(r"\bcreatinine\D{0,4}(\d{1,3})\b", re.I)),
-    ("sodium", re.compile(r"\b(?:na|sodium)\D{0,4}(\d{3})\b", re.I)),
-)
+
+def _is_medicine(line: str) -> bool:
+    """Whether the line holds a dose that is no laboratory result."""
+    for dose in _DOSE.finditer(line):
+        per = _PER_VOLUME.match(line, dose.end(2))
+        if per is None or not per[1] and _MEASURED.search(line[max(0, dose.start() - 60):dose.start()]) is None:
+            return True
+    return False
+
+
+#: The names and forms live in `readings`, which reads a value whole or not at all (SLICE-F1).
+_VITALS = VITALS
+_LABS = LABS
 
 #: An age band rather than an age. `SafeSynthesisContext` carries `age_group`
 #: precisely because an exact age is an identifier under HIPAA Safe Harbor over
@@ -118,7 +116,7 @@ _AGE = re.compile(r"\b(?:age[ds]?|aged)\D{0,4}(\d{1,3})\b", re.I)
 
 #: What the caller was asking. Kept as the clinical question when nothing more
 #: specific is available.
-_QUESTION = re.compile(r"[^.?!]*\?")
+_QUESTION = re.compile(r"(?<![^.?!])[^.?!]*\?")
 
 
 def age_group_for(age: int) -> str:
@@ -149,6 +147,11 @@ class ExtractedFacts:
     #: in front of it: see `mao/trust/handoff/accounting.py` for why a fourth
     #: predicate was not the available move.
     accounting: SourceAccounting = field(default_factory=SourceAccounting)
+    #: (name, number, unit) of every vital sign and laboratory value read, glucose too. `vitals` and `labs` ship the number alone, as before;
+    #: the unit is for the case of the evidence brief. An empty unit was not written.
+    readings: tuple[tuple[str, str, str], ...] = ()
+    #: (name, why) of every value that stands beside its name and is not used. Never the value.
+    unread_readings: tuple[tuple[str, str], ...] = ()
 
     def completeness(self) -> CompletenessReport:
         """The account with every piece of source text removed.
@@ -226,7 +229,25 @@ def extract(
     medications: list[str] = []
     findings: list[str] = []
     vitals: dict[str, str] = {}
+    readings: list[tuple[str, str, str]] = []
+    unread = [(reader.name, read.why) for reader in (*_VITALS, *_LABS, GLUCOSE) for line in lines for read in reader.all(line)
+              if isinstance(read, Unread)]
     labs: dict[str, str] = {}
+    first: dict[str, tuple[int, Value, str]] = {}
+    for reader in (*_VITALS, *_LABS, GLUCOSE):
+        places = [(index, line.strip(), read) for index, line in enumerate(lines) for read in reader.all(line.strip())
+                  if isinstance(read, Value)]
+        one = settled(reader, [(line, read) for _, line, read in places])
+        if one is not None:
+            if "/" in one.number or reader.is_possible(one.number):
+                readings.append((reader.name, one.number, one.unit))
+            else:
+                unread.append((reader.name, OUTSIDE))
+            if reader is not GLUCOSE:
+                kind, held = ("vitals", vitals) if reader in _VITALS else ("labs", labs)
+                held[reader.name], first[reader.name] = one.number, (places[0][0], places[0][2], kind)
+        elif places:
+            unread.append((reader.name, CONTRADICTORY))
     carried: dict[int, list[tuple[int, int, str, str]]] = {}
     age_group = ""
 
@@ -265,33 +286,11 @@ def extract(
             except ValueError:  # pragma: no cover - the pattern guarantees digits
                 pass
 
-        for name, pattern in _VITALS:
-            found = pattern.search(stripped)
-            if found is not None and name not in vitals:
-                vitals[name] = found.group(1)
-                spans.append(
-                    (
-                        shift + found.start(),
-                        shift + found.end(),
-                        "vitals",
-                        f"{name}={found.group(1)}",
-                    )
-                )
+        for name, (at, read, kind) in first.items():
+            if at == index:
+                spans.append((shift + read.start, shift + read.end, kind, f"{name}={(vitals if kind == 'vitals' else labs)[name]}"))
 
-        for name, pattern in _LABS:
-            found = pattern.search(stripped)
-            if found is not None and name not in labs:
-                labs[name] = found.group(1)
-                spans.append(
-                    (
-                        shift + found.start(),
-                        shift + found.end(),
-                        "labs",
-                        f"{name}={found.group(1)}",
-                    )
-                )
-
-        if _DOSE.search(stripped):
+        if _is_medicine(stripped):
             medications.append(stripped)
             spans = [(shift, shift + len(stripped), "medications", stripped)]
         elif _is_clinical_line(stripped):
@@ -313,5 +312,7 @@ def extract(
         vitals=tuple(sorted(vitals.items())),
         labs=tuple(sorted(labs.items())),
         clinical_question=clinical_question,
+        readings=tuple(sorted(readings)),
+        unread_readings=tuple(sorted(unread)),
         accounting=account(text, events, carried),
     )

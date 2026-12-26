@@ -1,4 +1,4 @@
-"""Types, closed lists and input validation of MAO-P3-APPLICABILITY@0.2.0 (contract s.2, s.3, s.11, s.13, s.14).
+"""Types, closed lists and input validation of MAO-P3-APPLICABILITY@0.3.0 (contract s.2, s.3, s.11, s.13, s.14).
 
 Every validation failure is an `ApplicabilityInputError` whose message is FIXED TEXT: it names the rule that failed
 and never the value that failed it (contract s.2 I3, s.12 "no echo"). Errors are raised `from None`, so no chained
@@ -16,7 +16,7 @@ from typing import Any, Literal, NamedTuple, NoReturn
 
 from mao.applicability import normalise
 
-RULE_VERSION = "0.2.0"
+RULE_VERSION = "0.3.0"
 
 #: Exactly the bands `age_group_for` produces in mao/trust/handoff/extract.py (s.7).
 AGE_BANDS = ("under_18", "adult", "older_adult_65_74", "older_adult_75_89", "90_or_over")
@@ -30,15 +30,16 @@ INTENT_MAX_WORDS = 4
 INTENT_MAX_CHARACTERS = 64
 
 LABELS = (
-    "MAO-P3-APPLICABILITY@0.2.0 rule conformance only; not clinically validated",
+    "MAO-P3-APPLICABILITY@0.3.0 rule conformance only; not clinically validated",
     "Not a treatment recommendation, treatment-suitability rating or safety assessment",
-    "Medication exposure, interactions and contraindications are not assessed; allergies are checked only for an "
-    "exact match between a recorded allergy and the research intent",
+    "Medication exposure, interactions and contraindications are not assessed; allergies are checked only for a "
+    "match, exact or between a drug class and its member, between a recorded allergy and the research intent",
     "patient_applicability describes study-population fit only and carries no intervention meaning",
 )
 
 RC_NO_STUDY_PROFILE = "RC_NO_STUDY_PROFILE"
 RC_EXCLUDED_POPULATION = "RC_EXCLUDED_POPULATION"
+RC_EXCLUSION_POSSIBLE = "RC_EXCLUSION_POSSIBLE"
 RC_POPULATION_MISMATCH = "RC_POPULATION_MISMATCH"
 RC_INSUFFICIENT_POPULATION = "RC_INSUFFICIENT_POPULATION"
 RC_CONDITIONS_UNMATCHED = "RC_CONDITIONS_UNMATCHED"
@@ -50,20 +51,22 @@ RC_INTENT_PARTIAL = "RC_INTENT_PARTIAL"
 RC_INTENT_INDIRECT = "RC_INTENT_INDIRECT"
 RC_INTENT_MISALIGNED = "RC_INTENT_MISALIGNED"
 RC_INTENT_MATCHES_RECORDED_ALLERGY = "RC_INTENT_MATCHES_RECORDED_ALLERGY"
+RC_INTENT_ALLERGY_POSSIBLE = "RC_INTENT_ALLERGY_POSSIBLE"
 RC_JURISDICTION_DIFFERENT = "RC_JURISDICTION_DIFFERENT"
 RC_OLD_EVIDENCE = "RC_OLD_EVIDENCE"
 RC_CASE_INCOMPLETE = "RC_CASE_INCOMPLETE"
 RC_CONTRADICTION_NOT_ASSESSED = "RC_CONTRADICTION_NOT_ASSESSED"
 
-#: The closed list of codes 0.2.0 may emit (s.11).
+#: The closed list of codes 0.3.0 may emit (s.11 and amendment 0.3.0).
 REASON_CODES = (
-    RC_NO_STUDY_PROFILE, RC_EXCLUDED_POPULATION, RC_POPULATION_MISMATCH, RC_INSUFFICIENT_POPULATION,
+    RC_NO_STUDY_PROFILE, RC_EXCLUDED_POPULATION, RC_EXCLUSION_POSSIBLE, RC_POPULATION_MISMATCH,
+    RC_INSUFFICIENT_POPULATION,
     RC_CONDITIONS_UNMATCHED, RC_POPULATION_PARTIAL, RC_POPULATION_INDIRECT, RC_INTENT_ABSENT,
     RC_STUDY_INTERVENTION_ABSENT, RC_INTENT_PARTIAL, RC_INTENT_INDIRECT, RC_INTENT_MISALIGNED,
-    RC_INTENT_MATCHES_RECORDED_ALLERGY, RC_JURISDICTION_DIFFERENT, RC_OLD_EVIDENCE, RC_CASE_INCOMPLETE,
-    RC_CONTRADICTION_NOT_ASSESSED,
+    RC_INTENT_MATCHES_RECORDED_ALLERGY, RC_INTENT_ALLERGY_POSSIBLE, RC_JURISDICTION_DIFFERENT, RC_OLD_EVIDENCE,
+    RC_CASE_INCOMPLETE, RC_CONTRADICTION_NOT_ASSESSED,
 )
-#: Reserved and never emitted in 0.2.0 (s.11).
+#: Reserved and never emitted in 0.3.0 (s.11).
 RESERVED_CODES = (
     "RC_INTERVENTION_MISMATCH", "RC_INSUFFICIENT_INTERVENTION", "RC_INTERVENTION_PARTIAL",
     "RC_INTERVENTION_INDIRECT", "RC_OUTCOME_PARTIAL", "RC_OUTCOME_INDIRECT", "RC_OUTCOME_UNKNOWN",
@@ -73,7 +76,12 @@ RESERVED_CODES = (
 MEDICATION_EXPOSURE_NOT_ASSESSED = "medication_exposure:not_assessed"
 SAFETY_NOT_ASSESSED = "safety:not_assessed"
 EXCLUSIONS_ASSESSED_ON = "exclusions_assessed_on:allergies,conditions"
-NAMED_UNKNOWNS = (MEDICATION_EXPOSURE_NOT_ASSESSED, SAFETY_NOT_ASSESSED, EXCLUSIONS_ASSESSED_ON)
+#: N11: the study left people out by a clause that no term holds completely. The clause itself is never repeated here.
+EXCLUSIONS_NOT_COMPARED = "exclusions_not_compared:clause_without_term"
+#: N10: a possible exclusion did not stop the patient, because it is only near a condition the study itself is about.
+EXCLUSION_POSSIBLE_ON_STUDY_CONDITION = "exclusion_possible_on_study_condition"
+NAMED_UNKNOWNS = (MEDICATION_EXPOSURE_NOT_ASSESSED, SAFETY_NOT_ASSESSED, EXCLUSIONS_ASSESSED_ON,
+                  EXCLUSIONS_NOT_COMPARED, EXCLUSION_POSSIBLE_ON_STUDY_CONDITION)
 
 ALIGNMENTS = ("aligned", "partial", "indirect", "misaligned", "unknown")
 RATINGS = ("high", "moderate", "low", "not_applicable", "abstain")
@@ -155,6 +163,10 @@ class StudyProfile:
 
     `severity`, `doses`, `comparators`, `outcomes`, `setting` and `design` are accepted and never compared: only
     their (value, provenance) envelope is validated, and their value never affects any output.
+
+    Amendment 0.3.0 adds two attributes for exclusions that `exclusions` cannot hold. `possible_exclusions` has the
+    same (field, term) entries for a clause that a term meets only in part, such as a time window (N10).
+    `untyped_exclusions` holds, as text, clauses that no term holds completely; only their presence is ever reported (N11).
     """
 
     population_age_groups: Attributed | None = None
@@ -162,6 +174,8 @@ class StudyProfile:
     conditions: Attributed | None = None
     interventions: Attributed | None = None
     exclusions: Attributed | None = None
+    possible_exclusions: Attributed | None = None
+    untyped_exclusions: Attributed | None = None
     jurisdiction: Attributed | None = None
     published_year: Attributed | None = None
     severity: Attributed | None = None
@@ -256,6 +270,8 @@ class Study(NamedTuple):
     conditions: frozenset[str] | None
     interventions: frozenset[str] | None
     exclusions: tuple[tuple[str, str], ...] | None
+    possible_exclusions: tuple[tuple[str, str], ...] | None
+    untyped_exclusions: bool
     jurisdiction: frozenset[str] | None
     published_year: int | None
 
@@ -345,6 +361,13 @@ def _exclusions(attribute: object, conditions: frozenset[str] | None) -> tuple[t
     return tuple(typed)
 
 
+def _has_untyped_exclusions(attribute: object) -> bool:
+    values = _strings(attribute)
+    if values is not None and not all(normalise.N(value) for value in values):
+        refuse("EXCLUSION_TERM", "an exclusion term is not a non-empty string")
+    return values is not None
+
+
 def _year(attribute: object) -> int | None:
     present, value = _envelope(attribute)
     if not present:
@@ -370,6 +393,8 @@ def study_of(profile: object) -> Study:
         conditions=conditions,
         interventions=_interventions(profile.interventions),
         exclusions=_exclusions(profile.exclusions, conditions),
+        possible_exclusions=_exclusions(profile.possible_exclusions, conditions),
+        untyped_exclusions=_has_untyped_exclusions(profile.untyped_exclusions),
         jurisdiction=None if jurisdiction_values is None else normalise.normalised_set(jurisdiction_values),
         published_year=_year(profile.published_year),
     )

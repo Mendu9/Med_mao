@@ -1,6 +1,7 @@
 """The deterministic entailment baseline. The harmful error is a false ENTAILED, so most cases here are refusals."""
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import subprocess
@@ -138,10 +139,47 @@ def test_importing_the_package_loads_no_model_library() -> None:
     assert done.returncode == 0, done.stderr
 
 
-def test_nothing_under_mao_imports_the_library() -> None:
-    users = [p.relative_to(ROOT).as_posix() for p in (ROOT / "mao").rglob("*.py")
-             if "mao.entailment" in p.read_text(encoding="utf-8")]
-    assert all(u.startswith("mao/entailment/") for u in users), users
+#: Why these two may use the library: the S5 plan (PROPOSED_P3_SLICE_S5_ANSWER v0.1.0) lets `verify.py` check each quotation with
+#: `entails`, and `claims.py` drafts no sentence longer than that check reads. Reviewer ruling 2026-12-26. The set is exact.
+SLICE_USERS = {"mao/capabilities/case_to_evidence/claims.py", "mao/capabilities/case_to_evidence/verify.py"}
+#: What the public demo runs. Nothing here may reach the library, also not through the slice; wiring the slice (S6) needs its own ruling.
+PUBLIC_ROOTS = ("mao/public_search/", "mao/api/", "app/", "app.py")
+
+
+def _sources() -> dict[str, str]:
+    files = [ROOT / "app.py", *(path for top in ("mao", "app") for path in (ROOT / top).rglob("*.py"))]
+    return {path.relative_to(ROOT).as_posix(): path.read_text(encoding="utf-8") for path in files}
+
+
+def _imported(path: str, text: str) -> set[str]:
+    """The dotted names a file imports anywhere in it, each with the packages above it."""
+    names, package = set(), path.split("/")[:-1]
+    for node in ast.walk(ast.parse(text)):
+        if isinstance(node, ast.Import):
+            names |= {alias.name for alias in node.names}
+        elif isinstance(node, ast.ImportFrom):
+            above = package[:len(package) - node.level + 1] if node.level else []
+            module = ".".join([*above, *([node.module] if node.module else [])])
+            names |= {module, *(f"{module}.{alias.name}" for alias in node.names)}
+    return {".".join(parts[:n]) for parts in (name.split(".") for name in names) for n in range(1, len(parts) + 1)}
+
+
+def test_only_the_two_files_of_the_slice_import_the_library_and_the_public_demo_does_not_reach_it() -> None:
+    sources = _sources()
+    users = {path for path, text in sources.items() if "mao.entailment" in text and not path.startswith("mao/entailment/")}
+    assert users == SLICE_USERS & set(sources)                       # a release may leave the slice out
+
+    file_of = {path.removesuffix(".py").removesuffix("/__init__").replace("/", "."): path for path in sources}
+    reached = {path for path in sources if path.startswith(PUBLIC_ROOTS)}
+    assert all(any(path.startswith(root) for path in reached) for root in PUBLIC_ROOTS)
+    waiting = list(reached)
+    while waiting:
+        path = waiting.pop()
+        new = {file_of[name] for name in _imported(path, sources[path]) if name in file_of} - reached
+        reached |= new
+        waiting += new
+    assert "mao/rag/evidence_bundle.py" in reached                   # the walk does leave these places
+    assert not {path for path in reached if path in SLICE_USERS or path.startswith("mao/entailment/")}
 
 
 # -- empty input, score -----------------------------------------------------

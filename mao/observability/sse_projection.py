@@ -55,6 +55,12 @@ CLIENT_ATTRS: Mapping[str, tuple[str, ...]] = {
     "run.completed": ("terminal_state", "latency_ms"),
     "run.failed": ("failure_class",),
     "run.cancelled": (),
+    # RE-1 1.1.0 (SUCCESSOR_CONTRACT_MAO-P2-GD-S2 T2): Case-to-Evidence runs only
+    "case.protected": ("completeness",),
+    "safe_query.ready": ("question_type",),
+    "applicability.completed": ("n_assessed",),
+    "verification.started": ("n_claims",),
+    "answer.ready": ("status", "n_released", "n_withheld"),
 }
 
 

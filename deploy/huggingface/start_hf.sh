@@ -25,7 +25,7 @@ echo "API_PORT : $API_PORT"
 echo "UI_PORT  : $UI_PORT"
 
 uvicorn mao.api.main:app \
-    --host 0.0.0.0 \
+    --host 127.0.0.1 \
     --port "$API_PORT" \
     --workers 1 \
     --log-level info &
@@ -47,10 +47,12 @@ for i in $(seq 1 30); do
     sleep 2
 done
 
-exec streamlit run app/streamlit_app.py \
+# app.serve sets the server's limits before it starts (see that file). Streamlit's CORS and XSRF checks stay on, as on the
+# live Space: they were switched off in the first version of this script (2026-05-22) with no reason given, and the page
+# opens behind the Space's proxy with them. Before the report tab is ever switched on here, try an upload inside the
+# huggingface.co frame: a browser that blocks third-party cookies may not send the XSRF cookie there.
+exec python -m app.serve run app/streamlit_app.py \
     --server.port "$UI_PORT" \
     --server.address 0.0.0.0 \
     --server.headless true \
-    --browser.gatherUsageStats false \
-    --server.enableCORS false \
-    --server.enableXsrfProtection false
+    --browser.gatherUsageStats false

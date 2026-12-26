@@ -1,0 +1,305 @@
+{
+"@odata.context": "http://www.who.int/api/news/$metadata#diseaseoutbreaknews(DonId,Title,OverrideTitle,UseOverrideTitle,PublicationDateAndTime,LastModified,UrlName,ItemDefaultUrl)",
+"value": [
+{
+"LastModified": "2026-12-20T16:33:31Z",
+"UrlName": "2026-DON638",
+"ItemDefaultUrl": "/2026-DON638",
+"PublicationDateAndTime": "2026-12-20T16:27:18Z",
+"UseOverrideTitle": true,
+"Title": "Middle East respiratory syndrome (MERS) - China",
+"OverrideTitle": "Middle East respiratory syndrome (MERS) - China",
+"DonId": "2026-DON638"
+},
+{
+"LastModified": "2026-12-19T11:13:37Z",
+"UrlName": "2026-DON634",
+"ItemDefaultUrl": "/2026-DON634",
+"PublicationDateAndTime": "2026-12-19T19:00:00Z",
+"UseOverrideTitle": false,
+"Title": "Nipah virus infection-India",
+"OverrideTitle": "",
+"DonId": "2026-DON634"
+},
+{
+"LastModified": "2026-12-19T11:28:15Z",
+"UrlName": "2026-DON633",
+"ItemDefaultUrl": "/2026-DON633",
+"PublicationDateAndTime": "2026-12-18T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Mpox clade Ia-Germany",
+"OverrideTitle": "Mpox clade Ia, Germany",
+"DonId": "2026-DON633"
+},
+{
+"LastModified": "2026-12-18T13:59:44Z",
+"UrlName": "2026-DON637",
+"ItemDefaultUrl": "/2026-DON637",
+"PublicationDateAndTime": "2026-12-18T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Yellow fever - WHO African Region",
+"OverrideTitle": "Yellow fever - WHO African Region",
+"DonId": "2026-DON637"
+},
+{
+"LastModified": "2026-12-18T18:11:45Z",
+"UrlName": "2026-DON636",
+"ItemDefaultUrl": "/2026-DON636",
+"PublicationDateAndTime": "2026-12-18T18:10:06Z",
+"UseOverrideTitle": false,
+"Title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+"OverrideTitle": "",
+"DonId": "2026-DON636"
+},
+{
+"LastModified": "2026-12-15T09:41:59Z",
+"UrlName": "2026-DON635",
+"ItemDefaultUrl": "/2026-DON635",
+"PublicationDateAndTime": "2026-12-15T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "WHO’s Global Public Health Intelligence Activities – 2025",
+"OverrideTitle": "WHO’s Global Public Health Intelligence Activities – 2025",
+"DonId": "2026-DON635"
+},
+{
+"LastModified": "2026-12-04T20:29:23Z",
+"UrlName": "2026-DON632",
+"ItemDefaultUrl": "/2026-DON632",
+"PublicationDateAndTime": "2026-12-04T20:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+"DonId": "2026-DON632"
+},
+{
+"LastModified": "2026-12-03T16:27:30Z",
+"UrlName": "2026-DON631",
+"ItemDefaultUrl": "/2026-DON631",
+"PublicationDateAndTime": "2026-12-03T16:03:26Z",
+"UseOverrideTitle": true,
+"Title": "Arboviral diseases (chikungunya, dengue, Zika) - Global",
+"OverrideTitle": "Arboviral diseases (chikungunya, dengue, Zika) - Global",
+"DonId": "2026-DON631"
+},
+{
+"LastModified": "2026-11-27T18:47:09Z",
+"UrlName": "2026-DON629",
+"ItemDefaultUrl": "/2026-DON629",
+"PublicationDateAndTime": "2026-11-24T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Influenza A(H5N1) - United States of America",
+"OverrideTitle": "Influenza A(H5N1) - United States of America",
+"DonId": "2026-DON629"
+},
+{
+"LastModified": "2026-11-23T15:56:38Z",
+"UrlName": "2026-DON628",
+"ItemDefaultUrl": "/2026-DON628",
+"PublicationDateAndTime": "2026-11-23T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
+"OverrideTitle": "Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
+"DonId": "2026-DON628"
+},
+{
+"LastModified": "2026-11-24T10:35:53Z",
+"UrlName": "2026-DON630",
+"ItemDefaultUrl": "/2026-DON630",
+"PublicationDateAndTime": "2026-11-20T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo, Kenya and Nigeria",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo, Kenya and Nigeria",
+"DonId": "2026-DON630"
+},
+{
+"LastModified": "2026-11-17T16:33:06Z",
+"UrlName": "2026-DON627",
+"ItemDefaultUrl": "/2026-DON627",
+"PublicationDateAndTime": "2026-11-17T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Chikungunya virus disease - Switzerland",
+"OverrideTitle": "Chikungunya virus disease - Switzerland",
+"DonId": "2026-DON627"
+},
+{
+"LastModified": "2026-11-17T15:43:30Z",
+"UrlName": "2026-DON626",
+"ItemDefaultUrl": "/2026-DON626",
+"PublicationDateAndTime": "2026-11-13T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Middle East respiratory syndrome (MERS) – Qatar",
+"OverrideTitle": "Middle East respiratory syndrome (MERS) – Qatar",
+"DonId": "2026-DON626"
+},
+{
+"LastModified": "2026-11-06T20:54:21Z",
+"UrlName": "2026-DON625",
+"ItemDefaultUrl": "/2026-DON625",
+"PublicationDateAndTime": "2026-11-06T20:42:12Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo, Kenya and Nigeria",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo, Kenya and Nigeria",
+"DonId": "2026-DON625"
+},
+{
+"LastModified": "2026-11-06T14:45:20Z",
+"UrlName": "2026-DON624",
+"ItemDefaultUrl": "/2026-DON624",
+"PublicationDateAndTime": "2026-11-06T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Yellow fever - WHO African Region",
+"OverrideTitle": "Yellow fever - WHO African Region",
+"DonId": "2026-DON624"
+},
+{
+"LastModified": "2026-11-24T10:36:23Z",
+"UrlName": "2026-DON623",
+"ItemDefaultUrl": "/2026-DON623",
+"PublicationDateAndTime": "2026-11-02T19:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Shamonda virus in human - France",
+"OverrideTitle": "Shamonda virus in human - France",
+"DonId": "2026-DON623"
+},
+{
+"LastModified": "2026-10-23T17:14:16Z",
+"UrlName": "2026-DON622",
+"ItemDefaultUrl": "/2026-DON622",
+"PublicationDateAndTime": "2026-10-23T15:03:45Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo, Kenya and Nigeria",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo, Kenya and Nigeria",
+"DonId": "2026-DON622"
+},
+{
+"LastModified": "2026-10-16T14:58:58Z",
+"UrlName": "middle-east-respiratory-syndrome-coronavirus---kingdom-of-saudi-arabia",
+"ItemDefaultUrl": "/middle-east-respiratory-syndrome-coronavirus---kingdom-of-saudi-arabia",
+"PublicationDateAndTime": "2026-10-15T16:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Middle East respiratory syndrome coronavirus - Kingdom of Saudi Arabia",
+"OverrideTitle": "Middle East respiratory syndrome coronavirus - Kingdom of Saudi Arabia",
+"DonId": "2026-DON618"
+},
+{
+"LastModified": "2026-10-13T09:22:55Z",
+"UrlName": "2026-DON620",
+"ItemDefaultUrl": "/2026-DON620",
+"PublicationDateAndTime": "2026-10-10T15:00:00Z",
+"UseOverrideTitle": false,
+"Title": "Pneumonia of undetermined etiology - the Russian Federation",
+"OverrideTitle": "",
+"DonId": "2026-DON620"
+},
+{
+"LastModified": "2026-10-08T16:16:01Z",
+"UrlName": "2026-DON619",
+"ItemDefaultUrl": "/2026-DON619",
+"PublicationDateAndTime": "2026-10-08T15:16:26Z",
+"UseOverrideTitle": false,
+"Title": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"OverrideTitle": "",
+"DonId": "2026-DON619"
+},
+{
+"LastModified": "2026-10-22T08:00:35Z",
+"UrlName": "2026-DON621",
+"ItemDefaultUrl": "/2026-DON621",
+"PublicationDateAndTime": "2026-09-25T15:16:26Z",
+"UseOverrideTitle": false,
+"Title": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"OverrideTitle": "",
+"DonId": "2026-DON621"
+},
+{
+"LastModified": "2026-09-10T08:52:27Z",
+"UrlName": "2026-DON617",
+"ItemDefaultUrl": "/2026-DON617",
+"PublicationDateAndTime": "2026-09-10T08:16:08Z",
+"UseOverrideTitle": false,
+"Title": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"OverrideTitle": "",
+"DonId": "2026-DON617"
+},
+{
+"LastModified": "2026-08-28T17:12:36Z",
+"UrlName": "2026-DON616",
+"ItemDefaultUrl": "/2026-DON616",
+"PublicationDateAndTime": "2026-08-28T15:28:00Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"DonId": "2026-DON616"
+},
+{
+"LastModified": "2026-08-14T16:58:15Z",
+"UrlName": "2026-DON615",
+"ItemDefaultUrl": "/2026-DON615",
+"PublicationDateAndTime": "2026-08-14T15:38:29Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"DonId": "2026-DON615"
+},
+{
+"LastModified": "2026-08-03T13:52:52Z",
+"UrlName": "2026-DON614",
+"ItemDefaultUrl": "/2026-DON614",
+"PublicationDateAndTime": "2026-08-01T10:13:28Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo",
+"DonId": "2026-DON614"
+},
+{
+"LastModified": "2026-07-17T17:17:38Z",
+"UrlName": "2026-DON613",
+"ItemDefaultUrl": "/2026-DON613",
+"PublicationDateAndTime": "2026-07-17T16:13:00Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo & Uganda",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo & Uganda",
+"DonId": "2026-DON613"
+},
+{
+"LastModified": "2026-07-03T15:32:15Z",
+"UrlName": "2026-DON612",
+"ItemDefaultUrl": "/2026-DON612",
+"PublicationDateAndTime": "2026-07-03T15:13:57Z",
+"UseOverrideTitle": true,
+"Title": "Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo & Uganda",
+"OverrideTitle": "Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo & Uganda",
+"DonId": "2026-DON612"
+},
+{
+"LastModified": "2026-07-09T15:10:49Z",
+"UrlName": "2026-DON611",
+"ItemDefaultUrl": "/2026-DON611",
+"PublicationDateAndTime": "2026-07-02T18:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Hantavirus outbreak linked to cruise ship travel, Multi-locations",
+"OverrideTitle": "Hantavirus outbreak linked to cruise ship travel, Multi-locations",
+"DonId": "2026-DON611"
+},
+{
+"LastModified": "2026-06-25T16:23:05Z",
+"UrlName": "2026-DON609",
+"ItemDefaultUrl": "/2026-DON609",
+"PublicationDateAndTime": "2026-06-25T18:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Nipah virus disease - India",
+"OverrideTitle": "Nipah virus disease - India",
+"DonId": "2026-DON609"
+},
+{
+"LastModified": "2026-06-24T16:28:45Z",
+"UrlName": "2026-DON610",
+"ItemDefaultUrl": "/2026-DON610",
+"PublicationDateAndTime": "2026-06-24T18:00:00Z",
+"UseOverrideTitle": true,
+"Title": "Yellow fever - Global",
+"OverrideTitle": "Yellow fever - Global",
+"DonId": "2026-DON610"
+}
+]
+}

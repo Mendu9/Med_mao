@@ -151,6 +151,9 @@ class ProtectedTargetError(VectorStoreError):
 #: The alias the promoted retrieval package is served through (``serving.alias`` in
 #: ``manifests/retrieval_package.manifest.json``; a test pins the two together).
 SERVED_ALIAS = "mao_retrieval"
+#: P08B B1.11 (MAO-CORPUS-V2@0.1.0): the alias the corpus-v2 package is served to the slice through. A second
+#: constant, not a set, so ``SERVED_ALIAS`` keeps naming the promoted (chat) package alone.
+SLICE_V2_ALIAS = "mao_retrieval_v2"
 #: The name markers of identity-addressed replays (``mao.rag.vector_topology``).
 IDENTITY_ADDRESSED_MARKERS: tuple[str, ...] = ("__dx_", "__hx_")
 #: The legacy incumbent (W7-R4), the full-rollback target; guarded only under MAO_LEGACY_READ_ONLY=1 (O3 option B).
@@ -163,6 +166,8 @@ def protected_name_reason(name: str) -> str | None:
 
     if name in {SERVED_ALIAS, qualify_collection(SERVED_ALIAS)}:
         return f"{name!r} is the served alias of the promoted retrieval package"
+    if name in {SLICE_V2_ALIAS, qualify_collection(SLICE_V2_ALIAS)}:
+        return f"{name!r} is the served alias of the corpus-v2 retrieval package"
     if any(marker in name for marker in IDENTITY_ADDRESSED_MARKERS):
         return f"{name!r} is an identity-addressed replay, written only by mao.rag.vector_topology"
     # O3 option B (opt-in): the legacy incumbent is the full-rollback target. Frozen only when the operator sets

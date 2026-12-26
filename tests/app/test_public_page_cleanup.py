@@ -17,7 +17,7 @@ from typing import Any
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from app import public_page
+from app import medical_updates, public_page
 from mao.safety.public_notice import EMERGENCY_NOTICE
 from tests.app.test_evidence_refusal_is_shown_as_a_refusal import _Recorder
 
@@ -54,11 +54,12 @@ def _text(node) -> str:
                      for e in getattr(node, kind))
 
 
-# --- 1 and the owner's decision: two tabs on the public page, the full app unchanged ---
+# --- 1 and the owner's decision: three tabs on the public page, the full app unchanged ---
 
-def test_the_public_page_has_two_tabs_and_the_full_app_keeps_all_five(page) -> None:
-    assert _labels(page(False)) == ["Chat", "Graph Explorer", "Patient Report", "System Health", "Eval Dashboard"]
-    assert _labels(page(True)) == ["Chat", public_page.RESULTS_TAB_LABEL]
+def test_the_public_page_has_three_tabs_and_the_full_app_keeps_all_six(page) -> None:
+    assert _labels(page(False)) == ["Chat", "Graph Explorer", "Patient Report", "System Health", "Eval Dashboard",
+                                     medical_updates.LABEL]
+    assert _labels(page(True)) == ["Chat", public_page.RESULTS_TAB_LABEL, medical_updates.LABEL]
 
 
 def test_the_public_page_draws_no_graph(page, monkeypatch) -> None:
@@ -75,7 +76,7 @@ def test_the_public_page_draws_no_graph(page, monkeypatch) -> None:
 def test_one_switch_brings_the_report_tab_back(page, monkeypatch) -> None:
     assert public_page.REPORT_TAB_ON_PUBLIC_PAGE is False
     monkeypatch.setattr(public_page, "REPORT_TAB_ON_PUBLIC_PAGE", True)
-    assert _labels(page(True)) == ["Chat", "Patient Report", public_page.RESULTS_TAB_LABEL]
+    assert _labels(page(True)) == ["Chat", "Patient Report", public_page.RESULTS_TAB_LABEL, medical_updates.LABEL]
 
 
 def test_no_label_of_the_removed_graph_tab_is_left() -> None:
@@ -528,7 +529,13 @@ def test_11_the_selected_tab_is_drawn_in_the_text_colour() -> None:
 def test_13_the_menu_offers_no_developer_items() -> None:
     lines = [line.strip() for line in (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8").splitlines()
              if line.strip() and not line.startswith("#")]
-    assert lines == ["[client]", 'toolbarMode = "minimal"']
+    assert lines == ["[client]", 'toolbarMode = "minimal"', "[server]", "maxUploadSize = 10"]
+
+
+def test_13_the_page_names_the_upload_limit_that_the_reader_has() -> None:
+    from mao.public_search import report_reader
+    config = (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8")
+    assert f"maxUploadSize = {report_reader.MAX_BYTES // 1_000_000}\n" in config.replace("\r\n", "\n")
 
 
 # --- Design points A to E (2026-12-24) ---

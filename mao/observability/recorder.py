@@ -22,7 +22,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any
 
-from mao.observability.run_event import EVENT_ATTRS, check_attrs, is_token
+from mao.observability.run_event import SCHEMA_ID, is_token
+from mao.observability.run_event_1_1 import check_event_attrs, vocabulary_for
 from mao.observability.writer import utc_now
 
 #: At most this many events are kept per request. A request that records more is not
@@ -41,9 +42,14 @@ class RecordedEvent:
 
 
 class RunRecorder:
-    """Collects validated events for one run. Thread-safe; never raises from :meth:`record`."""
+    """Collects validated events for one run. Thread-safe; never raises from :meth:`record`.
 
-    def __init__(self, *, kind: str = "request", max_events: int = MAX_EVENTS_PER_RUN) -> None:
+    ``schema`` is the id the run's header will carry. Only a Case-to-Evidence run passes 1.1.0.
+    """
+
+    def __init__(self, *, kind: str = "request", max_events: int = MAX_EVENTS_PER_RUN, schema: str = SCHEMA_ID) -> None:
+        self._vocabulary = vocabulary_for(schema)
+        self._schema = schema
         self._request = kind == "request"
         self._max = max_events
         self._events: list[RecordedEvent] = []
@@ -55,12 +61,12 @@ class RunRecorder:
         """Keep the event if it is valid RE-1; count it otherwise. Returns whether it was kept."""
         try:
             data = dict(attrs or {})
-            if event_type not in EVENT_ATTRS or event_type in ("run.started", "run.completed", "run.failed",
+            if event_type not in self._vocabulary or event_type in ("run.started", "run.completed", "run.failed",
                                                               "run.cancelled"):
                 raise ValueError("run lifecycle events are written by the run's owner, not recorded")
             if stage_id is not None and not is_token(stage_id):
                 raise ValueError("stage_id is a token")
-            check_attrs(event_type, data, request=self._request)
+            check_event_attrs(self._schema, event_type, data, request=self._request)
             event = RecordedEvent(type=event_type, attrs=data, stage_id=stage_id, ts=utc_now())
         except Exception:  # noqa: BLE001 - observation must never fail the observed work
             with self._lock:

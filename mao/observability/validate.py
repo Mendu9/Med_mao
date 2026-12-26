@@ -21,7 +21,6 @@ from mao.observability.run_event import (
     CODE_FIELDS,
     DEVICES,
     ENVIRONMENT_FIELDS,
-    EVENT_ATTRS,
     EVENT_FIELDS,
     EVENT_REQUIRED,
     HEADER_FIELDS,
@@ -36,13 +35,13 @@ from mao.observability.run_event import (
     _CONTRACT_REF,
     _HEX40,
     _PYTHON_VERSION,
-    check_attrs,
     check_string,
     is_ident1,
     is_rfc3339_utc,
     is_run_id,
     is_token,
 )
+from mao.observability.run_event_1_1 import check_event_attrs, is_new_event, vocabulary_for
 
 #: Kinds whose numbers are compared across runs; S1 requires their thread counts pinned.
 MEASURING_KINDS: frozenset[str] = frozenset({"benchmark", "experiment", "evaluation", "replay"})
@@ -51,6 +50,10 @@ MEASURING_KINDS: frozenset[str] = frozenset({"benchmark", "experiment", "evaluat
 def _require_token(value: object, where: str) -> None:
     if not is_token(value):
         raise RunEventError(f"{where}: {value!r} is not a token")
+
+
+def _withheld(value: object) -> str:
+    return "a value that is not repeated here"
 
 
 def validate_environment(environment: object, *, kind: str) -> None:
@@ -107,8 +110,7 @@ def validate_header(header: Mapping[str, Any]) -> RunHeader:
     unknown = sorted(str(k) for k in header if k not in HEADER_FIELDS)
     if unknown:
         raise RunEventError(f"the header carries {unknown}, which RE-1 does not define")
-    if header["schema"] != SCHEMA_ID:
-        raise RunEventError(f"schema must be {SCHEMA_ID!r}, got {header['schema']!r}")
+    vocabulary_for(header["schema"])            # refuses any id but 1.0.0 and 1.1.0
     if not is_run_id(header["run_id"]):
         raise RunEventError("run_id is 'run_' + a 26-char ULID or 32 lowercase hex")
     kind = header["kind"]
@@ -140,32 +142,43 @@ def validate_header(header: Mapping[str, Any]) -> RunHeader:
     return RunHeader.from_dict(header)
 
 
-def validate_event(event: Mapping[str, Any], *, run_id: str, expected_seq: int, kind: str) -> Event:
-    """Refuse an event that is not RE-1 or not the next one in its run; return it as an :class:`Event`."""
+def validate_event(event: Mapping[str, Any], *, run_id: str, expected_seq: int, kind: str,
+                   schema: str = SCHEMA_ID) -> Event:
+    """Refuse an event that is not RE-1 or not the next one in its run; return it as an :class:`Event`.
+
+    ``schema`` is the id in the run's header; without it the frozen 1.0.0 vocabulary applies.
+    """
     if not isinstance(event, Mapping):
         raise RunEventError(f"event {expected_seq}: an event is a JSON object")
     missing = [k for k in EVENT_REQUIRED if k not in event]
     if missing:
         raise RunEventError(f"event {expected_seq}: missing {missing}")
+    # One read: what is checked below is what is returned. A refusal of a 1.1.0 event repeats no value.
+    event = dict(event)
+    if isinstance(event.get("attrs"), Mapping):
+        event["attrs"] = dict(event["attrs"])
+    shown = _withheld if is_new_event(event["type"]) else repr
     unknown = sorted(str(k) for k in event if k not in EVENT_FIELDS)
     if unknown:
-        raise RunEventError(f"event {expected_seq}: carries {unknown}, which RE-1 does not define")
+        raise RunEventError(f"event {expected_seq}: carries {shown(unknown)}, which RE-1 does not define")
     if event["run_id"] != run_id:
-        raise RunEventError(f"event {expected_seq}: belongs to {event['run_id']!r}, not {run_id!r}")
+        raise RunEventError(f"event {expected_seq}: belongs to {shown(event['run_id'])}, not {run_id!r}")
     seq = event["seq"]
     if not isinstance(seq, int) or isinstance(seq, bool) or seq != expected_seq:
         raise RunEventError(
-            f"event seq {seq!r} where {expected_seq} was expected: seq starts at 1, strictly increasing, no gaps"
+            f"event seq {shown(seq)} where {expected_seq} was expected: seq starts at 1, strictly increasing, no gaps"
         )
     if not is_rfc3339_utc(event["ts"]):
         raise RunEventError(f"event {seq}: ts is RFC 3339 UTC")
     event_type = event["type"]
-    if event_type not in EVENT_ATTRS:
+    if event_type not in vocabulary_for(schema):
         raise RunEventError(f"event {seq}: {event_type!r} is not in the RE-1 vocabulary")
     if "stage_id" in event:
-        _require_token(event["stage_id"], f"event {seq}: stage_id")
+        if not is_token(event["stage_id"]):
+            raise RunEventError(f"event {seq}: stage_id: {shown(event['stage_id'])} is not a token")
         check_string(event["stage_id"], f"event {seq}: stage_id", request=kind == "request")
-    check_attrs(event_type, event.get("attrs") or {}, request=kind == "request", where=f"event {seq} ({event_type}).attrs")
+    check_event_attrs(schema, event_type, event.get("attrs") or {}, request=kind == "request",
+                      where=f"event {seq} ({event_type}).attrs")
     return Event.from_dict(event)
 
 
@@ -184,7 +197,8 @@ def validate_run(lines: Iterable[Mapping[str, Any]]) -> Run:
     header = validate_header(first)
     events: list[Event] = []
     for event in iterator:
-        events.append(validate_event(event, run_id=header.run_id, expected_seq=len(events) + 1, kind=header.kind))
+        events.append(validate_event(event, run_id=header.run_id, expected_seq=len(events) + 1, kind=header.kind,
+                                     schema=header.schema))
     check_event_order(events)
     return Run(header=header, events=tuple(events))
 

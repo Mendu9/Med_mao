@@ -190,3 +190,20 @@ class TestTheIngestionRouteRefusesProtectedTargets:
         _configure(monkeypatch, "mao_retrieval")
         response = client.post("/ingest/pubmed", json={}, headers={"X-MAO-Ingest-Key": "wrong"})
         assert response.status_code == 401 and ran == []
+
+
+class TestCorpusV2AliasGuard:
+    """P08B B1.11: the corpus-v2 slice alias is protected like the promoted one (a second constant)."""
+
+    def test_v2_alias_constant(self) -> None:
+        assert vector_store.SLICE_V2_ALIAS == "mao_retrieval_v2"
+        assert vector_store.SERVED_ALIAS == "mao_retrieval"
+
+    @pytest.mark.parametrize("name", ["mao_retrieval_v2"])
+    def test_v2_alias_is_protected_by_name(self, name: str) -> None:
+        assert vector_store.protected_name_reason(name) is not None
+
+    def test_v2_alias_is_protected_workspace_qualified(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from mao.core.workspace import qualify_collection
+
+        assert vector_store.protected_name_reason(qualify_collection("mao_retrieval_v2")) is not None
