@@ -74,7 +74,7 @@ not on the public demo, because its answers did not reach the release bar.
 readers each judged the same 200 shown studies, drawn at random: 83% and 82% said something about the question, and 4 of
 the 200 were about the wrong group of people. So about one shown study in six does not help with the question. After this
 test only rules for refusals and emergencies were changed; the 301 other test questions still show the same studies, except
-one. Version 1.2.1 searches in the same way. It also leaves out studies that were retracted and then published
+one. Versions 1.2.1 and 1.2.2 search in the same way. They also leave out studies that were retracted and then published
 again, and two more library articles.
 
 **An earlier version, on its release tests.** Two tests ran on 2026-12-19, each on 50 new questions, and **both failed on
@@ -169,10 +169,10 @@ tests (`.github/workflows/tests.yml`).
 **Test counts.** Python 3.12 on Linux with the locked packages (`requirements.lock.txt`); on other systems or versions
 some tests can fail.
 
-- **This repository,** run in full on 2026-12-26: 58,677 passed, 0 failed, 62 skipped and 75 expected failures. Most
-  of the expected failures are PDF tests: PDF uploads are switched off in this release. A few are known gaps in removing
+- **This repository,** version 1.2.1, run in full on 2026-12-26: 58,677 passed, 0 failed, 62 skipped and 75 expected
+  failures. Most of the expected failures are PDF tests: PDF uploads are switched off in this release. A few are known gaps in removing
   personal details.
-- **The private repository,** at commit cc9be28c, with every file and test: 68,293 passed, 0 failed, 88 skipped and
+- **The private repository,** version 1.2.1 (commit cc9be28c), with every file and test: 68,293 passed, 0 failed, 88 skipped and
   79 expected failures.
 
 ## Limits

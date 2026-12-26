@@ -48,8 +48,6 @@ SOURCES = (
     "- **ClinicalTrials.gov**: source ClinicalTrials.gov, a database of the United States Government, "
     "[clinicaltrials.gov](https://clinicaltrials.gov/).")
 
-_PART_KEY = "updates_part"
-
 
 def _plain(text: str) -> str:
     """*text* so that Markdown shows it and does nothing with it. The invisible joiner keeps `:name:` from turning into an
@@ -83,7 +81,7 @@ def _entry(item: updates.Item) -> str:
     return "  \n".join(lines)
 
 
-def _notices(feeds: list[updates.Feed]) -> None:
+def _notices(feeds: list[updates.Feed], name: str) -> None:
     """When the sources were last read, and which of them are missing or old."""
     checked = [updates.state(feed).checked for feed in feeds if updates.state(feed).checked]
     if checked:
@@ -91,7 +89,7 @@ def _notices(feeds: list[updates.Feed]) -> None:
     asked = updates.running()
     if any(feed.key in asked for feed in feeds):
         st.caption(UPDATING)
-        st.button(LOOK_AGAIN, key="updates_again")
+        st.button(LOOK_AGAIN, key=f"updates_{name}_again")
     for feed in feeds:
         state = updates.state(feed)
         if feed.key in asked:
@@ -102,20 +100,54 @@ def _notices(feeds: list[updates.Feed]) -> None:
             st.warning(f"{feed.name}: last checked {_day(state.checked)}, {state.checked:%H:%M} UTC. The list may be out of date.")
 
 
-def _chosen(found: list[updates.Item], trials: bool) -> list[updates.Item]:
-    """The filters, and the entries that fit them."""
+def _select(column, label: str, options: list[str], key: str) -> str:
+    """A filter whose choice we keep ourselves. `st.rerun()` after an answer in the chat ends a run before this tab is drawn;
+    Streamlit (1.40) then forgets the filter, while the browser goes on showing the old choice."""
+    kept = f"{key}_kept"
+    before = st.session_state.get(key, st.session_state.get(kept))
+    st.session_state[key] = before if before in options else options[0]
+    st.session_state[kept] = column.selectbox(label, options, key=key)
+    return st.session_state[kept]
+
+
+def _chosen(found: list[updates.Item], name: str) -> tuple[list[updates.Item], tuple[str, ...]]:
+    """The entries that fit the filters of the list *name*, and what is chosen in them."""
     columns = st.expander(FILTERS).columns(3)  # folded: on a phone they would fill the first screen
-    if trials:
-        country = columns[0].selectbox("Country", [ALL, *sorted({c for i in found for c in i.countries})], key="updates_country")
-        found = [i for i in found if country in (ALL, *i.countries)]
+    if name == "trials":
+        first = _select(columns[0], "Country", [ALL, *sorted({c for i in found for c in i.countries})], "updates_trials_country")
+        found = [i for i in found if first in (ALL, *i.countries)]
     else:
-        source = columns[0].selectbox("Source", [ALL, *dict.fromkeys(f.source for f in updates.FEEDS if f.key != "trials")],
-                                      key="updates_source")
-        found = [i for i in found if source in (ALL, i.source)]
-    topic = columns[1].selectbox("Topic", [ALL, *updates.TOPICS], key="updates_topic")
-    days = SINCE[columns[2].selectbox("Date", list(SINCE), key="updates_since")]
-    since = updates._now() - timedelta(days=days) if days else None
-    return [i for i in found if topic in (ALL, *i.topics) and (since is None or i.latest >= since)]
+        first = _select(columns[0], "Source", [ALL, *dict.fromkeys(f.source for f in updates.FEEDS if f.key != "trials")],
+                        "updates_news_source")
+        found = [i for i in found if first in (ALL, i.source)]
+    topic = _select(columns[1], "Topic", [ALL, *updates.TOPICS], f"updates_{name}_topic")
+    date_ = _select(columns[2], "Date", list(SINCE), f"updates_{name}_since")
+    since = updates._now() - timedelta(days=SINCE[date_]) if SINCE[date_] else None
+    return [i for i in found if topic in (ALL, *i.topics) and (since is None or i.latest >= since)], (first, topic, date_)
+
+
+def _render_list(name: str) -> None:
+    """One list, "news" or "trials", with its own filters and its own count of "Show more"."""
+    trials = name == "trials"
+    feeds = [feed for feed in updates.FEEDS if (feed.key == "trials") == trials]
+    if trials:
+        st.caption(TRIALS_NOTE)
+    _notices(feeds, name)
+    if trials:
+        data_date = updates.state(feeds[0]).data_date
+        st.caption(f"ClinicalTrials.gov processed this data on {_day(data_date)}." if data_date else
+                   "ClinicalTrials.gov did not say when it processed this data.")
+    found, filters = _chosen([item for item in updates.items() if (item.source == "ClinicalTrials.gov") == trials], name)
+    part_key = f"updates_{name}_part"
+    counted_for, parts = st.session_state.get(part_key, (filters, 1))
+    if counted_for != filters:
+        parts = 1  # another choice starts again at the top
+    for item in found[:parts * PART]:
+        st.markdown(_entry(item))
+    if not found:
+        st.info(NOTHING)
+    if len(found) > parts * PART:
+        st.button(MORE, key=f"updates_{name}_more", on_click=lambda: st.session_state.update({part_key: (filters, parts + 1)}))
 
 
 @st.fragment
@@ -132,23 +164,10 @@ def render() -> None:
         st.info(LOADING)
         st.button(LOOK_AGAIN, key="updates_again")
         return
-    trials = st.radio("Show", [NEWS, TRIALS], horizontal=True, key="updates_view", label_visibility="collapsed") == TRIALS
-    feeds = [feed for feed in updates.FEEDS if (feed.key == "trials") == trials]
-    if trials:
-        st.caption(TRIALS_NOTE)
-    _notices(feeds)
-    if trials:
-        data_date = updates.state(feeds[0]).data_date
-        st.caption(f"ClinicalTrials.gov processed this data on {_day(data_date)}." if data_date else
-                   "ClinicalTrials.gov did not say when it processed this data.")
-    found = _chosen([item for item in updates.items() if (item.source == "ClinicalTrials.gov") == trials], trials)
-    shown = st.session_state.get(_PART_KEY, 1) * PART
-    for item in found[:shown]:
-        st.markdown(_entry(item))
-    if not found:
-        st.info(NOTHING)
-    if len(found) > shown:
-        st.button(MORE, key="updates_more", on_click=lambda: st.session_state.update({_PART_KEY: shown // PART + 1}))
+    # Tabs, not a radio button: each list is drawn under its own name, so the choice and the list cannot disagree.
+    for tab, name in zip(st.tabs([NEWS, TRIALS]), ("news", "trials"), strict=True):
+        with tab:
+            _render_list(name)
     if updates.state(updates.HISTORY).items:
         st.caption(OLDER)
     with st.expander(ABOUT_SOURCES):

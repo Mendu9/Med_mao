@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from app import medical_updates
 from app.dashboard.spec import VIEWS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,7 +31,8 @@ def _section_picker(at):
 def test_one_app_keeps_its_tabs_and_shows_every_section_in_the_eval_tab(monkeypatch):
     at = _app(monkeypatch)
     assert not at.exception
-    assert [t.label for t in at.tabs] == TABS
+    lists = (medical_updates.NEWS, medical_updates.TRIALS)  # tabs inside the last tab
+    assert [t.label for t in at.tabs if t.label not in lists] == TABS
     assert at.title[0].value == "Med MAO"
     picker = _section_picker(at)
     assert list(picker.options) == list(VIEWS)

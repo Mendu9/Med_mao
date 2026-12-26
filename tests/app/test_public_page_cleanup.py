@@ -44,8 +44,13 @@ def page(monkeypatch: pytest.MonkeyPatch):
     return run
 
 
+def _page_tabs(at: AppTest) -> list:
+    """The tabs of the page, without the two lists inside Medical updates."""
+    return [t for t in at.tabs if t.label not in (medical_updates.NEWS, medical_updates.TRIALS)]
+
+
 def _labels(at: AppTest) -> list[str]:
-    return [t.label for t in at.tabs]
+    return [t.label for t in _page_tabs(at)]
 
 
 def _text(node) -> str:
@@ -176,7 +181,7 @@ def test_the_full_app_keeps_the_section_picker(page) -> None:
 
 def test_each_public_tab_opens_with_the_emergency_notice_and_shows_it_once(page) -> None:
     at = page(True)
-    for tab in at.tabs:
+    for tab in _page_tabs(at):
         assert tab.warning[0].value == EMERGENCY_NOTICE, tab.label
         assert _text(tab).count("Not for emergencies") == 1, tab.label
 

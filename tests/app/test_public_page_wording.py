@@ -9,7 +9,7 @@ import pytest
 import requests
 from streamlit.testing.v1 import AppTest
 
-from app import public_page
+from app import medical_updates, public_page
 from app.public_page import SERVICE_ERROR
 from mao.public_search.display import TREATMENT
 from mao.safety.public_notice import EMERGENCY_NOTICE
@@ -40,10 +40,15 @@ def _text(node) -> str:
                      for e in getattr(node, kind))
 
 
+def _page_tabs(at: AppTest) -> list:
+    """The tabs of the page, without the two lists inside Medical updates."""
+    return [t for t in at.tabs if t.label not in (medical_updates.NEWS, medical_updates.TRIALS)]
+
+
 def test_every_public_tab_has_the_emergency_notice_and_the_treatment_line(page) -> None:
     at = page()
     assert public_page.PRIVACY_NOTICE in [c.value for c in at.caption], "above the tabs, so on every one"
-    for tab in at.tabs:
+    for tab in _page_tabs(at):
         assert tab.warning[0].value == EMERGENCY_NOTICE, tab.label
         assert TREATMENT in _text(tab), tab.label
 
@@ -90,7 +95,7 @@ def test_the_results_tab_has_a_plain_name_and_dates_both_sets(page) -> None:
 def test_headings_never_skip_a_level(page) -> None:
     """The page title is level 1, so a tab starts at level 2."""
     for public in (False, True):
-        for tab in page(public).tabs:
+        for tab in _page_tabs(page(public)):
             levels = []
             for e in tab:
                 if e.type in ("title", "header", "subheader", "heading"):

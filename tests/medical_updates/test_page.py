@@ -5,6 +5,7 @@ import importlib
 import subprocess
 import sys
 import time
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -61,8 +62,15 @@ def on(app: AppTest, monkeypatch: pytest.MonkeyPatch) -> AppTest:
     return app
 
 
-def _shown(at: AppTest) -> str:
+def _list(at: AppTest, name: str = page.NEWS):
+    """One of the two lists: each is a tab of its own inside the tab."""
     assert not at.exception, [e.message for e in at.exception]
+    return next(tab for tab in at.tabs if tab.label == name)
+
+
+def _shown(at) -> str:
+    if isinstance(at, AppTest):
+        assert not at.exception, [e.message for e in at.exception]
     return "\n".join(str(e.value) for kind in (at.markdown, at.caption, at.info, at.warning) for e in kind)
 
 
@@ -82,9 +90,7 @@ def test_switched_off_there_is_no_tab_and_no_source_is_asked(app: AppTest, monke
 
 
 def test_on_the_news_is_shown_with_source_kind_dates_and_link(on: AppTest) -> None:
-    at = on.run()
-    assert at.tabs[-1].label == page.LABEL
-    shown = _shown(at)
+    shown = _shown(_list(on.run()))
     assert "[Title 1](https://www.who.int/news/item/1)" in shown
     assert "WHO · Statement · Published 25 Dec 2026" in shown
     assert "Last checked 26 Dec 2026, 12:00 UTC" in shown
@@ -92,8 +98,7 @@ def test_on_the_news_is_shown_with_source_kind_dates_and_link(on: AppTest) -> No
 
 
 def test_trials_have_their_own_view_with_status_dates_and_countries(on: AppTest) -> None:
-    at = on.run().radio(key="updates_view").set_value(page.TRIALS).run()
-    shown = _shown(at)
+    shown = _shown(_list(on.run(), page.TRIALS))
     assert "A stroke trial" in shown and "Title 1" not in shown
     assert ("ClinicalTrials.gov · Changed trial · Recruiting · Trial start 2025-07 · First posted 23 Dec 2026 · "
             "Last changed 24 Dec 2026 · France, Germany, Italy and 2 more") in shown
@@ -102,21 +107,21 @@ def test_trials_have_their_own_view_with_status_dates_and_countries(on: AppTest)
 
 def test_the_filters(on: AppTest) -> None:
     at = on.run()
-    at = at.selectbox(key="updates_source").set_value("ECDC").run()
+    at = at.selectbox(key="updates_news_source").set_value("ECDC").run()
     assert "Flu in Europe" in _shown(at) and "Title 1" not in _shown(at)
-    at = at.selectbox(key="updates_topic").set_value("Infections").run()
+    at = at.selectbox(key="updates_news_topic").set_value("Infections").run()
     assert page.NOTHING in _shown(at)
-    at = at.selectbox(key="updates_source").set_value(page.ALL).run()
+    at = at.selectbox(key="updates_news_source").set_value(page.ALL).run()
     assert "Title 1" in _shown(at) and "Flu in Europe" not in _shown(at)
-    at = at.selectbox(key="updates_since").set_value("Last 7 days").run()
+    at = at.selectbox(key="updates_news_since").set_value("Last 7 days").run()
     assert "Old one" not in _shown(at) and "Title 1" in _shown(at)
 
 
 def test_the_country_filter_is_only_for_trials(on: AppTest) -> None:
     at = on.run()
-    assert "updates_country" not in [s.key for s in at.selectbox]
-    at = at.radio(key="updates_view").set_value(page.TRIALS).run()
-    assert at.selectbox(key="updates_country").options == [page.ALL, *sorted(TRIAL.countries)]
+    assert [s.label for s in _list(at).selectbox] == ["Source", "Topic", "Date"]
+    assert [s.label for s in _list(at, page.TRIALS).selectbox] == ["Country", "Topic", "Date"]
+    assert at.selectbox(key="updates_trials_country").options == [page.ALL, *sorted(TRIAL.countries)]
 
 
 def test_long_lists_come_in_parts(on: AppTest) -> None:
@@ -124,7 +129,50 @@ def test_long_lists_come_in_parts(on: AppTest) -> None:
     _put("ecdc_news")
     at = on.run()
     assert _shown(at).count("Entry number") == page.PART
-    assert _shown(at.button(key="updates_more").click().run()).count("Entry number") == 2 * page.PART
+    assert _shown(at.button(key="updates_news_more").click().run()).count("Entry number") == 2 * page.PART
+
+
+def _many(on: AppTest) -> None:
+    _put("ecdc_news")
+    topics = ("Infections", "Cancer")
+    _put("who_news", *(_item(n, title=f"Entry number {n:03}", topics=(topics[n % 2],)) for n in range(1, 120)))
+    _put("trials", *(replace(TRIAL, id=f"NCT{n}", title=f"Trial number {n:03}") for n in range(1, 60)))
+
+
+def test_show_more_counts_for_one_list_and_starts_again_when_a_filter_of_that_list_changes(on: AppTest) -> None:
+    _many(on)
+    at = on.run().button(key="updates_news_more").click().run()
+    assert _shown(at).count("Entry number") == 2 * page.PART and _shown(at).count("Trial number") == page.PART
+    at = at.selectbox(key="updates_trials_topic").set_value("Brain and nerves").run()
+    assert _shown(at).count("Entry number") == 2 * page.PART
+    at = at.selectbox(key="updates_news_topic").set_value("Cancer").run()
+    assert _shown(at).count("Entry number") == page.PART
+
+
+def test_filters_and_counts_outlive_a_run_that_ends_before_the_tab_is_drawn(on: AppTest) -> None:
+    """`st.rerun()` after an answer in the chat ends the run early, and Streamlit then forgets the widgets it did not draw."""
+    _many(on)
+    script = ("import streamlit as st\nfrom app import medical_updates\n"
+              "if not st.session_state.get('ends_early'):\n    medical_updates.render()\n")
+    at = AppTest.from_string(script, default_timeout=30).run()
+    chosen = {"updates_news_source": "WHO", "updates_news_topic": "Cancer", "updates_news_since": "Last 12 months",
+              "updates_trials_country": "France", "updates_trials_topic": "Brain and nerves", "updates_trials_since": "Last 90 days"}
+    for key, value in chosen.items():
+        at.selectbox(key=key).set_value(value)
+    at.run().button(key="updates_news_more").click().run()
+    at.session_state["ends_early"] = True
+    assert not at.run().selectbox
+    at.session_state["ends_early"] = False
+    at.run()
+    assert {key: at.selectbox(key=key).value for key in chosen} == chosen
+    assert _shown(at).count("Entry number") == 2 * page.PART
+
+
+def test_a_kept_country_that_no_trial_has_any_more_is_dropped(on: AppTest) -> None:
+    at = on.run().selectbox(key="updates_trials_country").set_value("Spain").run()
+    _put("trials", replace(TRIAL, countries=("France",)))
+    at = at.run()
+    assert at.selectbox(key="updates_trials_country").value == page.ALL and "A stroke trial" in _shown(at)
 
 
 HOSTILE = ("<script>alert(1)</script> ![x](https://evil.example/p.png) [a](https://evil.example) **b** `c` $d$ "
@@ -152,7 +200,7 @@ def test_older_entries_are_in_the_same_list_and_the_date_filter(on: AppTest) -> 
     _put(updates.HISTORY.key, _item(200, title="From June", **ecdc), _item(500, title="Long ago", **ecdc))
     at = on.run()
     assert "From June" in _shown(at) and "Long ago" in _shown(at) and page.OLDER in _shown(at)
-    at = at.selectbox(key="updates_since").set_value("Last 12 months").run()
+    at = at.selectbox(key="updates_news_since").set_value("Last 12 months").run()
     assert "From June" in _shown(at) and "Long ago" not in _shown(at)
 
 
@@ -182,7 +230,7 @@ def test_after_a_quiet_day_one_line_says_the_lists_are_being_updated(on: AppTest
     _put("who_news", _item(1), checked=NOW - timedelta(hours=30))
     monkeypatch.setattr(updates, "running", lambda: frozenset(FEEDS))
     at = on.run()
-    assert "Title 1" in _shown(at) and _shown(at).count(page.UPDATING) == 1
+    assert "Title 1" in _shown(at) and _shown(_list(at)).count(page.UPDATING) == 1
     assert not [w for w in at.warning if "last checked" in w.value]
 
 
