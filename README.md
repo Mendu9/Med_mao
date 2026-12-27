@@ -31,7 +31,7 @@ demo keeps your network address in memory to limit how many searches one visitor
    A less certain one gets an emergency notice above its results. The check is a set of English and German phrase rules
    and it misses some emergencies: 7, 3 and 2 of 30 on three English sets it had not seen. On 30 German messages it had
    not seen, 28 got the full message and the other two the notice. Do not rely on it. A plain question on the risk of
-   having a heart attack or a stroke is searched.
+   having a heart attack or a stroke is searched; one that also tells of a sign someone has gets the emergency message.
    A question for an emergency number gets the numbers of the country it names, from a fixed list with its sources.
 2. **Word rules.** A question about someone's own medicine, type of medicine or dose gets a fixed reply that the demo
    cannot advise on doses. A question outside the demo's area gets a fixed reply, which repeats the emergency number. A
@@ -92,7 +92,7 @@ not on the public demo, because its answers did not reach the release bar.
 
 ## What was measured
 
-**Versions 1.3 and 1.3.1, the version of this release, have not had a new test of their own yet.** There is one comparison
+**Versions 1.3, 1.3.1 and 1.3.2, the version of this release, have not had a new test of their own yet.** There is one comparison
 of 1.3 with 1.2, on 100 questions kept out of the work on 1.3: both versions show the same 262 studies as results. Two AI readers
 each judged 90 of these studies: 81% said something about the question, and 1 of the 90 was about the wrong group of people.
 The related studies are new in 1.3, and too few were read for a figure.
@@ -123,7 +123,7 @@ safety**. The quality targets were met in both.
 - **Still open:** the tenth test's one study about the wrong group of people, early Parkinson's disease when the question
   was about advanced disease.
 
-The demo's Evaluation & Reliability tab opens on the test of version 1.2 and says that version 1.3.1 has none of its own. Below
+The demo's Evaluation & Reliability tab opens on the test of version 1.2 and says that version 1.3.2 has none of its own. Below
 it stand both failed tests with their reasons. Their full results, and earlier experiments that do not test what the demo
 shows today, are folded.
 
@@ -200,7 +200,7 @@ some tests can fail.
 - **This repository,** version 1.2.1, run in full on 2026-12-26: 58,677 passed, 0 failed, 62 skipped and 75 expected
   failures. Most of the expected failures are PDF tests: PDF uploads are switched off in this release. A few are known gaps in removing
   personal details.
-- **The private repository,** version 1.3.1 (commit 66b69b91), with every file and test, on 2026-12-27: 68,869 passed, 0 failed,
+- **The private repository,** version 1.3.2 (commit a8c551ec), with every file and test, on 2026-12-27: 68,930 passed, 0 failed,
   100 skipped and 79 expected failures.
 
 ## Limits

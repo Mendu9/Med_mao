@@ -14,7 +14,7 @@ ISSUES_URL = "https://github.com/Mendu9/Med_mao/issues"
 
 RESULTS_TAB_LABEL = "Evaluation & Reliability"
 #: The version of this build. A release sets it; the results tab says whether that version has a test of its own.
-VERSION = "1.3.1"
+VERSION = "1.3.2"
 
 #: The public page shows Chat, Evaluation & Reliability and Medical updates (OPEN_ISSUES A33, 2026-12-24 and 26). No graph tab there:
 #: graph search was rejected, and its result stays in Evaluation & Reliability. The Patient Report tab is hidden there until PDF

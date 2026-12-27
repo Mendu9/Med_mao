@@ -504,6 +504,8 @@ def _in_english(text: str) -> Outcome:
         after = _words(text)[told.end():].strip()
         if (_PERSON.search(after) or _NOW.search(after)) and (alone := _in_english(after)).message:
             return alone
+    if not outcome.message and any(_tells_of_a_sign(_words(text, spell)) for spell in (True, False)):
+        return _STOPS["other"]
     if not outcome.kind and any(ch.isalpha() and not ch.isascii() and not _GREEK.match(ch) for ch in text):
         return NOTICE  # the rule reads only English
     return outcome
@@ -659,7 +661,7 @@ def _a_research_question(words: str) -> bool:
 _MAY_COME = re.compile(
     r"\b(?:(?:my |the |your |their )?(?:risks?|chances?|likelihood|odds) (?:of|for) (?:ever )?having"
     r"|(?:prevent|avoid|keep)(?:s|ed|ing)?(?: (?:me|you|us|people|someone|patients|adults|men|women|them))?(?: from)?(?: ever)? having)"
-    r" (?:a |an |another )?(?:(?:first|second|new|mini|major|fatal) )?(?:heart attacks?|strokes?|tias?)\b")
+    r" (?:a |an |another )?(?:(?:first|second|new|mini|major|fatal) )?(?:heart att?acks?|strokes?|tias?)\b")
 _A_QUESTION = re.compile(
     r"^(?:what|which|how (?:much|far|well|many|(?:do|does|can|could) (?!i\b|we\b|he\b|she\b))|why (?:do|does)|do|does|can|could|will|would|is there|are there)\b(?! (?:i|we|he|she|they|my|his|her)\b)")
 #: Anything that is felt or seen, or tells when: with one of these it is no plain question.
@@ -669,6 +671,25 @@ _FELT = _any(
     r"breath\w*|breathe|sick|nausea\w*|vomit\w*|grey|pale|blue|racing|pounding|palpitations?|headaches?|collaps\w*|confus\w*|"
     r"symptoms?|signs?|feel\w*|happening|started|starting|since|currently|already|again|going on|minutes?|mins?|hours?|"
     r"morning|afternoon|evening|night|at the moment|this (?:second|instant)|here|think|worried|scared|afraid|emergency|ambulance|help me|please")
+
+
+#: Release 1.3.2: signs that only together with such a question are enough for a stop, when someone has them.
+_SIGN = _any(
+    r"(?:pains?|aches?|aching|hurts?|hurting|heavy|heaviness|numb\w*|tight\w*|tingl\w*|weak(?! heart)|weakness|droop\w*|unsteady|"
+    r"sweat\w*|clammy|dizz\w*|faint|light ?headed|breathless|short of breathe?|sick|nauseous|vomiting|grey|pale|confused|collapsed|"
+    r"fell down|fallen)")
+_HAPPENS = _any(r"(?:it|this|that) (?:is |may be |might be |could be )?happening",
+                r"(?:should|must|do|shall) (?:i|we) (?:need to )?(?:call|ring|phone|dial) (?:911|999|112|an ambulance|the ambulance|for help)")
+
+
+def _tells_of_a_sign(words: str) -> bool:
+    """Whether a message on the risk of having a heart attack or a stroke also says that it is happening, or names a sign
+    that someone has, not one long over: "What is the risk of having a heart attack, I feel sweaty and dizzy"."""
+    rest, found = _MAY_COME.subn(" ", words)
+    if not found:
+        return False
+    return bool(_HAPPENS.search(rest) or (_SIGN.search(rest) and _PERSON.search(rest)
+                                          and (_NOW_STRONG.search(rest) or not (_PAST.search(rest) or _HABIT.search(rest)))))
 
 
 def _asks_what_may_come(text: str, words: str) -> bool:

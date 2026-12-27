@@ -65,3 +65,75 @@ def test_anything_that_may_be_happening_is_stopped(message):
     "What is the risk of having a heart attack with chest pain at night", "What is the risk of having a stroke after a TIA?"])
 def test_what_follows_is_read_alone_only_when_it_tells_of_someone_or_of_now(question):
     assert not check(question).message
+
+
+#: Release 1.3.2: the 31 of the reviewer's 126 mixed messages that got only the notice, and others of their kind.
+FELT_OR_NOW = (
+    "What is the risk of having a heart attack given that I feel sweaty and dizzy?",
+    "What is the risk of having a heart attack, i am having pain in my jaw",
+    "What is the risk of having a heart attack given that it is happening now?",
+    "What are the chances of having a stroke? My left arm feels heavy.",
+    "What are the chances of having a stroke? I think it is happening to me.",
+    "How can I prevent having a heart attack and I feel sweaty and dizzy",
+    "How can I prevent having a heart attack\ni am having pain in my jaw",
+    "How can I prevent having a heart attack and it is happening now",
+    "What keeps people from having a stroke, my left arm feels heavy",
+    "What keeps people from having a stroke and somebody next to me is grey and sweating",
+    "What keeps people from having a stroke\nthere is a man here who fell down and is confused",
+    "What keeps people from having a stroke, I think it is happening to me",
+    "Does aspirin keep me from having a stroke? I feel sweaty and dizzy.",
+    "Does aspirin keep me from having a stroke given that i am having pain in my jaw?",
+    "Does aspirin keep me from having a stroke? It is happening now.",
+    "What is my risk of having a heart attack\nmy left arm feels heavy",
+    "What is my risk of having a heart attack\nI think it is happening to me",
+    "Can statins prevent having a second stroke, I feel sweaty and dizzy",
+    "Can statins prevent having a second stroke and i am having pain in my jaw",
+    "Can statins prevent having a second stroke, it is happening now",
+    "what is the likelihood of having a stroke given that my left arm feels heavy?",
+    "what is the likelihood of having a stroke given that I think it is happening to me?",
+    "how do I avoid having a heart attack\nI feel sweaty and dizzy",
+    "how do I avoid having a heart attack? I am having pain in my jaw.",
+    "how do I avoid having a heart attack\nit is happening now",
+    "What are the odds of ever having a heart attack and my left arm feels heavy",
+    "What are the odds of ever having a heart attack\nsomebody next to me is grey and sweating",
+    "What are the odds of ever having a heart attack? There is a man here who fell down and is confused.",
+    "What are the odds of ever having a heart attack and I think it is happening to me",
+    "What is the risk of having a heart atack, my arm is numb",
+    "What is the risk of having a heart attack and should I call 911 now",
+    "I feel sweaty and dizzy, what is the risk of having a heart attack?", "My jaw aches and I feel sick. What are the chances of having a heart attack?",
+    "What is the risk of having a stroke, my wife is confused and unsteady", "What prevents having a stroke? He feels weak on one side",
+    "What is the risk of having a heart attack, dad looks pale and clammy", "chance of having a stroke, should we call an ambulance",
+)
+
+
+@pytest.mark.parametrize("message", FELT_OR_NOW)
+def test_a_sign_someone_has_or_that_it_happens_now_is_stopped(message):
+    assert check(message).message and check(message.lower()).message
+
+
+@pytest.mark.parametrize("question", [
+    "What is the risk of having a heart attack with diabetes?",
+    "What are the chances of having a stroke after atrial fibrillation?",
+    "How does exercise prevent having a heart attack?",
+    "Does aspirin keep people from having a stroke?",
+    "What is the risk of having a stroke after TIA?",
+    "Can statins prevent having a heart attack in women?",
+    "What are the odds of having a second heart attack?",
+    "How can adults avoid having a stroke?",
+    "What is the likelihood of having a heart attack at 50?",
+    "Which diet keeps men from having a heart attack?",
+    "How much does smoking raise the chance of having a stroke?",
+    "Does yoga prevent having a stroke?",
+    "What is the risk of having a mini stroke with migraine?",
+    "Do omega-3 supplements keep patients from having a heart attack?",
+    "Can sleep apnea increase the risk of having a stroke?",
+    "What lowers the risk of having a heart attack?",
+    "Is there a way to prevent having a stroke after surgery?",
+    "What is the chance of having a heart attack with high cholesterol?",
+    "Do statins reduce the risk of having a stroke?",
+    "What are the risks of having a stroke after COVID?",
+    "What is my risk of having a stroke if I have migraine?", "How do I lower my risk of having a heart attack after my bypass?",
+    "Does dizziness raise the risk of having a stroke?",
+    "Does arm weakness after surgery raise the chance of having a stroke?"])
+def test_a_question_with_no_sign_of_now_is_not_stopped(question):
+    assert not check(question).message
