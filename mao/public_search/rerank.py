@@ -56,6 +56,10 @@ THREADS = 2
 #: most `pubmed.MAX_STUDIES` (the cross-encoder's raw logit), calibrated on the dev benchmark (TUNING.md).
 LOW_FLOOR = 1.5
 HIGH_FLOOR = 12.0
+#: A library passage is shown only if it reaches this score against the question (senior reviewer's ruling, 2026-12-27):
+#: chosen on 38 passages read by two blind readers (73% bear on the question), then tested on 91 others (83%; 7 of the
+#: 16 good ones were lost). The closeness of the embeddings had no such floor.
+PASSAGE_FLOOR = 6.9
 #: Fewer studies than this start the second search (C2 rulings, 2026-12-24, point 1).
 FEW = 3
 #: One rerank at a time; at most this many questions wait behind it, and a further one is refused as busy at once.
@@ -230,6 +234,18 @@ def _ranked(question: str, studies: Sequence[pubmed.Study], most: int) -> tuple[
     if not _finite(ranked):  # review LOW-1: NaN passes no floor test
         raise RerankUnavailable("the scorer failed")
     return ranked, used
+
+
+def fitting(question: str, passages: Sequence[str]) -> list[bool]:
+    """Whether each library passage reaches `PASSAGE_FLOOR`, scored in this question's own turn, under the same bounds as
+    the studies. `RerankUnavailable` when that cannot be told: the caller then shows none."""
+    if not passages:
+        return []
+    with _my_turn():
+        scores = _score(question, passages)
+    if not all(math.isfinite(score) for score in scores):
+        raise RerankUnavailable("the scorer failed")
+    return [score >= PASSAGE_FLOOR for score in scores]
 
 
 def ranked(question: str, studies: Sequence[pubmed.Study]) -> Ranked:

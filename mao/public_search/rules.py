@@ -619,7 +619,7 @@ _AREA_STEMS = (
     "glioblastoma", "vasculitis", "lacunar", "memory", "forgetful", "vessel occlusion", "motor recovery", "motor function", "amyloid", "tauopath",
 )
 _AREA_WORDS = ("tia", "ldl", "hdl", "apoe", "tbi", "pfo", "mci", "als", "ecg", "ekg", "inr", "bp", "af", "hfref",
-               "hfpef", "nstemi", "stemi", "acs", "pci", "dvt")
+               "hfpef", "nstemi", "stemi", "acs", "pci", "dvt", "lipoproteins?", r"lp\s?\(a")
 #: Words that start like the area's words but are not about it.
 _NOT_AREA = re.compile(r"\b(?:heartburn|hearty|heartbreak\w*|heartwarming|memory\s+(?:foam|card|stick)"
                        r"|meningococc\w*|neuroblastoma|thrombocytopeni\w*|faintly)\b", re.IGNORECASE)

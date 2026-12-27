@@ -26,6 +26,8 @@ NO_LIBRARY_MATCH = "No close match in the library."
 PUBMED_DOWN = "PubMed cannot be reached right now."
 PUBMED_TOO_LONG = "PubMed is searched only for questions of up to 300 characters."
 LIBRARY_DOWN = "The library cannot be reached right now."
+#: The ranking model was busy or failed, so no passage could be checked against the question (ruling of 2026-12-27).
+LIBRARY_NOT_CHECKED = "The library's passages could not be checked against your question right now, so none is shown."
 NO_CONCLUSION = ("This abstract has no labelled conclusion. Read the whole abstract at the link; in the app it is "
                  "also shown below the answer.")
 NO_ABSTRACT = "This record has no abstract in PubMed. Read it at the link."
@@ -55,6 +57,8 @@ TREATMENT = "Do not start, stop or change any treatment because of it; ask a doc
 SHOWN, EMPTY, UNAVAILABLE, TOO_LONG = "shown", "empty", "unavailable", "too_long"
 #: PubMed's section when the ranking is busy (eighth run, point 4).
 BUSY_STATE = "busy"
+#: The library's section when its passages could not be checked against the question.
+UNCHECKED = "unchecked"
 
 #: Characters that Markdown (and Streamlit's $ maths) would act on. Each is shown escaped, never removed, so the
 #: page renders the record's own text and a record cannot add an image, a link or emphasis (review 2026-12-13).
@@ -161,7 +165,7 @@ def compose(studies: Sequence[Study], pubmed: str, passages: Sequence[Passage], 
             doses_hidden: bool = False, treatment_first: bool = False, linked: bool = False, searched: str = "",
             related: Sequence[Study] = ()) -> str:
     """The whole result. *pubmed* is one of SHOWN, EMPTY, UNAVAILABLE, TOO_LONG, BUSY_STATE; *library* one of the
-    first four.
+    first four, or UNCHECKED.
 
     With *doses_hidden* (the public demo, ruling A14) the studies and passages given are already masked by
     `doses`, and doses.NOTE follows the opening whenever any is shown. With *treatment_first* (the public demo, after
@@ -182,6 +186,8 @@ def compose(studies: Sequence[Study], pubmed: str, passages: Sequence[Passage], 
         blocks.append(BUSY)
     if library == UNAVAILABLE:
         blocks.append(LIBRARY_DOWN)
+    elif library == UNCHECKED:
+        blocks.append(LIBRARY_NOT_CHECKED)
     if pubmed == EMPTY and library == EMPTY:
         blocks.append(NO_MATCH)
     elif pubmed == EMPTY:

@@ -113,9 +113,15 @@ ENTRIES: tuple[tuple[str, str, str, str], ...] = (
     (r"glandular fever", "epstein-barr virus infection", r"ms|multiple sclerosis|sets? off|cause\w*", "cause of multiple sclerosis"),
     (r"needing a wheelchair|(?:ending|end) up in a wheelchair", "disability progression", r"ms|multiple sclerosis|parkinson\w*|motor neurone?", "disability"),
     (r"(?:come|coming|came) off (?:their |the |my )?(?:disease[- ]modifying )?(?:drugs?|therap\w+|treatments?)|stopping (?:their |the )?disease[- ]modifying \w+", "discontinue disease-modifying therapy", r"ms|multiple sclerosis", "stopping treatment"),
-    (r"ms", "multiple sclerosis", r"relaps\w*|remitting|progressive|sclerosis|disease[- ]modifying|flare[- ]?ups?|fatigue|wheelchair|"
+    (r"(?:(?-i:MS|ms)|ms(?! (?-i:[A-Z])))(?! (?:teams|word|excel|office|windows|access|paint|dos|outlook|sql|degree|smith|jones|brown|taylor|williams|johnson|miller|davis|wilson|evans|thomas|roberts|walker|wright|clark)\b)", "multiple sclerosis", r"symptoms?|years|relaps\w*|remitting|progressive|sclerosis|disease[- ]modifying|flare[- ]?ups?|fatigue|wheelchair|"
      r"epstein|glandular|lesions?|disability|spasticity|vitamin d|interferon|\w+li[zx]umab|\w+rituximab|natalizumab|fingolimod|"
      r"people with|patients with|diagnos\w+|sets? off", "multiple sclerosis by its short name"),
+    # --- fainting on standing, and leg veins ---
+    (r"(?<!cooking )(?<!flower )(?<!plant )(?<!clay )(?<!tea )(?<!coffee )pots(?! (?:and|&|or) pans)(?! of )", "postural orthostatic tachycardia syndrome",
+     r"syndrome|tachycardia|postural|dysautonomia|faint\w*|dizz\w*|vir(?:al|us)|infections?|covid|symptoms?|diagnos\w+|heart|"
+     r"people with|patients with|compression|salt|beta[- ]?blockers?", "fainting on standing by its short name"),
+    (r"(?-i:POTS)(?! (?:AND|&|OR|OF) )", "postural orthostatic tachycardia syndrome", r"(?-i:[a-z]{2,})", "fainting on standing by its short name, in capitals"),
+    (r"(?<!pulmonary )(?:leg )?veins? (?:ablation|stripping)", "varicose veins ablation", "", "varicose vein treatment"),
     # --- circulation in the legs ---
     (r"(?:bad|poor) (?:blood )?circulation(?: in (?:the |my |your )?(?:legs?|feet|foot))?", "peripheral artery disease", _LEG, "leg arteries"),
     (r"(?:blocked|narrowed|clogged|furred|hardened)(?: up)? (?:leg arter\w+|arter\w+ (?:in|of) (?:the |my |your )?legs?)", "peripheral artery disease", "", "leg arteries named"),

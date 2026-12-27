@@ -176,6 +176,14 @@ _COUNTED = re.compile(
     r"|observational|randomi[sz]ed|controlled|placebo-controlled|double-blind|open-label|clinical|cohort|phase"
     r"|phase\s+(?:[1-4]|I{1,3}|IV)[ab]?)){1,3}\s+(?:trials?|studies|cohorts?|registries|databases?|meta-analyses"
     r"|reviews?|rcts?|populations?|countries|hospitals?|centres?|centers?)\b", re.IGNORECASE)
+#: Release 1.3.1, written here apart from the masking: a count right before trials, papers or people, its thousands set
+#: apart by a space ("39 876 initially healthy women"), and one to ten risk factors.
+_COUNTED_PEOPLE = re.compile(
+    r"(?:\s\d{3}(?!\d)){0,2}(?:[\s-]+(?!(?:mg|ml|mcg|units?|and|or|to|vs|versus|of|in|per|with|times|daily|once|twice|tablets?|capsules?|doses?|placebo)\b)"
+    r"[a-z][a-z-]*){0,3}?[\s-]+(?:rcts?|articles?|papers?|publications?|citations?|abstracts|databases|countries|women|men|individuals"
+    r"|volunteers|infants|boys|girls|survivors|patients|participants|people|adults|children|subjects)\b(?!\s*(?:/(?!\s?\d)|(?:per|each|daily)\b))", re.IGNORECASE)
+_RISKS = re.compile(r"(?:\s+or\s+more)?(?:\s+(?!(?:mg|tablets?|doses?)\b)[a-z][\w-]*){0,4}?\s+risk\s+factors?\b", re.IGNORECASE)
+_UP_TO_TEN = re.compile(r"(?:[1-9]|10|one|two|three|four|five|six|seven|eight|nine|ten)$", re.IGNORECASE)
 _PAIR_BEFORE = re.compile(r"(?:\d|\]|\bmg|\bml|\bunits?)\s*(?:,|or|and|to|versus|vs\.?|/|-|–)\s*$", re.IGNORECASE)
 #: Review of 1fcccb1..da9a564, MEDIUM-3 and MEDIUM-4, written here apart from the masking: a count is not one after a
 #: word of giving or a dose word; a glued name is dose shorthand when its letters begin a medicine's name, name a
@@ -340,9 +348,10 @@ def _left_in_dose_lines(plain: str) -> list[str]:
                      or (glued is not None and m.group(0).isdigit() and not _SHORT.match(glued.group(1))
                          and not _shorthand(glued.group(1), before[:len(before) - len(before[-9:]) + glued.start()])
                          and not _MEDICINE_NEAR.search(glued.group(1)) and not _DOSE_AFTER.match(line, m.end())))
-            counted = (_COUNTED.match(line, m.end()) and not _PAIR_BEFORE.search(before)
+            counted = ((_COUNTED.match(line, m.end()) or _COUNTED_PEOPLE.match(line, m.end())
+                        or (_UP_TO_TEN.match(m.group(0)) and _RISKS.match(line, m.end()))) and not _PAIR_BEFORE.search(before)
                        and not _GIVING.search(before[-12:]) and not re.search(r"\bdos(?:e|es|ing|age)\b|\btitrat", before[-25:], re.IGNORECASE)
-                       and not _MEDICINE_NEAR.search(" ".join(before.split()[-1:])))
+                       and not _MEDICINE_NEAR.search(re.sub(r"^.*[;.]$", "", " ".join(before.split()[-1:]))))
             scale = _SCALES.search(line[max(0, m.start() - 25):m.start()]) or (
                 m.group(0).isdigit() and len(m.group(0)) == 1 and _NAMING.search(before[-10:])
                 and not _NAMING_NOT.match(line, m.end()))

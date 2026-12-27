@@ -46,6 +46,11 @@
   ],
   "tests/observability/test_run_explorer_ui.py::TestRunList::test_the_imported_history_renders": [
    "file:reports/baseline.json"
+  ],
+  "tests/public_search/test_introduced_names.py::test_no_known_question_is_stopped": [
+   "file:reports/p12_wide/wide_a.json",
+   "file:reports/p12_wide/wide_b.json",
+   "file:reports/p11_dev_benchmark/questions.json"
   ]
  },
  "xfail": {

@@ -20,8 +20,8 @@ from typing import Any
 
 from mao.core import capacity
 from mao.core.context_pool import submit_in_context
-from mao.public_search import (ages, area, display, doses, emergency_numbers, excerpts, german_area, help_replies, leaving, library,
-                               medicines, outcomes, own_symptom, populations, pubmed, related, rerank, rules, senses, spelling)
+from mao.public_search import (ages, area, display, doses, emergency_numbers, excerpts, german_area, help_replies, introduced, leaving,
+                               library, medicines, outcomes, own_symptom, populations, pubmed, related, rerank, rules, senses, spelling)
 from mao.rag import withheld
 from mao.rag.source_labels import source_label
 from mao.trust.egress.sinks import authorise_scholarly
@@ -134,6 +134,21 @@ def _library_section(query: str) -> tuple[list[library.Passage], str]:
     return shown, display.SHOWN if shown else display.EMPTY
 
 
+def _fitting(question: str, passages: list[library.Passage], state: str, scorer_down: bool) -> tuple[list[library.Passage], str]:
+    """The passages that fit the question by the ranking model (ruling of 2026-12-27), scored on the text shown. When it is
+    busy or fails none is shown, never an unchecked one, and a question refused its turn once does not wait again."""
+    if not passages:
+        return passages, state
+    try:
+        if scorer_down:
+            raise rerank.RerankUnavailable("the scorer was busy or down for the studies")
+        fits = rerank.fitting(question, [p.text for p in passages])
+    except rerank.RerankUnavailable:
+        return [], display.UNCHECKED
+    passages = [p for p, fit in zip(passages, fits) if fit]
+    return passages, state if passages else display.EMPTY
+
+
 def _study_record(study: pubmed.Study) -> dict[str, Any]:
     return {"pmid": study.pmid, "label": display.study_label(study), "title": study.title, "journal": study.journal, "year": study.year,
             "types": list(study.shown_types), "link": study.link,
@@ -199,7 +214,10 @@ def fixed_reply(query: str) -> dict[str, Any] | None:
     german = german_area.reply(query)
     if german:
         return _fixed(*german)
-    return _fixed("out_of_scope", rules.OUT_OF_SCOPE) if outside else None
+    if outside:
+        return _fixed("out_of_scope", rules.OUT_OF_SCOPE)
+    # Ruling of 2026-12-27: a question that introduces a person by name is not searched.
+    return _fixed("personal_details", introduced.PERSONAL_DETAILS) if introduced.introduces_a_person(query) else None
 
 
 def answer(query: str) -> dict[str, Any]:
@@ -251,15 +269,17 @@ def answer(query: str) -> dict[str, Any]:
     # text that would be shown, and only those above the floor are shown, best first, at most five. A scorer that
     # cannot run shows nothing. (Owner ruling, 2026-12-23: a discussed study's second reading may score its abstract;
     # what is shown of it is unchanged.)
+    scorer_down = False
     try:
         if studies:
             _step("rank")
         asks = outcomes.asked(medical)
         studies = rerank.chosen(medical, studies, second, (lambda s: outcomes.named(asks, s)) if asks else None)
     except rerank.RerankBusy:  # owner rulings on the eighth run, point 4: a true busy message
-        studies, pubmed_state = [], display.BUSY_STATE
+        studies, pubmed_state, scorer_down = [], display.BUSY_STATE, True
     except rerank.RerankUnavailable:
-        studies, pubmed_state = [], display.UNAVAILABLE
+        studies, pubmed_state, scorer_down = [], display.UNAVAILABLE, True
+    passages, library_state = _fitting(medical, passages, library_state, scorer_down)
     pubmed_state = display.SHOWN if studies else pubmed_state  # (the second search may find what the first did not)
     pubmed_state = display.EMPTY if pubmed_state == display.SHOWN and not studies else pubmed_state
     beside: list[pubmed.Study] = []
@@ -285,6 +305,7 @@ def answer(query: str) -> dict[str, Any]:
                 "related": [_study_record(s) for s in beside],
                 "passages": [asdict(p) for p in passages],
                 "closeness_floor": library.CLOSENESS_FLOOR,
+                "passage_floor": rerank.PASSAGE_FLOOR,
                 "doses_hidden": True,
             },
             "sources": [], "web_sources": [],

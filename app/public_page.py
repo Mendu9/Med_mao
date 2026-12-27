@@ -14,7 +14,7 @@ ISSUES_URL = "https://github.com/Mendu9/Med_mao/issues"
 
 RESULTS_TAB_LABEL = "Evaluation & Reliability"
 #: The version of this build. A release sets it; the results tab says whether that version has a test of its own.
-VERSION = "1.3"
+VERSION = "1.3.1"
 
 #: The public page shows Chat, Evaluation & Reliability and Medical updates (OPEN_ISSUES A33, 2026-12-24 and 26). No graph tab there:
 #: graph search was rejected, and its result stays in Evaluation & Reliability. The Patient Report tab is hidden there until PDF
@@ -97,6 +97,8 @@ SERVICE_ERROR = "Something went wrong on our side, so this search did not run. P
 STARTING = ("The demo is starting up after a quiet spell. Searches will work in about three minutes; "
             "the saved example searches below work now.")
 
+#: Beside the question box (reviewer, release 1.3.1): a question that introduces a person is not searched.
+NO_NAMES = "Do not type names or personal details."
 #: Beside the question box: a search never uses the question before it (owner, 2026-12-23).
 QUESTION_HINT = "Each question is searched on its own. Name the condition or medicine each time."
 
@@ -145,5 +147,5 @@ HOW_IT_WORKS_TEXT = """**What runs in this demo**
 - Searching through links between medical terms (a graph). It did not help and was rejected."""
 
 __all__ = ["EARLIER_SEARCHES", "HOW_IT_WORKS", "HOW_IT_WORKS_TEXT", "SAVED_PICKER", "SAVED_SEARCHES", "STEPS", "TIMED_OUT", "TRY_AGAIN", "WAIT_SECONDS", "ABOUT", "ABOUT_THIS_DEMO", "ASK", "CHAT_HEADING", "EXAMPLES", "EXAMPLES_LABEL", "EVALS_SCOPE", "ISSUES_URL", "LOCAL_PRIVACY_NOTICE", "NOT_SEARCHED", "NOT_SEARCHED_GENERAL", "PERSONAL_DETAILS",
-           "PRIVACY_NOTICE", "QUESTION_HINT", "READABLE_CAPTIONS", "REPORT_PROBLEM", "REPORT_TAB_ON_PUBLIC_PAGE",
+           "NO_NAMES", "PRIVACY_NOTICE", "QUESTION_HINT", "READABLE_CAPTIONS", "REPORT_PROBLEM", "REPORT_TAB_ON_PUBLIC_PAGE",
            "RESULTS_TAB_LABEL", "VERSION", "SAVED_PUBMED_HEADING", "SERVICE_ERROR", "STARTING", "TOO_LONG"]

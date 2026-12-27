@@ -49,6 +49,22 @@ _NOT_NAMES = frozenset(
 _NOT_THE_SAME = {"acquired brain injury", "hypercoagulability", "cephalic disorders", "learning differences", "me cfs",
                  "parkinson disease dementia", "charley horse", "factor ix deficiency", "christmas disease"}
 
+#: Short names and headings that the rules above leave out, though people ask about them (2026-12-27, the questions the
+#: fourth fresh set found turned away). The headings are filed under cancer or metabolism too.
+MORE_NAMES = {
+    "Guillain-Barre Syndrome": ("guillain barre", "guillain barr"),  # ("Barré" is read without its last letter)
+    "Myasthenia Gravis": ("myasthenia gravis", "myasthenia"),
+    "Raynaud Disease": ("raynaud", "raynauds", "raynaud syndrome", "raynauds syndrome", "raynauds phenomenon"),
+    "Hemangioma, Cavernous, Central Nervous System": (
+        "cavernoma", "cavernomas", "cerebral cavernoma", "cerebral cavernomas", "cavernous malformation", "cavernous malformations",
+        "cerebral cavernous malformation", "cerebral cavernous malformations", "cavernous angioma", "cavernous angiomas"),
+    "Carpal Tunnel Syndrome": ("carpal tunnel",),
+    "Varicose Veins": ("varicose veins",),
+    "Hypercholesterolemia": ("hypercholesterolemia",),
+    "Hyperlipoproteinemia Type II": ("familial hypercholesterolemia",),
+    "Moyamoya Disease": ("moyamoya", "moya moya"),
+}
+
 
 def _name(term: str) -> str | None:
     """A heading or entry term as people write it, or None: "Stroke, Lacunar" is "lacunar stroke"."""
@@ -83,10 +99,11 @@ def _under(trees: list[str], roots: tuple[str, ...]) -> bool:
 def main(desc: Path, topics: Path) -> None:
     found: dict[str, dict] = {}
     for ui, heading, trees, terms in _headings(desc):
-        kind = "condition" if _under(trees, CONDITIONS) else "intervention" if _under(trees, TREATMENTS) else ""
-        if not kind or any(t.startswith(CANCER) for t in trees) or _under(trees, NOT_AREA) and not _under(trees, BRAIN):
+        more = MORE_NAMES.get(heading, ())
+        kind = "condition" if _under(trees, CONDITIONS) or more else "intervention" if _under(trees, TREATMENTS) else ""
+        if not kind or not more and (any(t.startswith(CANCER) for t in trees) or _under(trees, NOT_AREA) and not _under(trees, BRAIN)):
             continue
-        names = sorted({n for n in map(_name, terms) if n} | ({concepts.normalise(heading)} if _name(heading) else set()))
+        names = sorted({n for n in map(_name, terms) if n} | ({concepts.normalise(heading)} if _name(heading) else set()) | set(more))
         if names:
             found[heading] = {"ui": ui, "kind": kind, "names": names}
     taken = {n for entry in found.values() for n in entry["names"]} | set(concepts._by_phrase())

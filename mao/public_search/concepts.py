@@ -22,7 +22,7 @@ VOCABULARY_PATH = Path(__file__).resolve().parents[1] / "data" / "concept_vocabu
 #: British spellings read as the American ones MeSH uses ("ischaemic" -> "ischemic").
 _SPELLINGS = (("ischaemi", "ischemi"), ("haemorrhag", "hemorrhag"), ("anaemi", "anemi"), ("oedema", "edema"),
               ("apnoea", "apnea"), ("behaviour", "behavior"), ("tumour", "tumor"), ("paediatric", "pediatric"),
-              ("haemophilia", "hemophilia"), ("oesophag", "esophag"))
+              ("haemophilia", "hemophilia"), ("oesophag", "esophag"), ("cholesterolaemi", "cholesterolemi"))
 _POSSESSIVE = re.compile(r"['’]s\b")
 _NOT_A_WORD = re.compile(r"[^a-z0-9]+")
 #: Outside the phrases, a word keeps its own letters ("Aβ" stays "aβ").

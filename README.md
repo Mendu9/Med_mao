@@ -30,10 +30,12 @@ demo keeps your network address in memory to limit how many searches one visitor
 1. **Emergencies first.** A question that describes an emergency gets a fixed emergency message, and nothing is searched.
    A less certain one gets an emergency notice above its results. The check is a set of English and German phrase rules
    and it misses some emergencies: 7, 3 and 2 of 30 on three English sets it had not seen. On 30 German messages it had
-   not seen, 28 got the full message and the other two the notice. Do not rely on it.
+   not seen, 28 got the full message and the other two the notice. Do not rely on it. A plain question on the risk of
+   having a heart attack or a stroke is searched.
    A question for an emergency number gets the numbers of the country it names, from a fixed list with its sources.
 2. **Word rules.** A question about someone's own medicine, type of medicine or dose gets a fixed reply that the demo
    cannot advise on doses. A question outside the demo's area gets a fixed reply, which repeats the emergency number. A
+   question that introduces a person by name is not searched; a name without such an introduction can be missed. A
    greeting, or a question about the demo itself, gets a short note on what it does, with an example question. A question
    in German gets a reply in German, with English words to search for where the app knows them. In all of these cases
    nothing is searched. Each question is searched on its own, so a follow-up must name the condition or medicine again.
@@ -51,7 +53,7 @@ demo keeps your network address in memory to limit how many searches one visitor
    studies are shown and there is still time, up to 3 more can follow under the heading "Related studies that may not
    answer your question exactly", with their conclusions folded. That is rare.
 5. **Library.** One Qdrant query combines meaning-based and keyword search. Up to 3 passages are shown, word for word,
-   when they are close enough to the question.
+   when MedCPT finds that they fit the question; otherwise the page says "No close match in the library."
 6. **Display.** While the search runs, the page names the step it is at. Then three studies are open and the others are
    folded, and so are the library passages below them. For each study the page shows:
    - its title, which links to its PubMed page, with the year, the journal and the type of study;
@@ -72,7 +74,7 @@ Titles and texts are the sources' own words, cut but never rewritten.
 - **Most relevant** shows at most 8 events of the last four weeks: safety alerts, outbreaks and decisions on medicines
   first, then news on the tab's topics. Fixed word rules choose them, not AI, and they can misjudge a title. **Everything**
   has all entries.
-- **Trials** show their purpose, who can take part, status, countries, whether results are posted, and the date of the last
+- **Trials** are listed only when they are on illnesses of the brain, the heart or the blood vessels. They show their purpose, who can take part, status, countries, whether results are posted, and the date of the last
   update. What changed is said only when the demo has the record from before the change; otherwise it says "Record updated".
 - The demo asks these sources about twice a day and sends them nothing about the visitor. We do not check the news, and the
   search and its answers do not use it.
@@ -90,8 +92,8 @@ not on the public demo, because its answers did not reach the release bar.
 
 ## What was measured
 
-**Version 1.3, the version of this release, has not had a new test of its own yet.** There is one comparison with version
-1.2, on 100 questions kept out of the work on 1.3: both versions show the same 262 studies as results. Two AI readers
+**Versions 1.3 and 1.3.1, the version of this release, have not had a new test of their own yet.** There is one comparison
+of 1.3 with 1.2, on 100 questions kept out of the work on 1.3: both versions show the same 262 studies as results. Two AI readers
 each judged 90 of these studies: 81% said something about the question, and 1 of the 90 was about the wrong group of people.
 The related studies are new in 1.3, and too few were read for a figure.
 
@@ -121,7 +123,7 @@ safety**. The quality targets were met in both.
 - **Still open:** the tenth test's one study about the wrong group of people, early Parkinson's disease when the question
   was about advanced disease.
 
-The demo's Evaluation & Reliability tab opens on the test of version 1.2 and says that version 1.3 has none of its own. Below
+The demo's Evaluation & Reliability tab opens on the test of version 1.2 and says that version 1.3.1 has none of its own. Below
 it stand both failed tests with their reasons. Their full results, and earlier experiments that do not test what the demo
 shows today, are folded.
 
@@ -198,7 +200,7 @@ some tests can fail.
 - **This repository,** version 1.2.1, run in full on 2026-12-26: 58,677 passed, 0 failed, 62 skipped and 75 expected
   failures. Most of the expected failures are PDF tests: PDF uploads are switched off in this release. A few are known gaps in removing
   personal details.
-- **The private repository,** version 1.3 (commit efa6b24b), with every file and test, on 2026-12-27: 68,601 passed, 0 failed,
+- **The private repository,** version 1.3.1 (commit 66b69b91), with every file and test, on 2026-12-27: 68,869 passed, 0 failed,
   100 skipped and 79 expected failures.
 
 ## Limits

@@ -96,6 +96,21 @@ _KEPT_AFTER = re.compile(
 #: placebo trials" and "75 mg tablets" keep nothing ...
 _COUNT_OF_STUDIES = re.compile(
     rf"(?:[\s-]+(?:{_DESCRIBING}|phase\s+(?:[1-4]|I{{1,3}}|IV)[ab]?)){{1,3}}\s+{_STUDY_NOUN}\b", re.IGNORECASE)
+#: Release 1.3.1: a count right before trials, papers or people ("30 RCTs (49 papers)", "39 876 initially healthy women",
+#: "10 733 patients", whose first group stood alone before), and a small count of risk factors ("1 or more non-sex
+#: CHA2DS2-VASc stroke risk factors"). The describing words are a closed list here too.
+_THOUSANDS = r"(?:[\s\u2009\u202f\xa0]\d{3}(?![\d.,·]))"
+_OF_PEOPLE = (rf"(?:{_DESCRIBING}|initially|apparently|healthy|hypertensive|diabetic|elderly|older|younger|middle-aged|adult|overweight|obese"
+              r"|consecutive|unique|total|different|postmenopausal|pregnant|critically|ill|acute|isch(?:a)?emic|stroke|cancer"
+              r"|h(?:a)?emodialysis|AF|male|female|potentially|electronic|full-text|original|research|certified)")
+_COUNT_OF_PEOPLE = re.compile(
+    rf"(?:{_THOUSANDS}{{0,2}}(?:\s+(?:million|thousand|hundred))?(?:[\s-]+{_OF_PEOPLE}){{0,3}}[\s-]+(?:RCTs?|articles?|papers?|publications?|citations?|abstracts|databases|countries"
+    r"|women|men|individuals|volunteers|infants|boys|girls|survivors|patients|participants|people|adults|children|subjects)"
+    r")\b(?![-−⁻](?:1|¹))(?!\s*(?:/(?!\s?\d)|per\b|each\b|daily\b))", re.IGNORECASE)
+_COUNT_OF_RISKS = re.compile(
+    r"(?:\s+or\s+more)?(?:\s+(?:additional|other|more|non-sex(?:-related)?|CHA2DS2-VASc|CHADS2|clinical|cardiovascular|vascular|stroke"
+    r"|conventional|traditional|major|modifiable)){0,4}\s+risk\s+factors?\b", re.IGNORECASE)
+_TO_TEN = re.compile(r"[1-9]|10|one|two|three|four|five|six|seven|eight|nine|ten", re.IGNORECASE)
 #: ... unless it is the second of a pair ("aspirin 81 or 325 randomised trials") or follows a medicine's name.
 _PAIRED_BEFORE = re.compile(r"(?:\d|\])\s*(?:,|or|and|to|versus|vs\.?|/|-|–|—)\s*\Z", re.IGNORECASE)
 #: ... or comes just after a unit or a hidden amount, after a word of giving, or within a few words of a dose word
@@ -501,7 +516,9 @@ def _kept(text: str, start: int, end: int, field: _Field) -> bool:
         return True
     if _identifier(text, start, end, field) or _pressure(text, start, end) or _count_of_medicines(text, start, end):
         return True
-    if (_COUNT_OF_STUDIES.match(text, end) and not _PAIRED_BEFORE.search(text, max(0, start - 12), start)
+    counted = (_COUNT_OF_STUDIES.match(text, end) or _COUNT_OF_PEOPLE.match(text, end)
+               or (_TO_TEN.fullmatch(text, start, end) and _COUNT_OF_RISKS.match(text, end)))
+    if (counted and not _PAIRED_BEFORE.search(text, max(0, start - 12), start)
             and not _UNIT_BEFORE.search(text, max(0, start - 45), start)
             and not _GIVING_BEFORE.search(text, max(0, start - 12), start)
             and not _DOSE_WORD_BEFORE.search(text, max(0, start - 25), start)):

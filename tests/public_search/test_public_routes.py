@@ -284,3 +284,14 @@ class TestLocallyTheQuotePathIsUnchanged:
         for review in REVIEWS:
             assert provider.asked.count(review) == 1, review
         assert network.hosts == []
+
+
+@pytest.mark.parametrize("route", ROUTES)
+@pytest.mark.parametrize("question", ["Do statins lower the risk of having a heart attack?", "What keeps me from having a heart attack?"])
+def test_a_question_on_the_risk_of_a_heart_attack_reaches_the_search(site, route: str, question: str) -> None:
+    """Release 1.3.1: the emergency check comes before the search, so only the whole route shows that it is answered."""
+    client, network, _ = site
+    gateway.set_provider(Refuses("clinical"))
+    response = client.post(route, json={"query": question})
+    assert response.status_code == 200 and network.hosts and "could be an emergency" not in _text(route, response)
+    assert _meta(route, response).get("evidence_search")

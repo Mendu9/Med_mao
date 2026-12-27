@@ -1491,6 +1491,7 @@
 "ui": "D002349",
 "kind": "condition",
 "names": [
+"carpal tunnel",
 "carpal tunnel compression neuropathy",
 "carpal tunnel entrapment neuropathy",
 "carpal tunnel median neuropathy",
@@ -4568,6 +4569,58 @@
 "thermal hyperalgesias"
 ]
 },
+"Hypercholesterolemia": {
+"ui": "D006937",
+"kind": "condition",
+"names": [
+"elevated cholesterol",
+"elevated cholesterols",
+"high cholesterol level",
+"high cholesterol levels",
+"hypercholesteremia",
+"hypercholesteremias",
+"hypercholesterolemia",
+"hypercholesterolemias"
+]
+},
+"Hyperlipoproteinemia Type II": {
+"ui": "D006938",
+"kind": "condition",
+"names": [
+"autosomal dominant hypercholesterolemia",
+"autosomal dominant hypercholesterolemias",
+"essential hypercholesterolemia",
+"essential hypercholesterolemias",
+"familial combined hyperlipoproteinemia",
+"familial combined hyperlipoproteinemias",
+"familial defective apolipoprotein b 100",
+"familial hypercholesterolemia",
+"familial hypercholesterolemias",
+"familial hypercholesterolemic xanthomatoses",
+"familial hypercholesterolemic xanthomatosis",
+"familial ligand defective apolipoprotein b 100",
+"hyper beta lipoproteinemia",
+"hyper beta lipoproteinemias",
+"hyper low density lipoproteinemia",
+"hyper low density lipoproteinemias",
+"hyperbetalipoproteinemia",
+"hyperbetalipoproteinemias",
+"hyperlipoproteinemia type 2",
+"hyperlipoproteinemia type 2s",
+"hyperlipoproteinemia type ii",
+"hyperlipoproteinemia type iia",
+"hyperlipoproteinemia type iias",
+"hyperlipoproteinemia type iib",
+"hyperlipoproteinemia type iibs",
+"hyperlipoproteinemia type iis",
+"ldl receptor disorder",
+"ldl receptor disorders",
+"type ii hyperlipoproteinemia",
+"type ii hyperlipoproteinemias",
+"type iia hyperlipoproteinemia",
+"type iia hyperlipoproteinemias"
+]
+},
 "Hyperemia": {
 "ui": "D006940",
 "kind": "condition",
@@ -5675,7 +5728,9 @@
 "names": [
 "cerebrovascular moyamoya disease",
 "classic moyamoya disease",
+"moya moya",
 "moya moya disease",
+"moyamoya",
 "moyamoya disease",
 "moyamoya syndrome",
 "primary moyamoya disease",
@@ -5927,6 +5982,19 @@
 "selective mutism",
 "voluntary mutism",
 "voluntary mutisms"
+]
+},
+"Myasthenia Gravis": {
+"ui": "D009157",
+"kind": "condition",
+"names": [
+"anti musk myasthenia gravis",
+"generalized myasthenia gravis",
+"musk mg",
+"musk myasthenia gravis",
+"myasthenia",
+"myasthenia gravis",
+"ocular myasthenia gravis"
 ]
 },
 "Myelitis": {
@@ -7405,9 +7473,14 @@
 "kind": "condition",
 "names": [
 "hereditary cold fingers",
+"raynaud",
 "raynaud disease",
 "raynaud phenomenon",
-"raynauds disease"
+"raynaud syndrome",
+"raynauds",
+"raynauds disease",
+"raynauds phenomenon",
+"raynauds syndrome"
 ]
 },
 "Hyperacusis": {
@@ -8997,7 +9070,8 @@
 "kind": "condition",
 "names": [
 "varices",
-"varicose vein"
+"varicose vein",
+"varicose veins"
 ]
 },
 "Vascular Diseases": {
@@ -12921,8 +12995,10 @@
 "acute inflammatory polyradiculoneuropathy",
 "familial guillain barre syndrome",
 "familial guillain barre syndromes",
+"guillain barr",
 "guillain barr syndrome",
 "guillain barr syndromes",
+"guillain barre",
 "guillain barre syndrome",
 "guillaine barre syndrome",
 "inflammatory polyneuropathy acute",
@@ -14179,6 +14255,41 @@
 "persistent cerebral embryonic artery",
 "pontine capillary telangiectasia",
 "pontine capillary telangiectasias"
+]
+},
+"Hemangioma, Cavernous, Central Nervous System": {
+"ui": "D020786",
+"kind": "condition",
+"names": [
+"brain cavernous hemangioma",
+"brain cavernous hemangiomas",
+"cavernoma",
+"cavernomas",
+"cavernous angioma",
+"cavernous angiomas",
+"cavernous angiomatous malformation",
+"cavernous angiomatous malformations",
+"cavernous hemangioma of brain",
+"cavernous malformation",
+"cavernous malformations",
+"central nervous system cavernous angioma",
+"central nervous system cavernous hemangioma",
+"cerebral capillary malformation",
+"cerebral capillary malformations",
+"cerebral cavernoma",
+"cerebral cavernomas",
+"cerebral cavernous hemangioma",
+"cerebral cavernous hemangiomas",
+"cerebral cavernous malformation",
+"cerebral cavernous malformations",
+"extracerebral cavernous hemangioma",
+"extracerebral cavernous hemangiomas",
+"familial cavernous angioma",
+"familial cavernous angiomas",
+"familial cavernous malformation",
+"familial cavernous malformations",
+"intracerebral cavernous hemangioma",
+"intracerebral cavernous hemangiomas"
 ]
 },
 "Bardet-Biedl Syndrome": {
@@ -19978,10 +20089,31 @@
 "from": "hand"
 },
 {
-"say": "ms",
+"say": "(?:(?-i:MS|ms)|ms(?! (?-i:[A-Z])))(?! (?:teams|word|excel|office|windows|access|paint|dos|outlook|sql|degree|smith|jones|brown|taylor|williams|johnson|miller|davis|wilson|evans|thomas|roberts|walker|wright|clark)\\b)",
 "medical": "multiple sclerosis",
-"sign": "relaps\\w*|remitting|progressive|sclerosis|disease[- ]modifying|flare[- ]?ups?|fatigue|wheelchair|epstein|glandular|lesions?|disability|spasticity|vitamin d|interferon|\\w+li[zx]umab|\\w+rituximab|natalizumab|fingolimod|people with|patients with|diagnos\\w+|sets? off",
+"sign": "symptoms?|years|relaps\\w*|remitting|progressive|sclerosis|disease[- ]modifying|flare[- ]?ups?|fatigue|wheelchair|epstein|glandular|lesions?|disability|spasticity|vitamin d|interferon|\\w+li[zx]umab|\\w+rituximab|natalizumab|fingolimod|people with|patients with|diagnos\\w+|sets? off",
 "for": "multiple sclerosis by its short name",
+"from": "hand"
+},
+{
+"say": "(?<!cooking )(?<!flower )(?<!plant )(?<!clay )(?<!tea )(?<!coffee )pots(?! (?:and|&|or) pans)(?! of )",
+"medical": "postural orthostatic tachycardia syndrome",
+"sign": "syndrome|tachycardia|postural|dysautonomia|faint\\w*|dizz\\w*|vir(?:al|us)|infections?|covid|symptoms?|diagnos\\w+|heart|people with|patients with|compression|salt|beta[- ]?blockers?",
+"for": "fainting on standing by its short name",
+"from": "hand"
+},
+{
+"say": "(?-i:POTS)(?! (?:AND|&|OR|OF) )",
+"medical": "postural orthostatic tachycardia syndrome",
+"sign": "(?-i:[a-z]{2,})",
+"for": "fainting on standing by its short name, in capitals",
+"from": "hand"
+},
+{
+"say": "(?<!pulmonary )(?:leg )?veins? (?:ablation|stripping)",
+"medical": "varicose veins ablation",
+"sign": "",
+"for": "varicose vein treatment",
 "from": "hand"
 },
 {
@@ -20202,6 +20334,27 @@
 "from": "MedlinePlus"
 },
 {
+"say": "low\\ cholesterol\\ diet",
+"medical": "hypercholesterolemia",
+"sign": "",
+"for": "How to Lower Cholesterol with Diet",
+"from": "MedlinePlus"
+},
+{
+"say": "tlc\\ diet",
+"medical": "hypercholesterolemia",
+"sign": "",
+"for": "How to Lower Cholesterol with Diet",
+"from": "MedlinePlus"
+},
+{
+"say": "therapeutic\\ lifestyle\\ changes\\ diet",
+"medical": "hypercholesterolemia",
+"sign": "",
+"for": "How to Lower Cholesterol with Diet",
+"from": "MedlinePlus"
+},
+{
 "say": "water\\ on\\ brain",
 "medical": "hydrocephalus",
 "sign": "",
@@ -20248,13 +20401,6 @@
 "medical": "pulmonary embolism",
 "sign": "",
 "for": "Pulmonary Embolism",
-"from": "MedlinePlus"
-},
-{
-"say": "raynaud\\ syndrome",
-"medical": "raynaud disease",
-"sign": "",
-"for": "Raynaud Phenomenon",
 "from": "MedlinePlus"
 },
 {

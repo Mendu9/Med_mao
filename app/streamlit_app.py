@@ -784,7 +784,7 @@ def _public_chat_top() -> tuple[str | None, Any]:
     then the earlier exchanges, newest first (R3); what the demo does comes below them."""
     st.caption(f"**{NO_REAL_PATIENT_DATA}**")
     user_input = st.chat_input("Type a research question", max_chars=QUESTION_MAX_CHARS)
-    st.caption(public_page.QUESTION_HINT)
+    st.caption(f"{public_page.NO_NAMES} {public_page.QUESTION_HINT}")
     user_input = report_upload.render() or user_input  # nothing while uploads are off (A27)
     if _api_starting():
         st.info(public_page.STARTING)

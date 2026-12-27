@@ -31,10 +31,11 @@ flowchart TD
 |---|---|
 | emergency check | `mao/safety/emergency.py` |
 | dosing and scope rules | `mao/public_search/rules.py` |
+| a question that introduces a person | `mao/public_search/introduced.py` |
 | PubMed search, type filters, retraction checks | `mao/public_search/pubmed.py` |
 | library passages and their closeness floor | `mao/public_search/library.py` |
 | dose hiding | `mao/public_search/doses.py` |
-| ranking and the two floors | `mao/public_search/rerank.py`, model pinned in `mao/rag/reranker_registry.py` |
+| ranking, and the floors for studies and library passages | `mao/public_search/rerank.py`, model pinned in `mao/rag/reranker_registry.py` |
 | related studies, when few are found | `mao/public_search/related.py` |
 | the stage of an illness, and the groups of people | `mao/public_search/populations.py` |
 | the conclusion, who was studied and a limit, picked word for word | `mao/public_search/excerpts.py` |

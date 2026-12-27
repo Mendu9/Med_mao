@@ -499,6 +499,11 @@ def _in_english(text: str) -> Outcome:
         outcome = spelled
     if not outcome.message and any(_heart_attack(_IDIOM.sub(" ", _words(text, spell))) for spell in (True, False)):
         return _STOPS["other"]
+    if not outcome.message and (told := _MAY_COME.search(_words(text))):
+        # "What is the risk of having a heart attack, my arm is numb": what follows the question is read by itself
+        after = _words(text)[told.end():].strip()
+        if (_PERSON.search(after) or _NOW.search(after)) and (alone := _in_english(after)).message:
+            return alone
     if not outcome.kind and any(ch.isalpha() and not ch.isascii() and not _GREEK.match(ch) for ch in text):
         return NOTICE  # the rule reads only English
     return outcome
@@ -648,6 +653,34 @@ def _a_research_question(words: str) -> bool:
     return not any(p.search(rest) for p in (_PERSON, _STROKE, _PLAIN, _OTHER))
 
 
+# --- the risk of having a heart attack (release 1.3.1) -----------------------------------------------------------------
+
+#: "The risk of having a heart attack", "keeps me from having a stroke": the phrase names what may come, not what is.
+_MAY_COME = re.compile(
+    r"\b(?:(?:my |the |your |their )?(?:risks?|chances?|likelihood|odds) (?:of|for) (?:ever )?having"
+    r"|(?:prevent|avoid|keep)(?:s|ed|ing)?(?: (?:me|you|us|people|someone|patients|adults|men|women|them))?(?: from)?(?: ever)? having)"
+    r" (?:a |an |another )?(?:(?:first|second|new|mini|major|fatal) )?(?:heart attacks?|strokes?|tias?)\b")
+_A_QUESTION = re.compile(
+    r"^(?:what|which|how (?:much|far|well|many|(?:do|does|can|could) (?!i\b|we\b|he\b|she\b))|why (?:do|does)|do|does|can|could|will|would|is there|are there)\b(?! (?:i|we|he|she|they|my|his|her)\b)")
+#: Anything that is felt or seen, or tells when: with one of these it is no plain question.
+_FELT = _any(
+    r"pains?|painful|hurt\w*|ach(?:e|es|ing|y)|tight\w*|crush\w*|squeez\w*|pressure (?:in|on)|heavy|heaviness|burning|chest|jaw|arms?|legs?|face|"
+    r"mouth|speech|speaking|vision|numb\w*|tingl\w*|weak\w*|droop\w*|slur\w*|dizz\w*|faint\w*|light ?headed|sweat\w*|clammy|"
+    r"breath\w*|breathe|sick|nausea\w*|vomit\w*|grey|pale|blue|racing|pounding|palpitations?|headaches?|collaps\w*|confus\w*|"
+    r"symptoms?|signs?|feel\w*|happening|started|starting|since|currently|already|again|going on|minutes?|mins?|hours?|"
+    r"morning|afternoon|evening|night|at the moment|this (?:second|instant)|here|think|worried|scared|afraid|emergency|ambulance|help me|please")
+
+
+def _asks_what_may_come(text: str, words: str) -> bool:
+    """Whether the message is one plain question on the risk of having a heart attack or a stroke, or on what keeps
+    people from having one, and nothing else: no one named, nothing felt, nothing about now. In doubt it is not."""
+    rest, found = _MAY_COME.subn(" ", words)
+    if not found or not _A_QUESTION.match(words) or re.search(r"[.!?;:\n].*\w", text, re.DOTALL):
+        return False
+    return not any(p.search(rest) for p in (_PERSON, _FELT, _STROKE, _PLAIN, _OTHER, _NOW, _NOW_STRONG, _SUDDEN, _GOING_ON,
+                                            _GOES_ON, _WORRY, _ONE_PATIENT, _TOPIC))
+
+
 def _judge(text: str, spell: bool = True) -> Outcome:
     words = _IDIOM.sub(" ", _words(text, spell))
     person = bool(_PERSON.search(words))
@@ -663,7 +696,7 @@ def _judge(text: str, spell: bool = True) -> Outcome:
                   or _only_calls_about_a_stroke(words))
         return NOTICE if unsure else NOTHING
 
-    if _a_research_question(words):
+    if _a_research_question(words) or _asks_what_may_come(text, words):
         return NOTICE
 
     # The part of the message that names the sign. What is said elsewhere in it explains the sign away less.

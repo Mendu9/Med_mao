@@ -50,10 +50,13 @@ WITHDRAWN = "Application withdrawn, says the source."
 
 #: Our own labels, from words of the title and, for a trial, of its conditions.
 TOPICS: dict[str, re.Pattern[str]] = {name: re.compile(rf"\b(?:{words})", re.IGNORECASE) for name, words in {
-    "Brain and nerves": r"brain(?! health)|neuro|dementia|alzheimer|parkinson|stroke|epilep|multiple sclerosis|migraine|mening"
-                        r"|encephal|cognitive",
+    "Brain and nerves": r"brain(?! health)|neuro(?!endocrine|blastoma)|dementia|alzheimer|parkinson|stroke|epilep|seizure|multiple sclerosis|migraine|mening"
+                        r"|encephal|cognitive|cerebr|intracerebr|intracranial|lewy|frontotempor|supranuclear|corticobasal|huntington"
+                        r"|dravet|lennox|aphasia|hemi-?spatial|hemipleg|hemipar|rem sleep|deliri|motor neuron|amyotroph",
     "Mental health": r"mental (?:health|well-?being|illness|disorder)|suicid|depressi(?:on|ve)|anxiety|psychiatr|schizophren",
-    "Heart and blood vessels": r"heart\b(?! of\b)|cardi|coronary|atrial|hypertens|blood pressure|vascular|thrombo|embolism|aneurysm|stroke",
+    "Heart and blood vessels": r"heart\b(?! of\b)|cardi|coronary|atrial|(?<!ocular )hypertens|blood pressure|vascular|thrombo|embolism|aneurysm|stroke"
+                               r"|myocard|n?stemi\b|minoca|infarct|angina|carotid|aortic|ventricular (?:tachy|fibril|arrhyth)|tachycard|arrhythm"
+                               r"|atheroscler|peripheral arter|(?:pre-?)?eclampsi|hf[pr]ef\b|blood clot|vte\b|(?-i:AF)\b",
     "Infections": r"infect|virus|viral|influenza|flu\b|covid|ebola|mpox|cholera|dengue|chikungunya|zika|malaria|measles|polio"
                   r"|tubercul|hiv\b|(?-i:AIDS)\b|hepatitis|mers\b|salmonell|shigell|fever|nipah|antimicrobial|antibiotic|outbreak"
                   r"|plague|anthrax|diphtheria|mening|sars|tb\b|rsv\b|marburg|bundibugyo|hantavir|syphilis|gonorrh|trachoma|leprosy|rabies",
@@ -270,6 +273,12 @@ def _day(value: object) -> date | None:
     return found.date() if found else None
 
 
+def _on_our_topics(trial: Item) -> bool:
+    """Whether the title or a condition of *trial* names an illness of the brain, the heart or the blood vessels. The registry
+    also finds a trial by the terms it adds itself: from the keyword "PD-1" of a cancer trial it makes "Parkinson Disease 4"."""
+    return bool({"Brain and nerves", "Heart and blood vessels"} & set(trial.topics))
+
+
 def _trials(feed: Feed, body: bytes) -> Iterator[Item | None]:
     for row in _rows(body, "studies"):
         study = row.get("protocolSection")
@@ -281,8 +290,8 @@ def _trials(feed: Feed, body: bytes) -> Iterator[Item | None]:
         start = _part(study, "statusModule", "startDateStruct", "date")
         places = _part(study, "contactsLocationsModule", "locations")
         countries = {_text(_part(place, "country"), 60) for place in places} if isinstance(places, list) else set()
-        yield _item(feed, id=number, title=_part(study, "identificationModule", "briefTitle"),
-                    url=f"https://clinicaltrials.gov/study/{number}", published=posted, changed=changed,
+        trial = _item(feed, id=number, title=_part(study, "identificationModule", "briefTitle"),
+                      url=f"https://clinicaltrials.gov/study/{number}", published=posted, changed=changed,
                     kind="New trial" if posted and posted == changed else "Changed trial",
                     event=start if isinstance(start, str) and _EVENT.fullmatch(start) else "",
                     status=STATUSES.get(str(_part(study, "statusModule", "overallStatus")), ""),
@@ -290,6 +299,8 @@ def _trials(feed: Feed, body: bytes) -> Iterator[Item | None]:
                     results=_day(_part(study, "statusModule", "resultsFirstPostDateStruct", "date")),
                     text=_part(study, "descriptionModule", "briefSummary"),
                     about=_text(" ".join(str(c) for c in _part(study, "conditionsModule", "conditions") or ()), 1000))
+        if trial is None or _on_our_topics(trial):
+            yield trial
 
 
 # --- the sources (terms of reuse: README, "Medical updates") -----------------------------------------------------
@@ -494,7 +505,9 @@ def items() -> tuple[Item, ...]:
     by_source: dict[str, list[Item]] = {}
     for feed in FEEDS:
         by_source.setdefault(feed.source, []).extend(state(feed).items)
-    kept = {(item.source, item.id): item for item in state(HISTORY).items}
+    # (a file from before 1.3.1 also has trials on other illnesses: read, so that the job finds its file whole, but not shown)
+    kept = {(item.source, item.id): item for item in state(HISTORY).items
+            if item.source != "ClinicalTrials.gov" or _on_our_topics(item)}
     live = [_joined(item, kept.pop((item.source, item.id), None)) for found in by_source.values()
             for item in _one_each(found).values()]
     return tuple(sorted([*live, *kept.values()], key=lambda item: item.listed, reverse=True))
