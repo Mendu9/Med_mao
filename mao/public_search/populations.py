@@ -387,7 +387,11 @@ def admits_text(asked_phrases: tuple[frozenset[str], ...], text: str, title: str
 MET_BY = {"memory loss": frozenset({"mild cognitive impairment", "dementia"}),
           "pulmonary embolism": frozenset({"venous thromboembolism"}),
           # a kind of what is asked, so nothing is said of it: seizures that come back, a hole in the heart
-          "seizures": frozenset({"epilepsy"}), "congenital heart disease": frozenset({"patent foramen ovale"})}
+          "seizures": frozenset({"epilepsy"}), "congenital heart disease": frozenset({"patent foramen ovale"}),
+          "blood pressure": frozenset({"hypertension"})}  # (search 1.3: "blood pressure tablets")
+
+#: Search 1.3: "heart failure and a preserved ejection fraction" is heart failure with one, though its words stand apart.
+_PRESERVED, _NOT_REDUCED, _FAILURE = "preserved ejection fraction", "non-reduced ejection fraction", "heart failure"
 
 
 #: The group stands right after these words: "with or without metformin in patients with diabetes" says nothing of diabetes.
@@ -411,6 +415,9 @@ def _admits_as_written(asked_phrases: tuple[frozenset[str], ...], text: str, tit
         return False
     prior = frozenset(k[len(PRIOR):] for keys in asked_phrases for k in keys if k.startswith(PRIOR))
     absent = frozenset(k[len(ABSENT):] for keys in asked_phrases for k in keys if k.startswith(ABSENT))
+    wanted = _widened(set().union(*required))  # (a broader concept has no conflicting sibling)
+    if _PRESERVED in wanted and {_NOT_REDUCED, _FAILURE} <= found:
+        found = found - {_NOT_REDUCED} | {_PRESERVED}
     ages = _age_conflicts()
     for keys in required:
         if found & keys or any(found & MET_BY.get(k, frozenset()) for k in keys):
@@ -421,7 +428,6 @@ def _admits_as_written(asked_phrases: tuple[frozenset[str], ...], text: str, tit
             return False
     if found & absent and not absent <= _of_both(text):
         return False
-    wanted = _widened(set().union(*required))  # (a broader concept has no conflicting sibling)
     conflicts = frozenset().union(*(_conflicting().get(k, frozenset()) for k in wanted)) - wanted
     # (HIGH-1: a negated mention, "non-dialysis", does not name the group, so it cannot meet a requirement; it does not
     # drop a study either, since negations in a conclusion are mostly outcomes or subgroups: "no headache at 2 h")
@@ -467,6 +473,47 @@ def severity_admits(asked_phrases: tuple[frozenset[str], ...], study: pubmed.Stu
         return True
     named_ = _qualifiers_in(" ".join([study.title, *(text for _, text in study.abstract)]))[0] & _SEVERITY
     return not named_ or bool(named_ & wanted)
+
+
+# ---- Search 1.3 (2026-12-26): the stage asked, read against the study's title ----
+
+_EVENT = (r"(?:strokes?|tias?|mini[- ]?strokes?|transient isch\w+ attacks?|heart attacks?|(?:myocardial |cerebral )?infarct\w*|"
+          r"(?:blood )?clots?|(?:pulmonary )?embolisms?|thrombos[ie]s|dvt|h(?:a)?emorrhages?|bleeds?|cardiac arrests?)")
+#: The question is about a first event, or about people who have had none.
+_ASKS_BEFORE = re.compile(rf"\b(?:primary prevention|first (?:ever )?{_EVENT}|(?:never|not|n['’]t) (?:yet )?had (?:a |an |any )?{_EVENT}|"
+                          rf"without (?:a )?(?:previous|prior|known|existing) (?:{_EVENT}|heart disease|cardiovascular disease))\b", re.IGNORECASE)
+#: It is about people who have had one.
+_ASKS_AFTER = re.compile(rf"\b(?:secondary prevention|(?:second|another|recurr\w+|repeat|further|next) (?:\w+ )?{_EVENT}|{_EVENT} (?:again|recurrence)|"
+                         rf"(?:after|since|following|survived|had|having) (?:(?:a|an|the|my|his|her|their|one|first|recent|previous) )*{_EVENT}|"
+                         rf"{_EVENT} (?:survivors?|patients?))\b", re.IGNORECASE)
+#: "the risk of having a stroke", "keep people from having one": nobody is said to have had it (release 1.3 review).
+_MAY_HAVE = re.compile(r"\b(?:(?:risks?|chances?|likelihood|odds|probability|possibility|danger)\s+(?:of|for)|from|against|"
+                       r"(?:prevent|avoid|stop)(?:s|ing)?)(?:\s+(?:me|you|us|them|people|someone|patients|adults|ever|actually|my \w+))?\s+having\b", re.IGNORECASE)
+_BEFORE_IN_TITLE = re.compile(r"\bprimary (?:\w+ )?prevention\b|\bwithout (?:(?:a|prior|previous|known|established|history of|clinical) )*(?:cardiovascular|coronary|heart|vascular) (?:heart )?disease\b", re.IGNORECASE)
+_AFTER_IN_TITLE = re.compile(r"\bsecondary\b|\brecurren\w+|\bsurvivors?\b|\b(?:prior|previous) (?:stroke|myocardial|tia|cardio\w+)|\bafter (?:an? )?(?:\w+ ){0,2}(?:stroke|infarction|attack|embolism)\b", re.IGNORECASE)
+_EARLY_TITLE = re.compile(r"\bearly[- ](?:stage )?(?:symptomatic )?(?:alzheimer\w*|parkinson\w*|dementia|multiple sclerosis|heart failure|disease|stage)\b|\bearly[- ]stage\b|\b(?:mild|prodromal) (?:alzheimer\w*|parkinson\w*|dementia|cognitive)\b", re.IGNORECASE)
+_LATE_TITLE = re.compile(r"\b(?:advanced|severe|late[- ]stage|end[- ]stage)\b", re.IGNORECASE)
+_LATE_ASKED = re.compile(r"\b(?:advanced|severe|late|end|final|last)[- ](?:stages?|alzheimer\w*|parkinson\w*|dementia|multiple sclerosis|heart failure)\b", re.IGNORECASE)
+
+
+def stage_asked(question: str) -> frozenset[str]:
+    """The stages *question* asks about: "before" or "after" a first event, "early" or "late" in an illness; both of a
+    pair are none."""
+    question = _MAY_HAVE.sub("risk of", question)
+    found = {name for name, shape in (("before", _ASKS_BEFORE), ("after", _ASKS_AFTER), ("early", _EARLY_TITLE), ("late", _LATE_ASKED))
+             if shape.search(question)}
+    if "before" in found:  # ("had" stands in "never had a stroke")
+        found.discard("after")
+    return frozenset(found - {"early", "late"} if {"early", "late"} <= found else found)
+
+
+def stage_admits(stages: frozenset[str], title: str) -> bool:
+    """Whether a study with this *title* may be shown for the *stages* asked: not when the title names only the other
+    one of a pair."""
+    named_ = {name for name, shape in (("before", _BEFORE_IN_TITLE), ("after", _AFTER_IN_TITLE), ("early", _EARLY_TITLE), ("late", _LATE_TITLE))
+              if shape.search(title)}
+    return not any(ours in stages and other in named_ and ours not in named_
+                   for ours, other in (("before", "after"), ("after", "before"), ("early", "late"), ("late", "early")))
 
 
 def age_admits(asked_phrases: tuple[frozenset[str], ...], study: pubmed.Study) -> bool:

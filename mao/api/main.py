@@ -643,7 +643,8 @@ async def chat_stream_endpoint(request: ChatRequest, req: Request) -> StreamingR
         # P04J: as on `/chat`.
         if on_public_space():
             return await public_search_route.streamed(
-                safe_query, request_id, start_time, flagged, _redaction_notice)
+                safe_query, request_id, start_time, flagged, _redaction_notice,
+                steps=req.headers.get(public_search_route.STEPS_HEADER) == "1")
 
         state = initial_state_from_protected(protected, request.user_id)
         state["metadata"] = request.metadata

@@ -4,7 +4,7 @@
 * The Patient Report tab is hidden on the public page until PDF uploads return (owner, 2026-12-24), by one switch,
   ``public_page.REPORT_TAB_ON_PUBLIC_PAGE``; its code and its tests stay.
 * No technical line (route, agent, milliseconds) under a public answer; the full app keeps it.
-* "Test results" opens on the two release tests, both failed, and lists the Phase-2 experiments below, closed.
+* "Evaluation & Reliability" (S9) shows that both release tests failed, and lists the Phase-2 experiments below, closed.
 * "Not for emergencies" opens each public tab once; the chat does not repeat it by the question box.
 * A library passage's line leaves out a kind that is not known.
 """
@@ -144,8 +144,8 @@ def test_the_phase_2_experiments_are_listed_below_closed_one_sentence_each(page)
     at = page(True)
     tab = _results(at)
     text = _text(tab)
-    assert ui.EARLIER_HEADING in text
-    assert text.index(ui.EARLIER_HEADING) > text.index("Result: failed.")
+    folds = [x.label for x in tab.expander]
+    assert folds.index(ui.EARLIER_HEADING) > folds.index("Both failed tests in full, with ranges")
     for view, sentence in ui.EARLIER.items():
         assert f"**{view}:** {sentence}" in text, view
     picker = next(s for s in tab.selectbox if s.key == "_evals_earlier")
@@ -516,7 +516,11 @@ def test_9_saved_searches_are_not_headed_live_and_the_store_is_unchanged(page) -
     stored = saved.load()
     assert all(f"**{display.PUBMED_HEADING}**" in s["response"] for s in stored.searches if "PubMed" in s["response"])
     at = page(True)
-    texts = [m.value for e in at.expander if e.label.startswith("Saved search") for m in e.markdown]
+    picker = at.selectbox(key="saved_search")
+    texts = []
+    for option in picker.options:  # one is open at a time (S9)
+        at = at.selectbox(key="saved_search").set_value(option).run()
+        texts += [m.value for e in at.expander if e.label == public_page.SAVED_SEARCHES for m in e.markdown]
     assert texts and not [t for t in texts if "Live from PubMed" in t or "kind unknown" in t]
     assert any(public_page.SAVED_PUBMED_HEADING in t for t in texts)
 

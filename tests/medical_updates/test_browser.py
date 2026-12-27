@@ -17,6 +17,7 @@ import pytest
 playwright = pytest.importorskip("playwright.sync_api")
 expect = playwright.expect
 NEWS, TRIALS = "News and notices", "Clinical trials"
+WAITING = "A search is running."
 
 
 @pytest.fixture(scope="module")
@@ -60,6 +61,8 @@ def page(request: pytest.FixtureRequest, browser, address: str) -> Iterator[obje
     opened.set_default_timeout(20_000)
     opened.goto(address)
     _tab(opened, "Medical updates")
+    expect(opened.get_by_text("3 more notices on this event")).to_be_visible(timeout=20_000)
+    _view(opened, "Everything")
     _listed(opened, "News entry", 20)
     yield opened
     opened.close()
@@ -127,12 +130,12 @@ def test_a_filter_stays_with_its_list_after_a_chat_question(page) -> None:
 
 def test_show_more_counts_for_one_list(page) -> None:
     page.get_by_role("button", name="Show more").filter(visible=True).click()
-    _listed(page, "News entry", 40)
+    _listed(page, "News entry", 36)  # and the four outbreak notices
     _view(page, TRIALS)
     _listed(page, "Trial entry", 20)
     _ask(page)
     _view(page, NEWS)
-    _listed(page, "News entry", 40)
+    _listed(page, "News entry", 36)  # and the four outbreak notices
 
 
 def test_while_an_answer_is_awaited_the_other_list_never_stands_under_the_choice(page) -> None:
@@ -144,5 +147,20 @@ def test_while_an_answer_is_awaited_the_other_list_never_stands_under_the_choice
     _view(page, TRIALS)
     page.wait_for_timeout(300)
     assert _entries(page, "News entry").count() == 0
-    page.wait_for_timeout(9000)
+    expect(page.get_by_text(WAITING)).to_be_visible()  # why a choice made now does nothing yet
+    page.wait_for_timeout(1000)  # Streamlit fades what waits
+    for text in (WAITING, "Not for emergencies."):
+        faded = page.get_by_text(text).filter(visible=True).first.evaluate(
+            "e => { let least = 1; for (; e; e = e.parentElement) least = Math.min(least, getComputedStyle(e).opacity); return least }")
+        assert faded == 1, text
+    expect(page.get_by_text(WAITING)).not_to_be_visible(timeout=20_000)
     _listed(page, "Trial entry", 20)
+
+
+def test_a_choice_in_the_tab_itself_does_not_bring_the_waiting_line(page) -> None:
+    _view(page, "Most relevant")
+    for _ in range(10):
+        page.wait_for_timeout(100)
+        assert not page.get_by_text(WAITING).is_visible()
+    _view(page, "Everything")
+    _listed(page, "News entry", 20)

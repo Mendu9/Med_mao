@@ -330,6 +330,7 @@ def route(monkeypatch, scorer):
 
         monkeypatch.setattr(respond, "_search_pubmed", lambda q: pubmed.Candidates(first, complete=complete))
         monkeypatch.setattr(pubmed, "search_required", required)
+        monkeypatch.setattr(respond, "_related", lambda *a: [])  # (search 1.3: test_related_studies.py)
         monkeypatch.setattr(respond, "_library_section", lambda q: ([], "empty"))
         return respond.answer(question)["metadata"]["evidence_search"]
     return ask

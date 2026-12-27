@@ -90,7 +90,7 @@ _STUDY_NOUN = (r"(?:trials?|studies|study|cohorts?|registries|registry|databases
 _KEPT_AFTER = re.compile(
     r"\s?(?:%|per\s?cent\b)|\s*-?(?:weeks?|days?|months?|years?|yrs?|hours?|hrs?|h|minutes?|mins?|patients?"
     r"|participants?|people|persons?|adults?|children|subjects?|trials?|studies|cases?|events?|centres?|centers?|sites?"
-    r"|groups|arms|cohorts|times|mmhg|bpm)\b(?![-−⁻](?:1|¹))", re.IGNORECASE)
+    r"|groups|arms|cohorts|times|mm\s?hg|bpm)\b(?![-−⁻](?:1|¹))", re.IGNORECASE)
 #: Owner rulings, fifth run, point 6: a count before a study noun, with up to three describing words between ("two
 #: large cohorts", "147 randomised trials", "Two Phase 3 Trials"): the words are a closed list, so that "300 versus
 #: placebo trials" and "75 mg tablets" keep nothing ...
@@ -112,6 +112,28 @@ _KEPT_BEFORE = re.compile(r"(?:\b(?:HR|aHR|RR|aRR|IRR|RRR|ARR|NNT|NNH|SMD|WMD|P|
 _KEPT_INTERVAL = re.compile(
     r"\b(?:HR|aHR|RR|aRR|IRR|OR|aOR|RRR|SMD|MD|WMD)\b\s*[,:=]?\s*[+−-]?[\d.·]+\s*[;,(]?\s*(?:95\s?%\s*)?CI"
     r"\s*[,:=]?\s*(?:[+−-]?[\d.·]+\s*(?:to|–|—|-|,)\s*)?\Z")
+#: S9 (2026-12-26): a blood pressure written with another one ("130/80 mm Hg", "5 to 10 mm Hg", "120 vs less than 140
+#: mm Hg"): the first figure has the second one's unit. A list ("or", "and", "vs") needs a pressure or a limit named
+#: just before it. Never right after a medicine, and after a dose word or a word of giving only as "130/80", "130-139".
+_MMHG_RANGE = re.compile(r"\s?[/‐‑–—−-]\s?\d+(?:[.,·]\d+)?\s?mm\s?hg\b", re.IGNORECASE)
+_PRESSURE_WORD = re.compile(r"\b(?:pressures?|S?BP|DBP|MAP|target|goal|to|by|below|under|than|from|and|or|vs|versus)\b|[<≤]", re.IGNORECASE)
+_LIMIT = r"(?:less\s+than|lower\s+than|below|under|<|≤)"
+_MMHG_TO = re.compile(r"\s+to\s+\d+(?:[.,·]\d+)?\s?mm\s?hg\b", re.IGNORECASE)
+_MMHG_LIST = re.compile(rf"\s+(?:and|or|vs\.?|versus)\s+(?:{_LIMIT}\s*)?\d+(?:[.,·]\d+)?\s?mm\s?hg\b", re.IGNORECASE)
+_PRESSURE_BEFORE = re.compile(rf"(?:\b(?:pressures?|S?BP|DBP|MAP|between)\b|{_LIMIT})[^.;]{{0,30}}\Z", re.IGNORECASE)
+#: S9: a count in words of a class of medicines ("all four new oral anticoagulants"). Words only, classes only: "4 new
+#: drugs", "two aspirins" and "four tablets" stay hidden, and so does a count after a word of taking or a dose word.
+_COUNT_OF_MEDICINES = re.compile(
+    r"\s+(?:(?:new|newer|novel|direct|oral|different|other|main|major|common|antiplatelet|antihypertensive|anticoagulant"
+    r"|antiepileptic|antiseizure|lipid-lowering|glucose-lowering|drug|medicine|medication)\s+){0,3}"
+    r"(?:anticoagulants|antiplatelets|antihypertensives|drugs|agents|medicines|medications|classes)\b", re.IGNORECASE)
+_SMALL_COUNT = re.compile(r"two|three|four|five|six|seven|eight|nine|ten", re.IGNORECASE)
+_TAKING_BEFORE = re.compile(r"\b(?:take|takes|taking|took|taken|give|gives|gave|giving|given|use|uses|used|using|add"
+                            r"|adds|added|adding|receive|receives|received|receiving|prescribed?|swallow(?:ed)?|administer\w*|ingest\w*|consum\w+|start(?:s|ed|ing)?)\b(?:(?![.;]\s).)*\Z", re.IGNORECASE | re.DOTALL)
+_TIME_AFTER = re.compile(r"[^.;]{0,20}\b(?:morning|evening|night|noon|bedtime|meals?|breakfast|dinner)\b", re.IGNORECASE)
+#: A salt or a form between a medicine and a figure ("olmesartan medoxomil 40 vs 135 mm Hg").
+_SALT_BEFORE = re.compile(r"(?:\s+(?:medoxomil|cilexetil|besylate|besilate|maleate|sodium|potassium|calcium|hydrochloride|hcl|succinate|tartrate"
+                          r"|mesylate|fumarate|arginine|tablets?|capsules?|extended[- ]release|er|xl|sr|cr)\b){1,3}\s*\Z", re.IGNORECASE)
 #: The fail-closed pass: a figure or number word still next to a unit, or next to a marker.
 _LEFT = re.compile(
     rf"(?:[{_FIGURE_CHARS}](?![{_FIGURE_CHARS}])|\b(?:{_NUMBER_WORDS})\b)[{_SPACE}]{{0,6}}[-‐‑–]?[{_SPACE}]{{0,6}}"
@@ -137,6 +159,10 @@ def _whole_ranges(hidden: str) -> str:
         if not n:
             break
     return hidden
+
+
+#: S9: two markers with only a space or one line break between them say no more than one.
+_TWICE = re.compile(rf"{re.escape(MARKER)}(?:[^\S\n]*\n?[^\S\n]*{re.escape(MARKER)})+")
 
 
 #: The non-ASCII letters that case-insensitive matching reads as ASCII ones (so the checks below stay exact).
@@ -473,7 +499,7 @@ def _identifier(text: str, start: int, end: int, field: _Field) -> bool:
 def _kept(text: str, start: int, end: int, field: _Field) -> bool:
     if start == 0 and _LIST_NUMBER.match(text):  # "1. The AASM suggests ..."
         return True
-    if _identifier(text, start, end, field):
+    if _identifier(text, start, end, field) or _pressure(text, start, end) or _count_of_medicines(text, start, end):
         return True
     if (_COUNT_OF_STUDIES.match(text, end) and not _PAIRED_BEFORE.search(text, max(0, start - 12), start)
             and not _UNIT_BEFORE.search(text, max(0, start - 45), start)
@@ -533,15 +559,77 @@ _PAIRED_AFTER = re.compile(r"\s*(?:,|or|and|to|versus|vs\.?|/|-|–|—)\s*\d", 
 _TIMES_BEFORE = re.compile(r"(?:\btimes|\bx|×)\s*\Z", re.IGNORECASE)
 
 
+def _dose_before(text: str, start: int, *, wording: bool = True) -> bool:
+    """Whether a medicine's name or "times", or (if *wording*) a verb of giving or a dose word, is just before *start*."""
+    before = text[max(0, start - 30):start]
+    apart = _GLUED.sub(" ", before)
+    return bool(any(not apart[n.end():].strip(" :(-") for pattern in (MEDICINE, _MORE_MEDICINE)
+                    for n in pattern.finditer(apart))
+                or _TIMES_BEFORE.search(before[-8:])
+                or wording and (_GIVING_BEFORE.search(before[-12:]) or _DOSE_WORD_BEFORE.search(before[-25:])))
+
+
+#: Two or more strengths of one pill are written as a pressure is ("40/25"), so a pair with a slash is read whole.
+_OWN_UNIT = re.compile(r"\s?mm\s?hg\b", re.IGNORECASE)
+_SLASH_BEFORE = re.compile(r"(?<![\d.,·/])(\d+(?:[.,·]\d+)?)\s?/\s?\Z")
+_SLASH_PAIR = re.compile(r"(\d+(?:[.,·]\d+)?)\s?/\s?(\d+(?:[.,·]\d+)?)(?!\s?/|[\d.,·]*\d)")
+#: What may stand between a medicine and its strength: a salt or a form, a release code in capitals ("GITS", "CD"), "at".
+_FORM_WORDS = re.compile(r"[\s:(,-]*(?:(?:medoxomil|cilexetil|bes[iy]late|maleate|sodium|potassium|calcium|hydrochloride|hcl|succinate|tartrate"
+                         r"|mesylate|fumarate|arginine|tert-butylamine|erbumine|tablets?|capsules?|retard|oral|extended[- ]release|er|xl|sr|cr|i\.?v\.?"
+                         r"|at|a|fixed|dose|combination|once|twice|daily|(?-i:[A-Z]{2,5}))[\s:(,-]+){0,4}", re.IGNORECASE)
+_MINUS_BEFORE = re.compile(r"(?:^|[\s(])[-−–]\s?\Z")
+
+
+def _clearly_a_pressure(text: str, start: int, pair: re.Match[str]) -> bool:
+    """Whether the pair at *start* is a blood pressure and no two strengths. A medicine just before it hides it, whatever
+    form or release word stands between, unless a minus sign makes it a fall. With its own unit ("10/5 mm Hg") the second
+    figure may not be the far larger one ("20/140 mm Hg": a strength and a pressure). Without one ("40/25 to 130 mm Hg") both
+    must lie where pressures do."""
+    high, low = (float(part.replace(",", ".").replace("·", ".")) for part in pair.groups())
+    before = text[max(0, start - 60):start]
+    apart = _GLUED.sub(" ", before)
+    if not _MINUS_BEFORE.search(before) and any(
+            _FORM_WORDS.fullmatch(apart[n.end():]) and not _PRESSURE_WORD.search(apart[n.end():])
+            for pattern in (MEDICINE, _MORE_MEDICINE) for n in pattern.finditer(apart)):
+        return False
+    if _OWN_UNIT.match(text, pair.end()):
+        return low < high or low <= 40
+    return 80 <= high <= 260 and 40 <= low <= 150 and low < high
+
+
+def _pressure(text: str, start: int, end: int) -> bool:
+    """Whether the figure at [start, end) is the first of two blood pressures (S9)."""
+    salt = _SALT_BEFORE.search(text, max(0, start - 45), start)
+    if salt and _dose_before(text, salt.start() + 1, wording=False):
+        return False
+    joined = _SLASH_BEFORE.search(text, max(0, start - 30), start)
+    first = joined.start(1) if joined else start
+    pair = _SLASH_PAIR.match(text, first)
+    if joined and not pair or pair and not _clearly_a_pressure(text, first, pair):
+        return False
+    if _MMHG_RANGE.match(text, end):
+        return not _dose_before(text, first, wording=False)
+    if _MMHG_TO.match(text, end) or (_MMHG_LIST.match(text, end)
+                                     and _PRESSURE_BEFORE.search(text, max(0, start - 45), start)):
+        return not _dose_before(text, first)
+    return False
+
+
+def _count_of_medicines(text: str, start: int, end: int) -> bool:
+    """Whether the words at [start, end) count medicines of a class, and cannot be how many to take (S9)."""
+    after = _COUNT_OF_MEDICINES.match(text, end) if _SMALL_COUNT.fullmatch(text, start, end) else None
+    return bool(after and not _dose_before(text, start) and not _TAKING_BEFORE.search(text, max(0, start - 90), start)
+                and not _TIME_AFTER.match(text, after.end())
+                and not _NOT_NUMBERED_AFTER.match(text, after.end()) and not _DOSE_NOUN.match(text, after.end())
+                and not _DOSE_CONTEXT.match(text, after.end() + 1)
+                and not _DOSE_WORD.search(text, after.end(), after.end() + 30))
+
+
 def _dose_beside(text: str, start: int, end: int, *, wording: bool = True) -> bool:
     """Whether the figures at [start, end) may be a dose: a medicine's name or "times" just before them, a dose noun,
     frequency or unit just after them, and, if *wording*, a dose word or a verb of giving before them (not asked of a
     date in figures, "on 2019-03-14", which no dose is written as)."""
-    before = text[max(0, start - 30):start]
-    apart = _GLUED.sub(" ", before)
-    if (any(not apart[n.end():].strip(" :(-") for pattern in (MEDICINE, _MORE_MEDICINE) for n in pattern.finditer(apart))
-            or _TIMES_BEFORE.search(before[-8:])
-            or wording and (_GIVING_BEFORE.search(before[-12:]) or _DOSE_WORD_BEFORE.search(before[-25:]))):
+    if _dose_before(text, start, wording=wording):
         return True
     if (_DOSE_NOUN.match(text, end) or _NOT_NUMBERED_AFTER.match(text, end) or _DOSE_CONTEXT.match(text, end)
             or _DOSE_CONTEXT.match(text, end + 1)):
@@ -684,7 +772,7 @@ def hide(text: str, *, whole_field: bool = True, dose_field: bool | None = None)
         hidden, n = _LEFT.subn(MARKER, hidden)
         if not n:
             break
-    return _whole_ranges(hidden)
+    return _TWICE.sub(MARKER, _whole_ranges(hidden))
 
 
 #: Two bare figures set against each other ("0.6 versus 0.9", "81 or 325"): a dose comparison when the record's

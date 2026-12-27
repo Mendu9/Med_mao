@@ -34,7 +34,7 @@ Some article titles are used word for word as benchmark questions in `mao/data/b
 
 ## Titles in the Medical updates tab
 
-The tab shows titles, dates and links from WHO (for information, not for sale or commercial use), EMA (reuse allowed when EMA
+The tab shows titles, dates, links and short extracts from WHO (for information, not for sale or commercial use), EMA (reuse allowed when EMA
 is named), ECDC ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened by us) and ClinicalTrials.gov (source
 named, with the date of its data). `tests/medical_updates/data/` holds short samples of these lists for the tests, and
 `updates-history.json` on the branch `updates-history` keeps older entries of EMA, ECDC and ClinicalTrials.gov, none of WHO.

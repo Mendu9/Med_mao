@@ -113,6 +113,55 @@ def _meta(route: str, response) -> dict:
 ROUTES = ["/chat", "/chat/stream"]
 
 
+class TestTheStepsOfASearch:
+    """S9: the page can ask to be told each step as it starts; nobody else's reply changes."""
+
+    def _frames(self, client, query: str = QUERY, **headers) -> list[str]:
+        gateway.set_provider(Refuses("clinical"))
+        response = client.post("/chat/stream", json={"query": query}, headers=headers)
+        assert response.status_code == 200
+        return [line[6:] for line in response.text.splitlines() if line.startswith("data: ")]
+
+    def test_each_step_that_ran_comes_before_the_same_reply(self, site) -> None:
+        from mao.public_search import respond
+
+        client, _, _ = site
+        plain, told = self._frames(client), self._frames(client, **{"X-MAO-Steps": "1"})
+        steps = [f.removeprefix("__step__:") for f in told if f.startswith("__step__:")]
+        assert steps[:3] == ["pubmed", "library", "rank"] and set(steps) <= set(respond.STEPS)
+        assert not [f for f in plain if f.startswith("__step__:")]
+        rest = told[len(steps):]
+        assert rest[0] == plain[0] and rest[1].startswith("__meta__:") and rest[-1] == "[DONE]" == plain[-1]
+
+    def test_a_reply_that_needs_no_search_names_no_step(self, site) -> None:
+        client, network, _ = site
+        assert not [f for f in self._frames(client, "Hello", **{"X-MAO-Steps": "1"}) if f.startswith("__step__:")]
+        assert network.hosts == []
+
+    def test_a_refusal_after_the_start_is_a_frame_with_its_status(self, site, monkeypatch) -> None:
+        from fastapi import HTTPException
+
+        from mao.api import public_search_route
+
+        async def refuses(*a, **k):
+            raise HTTPException(status_code=429, detail={"kind": "busy"})
+
+        monkeypatch.setattr(public_search_route, "_result", refuses)
+        frames = self._frames(site[0], **{"X-MAO-Steps": "1"})
+        assert json.loads(frames[0].removeprefix("__refused__:")) == {"status": 429, "detail": {"kind": "busy"}}
+        assert frames[1:] == ["[DONE]"]
+
+    def test_a_failure_never_echoes_the_question(self, site, monkeypatch, caplog) -> None:
+        from mao.api import public_search_route
+
+        async def fails(*a, **k):
+            raise RuntimeError(QUERY)
+
+        monkeypatch.setattr(public_search_route, "_result", fails)
+        frames = self._frames(site[0], **{"X-MAO-Steps": "1"})
+        assert QUERY not in "".join(frames) and QUERY not in caplog.text and frames[-1] == "[DONE]"
+
+
 class TestNoModelOnThePublicDemo:
     @pytest.mark.parametrize("route", ROUTES)
     @pytest.mark.parametrize("intent", ALL_INTENTS)

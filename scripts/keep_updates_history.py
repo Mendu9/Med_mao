@@ -4,7 +4,8 @@
     python scripts/keep_updates_history.py --first NEW.json        (there is no history yet)
 
 Run twice a day by .github/workflows/updates-history.yml. For each entry the file holds what the page shows, the first and the
-last day it was in the source's list, and every earlier title with the last day it was seen. EMA and ECDC entries stay for
+last day it was in the source's list, and every earlier title with the last day it was seen. Of a trial also its number of sites,
+who can take part, and the record before its last change, which proves what changed. The sources' texts are not kept. EMA and ECDC entries stay for
 good; a trial goes 90 days after its last change (the registry has its own history). WHO is not asked and not in the file: the
 page reads older entries from WHO's own list.
 
@@ -41,8 +42,11 @@ def _row(item: updates.Item) -> dict[str, object]:
            "published": when(item.published), "changed": when(item.changed), "event": item.event, "status": item.status,
            "countries": list(item.countries), "topics": list(item.topics), "note": item.note,
            "first_seen": item.first_seen.isoformat(), "last_seen": item.last_seen.isoformat(),
-           "earlier": [[title, day.isoformat()] for title, day in item.earlier]}
-    return {name: value for name, value in row.items() if value}
+           "earlier": [[title, day.isoformat()] for title, day in item.earlier],
+           "who": item.who, "sites": item.sites, "results": item.results.isoformat() if item.results else "",
+           "was": item.was and [when(item.was.changed), item.was.status, item.was.sites,
+                                item.was.results.isoformat() if item.was.results else ""]}
+    return {name: value for name, value in row.items() if value not in ("", None, [])}
 
 
 def _lines(items: Sequence[updates.Item]) -> list[str]:

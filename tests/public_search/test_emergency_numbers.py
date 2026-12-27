@@ -9,7 +9,7 @@ import pytest
 
 from mao.api import emergency as route
 from mao.public_search import emergency_numbers as numbers
-from mao.public_search import respond, rules
+from mao.public_search import emergency_numbers, respond, rules
 from mao.safety import emergency
 
 GERMANY = [
@@ -167,3 +167,24 @@ def test_a_count_in_those_countries_is_no_call(question) -> None:
                                       "which number do people call in psychology the magic number"])
 def test_a_number_called_something_is_no_call(question) -> None:
     assert numbers.reply(question) is None
+
+
+@pytest.mark.parametrize("question, first", [("What is the emergency number in Germany?", "112"),
+                                             ("Wie lautet die Notrufnummer in Deutschland?", "112")])
+def test_the_reply_starts_with_the_number_and_the_notice_comes_below(question, first) -> None:
+    """S9, the owner's point 7: the number asked for is the first thing read; nothing is left out."""
+    from mao.api import emergency
+
+    reply = respond.answer(question)["response"]
+    assert first in reply.split("\n\n")[0]
+    outcome = emergency.Outcome(notice="CALL NOW")
+    result = {"intent": "dosing_refusal", "response": reply}  # (a dosing question beside it: the number still leads)
+    numbers, rest = reply.split("\n\n", 1)
+    assert emergency.placed(outcome, result) == f"{numbers}\n\nCALL NOW\n\n{rest}"
+    assert emergency.placed(outcome, {"intent": "clinical", "response": "Studies."}).startswith("CALL NOW")
+
+
+def test_two_countries_keep_their_numbers_together_above_the_notice() -> None:
+    reply = respond.answer("What are the emergency numbers in Germany and France?")["response"]
+    parts = emergency_numbers.with_notice(reply, "CALL NOW").split("\n\n")
+    assert parts[2] == "CALL NOW" and emergency_numbers.leads(parts[0]) and emergency_numbers.leads(parts[1])

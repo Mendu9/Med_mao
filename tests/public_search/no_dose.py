@@ -258,6 +258,50 @@ def _shorthand(letters: str, before: str) -> bool:
         return True
     last = re.search(r"([A-Za-z]{3,})[\s-]{1,2}$", before)
     return bool(last and (_MEDICINE_NEAR.search(last.group(1)) or last.group(1).lower() in words))
+#: S9 point 9 (2026-12-26), written here apart from the masking: a figure whose unit is mm Hg, given at once or by the
+#: second figure of a pair, is a pressure; not a pair's first figure right after a medicine, or, unless the pair is
+#: joined by a slash or a dash, after a word of giving or a dose word.
+_MM_HG = re.compile(r"[\s-]*mm\s?Hg\b", re.IGNORECASE)
+_MM_HG_SECOND = re.compile(r"(\s*[/‐‑–—−-]|\s+(?:to|and|or|versus|vs\.?))\s*(?:(?:less|lower) than|below|under|[<≤])?\s*\d+(?:[.,·]\d+)?"
+                           r"\s?mm\s?Hg\b", re.IGNORECASE)
+#: S9: a number word two to ten that counts medicines of a class, not after a word of taking, a dose word or a medicine.
+_CLASS_COUNT = re.compile(r"(?:\s+[a-z-]+){0,3}?\s+(?:anticoagulants|antiplatelets|antihypertensives|drugs|agents|medicines"
+                          r"|medications|classes)\b(?!\s*(?:/|per\b|a day|each|every|daily|once|twice|bid|at\b)|[^.;]{0,20}\b(?:morning|evening|night|noon|bedtime|meals?|breakfast|dinner)\b)", re.IGNORECASE)
+_TWO_TO_TEN = re.compile(r"(?:two|three|four|five|six|seven|eight|nine|ten)$", re.IGNORECASE)
+_TAKEN = re.compile(r"\b(?:t[ao]k(?:e|es|en|ing)|took|g[ai]v(?:e|es|en|ing)|us(?:e|es|ed|ing)|add(?:s|ed|ing)?|receiv(?:e|es|ed|ing)"
+                    r"|prescribed?|swallow(?:ed)?|administer(?:ed|ing)?|ingest(?:ed|ing)?|consum(?:e|ed|ing)|start(?:s|ed|ing)?)\b(?:(?![.;]\s).)*$", re.IGNORECASE)
+
+
+def _pressure_or_count(line: str, m: re.Match[str]) -> bool:
+    before = line[max(0, m.start() - 40):m.start()]
+    # (release 1.3 review: "40/25 to 130 mm Hg" holds two strengths; a pair with a slash is a pressure only in its range)
+    head = re.search(r"(\d+(?:[.,·]\d+)?)\s?/\s?$", before)
+    tail = re.match(r"\s?/\s?(\d+(?:[.,·]\d+)?)", line[m.end():])
+    if head or tail:
+        high, low = (float(x.replace(",", ".").replace("·", ".")) for x in ((head.group(1), m.group(0)) if head else (m.group(0), tail.group(1))))
+        own = re.match(r"\s?mm\s?Hg\b", line[m.end() + (tail.end() if tail else 0):], re.IGNORECASE)
+        if not (low < high or low <= 40 if own else low < high and high >= 80 and low >= 40):
+            return False
+    if _MM_HG.match(line, m.end()):
+        return True
+    words = before.split()
+    while words and re.fullmatch(r"medoxomil|cilexetil|bes[yi]late|maleate|sodium|potassium|calcium|hydrochloride|hcl|succinate|tartrate|mesylate"
+                              r"|fumarate|arginine|tablets?|capsules?|(?:extended[- ])?release|er|xl|sr|cr", words[-1], re.IGNORECASE):
+        words = words[:-1]
+    if _MEDICINE_NEAR.search(" ".join(words[-1:])):
+        return False
+    dosed = _GIVING.search(before[-12:]) or re.search(r"\bdos(?:e|es|ed|ing|age)\b|\btitrat", before[-25:], re.IGNORECASE)
+    pair = _MM_HG_SECOND.match(line, m.end())
+    if pair:
+        how = pair.group(1).strip()
+        if how in "/‐‑–—−-":
+            return True
+        named = re.search(r"\b(?:pressures?|[SD]?BP|MAP|between|than|below|under)\b|[<≤]", before, re.IGNORECASE)
+        return not dosed and bool(how == "to" or named)
+    return bool(_TWO_TO_TEN.match(m.group(0)) and _CLASS_COUNT.match(line, m.end()) and not dosed
+                and not _TAKEN.search(line[max(0, m.start() - 90):m.start()]) and not _DOSE_NOUN.match(line, m.end()))
+
+
 #: (a P value may be written without its zero: "P = .036")
 _ALLOWED_BEFORE = re.compile(r"(?:\b(?:HR|RR|IRR|n|N)\s*[=:<>≤≥,]?|\b[Pp]\s*[=:<>≤≥,]?\s*\.?|\bOR\s*[=:,])\s*$")
 _ALLOWED_INTERVAL = re.compile(r"\b(?:HR|RR|IRR|OR)\b[^;A-Za-z]*;?\s*(?:95\s?%\s*)?CI\s*[,:=]?\s*(?:[\d.]+\s*(?:to|–|-|,)\s*)?$")
@@ -308,7 +352,7 @@ def _left_in_dose_lines(plain: str) -> list[str]:
                 # a mantissa: "P = 4.94 × 10-8", or with the power hidden
                 or (re.fullmatch(r"[1-9](?:\.\d+)?", m.group(0))
                     and re.match(rf"\s*[×x]\s*(?:10(?:\s*\^\s*)?[-−⁻]\s*[1-9]|{re.escape(MARKER)})", line[m.end():])))
-            if not (odds or lone or ident or counted or scale or _ALLOWED_AFTER.match(line, m.end()) or after_name
+            if not (odds or lone or ident or counted or scale or _pressure_or_count(line, m) or _ALLOWED_AFTER.match(line, m.end()) or after_name
                     or _ALLOWED_INTERVAL.search(before)):
                 found.append(m.group(0))
     return found

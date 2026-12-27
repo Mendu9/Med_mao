@@ -51,3 +51,11 @@ def test_the_abstracts_are_kept_with_the_message_so_a_redraw_shows_them(ui) -> N
     module, _ = ui
     kept = module._collapsed_abstracts({"evidence_search": SEARCH})
     assert kept == [{"n": 2, "title": "A guideline", "abstract": SEARCH["studies"][1]["abstract"]}]
+
+
+def test_a_related_studys_conclusions_are_collapsed_and_numbered_on(ui) -> None:
+    """Search 1.3: the answer names a related study without its conclusions; the page folds them."""
+    module, recorder = ui
+    related = [{"pmid": "3", "title": "Beside", "conclusions": [{"label": "CONCLUSIONS", "text": "D."}], "abstract": []}]
+    module._render_collapsed_abstracts(module._collapsed_abstracts({"evidence_search": {**SEARCH, "related": related}}))
+    assert _shown(recorder)[-2:] == [("expander", ("Conclusions: 3. Beside",)), ("markdown", ("*CONCLUSIONS*\n> D.",))]

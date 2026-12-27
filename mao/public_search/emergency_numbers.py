@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 from mao.safety.emergency_german import is_german
 
@@ -83,7 +84,7 @@ _NOW = ("If someone is in danger, call now. Do not wait for this app.",
 
 def _source(place: Place, german: bool) -> str:
     day = "{2}.{1}.{0}".format(*place.checked.split("-")) if german else place.checked
-    links = ", ".join(place.sources)
+    links = ", ".join(f"[{urlsplit(url).netloc.removeprefix('www.')}]({url})" for url in place.sources)  # (S9: named links)
     if german:
         where = "in Suchergebnissen gelesen am" if place.in_results else "gelesen am"
         return f"{'Quellen' if len(place.sources) > 1 else 'Quelle'}, {where} {day}: {links}"
@@ -271,9 +272,22 @@ def reply(question: str) -> str | None:
     if not places:
         first, then = (_ELSEWHERE_NOW, _MISSING) if elsewhere else (_USUAL, _WHICH)
         return f"{first[language]}\n\n{then[language]}"
-    lines = []
-    for place in (PLACES[name] for name in places):
-        lines.append(f"{place.german if language else place.english}\n\n{_source(place, bool(language))}")
+    # S9: the number asked for comes first, then the line to call now, then the sources.
+    named = [PLACES[name] for name in places]
+    lines = [place.german if language else place.english for place in named]
+    lines += [_NOW[language], *(_source(place, bool(language)) for place in named)]
     if elsewhere:
         lines.append(_MISSING[language])
-    return "\n\n".join([_NOW[language], *lines])
+    return "\n\n".join(lines)
+
+
+def leads(text: str) -> bool:
+    """Whether *text* is a reply that starts with the numbers asked for."""
+    return text.startswith(tuple(said for place in PLACES.values() for said in (place.english, place.german)))
+
+
+def with_notice(text: str, notice: str) -> str:
+    """*text*, which starts with the numbers asked for, with *notice* directly below them (S9)."""
+    parts = text.split("\n\n")
+    numbers = next((i for i, part in enumerate(parts) if not leads(part)), len(parts))
+    return "\n\n".join([*parts[:numbers], notice, *parts[numbers:]])

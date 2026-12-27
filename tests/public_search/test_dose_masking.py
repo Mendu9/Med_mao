@@ -291,21 +291,45 @@ def test_an_amount_after_a_letter_or_a_comma_is_hidden(text, hidden) -> None:
     assert doses.hide(text) == hidden
 
 
-LONG = {"list": ",".join(map(str, range(40))), "citations": "[" + ",".join(map(str, range(1, 31))) + "]",
-        "spaces": "1" + " " * 20000 + "x", "commas": "5," * 5000, "ranges": "1 to " * 3000,
-        "three-figure groups": "100 " * 50000, "groups then a unit": "100 " * 50000 + "mg", "units": "mg " * 30000,
-        "amounts": "1 mg " * 20000, "a long chunk": "Patients took 1 mg. " * 20000,
+#: Each text for a size: it is measured at 1 and at 2, so a run that grows with the square of the length shows.
+LONG = {"list": lambda k: ",".join(map(str, range(2000 * k))), "citations": lambda k: "[" + ",".join(map(str, range(1, 2000 * k))) + "]",
+        "spaces": lambda k: "1" + " " * 10000 * k + "x", "commas": lambda k: "5," * 2500 * k, "ranges": lambda k: "1 to " * 1500 * k,
+        "three-figure groups": lambda k: "100 " * 25000 * k, "groups then a unit": lambda k: "100 " * 25000 * k + "mg",
+        "units": lambda k: "mg " * 15000 * k, "amounts": lambda k: "1 mg " * 10000 * k,
+        "a long chunk": lambda k: "Patients took 1 mg. " * 10000 * k,
         # fourth-run ruling 6: many kept spans (citations) in a dose field were read once per figure (quadratic)
-        "kept spans": "Aspirin was used. " + "See [1] and " * 16000}
+        "kept spans": lambda k: "Aspirin was used. " + "See [1] and " * 8000 * k}
 
 
-@pytest.mark.parametrize("text", list(LONG.values()), ids=list(LONG))
-def test_hiding_is_fast_on_long_lists_and_spaces(text) -> None:
+def _seconds(run, text: str) -> float:
+    """The best of three runs in processor time, which other programs do not lengthen."""
     import time
 
-    start = time.perf_counter()
-    doses.hide(text)
-    assert time.perf_counter() - start < 1.0  # linear; a quadratic run takes minutes
+    best = float("inf")
+    for _ in range(3):
+        start = time.process_time()
+        run(text)
+        best = min(best, time.process_time() - start)
+    return best
+
+
+def _grows_evenly(run, build) -> bool:
+    """Whether a text twice as long takes well below four times as long, and under ten seconds. Windows counts processor
+    time in steps of 1/64 s, so three steps are allowed on top."""
+    once, twice = _seconds(run, build(1)), _seconds(run, build(2))
+    return twice < 3 * once + 3 / 64 and twice < 10
+
+
+@pytest.mark.parametrize("name", list(LONG))
+def test_hiding_is_fast_on_long_lists_and_spaces(name) -> None:
+    if not _grows_evenly(doses.hide, LONG[name]):  # a second look before it is called slow
+        assert _grows_evenly(doses.hide, LONG[name])
+
+
+def test_the_speed_check_fails_for_a_quadratic_pattern() -> None:
+    import re
+
+    assert not _grows_evenly(re.compile(r"\s+Z").search, LONG["spaces"])
 
 
 @pytest.mark.parametrize("text", NOT_DOSES)

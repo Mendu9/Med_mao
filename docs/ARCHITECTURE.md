@@ -21,7 +21,10 @@ flowchart TD
     PM --> H[Hide every dose amount]
     LB --> H
     H --> RR[MedCPT ranks the studies;<br/>at most 5 above the floors]
-    RR --> D[Fixed text, record fields and<br/>whole quoted sections only]
+    RR --> FEW{Fewer than 3 shown,<br/>and time left?}
+    FEW -->|yes| REL[Up to 3 related studies,<br/>under their own heading]
+    FEW -->|no| D[Fixed text, record fields and<br/>the authors' own words only]
+    REL --> D
 ```
 
 | step | code |
@@ -32,9 +35,16 @@ flowchart TD
 | library passages and their closeness floor | `mao/public_search/library.py` |
 | dose hiding | `mao/public_search/doses.py` |
 | ranking and the two floors | `mao/public_search/rerank.py`, model pinned in `mao/rag/reranker_registry.py` |
-| display | `mao/public_search/display.py` |
+| related studies, when few are found | `mao/public_search/related.py` |
+| the stage of an illness, and the groups of people | `mao/public_search/populations.py` |
+| the conclusion, who was studied and a limit, picked word for word | `mao/public_search/excerpts.py` |
+| the line on a visitor's own symptom | `mao/public_search/own_symptom.py` |
+| the reply | `mao/public_search/display.py`, laid out by `app/streamlit_app.py` |
+| the steps shown while a search runs | `mao/api/public_search_route.py` |
+| the Evaluation & Reliability tab | `app/dashboard/ui.py` |
 | saved example searches | `mao/public_search/saved.py`, `mao/data/saved_searches.json` |
 | the Medical updates tab, kept apart from the search | `app/medical_updates.py`, `mao/medical_updates.py` |
+| the kept file of older updates, written by a GitHub job | `scripts/keep_updates_history.py` |
 | start of the page, with limits on what its server takes | `app/serve.py` |
 | privacy notice and other fixed page text | `app/public_page.py`, `mao/safety/public_notice.py` |
 

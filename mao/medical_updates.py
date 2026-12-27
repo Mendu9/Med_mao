@@ -13,6 +13,7 @@ source's own host, and an answer that is late, large, redirected or not what we 
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import threading
@@ -40,6 +41,7 @@ MAX_BYTES = 3_000_000
 MAX_ITEMS = 100  # of one answer; WHO gives no more either
 NEWS_BACK = timedelta(days=365)
 MAX_TITLE = 300
+MAX_WORDS = 50  # of a source's own text
 MAX_HISTORY_BYTES = 2_000_000  # the job never writes a larger file; MAX_BYTES is where reading stops
 MAX_HISTORY = 20_000
 
@@ -48,12 +50,13 @@ WITHDRAWN = "Application withdrawn, says the source."
 
 #: Our own labels, from words of the title and, for a trial, of its conditions.
 TOPICS: dict[str, re.Pattern[str]] = {name: re.compile(rf"\b(?:{words})", re.IGNORECASE) for name, words in {
-    "Brain and nerves": r"brain|neuro|dementia|alzheimer|parkinson|stroke|epilep|multiple sclerosis|migraine|mening|encephal"
-                        r"|cognitive|mental",
-    "Heart and blood vessels": r"heart|cardi|coronary|atrial|hypertens|blood pressure|vascular|thrombo|embolism|aneurysm|stroke",
+    "Brain and nerves": r"brain(?! health)|neuro|dementia|alzheimer|parkinson|stroke|epilep|multiple sclerosis|migraine|mening"
+                        r"|encephal|cognitive",
+    "Mental health": r"mental (?:health|well-?being|illness|disorder)|suicid|depressi(?:on|ve)|anxiety|psychiatr|schizophren",
+    "Heart and blood vessels": r"heart\b(?! of\b)|cardi|coronary|atrial|hypertens|blood pressure|vascular|thrombo|embolism|aneurysm|stroke",
     "Infections": r"infect|virus|viral|influenza|flu\b|covid|ebola|mpox|cholera|dengue|chikungunya|zika|malaria|measles|polio"
                   r"|tubercul|hiv\b|(?-i:AIDS)\b|hepatitis|mers\b|salmonell|shigell|fever|nipah|antimicrobial|antibiotic|outbreak"
-                  r"|plague|anthrax|diphtheria|mening|sars",
+                  r"|plague|anthrax|diphtheria|mening|sars|tb\b|rsv\b|marburg|bundibugyo|hantavir|syphilis|gonorrh|trachoma|leprosy|rabies",
     "Vaccines": r"vaccin|immuni[sz]",
     "Cancer": r"cancer|tumou?r|carcinoma|leuka?emia|lymphoma|melanoma|oncolog",
     "Medicines": r"medicin|\bEPAR|drug|pharmac|opinion",
@@ -65,6 +68,15 @@ STATUSES = {
     "TERMINATED": "Stopped early", "WITHDRAWN": "Withdrawn before anyone took part", "UNKNOWN": "Status unknown"}
 _EVENT = re.compile(r"\d{4}-\d\d(-\d\d)?", re.ASCII)
 _WHO_KINDS = {"Statement", "News release", "Departmental update", "Note for Media", "Feature story", "Joint News Release"}
+
+
+@dataclass(frozen=True)
+class Was:
+    """The record of a trial before its last change, as far as we read it: None or "" is not known."""
+    changed: datetime
+    status: str
+    sites: int | None
+    results: date | None
 
 
 @dataclass(frozen=True)
@@ -84,10 +96,20 @@ class Item:
     first_seen: date | None = None
     last_seen: date | None = None
     earlier: tuple[tuple[str, date], ...] = ()  # each earlier title, with the last day it was seen
+    text: str = ""  # the source's own words; never in the history file
+    who: str = ""  # who can take part in a trial, in fixed words
+    sites: int | None = None  # of a trial; None: not read, and then `results` is not known either
+    results: date | None = None  # when the results of a trial were posted
+    was: Was | None = None
 
     @property
     def latest(self) -> datetime:
         return max((d for d in (self.published, self.changed) if d), default=datetime.min.replace(tzinfo=timezone.utc))
+
+    @property
+    def listed(self) -> datetime:
+        """The date that orders the list: of a trial its last change, of anything else its publication."""
+        return self.latest if self.source == "ClinicalTrials.gov" else self.published or self.latest
 
 
 @dataclass(frozen=True)
@@ -131,6 +153,27 @@ def _text(value: object, most: int = MAX_TITLE) -> str:
     return line if len(line) <= most else line[:most - 1] + "…"
 
 
+_SENTENCE_END = re.compile(r"(?<=[^\W_]{3})[.!?](?=\s)")
+
+
+def _extract(value: object, title: str) -> str:
+    """At most MAX_WORDS of the source's own words, to the end of a sentence where there is one, with "…" for what we leave out.
+    EMA joins pieces of its page with "…,": only the first is one text. A text that only repeats the title is none."""
+    if not isinstance(value, str):
+        return ""
+    text = _text(html.unescape(re.sub(r"<[^>]*>", " ", value[:20_000])), 20_000)
+    text = re.sub(r"…,.*", "…", text)
+    text = re.sub(r"(?<=[^\W\d_]{3}[.!?])(?=[A-Z][a-z])", " ", text)  # EMA's list drops the space between two paragraphs
+    words = text.split()
+    if len(words) < 3 or (text.endswith("…") and len(words) < 8) or re.sub(r"\W", "", text).lower() == re.sub(r"\W", "", title).lower():
+        return ""
+    if len(words) <= MAX_WORDS:
+        return _text(text, 600)
+    text = " ".join(words[:MAX_WORDS])
+    ends = [end.end() for end in _SENTENCE_END.finditer(text + " ") if len(text[:end.end()].split()) >= 8]
+    return _text(f"{text[:ends[-1]]} …" if ends else f"{text}…", 600)
+
+
 def _date(value: object) -> datetime | None:
     if not isinstance(value, str) or not value:
         return None
@@ -154,12 +197,12 @@ def _link(url: str, host: str) -> str:
     return f"https://{host}{quote(parts.path, safe='/%-._~')}" + (f"?{quote(parts.query, safe='=&%-._~')}" if parts.query else "")
 
 
-def _item(feed: Feed, *, id: str, title: object, url: str, about: str = "", **rest: Any) -> Item | None:
+def _item(feed: Feed, *, id: str, title: object, url: str, about: str = "", text: object = "", **rest: Any) -> Item | None:
     title, link = _text(title), _link(url, urlsplit(feed.url).netloc)
     if not (id and title and link):
         return None
     topics = tuple(name for name, words in TOPICS.items() if words.search(f"{title} {about}"))
-    return Item(id=id, title=title, url=link, source=feed.source, topics=topics, **({"kind": feed.kind, "note": feed.note} | rest))
+    return Item(id=id, title=title, url=link, source=feed.source, topics=topics, text=_extract(text, title), **({"kind": feed.kind, "note": feed.note} | rest))
 
 
 def _rss(feed: Feed, body: bytes) -> Iterator[Item | None]:
@@ -168,7 +211,8 @@ def _rss(feed: Feed, body: bytes) -> Iterator[Item | None]:
         raise Unusable("no channel")
     for entry in channel.findall("item")[:MAX_ITEMS]:
         url = (entry.findtext("link") or "").strip()
-        yield _item(feed, id=url, title=entry.findtext("title"), url=url, published=_date((entry.findtext("pubDate") or "").strip()))
+        yield _item(feed, id=url, title=entry.findtext("title"), url=url, text=entry.findtext("description"),
+                    published=_date((entry.findtext("pubDate") or "").strip()))
 
 
 def _rows(body: bytes, name: str, most: int = MAX_ITEMS) -> list[dict[str, Any]]:
@@ -185,7 +229,8 @@ def _outbreaks(feed: Feed, body: bytes) -> Iterator[Item | None]:
         if re.fullmatch(r"(\d{4}-)?DON\d{1,6}", number, re.ASCII):
             title = row.get("OverrideTitle") if row.get("UseOverrideTitle") is True and row.get("OverrideTitle") else row.get("Title")
             yield _item(feed, id=number, title=title, url=f"https://www.who.int/emergencies/disease-outbreak-news/item/{number}",
-                        published=_date(row.get("PublicationDateAndTime")), changed=_date(row.get("LastModified")))
+                        published=_date(row.get("PublicationDateAndTime")), changed=_date(row.get("LastModified")),
+                        text=row.get("Summary"))
 
 
 def _who_news(feed: Feed, body: bytes) -> Iterator[Item | None]:
@@ -205,6 +250,26 @@ def _part(record: object, *names: str) -> Any:
     return record
 
 
+_AGE = r"\d{1,3} (?:Year|Month|Week|Day|Hour|Minute)s?"
+_SEXES = {"ALL": "all sexes", "FEMALE": "women only", "MALE": "men only"}
+_HEALTHY = {True: ", healthy volunteers too", False: ", no healthy volunteers"}
+_WHO_CAN = re.compile(rf"(?:{'|'.join(_SEXES.values())}), (?:any age|{_AGE} (?:to {_AGE}|or older)|up to {_AGE})"
+                      rf"(?:{'|'.join(_HEALTHY.values())})?", re.ASCII)
+
+
+def _who_can(study: object) -> str:
+    """Sex, age and healthy volunteers, in fixed words; nothing when the record does not give the sex."""
+    sex, low, high, healthy = (_part(study, "eligibilityModule", name) for name in ("sex", "minimumAge", "maximumAge", "healthyVolunteers"))
+    low, high = (age if isinstance(age, str) and re.fullmatch(_AGE, age, re.ASCII) else "" for age in (low, high))
+    age = f"{low} to {high}" if low and high else f"{low} or older" if low else f"up to {high}" if high else "any age"
+    return f"{_SEXES[sex]}, {age}{_HEALTHY.get(healthy, '') if isinstance(healthy, bool) else ''}" if sex in ("ALL", "FEMALE", "MALE") else ""
+
+
+def _day(value: object) -> date | None:
+    found = _date(value)
+    return found.date() if found else None
+
+
 def _trials(feed: Feed, body: bytes) -> Iterator[Item | None]:
     for row in _rows(body, "studies"):
         study = row.get("protocolSection")
@@ -221,7 +286,9 @@ def _trials(feed: Feed, body: bytes) -> Iterator[Item | None]:
                     kind="New trial" if posted and posted == changed else "Changed trial",
                     event=start if isinstance(start, str) and _EVENT.fullmatch(start) else "",
                     status=STATUSES.get(str(_part(study, "statusModule", "overallStatus")), ""),
-                    countries=tuple(sorted(countries - {""})),
+                    countries=tuple(sorted(countries - {""})), who=_who_can(study), sites=len(places) if isinstance(places, list) else 0,
+                    results=_day(_part(study, "statusModule", "resultsFirstPostDateStruct", "date")),
+                    text=_part(study, "descriptionModule", "briefSummary"),
                     about=_text(" ".join(str(c) for c in _part(study, "conditionsModule", "conditions") or ()), 1000))
 
 
@@ -243,7 +310,7 @@ _CONDITIONS = ('dementia OR stroke OR "Parkinson disease" OR "multiple sclerosis
 FEEDS: tuple[Feed, ...] = (
     Feed("who_outbreaks", "WHO", "WHO outbreak notices",
          _who("diseaseoutbreaknews", "DonId", "Title", "OverrideTitle", "UseOverrideTitle", "PublicationDateAndTime",
-              "LastModified"), _outbreaks, "Outbreak notice"),
+              "LastModified", "Summary"), _outbreaks, "Outbreak notice"),
     # Not www.who.int/rss-feeds/news-english.xml: on 2026-12-26 it answered, but with news of 2018 to 2020.
     Feed("who_news", "WHO", "WHO news", _who(*_WHO_NEWS), _who_news,
          more=tuple(_who(*_WHO_NEWS, skip=n * MAX_ITEMS) for n in range(1, 5))),
@@ -256,7 +323,8 @@ FEEDS: tuple[Feed, ...] = (
     Feed("trials", "ClinicalTrials.gov", "ClinicalTrials.gov",
          "https://clinicaltrials.gov/api/v2/studies?" + urlencode({
              "query.cond": _CONDITIONS, "sort": "LastUpdatePostDate:desc", "pageSize": 50,
-             "fields": "NCTId,BriefTitle,OverallStatus,StartDate,LastUpdatePostDate,StudyFirstPostDate,LocationCountry,Condition",
+             "fields": "NCTId,BriefTitle,OverallStatus,StartDate,LastUpdatePostDate,StudyFirstPostDate,LocationCountry,Condition,"
+                       "BriefSummary,Sex,MinimumAge,MaximumAge,HealthyVolunteers,ResultsFirstPostDate",
          }, quote_via=quote), _trials),
 )
 
@@ -269,6 +337,20 @@ _KINDS = {feed.kind for feed in KEPT if feed.kind} | {"New trial", "Changed tria
 _FEED_OF = {feed.source: feed for feed in KEPT}
 
 
+def _was(value: object) -> Was | None:
+    """The earlier record of a trial in the file; an error when it is not what the job writes."""
+    if value is None:
+        return None
+    changed, status, sites, results = value
+    if status not in {"", *STATUSES.values()} or not _count(sites) or not (when := _date(changed)):
+        raise ValueError("not ours")
+    return Was(when, status, sites, date.fromisoformat(results) if results else None)
+
+
+def _count(value: object) -> bool:
+    return value is None or (type(value) is int and 0 <= value < 100_000)
+
+
 def _kept(row: dict[str, Any]) -> Item | None:
     """One entry of the file, or None unless every part of it is what the job writes: our own words only from our own lists,
     a link only to the source's own host, and everything else plain text."""
@@ -277,13 +359,16 @@ def _kept(row: dict[str, Any]) -> Item | None:
         topics, countries = tuple(row.get("topics", [])), row.get("countries", [])
         if not (words["kind"] in _KINDS and words["status"] in {"", *STATUSES.values()} and set(topics) <= set(TOPICS)
                 and words["note"] in {"", TITLE_CHANGED, WITHDRAWN} and isinstance(countries, list)
+                and _count(row.get("sites")) and (not row.get("who") or _WHO_CAN.fullmatch(row["who"]))
                 and (not row.get("event") or _EVENT.fullmatch(row["event"]))):
             return None
         item = _item(_FEED_OF[row["source"]], id=_text(row["id"], 1000), title=row["title"], url=row["url"],
                      published=_date(row.get("published")), changed=_date(row.get("changed")), event=row.get("event", ""),
                      countries=tuple(_text(c, 60) for c in countries), first_seen=date.fromisoformat(row["first_seen"]),
                      last_seen=date.fromisoformat(row["last_seen"]),
-                     earlier=tuple((_text(title), date.fromisoformat(day)) for title, day in row.get("earlier", [])), **words)
+                     earlier=tuple((_text(title), date.fromisoformat(day)) for title, day in row.get("earlier", [])),
+                     who=row.get("who", ""), sites=row.get("sites"), was=_was(row.get("was")),
+                     results=date.fromisoformat(row["results"]) if row.get("results") else None, **words)
         return item and replace(item, topics=topics)
     except (KeyError, TypeError, ValueError, AttributeError):
         return None
@@ -336,13 +421,18 @@ def _joined(item: Item, before: Item | None) -> Item:
         return item
     if before.note == WITHDRAWN and item.note != WITHDRAWN:
         return replace(before, last_seen=item.last_seen)
+    was = before.was
+    if item.source == "ClinicalTrials.gov" and item.changed and before.changed and item.changed != before.changed:
+        if before.changed > item.changed:  # the file has read a newer record than this list
+            return replace(before, text=item.text)
+        was = Was(before.changed, before.status, before.sites, before.results)
     earlier = dict(before.earlier)
     if before.title != item.title and before.last_seen:
         earlier[before.title] = before.last_seen
     earlier |= dict(item.earlier)
     earlier.pop(item.title, None)
     changed = earlier or before.title != item.title or before.note == TITLE_CHANGED
-    return replace(item, first_seen=before.first_seen or item.first_seen, earlier=tuple(earlier.items()),
+    return replace(item, first_seen=before.first_seen or item.first_seen, earlier=tuple(earlier.items()), was=was,
                    note=item.note or (TITLE_CHANGED if changed else ""))
 
 
@@ -407,7 +497,127 @@ def items() -> tuple[Item, ...]:
     kept = {(item.source, item.id): item for item in state(HISTORY).items}
     live = [_joined(item, kept.pop((item.source, item.id), None)) for found in by_source.values()
             for item in _one_each(found).values()]
-    return tuple(sorted([*live, *kept.values()], key=lambda item: item.latest, reverse=True))
+    return tuple(sorted([*live, *kept.values()], key=lambda item: item.listed, reverse=True))
+
+
+def changes(item: Item) -> tuple[str, ...]:
+    """What changed in the record of a trial, as far as the record before it proves it. Nothing: no earlier record was read, or
+    something else changed. "Completed" is a status; that results were posted is a fact of its own."""
+    was, found = item.was, []
+    if was is None:
+        return ()
+    if was.status and item.status and was.status != item.status:
+        found.append(f"Status: {was.status}, now {item.status}")
+    if was.sites is not None and item.sites is not None:
+        if was.sites != item.sites:
+            found.append(f"Sites: {was.sites}, now {item.sites}")
+        if item.results and not was.results:
+            found.append("Results posted")
+    return tuple(found)
+
+
+# --- the most relevant events: fixed word rules over titles, no AI ------------------------------------------------
+
+EVENTS = 8
+EVENTS_BACK = timedelta(weeks=4)
+SAFETY, OUTBREAK, MEDICINE, TOPIC = range(4)
+MOST = {SAFETY: 2, OUTBREAK: 4, MEDICINE: 2}  # at most, before news on our topics; places left free go to the next best
+_OUTBREAK_KIND, _MEDICINE_KINDS = "Outbreak notice", ("New medicine or opinion", "Withdrawn application")
+
+#: The work of an office, whatever it is about; and medicines for animals.
+_OFFICE = re.compile(r"\b(?:calls? for expressions?|expressions? of interest|conferences?|congress|summit|symposium|forum|workshop"
+                     r"|webinar|meetings?(?! highlights)|management board|council|agency week|agreement|cooperation|collaborat\w+"
+                     r"|business hours|evaluation|visits?|returns? to|nominated|appoint\w*|speech|end-of-year|director-general"
+                     r"|activities|veterinary|animal species|world \w+ day)\b(?!.*emergency committee)", re.IGNORECASE)
+_SAFETY = re.compile(r"product alert|safety (?:alert|warning|signal|communication)|falsified|substandard|counterfeit|contaminat|recall"
+                     r"|shortage|highlights from the pharmacovigilance", re.IGNORECASE)
+_DECISION = re.compile(r"recommend\w*\b.*\b(?:medicine|vaccine|authoris|approv)|medicine\w*\b.*\b(?:recommended|approved|authorised)"
+                       r"|highlights from the committee for medicinal products for human|vaccine composition"
+                       r"|composition of .*vaccine|prequalif", re.IGNORECASE)
+_DISEASE = re.compile(r"ebola|mpox|cholera|dengue|chikungunya|zika|malaria|measles|polio|influenza|hepatitis|nipah|hantavirus|marburg"
+                      r"|plague|anthrax|diphtheria|yellow fever|lassa|shamonda|mers\b|middle east respiratory|rift valley|west nile"
+                      r"|mening|oropouche|typhoid|crimean", re.IGNORECASE)
+_NO_PLACE = {"Global", "Multi", "Region", "Republic", "Democratic", "Kingdom", "Federation", "United", "States", "African", "European",
+             "Arab", "South", "North"}
+_NO_SUBJECT = {"the", "and", "for", "with", "from", "statement", "update", "new", "who", "ema", "ecdc"}
+
+
+def _rank(item: Item) -> int | None:
+    """Which kind of event *item* tells of, by its list and the words of its title; None: only under "Everything"."""
+    if (_OFFICE.search(item.title) and "Emergency Committee" not in item.title) or "/veterinary/" in item.url:
+        return None
+    if _SAFETY.search(item.title):
+        return SAFETY
+    if item.kind == _OUTBREAK_KIND:
+        return OUTBREAK
+    if item.kind in _MEDICINE_KINDS or _DECISION.search(item.title):
+        return MEDICINE
+    return TOPIC if item.topics else None
+
+
+def _disease(item: Item) -> str:
+    found = _DISEASE.search(item.title)
+    return {"middle east respiratory": "mers"}.get(found[0].lower(), found[0].lower()) if found else ""
+
+
+def _places(item: Item) -> set[str]:
+    """The names after the disease in the title of an outbreak notice, such as "Nipah virus infection-India"."""
+    _, *rest = re.split(r"\s*[-–—,]\s*(?=(?:the )?[A-Z])", item.title)
+    return set(re.findall(r"[A-Z][^\W\d_]{3,}", " ".join(rest))) - _NO_PLACE
+
+
+def _subject(item: Item) -> set[str]:
+    return {word.rstrip("s") for word in re.findall(r"[a-z][a-z0-9-]{2,}", item.title.lower())} - _NO_SUBJECT
+
+
+def _same_event(one: Item, other: Item) -> bool:
+    notices = [item for item in (one, other) if item.kind == _OUTBREAK_KIND]
+    if notices:
+        if not _disease(one) or _disease(one) != _disease(other):
+            return False
+        places = _places(notices[0])
+        if len(notices) == 2:
+            return bool(places & _places(other)) or not (places or _places(other))
+        news = other if notices[0] is one else one
+        return any(place in news.title for place in places) or "multi-country" in news.title.lower()
+    if "EMA" == one.source == other.source and _MEDICINE_KINDS[1] not in (one.kind, other.kind) and one.published.date() == other.published.date() \
+            and _rank(one) == _rank(other) == MEDICINE:
+        return True  # the opinions of one meeting of EMA's committee
+    if {one.kind, other.kind} & set(_MEDICINE_KINDS) or abs(one.published - other.published) > timedelta(days=14):
+        return False
+    first, second = _subject(one), _subject(other)
+    return len(first & second) >= max(3, 0.8 * min(len(first), len(second)))
+
+
+def events(found: Iterable[Item], now: datetime) -> list[tuple[Item, ...]]:
+    """At most EVENTS different events of the last weeks, the most relevant kind first. Each is its leading notice and then the
+    others on the same event, newest first."""
+    ranked = {item: rank for item in found if item.source != "ClinicalTrials.gov" and item.published
+              and item.published >= now - EVENTS_BACK and (rank := _rank(item)) is not None}
+    groups: list[list[Item]] = []
+    # Outbreak notices first: news joins a notice, and a notice never joins news.
+    for item in sorted(ranked, key=lambda item: (item.kind != _OUTBREAK_KIND, -item.published.timestamp())):
+        joins = [group for group in groups if any(_same_event(member, item) for member in group)]
+        if not joins and item.kind == "Statement" and _disease(item):
+            # Without a place in its title: on the recent outbreak of its disease, when there is only one.
+            joins = [group for group in groups if group[0].kind == _OUTBREAK_KIND and _disease(group[0]) == _disease(item)]
+            if len(joins) != 1 or not timedelta(0) <= item.published - joins[0][0].published <= timedelta(days=14):
+                joins = []
+        if joins:
+            joins[0].append(item)
+        else:
+            groups.append([item])
+    for group in groups:
+        group.sort(key=lambda item: item.published, reverse=True)
+        group.sort(key=lambda item: (ranked[item], "highlights" not in item.title.lower()))
+    groups.sort(key=lambda group: group[0].published, reverse=True)
+    groups.sort(key=lambda group: ranked[group[0]])
+    most = sorted(groups, key=len, reverse=True)  # the events with the most notices are chosen first, then the newest
+    by_rank = {rank: [group for group in most if ranked[group[0]] == rank] for rank in range(4)}
+    first = [group for rank, places in MOST.items() for group in by_rank[rank][:places]]
+    first += by_rank[TOPIC][:EVENTS - len(first)]
+    first += [group for group in sorted(most, key=lambda group: ranked[group[0]]) if group not in first][:EVENTS - len(first)]
+    return [tuple(group) for group in groups if group in first]
 
 
 # --- the clock ---------------------------------------------------------------------------------------------------

@@ -1,6 +1,8 @@
 """Senior reviewer, 2026-12-24: whatever a German message gets on the public demo, an emergency line is at its very top."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from mao.public_search import respond
@@ -23,6 +25,11 @@ def test_the_line_is_at_the_top(site, monkeypatch, route, kind) -> None:  # noqa
     monkeypatch.setattr(respond, "_pubmed_section", lambda q: ([], "empty"))
     monkeypatch.setattr(respond, "_library_section", lambda q: ([], "empty"))
     said = _text(route, site[0].post(route, json={"query": MESSAGES[kind]}))
+    if kind == "directory":  # S9 (senior reviewer, 2026-12-26): the number asked for is itself the first line
+        block, _, below = said.partition("\n\n")
+        assert re.findall(r"\d+", block)[0] == "112", block
+        assert below.startswith(emergency_german.EMERGENCY_NOTICE), below[:300]
+        return
     assert said.startswith(FIRST), said[:200]
 
 

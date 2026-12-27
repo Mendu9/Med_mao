@@ -30,7 +30,9 @@ import logging
 import os
 import threading
 import time
-from dataclasses import dataclass
+from contextvars import ContextVar
+from dataclasses import dataclass, field
+from typing import Any
 
 from mao.providers.registry import PUBLIC_DEMO_REVIEWS, REVIEW_MODELS_ENV
 
@@ -115,15 +117,39 @@ def pubmed_reachable() -> bool:
 
 @dataclass
 class Ticket:
-    """An admitted question. ``release`` once it has ended; a second release does nothing."""
+    """An admitted question. ``release`` once its response has ended; a second release does nothing. Work that still
+    runs then (a thread cannot be cancelled) keeps the ticket until it ends, whatever way it ends."""
 
     number: int | None
+    _work: list[Any] = field(default_factory=list, repr=False)
+
+    def hold_until(self, work: Any) -> None:
+        """Keep the ticket until *work*, a concurrent future, is done."""
+        self._work.append(work)
 
     def release(self) -> None:
+        running = next((work for work in self._work if not work.done()), None)
+        if running is None:
+            self._free()
+        else:  # (called at once when it ended in between; asked again, for there may be other work)
+            running.add_done_callback(lambda _: self.release())
+
+    def _free(self) -> None:
         if self.number is not None:
             with _lock:
                 _in_flight.pop(self.number, None)
             self.number = None
+
+
+#: The ticket of the request that runs in this context.
+current: ContextVar[Ticket | None] = ContextVar("capacity_ticket", default=None)
+
+
+def hold_until(work: Any) -> None:
+    """Keep this request's ticket, if it has one, until *work* is done."""
+    ticket = current.get()
+    if ticket is not None:
+        ticket.hold_until(work)
 
 
 def admit(client: str = "") -> Ticket:
@@ -139,9 +165,11 @@ def admit(client: str = "") -> Ticket:
             raise CapacityRefused("busy")
         _next_ticket += 1
         _in_flight[_next_ticket] = client
-        return Ticket(_next_ticket)
+        ticket = Ticket(_next_ticket)
+    current.set(ticket)
+    return ticket
 
 
 __all__ = ["BUSY_MESSAGE", "CHECK_ENV", "DAY_MESSAGE", "FAILURES_TO_MARK", "MAX_PER_CLIENT", "PAUSED_MESSAGE",
            "PAUSE_ENV", "UNREACHABLE_SECONDS", "CapacityRefused", "Ticket", "admit", "check_enabled", "note_pubmed",
-           "on_public_demo", "pubmed_reachable", "reset"]
+           "hold_until", "on_public_demo", "pubmed_reachable", "reset"]

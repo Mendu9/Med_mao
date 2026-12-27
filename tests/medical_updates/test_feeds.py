@@ -118,10 +118,12 @@ def test_an_unread_data_date_does_not_lose_the_trials(web: Web) -> None:
     assert updates.items() and updates.state(FEEDS["trials"]).data_date is None
 
 
-def test_newest_first(web: Web) -> None:
+def test_newest_first_news_by_its_publication_and_trials_by_their_last_change(web: Web) -> None:
     _all()
-    dates = [i.latest for i in updates.items()]
-    assert dates == sorted(dates, reverse=True)
+    news = [i.published for i in updates.items() if i.source != "ClinicalTrials.gov"]
+    trials = [i.changed for i in updates.items() if i.source == "ClinicalTrials.gov"]
+    assert news == sorted(news, reverse=True) and trials == sorted(trials, reverse=True)
+    assert any(i.changed and i.changed > i.published for i in updates.items() if i.source == "WHO"), "the two orders differ"
 
 
 # --- WHO's own older entries -------------------------------------------------------------------------------------
@@ -147,7 +149,7 @@ def _asked(web: Web) -> list[str]:
 def test_the_addresses_of_who_are_fixed() -> None:
     assert FEEDS["who_outbreaks"].url == (
         WHO + "diseaseoutbreaknews?$orderby=PublicationDateAndTime%20desc&$top=100"
-        "&$select=DonId,Title,OverrideTitle,UseOverrideTitle,PublicationDateAndTime,LastModified")
+        "&$select=DonId,Title,OverrideTitle,UseOverrideTitle,PublicationDateAndTime,LastModified,Summary")
     assert FEEDS["who_news"].url == NEWS_PAGE
     assert FEEDS["who_news"].more == tuple(f"{NEWS_PAGE}&$skip={n}" for n in (100, 200, 300, 400))
     assert not [feed.key for feed in updates.FEEDS if feed.more and feed.key != "who_news"]
@@ -402,6 +404,23 @@ def test_a_source_that_hangs_holds_nobody_longer_than_the_first_second(web: Web,
     ("Decision aids in stroke care", False)])
 def test_aids_the_illness_and_aids_the_tools(web: Web, title: str, infection: bool) -> None:
     assert ("Infections" in _ecdc(web, (title, PAGE, DAY))[0].topics) is infection
+
+
+@pytest.mark.parametrize(("title", "topics"), [  # titles of 2026-12-26; one that misled the first word list, and its like
+    ("Patient safety at the heart of forthcoming WHO asthma guidelines", ()),
+    ("Heart of the matter: new strategy", ()),
+    ("New medicine for heart failure", ("Heart and blood vessels", "Medicines")),
+    ("Women's heart health", ("Heart and blood vessels",)),
+    ("Bangladesh and India ban toxic pesticide to boost suicide prevention and brain health", ("Mental health",)),
+    ("WHO urges shift from institutional to community-based mental health care", ("Mental health",)),
+    ("Global experimental and environmental fundamentals", ()),
+    ("New WHO guidelines: up to 45% of dementia risk could be prevented or delayed", ("Brain and nerves",)),
+    ("Brain tumours in children", ("Brain and nerves", "Cancer")),
+    ("Eritrea eliminates trachoma: a major public health milestone", ("Infections",)),
+    ("Global forum takes stock of progress on new TB vaccines for adults", ("Infections", "Vaccines")),
+    ("EMA business hours over holiday period", ())])
+def test_the_topics_of_a_title(title: str, topics: tuple[str, ...]) -> None:
+    assert updates._item(FEEDS["ecdc_news"], id="1", title=title, url=PAGE, published=NOW).topics == topics
 
 
 def test_an_unexpected_error_is_a_failed_check_and_not_a_lost_thread(web: Web, monkeypatch: pytest.MonkeyPatch) -> None:

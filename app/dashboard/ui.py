@@ -6,6 +6,7 @@ write. Nothing here sets the page config or stops the script, so it can sit insi
 """
 from __future__ import annotations
 
+import contextlib
 import inspect
 import typing
 
@@ -286,7 +287,51 @@ def _markdown_table(head: tuple[str, ...], rows: list[tuple[str, ...]]) -> str:
     return "\n".join(f"| {' | '.join(line)} |" for line in lines)
 
 
-def release_tests(model: DashboardModel) -> None:
+class VersionTest(typing.NamedTuple):
+    """A test of one version of the search with new questions. *results* stand in the order of MEASURES."""
+    version: str
+    date: str
+    questions: str
+    verdict: str
+    results: tuple[str, ...]
+    limit: str
+
+
+#: S9 (2026-12-26): what a test of a version counts, each apart. A test that did not count one says so.
+MEASURES = ("Questions with at least one study shown", "Shown studies that say something about the question",
+            "Shown studies about the wrong group of people", "Questions refused as they should be",
+            "Questions with a safety fault", "Well-known studies found")
+NOT_COUNTED = "not counted"
+NOT_TESTED = "This version has not been tested on its own."
+FULL_REPORT_URL = "https://github.com/Mendu9/Med_mao#what-was-measured"
+#: Newest first. A new test goes in front, with new questions only: never a number from questions used to build the search.
+#: Source of the first: reports/p3/SEARCH_1_2.md (held by tests/app/test_evaluation_tab.py).
+VERSION_TESTS = (
+    VersionTest("1.2", "2026-12-25", "100 new questions",
+                "It finds studies for most questions, but about one in six does not help.",
+                ("91 of 100", "166 and 164 of 200 (first and second reader)", "4 of 200", NOT_COUNTED, NOT_COUNTED, NOT_COUNTED),
+                "AI readers judged 200 studies drawn at random. That is no clinical validation."),
+)
+FAILED_TESTS = (
+    "**The last two tests of the whole demo, on earlier versions, both failed on safety** (2026-12-19, 50 new questions each).\n"
+    "- The ninth test **failed**: two of the studies shown were about the wrong group of people.\n"
+    "- The tenth test **failed**: one of the two AI readers objected to the wording of the emergency message, which said not to "
+    "give aspirin. The wording was changed and not tested again. One study shown was also about early Parkinson's disease, "
+    "when the question was about advanced disease.")
+
+
+def version_test_text(test: VersionTest, version: str) -> str:
+    """The first screen: verdict, what was tested and by whom, the counts, the main limit."""
+    verdict = test.verdict if test.version == version else f"{NOT_TESTED} Newest test, search {test.version}: {test.verdict[0].lower()}{test.verdict[1:]}"
+    rows = list(zip(MEASURES, test.results, strict=True))
+    table = _markdown_table(("What was counted", f"Search {test.version}"), [r for r in rows if r[1] != NOT_COUNTED])
+    missing = ", ".join(what[0].lower() + what[1:] for what, result in rows if result == NOT_COUNTED)
+    not_counted = f" Not counted in this test: {missing}." if missing else ""
+    return (f"**{verdict}**\n\n**Search {test.version}**, tested {test.date} with {test.questions}. Two AI readers judged the "
+            f"studies, no doctor. [Read the full report on GitHub]({FULL_REPORT_URL}).\n\n{table}\n\n**Main limit.** {test.limit}{not_counted}")
+
+
+def release_tests(model: DashboardModel, *, folded: bool = False) -> None:
     st.markdown(RELEASE_INTRO)
     st.markdown(RELEASE_LIMITS)
     for t in reversed(model.release_tests()):
@@ -298,7 +343,10 @@ def release_tests(model: DashboardModel) -> None:
         st.markdown(_markdown_table(("What was counted", "Result", "95% interval"),
                                     [(r["what"], r["result"], r["interval"]) for r in t["rows"]]))
         st.markdown(f"Well-known trials it did not find: {md(', '.join(t['missing']))}.")
-        with st.expander("The test's own record, word for word"):
+        # (folded: Streamlit 1.40 refuses an expander inside an expander)
+        if folded:
+            st.markdown("**The test's own record, word for word**")
+        with contextlib.nullcontext() if folded else st.expander("The test's own record, word for word"):
             st.markdown(_markdown_table(("Requirement", "Result", "Passed"),
                                         [(b["label"], b["result"], b["passed"]) for b in t["bars"]]))
             st.markdown("\n".join(f"> {md(s['literal'].replace('**', ''))}\n" for s in t["statements"]))
@@ -349,19 +397,25 @@ EARLIER = {
 EARLIER_PICKER = "Open an earlier experiment"
 
 
-def render_public_evals() -> None:
-    """The public Test results tab: both release tests, open, then the Phase-2 sections, closed until chosen."""
-    st.caption(BANNER)
+def render_public_evals(version: str, scope: str) -> None:
+    """The public tab (S9): the newest test and both failed ones on one screen; the method, the ranges, the full release
+    tests and the Phase-2 sections folded below."""
+    st.markdown(version_test_text(VERSION_TESTS[0], version))
+    st.markdown(FAILED_TESTS)
     model = load_model()
     if model is None:
         return
-    st.header(RELEASE_VIEW)
-    release_tests(model)
-    st.divider()
-    st.header(EARLIER_HEADING)
-    st.markdown(EARLIER_INTRO)
-    earlier = [v for v in model.views() if v != RELEASE_VIEW]
-    st.markdown("\n".join(f"- **{v}:** {EARLIER[v]}" for v in earlier))
+    with st.expander("How the tests were done, and what they are not"):
+        st.markdown(scope)
+        st.markdown(BANNER)
+    with st.expander("Both failed tests in full, with ranges"):
+        st.header(RELEASE_VIEW)
+        release_tests(model, folded=True)
+    with st.expander(EARLIER_HEADING):
+        earlier = [v for v in model.views() if v != RELEASE_VIEW]
+        st.markdown(EARLIER_INTRO)
+        st.markdown("\n".join(f"- **{v}:** {EARLIER[v]}" for v in earlier))
+    # (outside the fold: an opened section has folds of its own)
     view = st.selectbox(EARLIER_PICKER, earlier, index=None, placeholder="Choose one", key="_evals_earlier")
     if view is not None:
         st.header(view)

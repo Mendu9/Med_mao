@@ -252,6 +252,13 @@ ALLOWED: dict[str, tuple[int, str]] = {
         2, "puts one token, and then the terminal None, on the consumer's queue through the event loop. It hands no "
            "request work to a worker and reaches no egress sink; the producer thread it runs in was already bound "
            "by _protected_token_stream (SR-16: not a form the count-based guard knew)"),
+    "mao/api/public_search_route.py::streamed::asyncio.create_task()": (
+        1, "S9 (2026-12-26): the search beside its steps, created inside the request, whose context the task copies; the "
+           "search itself is the same call as without steps"),
+    "mao/api/public_search_route.py::streamed::loop.call_soon_threadsafe()": (
+        1, "S9: puts the fixed key of a step on the reply's queue; no request data and no egress sink"),
+    "mao/api/public_search_route.py::_with_steps::asyncio.ensure_future()": (
+        1, "S9: waits for the next step's key on that queue; no request data and no egress sink"),
     "mao/api/tracing.py::stream_audit.audit::loop.run_in_executor()": (
         1, "F4-3: the streamed request's ChatSession write after the stream ends, run through the request's context "
            "copy (`context.run`); no egress sink"),

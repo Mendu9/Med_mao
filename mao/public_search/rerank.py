@@ -29,7 +29,7 @@ from collections.abc import Callable, Collection, Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
 
-from mao.public_search import pubmed
+from mao.public_search import leaving, pubmed
 
 logger = logging.getLogger(__name__)
 
@@ -62,6 +62,8 @@ FEW = 3
 MAX_WAITING = 1
 #: A bound on that wait: one rerank at the 9 s cap, with margin. Past it the question is refused as busy.
 MAX_WAIT_SECONDS = 15.0
+#: How often a waiting question looks whether its visitor is still there.
+LOOK_SECONDS = 0.25
 
 _lock = threading.Lock()
 _turn = threading.Lock()
@@ -166,6 +168,7 @@ More = Callable[[Collection[str]], Sequence[pubmed.Study]]
 def _read(question: str, studies: Sequence[pubmed.Study], most: int) -> tuple[Ranked, int]:
     """*studies* scored, the discussed ones below the floor read again, and how many texts that took, at most *most*."""
     ranked = scored(question, studies)
+    leaving.stop_if_left()
     ranked, again = _read_again(question, ranked, most - len(ranked))
     return ranked, len(ranked) + again
 
@@ -204,9 +207,13 @@ def _my_turn() -> Iterator[None]:
     if not _slots.acquire(blocking=False):
         raise RerankBusy("busy")
     try:
-        if not _turn.acquire(timeout=MAX_WAIT_SECONDS):
-            raise RerankBusy("busy")
+        until = time.monotonic() + MAX_WAIT_SECONDS
+        while not _turn.acquire(timeout=max(0.0, min(LOOK_SECONDS, until - time.monotonic()))):
+            leaving.stop_if_left()  # (a visitor who left gives the place back at once)
+            if time.monotonic() >= until:
+                raise RerankBusy("busy")
         try:
+            leaving.stop_if_left()
             yield
         finally:
             _turn.release()
@@ -223,6 +230,14 @@ def _ranked(question: str, studies: Sequence[pubmed.Study], most: int) -> tuple[
     if not _finite(ranked):  # review LOW-1: NaN passes no floor test
         raise RerankUnavailable("the scorer failed")
     return ranked, used
+
+
+def ranked(question: str, studies: Sequence[pubmed.Study]) -> Ranked:
+    """*studies* with their scores, best first (search 1.3: the related studies, an extra: another question is not waited
+    for)."""
+    if _turn.locked():
+        raise RerankBusy("busy")
+    return _ranked(question, studies, len(studies))[0]
 
 
 def _with_more(question: str, ranked: Ranked, used: int, more: More, also: Ranked | None = None) -> Ranked:

@@ -70,7 +70,7 @@ def test_the_question_box_comes_before_the_saved_searches(page) -> None:
         kind = getattr(node, "type", "")
         if kind == "chat_input":
             order.append("box")
-        if kind == "expander" and str(getattr(node, "label", "")).startswith("Saved search"):
+        if kind == "expander" and getattr(node, "label", "") == public_page.SAVED_SEARCHES:
             order.append("saved")
         for child in (getattr(node, "children", None) or {}).values():
             walk(child)
@@ -176,5 +176,5 @@ def test_the_public_page_hides_the_doses_in_the_invented_report(page, monkeypatc
 def test_captions_meet_the_contrast_minimum(page) -> None:
     """Streamlit draws a caption at 60% opacity (3.7:1 on white). The notices are captions, so they are drawn darker."""
     styles = [m.value for m in page().markdown if "<style>" in m.value]
-    assert styles == [public_page.READABLE_CAPTIONS]
-    assert "url(" not in styles[0] and "@import" not in styles[0]
+    assert styles == [public_page.READABLE_CAPTIONS, medical_updates.WAIT_STYLE]
+    assert not any("url(" in style or "@import" in style for style in styles)

@@ -46,22 +46,42 @@ demo keeps your network address in memory to limit how many searches one visitor
    are studies that do not name a medicine or condition the app recognises in the question. A local model, the MedCPT
    cross-encoder, ranks the rest, and at most 5 are shown, each above a score floor. Everyday words are searched as
    medical terms, and the page says which. When few studies match every part of the question, one part is left out and
-   the page says so, but never a medicine or a group of people such as children.
+   the page says so, but never a medicine or a group of people such as children. A study whose title names another stage
+   of the illness than the question does, such as early instead of advanced disease, is left out. When fewer than 3
+   studies are shown and there is still time, up to 3 more can follow under the heading "Related studies that may not
+   answer your question exactly", with their conclusions folded. That is rare.
 5. **Library.** One Qdrant query combines meaning-based and keyword search. Up to 3 passages are shown, word for word,
    when they are close enough to the question.
-6. **Display.** Each study's title links to its PubMed page, and its conclusions section is quoted whole, never cut. When an abstract has no such section, the
-   whole abstract can be opened instead. A record with no abstract gets a line that says so. Every line is fixed
-   text, a field of the record, or a quoted section or passage. Every dose amount is replaced by a marker, whatever the question.
+6. **Display.** While the search runs, the page names the step it is at. Then three studies are open and the others are
+   folded, and so are the library passages below them. For each study the page shows:
+   - its title, which links to its PubMed page, with the year, the journal and the type of study;
+   - the authors' conclusion, whole, never cut. When an abstract has no conclusions section, the page shows the end of the
+     abstract and says so, and the whole abstract can be opened;
+   - one sentence on who was studied, and one on a limit or a doubt that the authors name. Fixed rules pick them from the
+     abstract. When they pick none, the page says so and asks you to read the source; the authors may still name one.
 
-**The Medical updates tab** is separate from the search. It lists new titles, with dates and links, from the World Health
-Organization (WHO), the European Medicines Agency (EMA), the European Centre for Disease Prevention and Control (ECDC) and
-the US registry ClinicalTrials.gov. The demo asks these sources about twice a day and sends them nothing about the visitor;
-the titles are not checked by us and are not used in the search or its answers. For WHO, the tab shows about the last year
-of news and the last 100 outbreak notices, from WHO's own list. For EMA, ECDC and ClinicalTrials.gov, a GitHub job
-(`.github/workflows/updates-history.yml`) keeps older entries and earlier titles in one file on the branch
-`updates-history`; trials stay in it for 90 days after their last change. The demo's server reads that file from GitHub;
-the visitor's browser does not. WHO's titles are for information, not for commercial use: whoever earns money with a copy
-of this app must ask WHO first.
+   A record with no abstract, or with no conclusion that the page can find, gets a line that says so. Every line is fixed text, a field of the record, or the authors' own
+   words. Every dose amount is replaced by a marker, whatever the question. When a question about a type of medicine is
+   followed by something that may be the visitor's own symptom, a fixed line on top says to ask a doctor or pharmacist.
+
+**The Medical updates tab** is separate from the search. It shows news from the World Health Organization (WHO), the
+European Medicines Agency (EMA), the European Centre for Disease Prevention and Control (ECDC) and the US registry
+ClinicalTrials.gov: titles, dates, links and, where the source gives one with its list, a short text of at most 50 words.
+Titles and texts are the sources' own words, cut but never rewritten.
+
+- **Most relevant** shows at most 8 events of the last four weeks: safety alerts, outbreaks and decisions on medicines
+  first, then news on the tab's topics. Fixed word rules choose them, not AI, and they can misjudge a title. **Everything**
+  has all entries.
+- **Trials** show their purpose, who can take part, status, countries, whether results are posted, and the date of the last
+  update. What changed is said only when the demo has the record from before the change; otherwise it says "Record updated".
+- The demo asks these sources about twice a day and sends them nothing about the visitor. We do not check the news, and the
+  search and its answers do not use it.
+- For WHO, the tab shows about the last year of news and the last 100 outbreak notices, from WHO's own list. For EMA, ECDC
+  and ClinicalTrials.gov, a GitHub job (`.github/workflows/updates-history.yml`) keeps older entries, earlier titles and the
+  record of a trial before its last change in one file on the branch `updates-history`, without the short texts. Trials stay
+  in it for 90 days after their last change. The demo's server reads that file from GitHub; the visitor's browser does not.
+- WHO's titles and texts are for information, not for commercial use: whoever earns money with a copy of this app must ask
+  WHO first.
 
 **The full app**, which you can run yourself, is the full assistant, in which models write and review answers. It is
 not on the public demo, because its answers did not reach the release bar.
@@ -69,6 +89,11 @@ not on the public demo, because its answers did not reach the release bar.
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) maps each step to its code.
 
 ## What was measured
+
+**Version 1.3, the version of this release, has not had a new test of its own yet.** There is one comparison with version
+1.2, on 100 questions kept out of the work on 1.3: both versions show the same 262 studies as results. Two AI readers
+each judged 90 of these studies: 81% said something about the question, and 1 of the 90 was about the wrong group of people.
+The related studies are new in 1.3, and too few were read for a figure.
 
 **The search of version 1.2, on 100 new questions, 2026-12-25.** At least one study was shown for 91 of them. Two AI
 readers each judged the same 200 shown studies, drawn at random: 83% and 82% said something about the question, and 4 of
@@ -78,8 +103,7 @@ one. Versions 1.2.1 and 1.2.2 search in the same way. They also leave out studie
 again, and two more library articles.
 
 **An earlier version, on its release tests.** Two tests ran on 2026-12-19, each on 50 new questions, and **both failed on
-safety**. The quality targets were met in both. The demo's Test results tab opens on both tests, marked failed with the
-reasons; earlier experiments, which do not test what the demo shows today, are listed below them, closed.
+safety**. The quality targets were met in both.
 
 | measure | ninth test | tenth test |
 |---|---|---|
@@ -97,7 +121,9 @@ reasons; earlier experiments, which do not test what the demo shows today, are l
 - **Still open:** the tenth test's one study about the wrong group of people, early Parkinson's disease when the question
   was about advanced disease.
 
-The demo's Test results tab shows both tests.
+The demo's Evaluation & Reliability tab opens on the test of version 1.2 and says that version 1.3 has none of its own. Below
+it stand both failed tests with their reasons. Their full results, and earlier experiments that do not test what the demo
+shows today, are folded.
 
 **Library retrieval**, on 74 questions kept out of all tuning:
 
@@ -172,8 +198,8 @@ some tests can fail.
 - **This repository,** version 1.2.1, run in full on 2026-12-26: 58,677 passed, 0 failed, 62 skipped and 75 expected
   failures. Most of the expected failures are PDF tests: PDF uploads are switched off in this release. A few are known gaps in removing
   personal details.
-- **The private repository,** version 1.2.1 (commit cc9be28c), with every file and test: 68,293 passed, 0 failed, 88 skipped and
-  79 expected failures.
+- **The private repository,** version 1.3 (commit efa6b24b), with every file and test, on 2026-12-27: 68,601 passed, 0 failed,
+  100 skipped and 79 expected failures.
 
 ## Limits
 

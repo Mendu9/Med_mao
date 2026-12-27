@@ -166,4 +166,4 @@ def test_a_saved_search_does_not_call_its_open_abstract_collapsed() -> None:
     from mao.public_search import saved
 
     texts = [_as_saved(e["response"]) for e in saved.load().searches]
-    assert any("also shown below the answer" in t for t in texts) and not any("collapsed" in t for t in texts)
+    assert any("it is also shown below" in t for t in texts) and not any("collapsed" in t for t in texts)

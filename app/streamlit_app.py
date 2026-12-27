@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import logging
 import os
+import re
 import sys
 import time
 import uuid
@@ -157,7 +158,7 @@ def _rate_limit_message(resp) -> str:
     return detail or RATE_LIMITED_MESSAGE
 
 
-ANSWER_FAILED = "_[The answer failed part-way and has been discarded. Please try again.]_"
+ANSWER_FAILED = "The answer failed part-way and has been discarded. Please try again."
 
 
 def _stream_response(
@@ -193,13 +194,14 @@ def _stream_response(
         "chat_history": history,
         "metadata": metadata or {},
     }
+    public = on_public_space()
     try:
         with requests.post(
             f"{API_URL}/chat/stream",
             json=payload,
-            headers=_chat_headers(),
+            headers={**_chat_headers(), **({"X-MAO-Steps": "1"} if public else {})},
             stream=True,
-            timeout=(10, 300),  # (connect_timeout_s, read_timeout_s)
+            timeout=(10, public_page.WAIT_SECONDS if public else 300),  # (connect_timeout_s, read_timeout_s)
         ) as resp:
             if resp.status_code == 429:
                 yield _rate_limit_message(resp)
@@ -217,19 +219,28 @@ def _stream_response(
                     token = line[6:]
                     if token == "[DONE]":
                         break
-                    if token.startswith("__meta__:"):
+                    if token.startswith(("__meta__:", "__step__:")):
                         yield token  # pass through raw for caller to handle
                         continue
+                    if token.startswith("__refused__:"):  # a refusal after the first step (S9)
+                        yield _late_refusal(token)
+                        return
                     try:
                         import json as _json
                         token = _json.loads(token)
                     except Exception:
                         pass  # not JSON-encoded, use as-is
                     yield token
-    except requests.exceptions.ConnectionError:
+    except requests.exceptions.ConnectionError as exc:
+        if public and "ReadTimeoutError" in type(next(iter(exc.args), None)).__name__:  # requests names a late timeout so
+            yield public_page.TIMED_OUT
+            return
         logger.warning("chat stream: cannot connect to the API at %s", API_URL)
-        yield f"\n\n_[{_unreachable_message()}]_"
+        yield _unreachable_message() if public else f"\n\n_[{_unreachable_message()}]_"
     except requests.exceptions.ReadTimeout:
+        if public:  # S9: no second long wait; the page offers another try
+            yield public_page.TIMED_OUT
+            return
         # Stream read timed out — fall back to blocking /chat with a longer timeout
         yield "\n\n_[Stream timed out — retrying via direct endpoint...]_\n\n"
         text, data = _chat_fallback(query, user_id, history, metadata)
@@ -240,7 +251,7 @@ def _stream_response(
             yield f"__meta__:{_json.dumps(data)}"
     except Exception as exc:
         logger.warning("chat stream failed: %s", type(exc).__name__)
-        yield f"\n\n_[{public_page.SERVICE_ERROR}]_"
+        yield public_page.SERVICE_ERROR if public else f"\n\n_[{public_page.SERVICE_ERROR}]_"
 
 
 #: The input guard's prompt-injection refusal (mao/guardrails/input_guardrails.py).
@@ -252,6 +263,29 @@ def _detail(resp) -> Any:
         return (resp.json() or {}).get("detail")
     except Exception:  # noqa: BLE001
         return None
+
+
+class _Late:
+    """A refusal that came as a frame: the status and the detail the route would have answered."""
+
+    def __init__(self, status: int, detail: Any) -> None:
+        self.status_code, self._detail = status, detail
+
+    def json(self) -> dict[str, Any]:
+        return {"detail": self._detail}
+
+
+def _late_refusal(token: str) -> str:
+    import json as _json
+
+    try:
+        said = _json.loads(token.removeprefix("__refused__:"))
+        late = _Late(int(said["status"]), said["detail"])
+    except (KeyError, TypeError, ValueError):
+        return public_page.SERVICE_ERROR
+    if late.status_code == 429:
+        return _rate_limit_message(late)
+    return _refusal_text(late) if late.status_code in (400, 422) else public_page.SERVICE_ERROR
 
 
 def _too_long(detail: Any) -> bool:
@@ -413,12 +447,17 @@ def _evidence_tier_notice(meta: dict[str, Any]) -> str:
 
 
 def _collapsed_abstracts(meta: dict[str, Any]) -> list[dict[str, Any]]:
-    """P04J: the public demo's studies that have no labelled conclusion, numbered as the answer numbers them."""
+    """P04J: the public demo's studies that have no labelled conclusion, numbered as the answer numbers them; and each
+    related study (search 1.3), whose conclusions the answer leaves out."""
     nested = meta.get("metadata") or {}
     search = meta.get("evidence_search") or (nested.get("evidence_search") if isinstance(nested, dict) else None)
     studies = (search or {}).get("studies") or []
+    related = (search or {}).get("related") or []
     return [{"n": n, "title": study.get("title", ""), "abstract": study.get("abstract")}
-            for n, study in enumerate(studies, 1) if study.get("abstract")]
+            for n, study in enumerate(studies, 1) if study.get("abstract")] + [
+        {"n": n, "title": study.get("title", ""), "abstract": study.get("conclusions") or study.get("abstract"),
+         "of": "Conclusions" if study.get("conclusions") else "Whole abstract"}
+        for n, study in enumerate(related, len(studies) + 1) if study.get("conclusions") or study.get("abstract")]
 
 
 def _render_collapsed_abstracts(kept: list[dict[str, Any]], *, in_expander: bool = False) -> None:
@@ -428,7 +467,7 @@ def _render_collapsed_abstracts(kept: list[dict[str, Any]], *, in_expander: bool
     from mao.public_search.display import escape, quote
 
     for item in kept:
-        title = f"Whole abstract: {item['n']}. {escape(str(item['title']))}"
+        title = f"{item.get('of', 'Whole abstract')}: {item['n']}. {escape(str(item['title']))}"
         sections = []
         for section in item["abstract"]:
             quoted = quote(str(section.get("text", "")))
@@ -535,16 +574,21 @@ def _render_response_meta(meta: dict[str, Any]) -> None:
                 st.markdown(f"- _{str(item)[:80]}_")
 
 
+#: A bare address of our two sources in a stored result (S9: links have names).
+_ADDRESS = re.compile(r"(?<!\]\()https://(?:pubmed|www)\.ncbi\.nlm\.nih\.gov/[\w./-]*[\w/]")
+
+
 def _as_saved(response: str) -> str:
     """A stored result as it is shown (A33): its PubMed heading said "Live", and an unknown kind was written out. The
     store itself is the record of what the demo gave that day, and is not changed."""
     from mao.public_search.display import PUBMED_HEADING
     from mao.rag.source_labels import UNKNOWN_KIND
 
-    return (response.replace(f"**{PUBMED_HEADING}**", f"**{public_page.SAVED_PUBMED_HEADING}**")
+    named = _ADDRESS.sub(lambda m: f"[{'PubMed' if 'pubmed.' in m.group(0) else 'Open the article'}]({m.group(0)})", response)
+    return (named.replace(f"**{PUBMED_HEADING}**", f"**{public_page.SAVED_PUBMED_HEADING}**")
             .replace(f" · {UNKNOWN_KIND}", "")
             # In a saved search the abstract is written out, not folded.
-            .replace("in the app it is also below the answer, collapsed.", "in the app it is also shown below the answer."))
+            .replace("in the app it is also below the answer, collapsed.", "it is also shown below."))
 
 
 def _render_saved_searches() -> None:
@@ -554,12 +598,14 @@ def _render_saved_searches() -> None:
     store = saved.load()
     if store is None:
         return
-    st.markdown("### Saved example searches")
-    st.caption(saved.INTRO)
-    for entry in store.searches:
-        with st.expander(saved.heading(store, entry)):
-            st.markdown(_as_saved(entry["response"]))
-            _render_collapsed_abstracts(_collapsed_abstracts(entry), in_expander=True)
+    with st.expander(public_page.SAVED_SEARCHES):
+        st.caption(saved.INTRO)
+        entries = {entry["question"]: entry for entry in store.searches}  # (the question alone: a phone cuts a longer label)
+        chosen = st.selectbox(public_page.SAVED_PICKER, list(entries), index=None, placeholder="Choose one", key="saved_search")
+        if chosen in entries:
+            st.markdown(f"**{saved.heading(store, entries[chosen])}**")
+            st.markdown(_as_saved(entries[chosen]["response"]))
+            _render_collapsed_abstracts(_collapsed_abstracts(entries[chosen]), in_expander=True)
 
 
 #: The API's limit on a question (mao/api/main.py, ChatRequest.query). The box stops there (A33).
@@ -576,13 +622,155 @@ def _exchanges(messages: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
     return groups
 
 
-def _render_chat_history(*, newest_first: bool = False) -> None:
-    """The conversation. The public page shows the newest exchange first, under the box (A33, R3); the full app keeps
-    the usual order, oldest first, above its box."""
-    messages = st.session_state["messages"]
-    if newest_first:
-        messages = [msg for group in reversed(_exchanges(messages)) for msg in group]
-    for msg in messages:
+def _without_repeats(text: str) -> str:
+    """The reply without the sentences that the same view shows already, word for word (S9, owner 2026-12-26): the
+    emergency notice at the top of the tab, and the disclaimer under the question box. Nothing else is touched: the German
+    notice, the emergency messages and every refusal stay whole."""
+    from mao.public_search.display import DISCLAIMER
+
+    kept = text.replace(EMERGENCY_NOTICE, "").replace(DISCLAIMER, "").strip()
+    return kept or text
+
+
+def _render_study_head(n: int, study: dict[str, Any]) -> None:
+    """The title of a study with its link, and its year, kind and journal."""
+    from types import SimpleNamespace
+
+    from mao.public_search import display
+
+    record = SimpleNamespace(pmid=str(study.get("pmid") or ""), title=str(study.get("title") or ""))
+    details = [display.escape(str(part)) for part in (study.get("label"), study.get("journal"), "; ".join(study.get("types") or [])) if part]
+    st.markdown(f"{display.study_title(n, record, linked=True)}  \n{' · '.join(details)}")
+
+
+def _render_study(n: int, study: dict[str, Any], *, flat: bool) -> None:
+    """One study: its head and the authors' words."""
+    _render_study_head(n, study)
+    _render_study_words(n, study, flat=flat)
+
+
+def _render_study_words(n: int, study: dict[str, Any], *, flat: bool) -> None:
+    """The authors' conclusion, who was studied, a limit; the whole abstract folded, or written out where a fold is not
+    allowed (*flat*)."""
+    from mao.public_search import display
+
+    shown = study.get("shown") or {}
+    fits = shown.get("fits")
+    conclusions = study.get("conclusions") or []
+    if fits:
+        label = public_page.FIT if fits["concluded"] else public_page.FIT_ABSTRACT
+        st.markdown(f"{label}\n\n{display.quote(str(fits['text']))}")
+    elif not fits and not conclusions and not study.get("abstract"):
+        st.markdown(display.NO_ABSTRACT)
+    elif not conclusions:
+        st.markdown(public_page.NO_CONCLUSION)
+    if shown:
+        who = f"**{public_page.WHO}** {display.escape(str(shown['who']))}" if shown.get("who") else public_page.NO_WHO
+        limit = (f"**{public_page.LIMIT}** {display.escape(str(shown['limit']))}" if shown.get("limit")
+                 else public_page.LIMIT_ABOVE if shown.get("limit_in_text") else public_page.NO_LIMIT)
+        st.markdown(f"{who}\n\n{limit}")
+    whole = "\n\n".join((f"*{display.escape(str(c['label']))}*\n{display.quote(str(c['text']))}" if c.get("label")
+                         else display.quote(str(c["text"]))) for c in conclusions)
+    if whole and not fits:
+        st.markdown(f"{display.CONCLUSIONS_HEADING}\n\n{whole}")
+    if study.get("abstract"):
+        with contextlib.nullcontext() if flat else st.expander(f"{public_page.WHOLE_ABSTRACT}: study {n}"):
+            if flat:
+                st.markdown(f"*{public_page.WHOLE_ABSTRACT}*")
+            for part in study["abstract"]:
+                label = f"*{display.escape(str(part['label']))}*\n" if part.get("label") else ""
+                st.markdown(f"{label}{display.quote(str(part['text']))}")
+
+
+#: How many studies an answer shows before the rest is folded (S9), and how many related ones it shows (search 1.3).
+STUDIES_AT_ONCE = 3
+RELATED_AT_MOST = 3
+
+
+def _render_public_answer(text: str, search: dict[str, Any] | None, *, flat: bool = False) -> None:
+    """A reply on the public page. A search result is laid out from its records; its opening lines, warnings and notes are
+    the reply's own. Anything else is shown as it is."""
+    from mao.public_search import display
+
+    text = _without_repeats(text)
+    studies, passages = (search or {}).get("studies") or [], (search or {}).get("passages") or []
+    related = ((search or {}).get("related") or [])[:RELATED_AT_MOST]
+    if not studies and not passages and not related:
+        st.markdown(text)
+        return
+    heads = [f"**{display.PUBMED_HEADING}**", f"**{display.LIBRARY_HEADING}**", f"**{display.RELATED_HEADING}**"]
+    st.markdown(text[:min((at for h in heads if (at := text.find(h)) >= 0), default=0)])
+    if studies:
+        st.markdown(heads[0])
+        for n, study in enumerate(studies[:STUDIES_AT_ONCE], 1):
+            _render_study(n, study, flat=flat)
+        if display.FEW_STUDIES in text:
+            st.markdown(display.FEW_STUDIES)
+        if more := studies[STUDIES_AT_ONCE:]:
+            title = "1 more study" if len(more) == 1 else f"{len(more)} more studies"
+            with contextlib.nullcontext() if flat else st.expander(title):
+                for n, study in enumerate(more, STUDIES_AT_ONCE + 1):
+                    _render_study(n, study, flat=True)
+    if related:
+        st.markdown(heads[2])
+        for n, study in enumerate(related, len(studies) + 1):
+            _render_study_head(n, study)
+            with contextlib.nullcontext() if flat else st.expander(f"{public_page.RELATED_FOLD}: study {n}"):
+                _render_study_words(n, study, flat=True)
+    if passages:
+        folded = bool(studies) and not flat
+        with st.expander(display.LIBRARY_HEADING) if folded else contextlib.nullcontext():
+            if not folded:
+                st.markdown(heads[1])
+            for passage in passages:
+                st.markdown(f"{_named_link(passage['source_line'])}\n\n{display.quote(passage['text'])}")
+
+
+def _named_link(line: str) -> str:
+    """A library source line with its address behind words (S9)."""
+    head, found, address = line.rpartition(" https://")
+    return f"{head} [Open the article](https://{address})" if found and " " not in address and ")" not in address else line
+
+
+def _can_be_tried_again(text: str) -> bool:
+    from mao.public_search import display
+
+    return any(said in text for said in (public_page.TIMED_OUT, public_page.SERVICE_ERROR, public_page.STARTING, ANSWER_FAILED,
+                                         display.BUSY, display.PUBMED_DOWN))
+
+
+def _render_public_history() -> str | None:
+    """The newest exchange, open; the earlier ones folded, newest first (S9). An emergency message is never folded.
+    Returns the question to ask again, when its button was pressed."""
+    from mao.public_search.display import escape
+
+    groups = _exchanges(st.session_state["messages"])[::-1]
+    again = None
+    for at, group in enumerate(groups):
+        question = next((str(m["content"]) for m in group if m["role"] == "user"), "")
+        flat = at > 0 and not any(m.get("emergency") for m in group)
+        if at == 1:
+            st.caption(public_page.EARLIER_SEARCHES)
+        label = escape(" ".join(question.split())[:90]) or "Earlier search"
+        with st.expander(label) if flat else contextlib.nullcontext():
+            for msg in group:
+                with st.chat_message(msg["role"]):
+                    if msg["role"] == "user":
+                        st.markdown(msg["content"])
+                        continue
+                    _render_public_answer(msg["content"], msg.get("search"), flat=flat)
+                    if msg.get("notice"):
+                        st.info(msg["notice"])
+                    if at == 0 and _can_be_tried_again(msg["content"]) and st.button(public_page.TRY_AGAIN, key="try_again"):
+                        again = question
+            if all(m["role"] == "user" for m in group):  # a new question, or a reload, ended the search
+                st.caption(public_page.INTERRUPTED)
+    return again
+
+
+def _render_chat_history() -> None:
+    """The conversation in the full app, oldest first, above its box."""
+    for msg in st.session_state["messages"]:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
             _render_collapsed_abstracts(msg.get("abstracts") or [])
@@ -601,7 +789,7 @@ def _public_chat_top() -> tuple[str | None, Any]:
     if _api_starting():
         st.info(public_page.STARTING)
     slot = st.container()
-    _render_chat_history(newest_first=True)
+    user_input = _render_public_history() or user_input
     if not st.session_state["messages"]:  # hidden once there is a conversation (design point A)
         st.caption(public_page.EXAMPLES_LABEL)
         for n, example in enumerate(public_page.EXAMPLES):
@@ -626,6 +814,9 @@ def _full_chat_top() -> tuple[str | None, Any]:
 def _render_chat_tab() -> None:
     """Render the Chat tab with streaming responses and inline metadata."""
     if on_public_space():
+        # Streamlit 1.40 forgets a widget that the page's own rerun after an answer stops short of: its choice is kept.
+        if "saved_search" in st.session_state:
+            st.session_state["saved_search"] = st.session_state["saved_search"]
         st.markdown(f"## {public_page.CHAT_HEADING}")  # one heading under the page title (A33, design point C)
     st.warning(EMERGENCY_NOTICE)
     user_input, slot = _public_chat_top() if on_public_space() else _full_chat_top()
@@ -654,16 +845,17 @@ def _render_chat_tab() -> None:
             with st.chat_message("assistant"):
                 outcome = _emergency_check(user_input)
                 notice = outcome.notice
-                if not outcome.message and _without_stopped(history)[1]:
+                if not outcome.message and not notice and _without_stopped(history)[1]:
                     notice = _EMERGENCY.notice
                 early = st.empty()
-                if notice:
+                if notice and not (on_public_space() and notice == EMERGENCY_NOTICE):  # (there the tab opens with it)
                     early.warning(notice)  # at once: the answer can take minutes
                 placeholder = st.empty()
-                if on_public_space():
+                public, steps = on_public_space(), []
+                if public:
                     from mao.public_search.display import SEARCHING
 
-                    placeholder.markdown(SEARCHING)  # the first frame of the answer replaces it
+                    placeholder.markdown(SEARCHING)  # the steps, then the answer, replace it
                 failed = False
 
                 for token in _stream_response(
@@ -681,17 +873,30 @@ def _render_chat_tab() -> None:
                         except Exception:
                             pass
                         continue
+                    if token.startswith("__step__:"):
+                        steps.append(public_page.STEPS.get(token.removeprefix("__step__:"), ""))
+                        lines = [f"- {line}: finished" for line in steps[:-1] if line] + [f"- **{steps[-1]} …**"]
+                        placeholder.markdown("\n".join(lines))
+                        continue
                     full_response += token
-                    placeholder.markdown(full_response + " ▌")
+                    if not public:  # there the whole reply comes at once, and is laid out from its records
+                        placeholder.markdown(full_response + " ▌")
+                from mao.public_search.emergency_numbers import leads, with_notice
+
                 early.empty()  # only now: a retry can take minutes
                 if failed:
                     full_response = ANSWER_FAILED
                 # The API puts the notice above an answer. A refusal or an outage carries none, so it is added here.
                 if notice and notice not in full_response:
-                    full_response = f"{notice}\n\n{full_response}"
-                placeholder.markdown(full_response)
-                abstracts = [] if failed else _collapsed_abstracts(resp_data)
-                _render_collapsed_abstracts(abstracts)
+                    full_response = with_notice(full_response, notice) if leads(full_response) else f"{notice}\n\n{full_response}"
+                search = None if failed else resp_data.get("evidence_search") or (resp_data.get("metadata") or {}).get("evidence_search")
+                abstracts = [] if failed or public else _collapsed_abstracts(resp_data)
+                if public:
+                    placeholder.empty()
+                    _render_public_answer(full_response, search)
+                else:
+                    placeholder.markdown(full_response)
+                    _render_collapsed_abstracts(abstracts)
 
                 # Render metadata inline below the response
                 if resp_data:
@@ -700,19 +905,21 @@ def _render_chat_tab() -> None:
         st.session_state["messages"].append(
             # `notice` and `abstracts` are for display only: `history` above sends role and content.
             {"role": "assistant", "content": full_response, "notice": _evidence_tier_notice(resp_data),
-             "abstracts": abstracts}
+             "abstracts": abstracts, "search": search, "emergency": bool(outcome.message or resp_data.get("intent") in ("emergency", "emergency_numbers") or leads(full_response) or GERMAN_NOTICE in full_response)}
         )
         if resp_data:
             st.session_state["last_metadata"] = resp_data
         st.rerun()
 
-    if st.button("Clear conversation"):
+    if (not on_public_space() or st.session_state["messages"]) and st.button("Clear conversation"):
         st.session_state["messages"] = []
         st.session_state["last_metadata"] = {}
         st.rerun()
 
     if on_public_space():
         _render_saved_searches()  # below the box, which nine of them pushed two screens down on a phone
+        with st.expander(public_page.HOW_IT_WORKS):
+            st.markdown(public_page.HOW_IT_WORKS_TEXT)
 
 
 # ---------------------------------------------------------------------------
@@ -1137,12 +1344,14 @@ def _legacy_eval_headers() -> dict[str, str]:
 def _render_eval_tab() -> None:
     """Render the Eval & Observability tab: the accepted Phase-2 evaluation sections, read only from the
     verified bundle (no API, model or database call), then the legacy live diagnostics, operator-only."""
-    _public_notices()
-    st.markdown("## Test results" if on_public_space() else "## Evaluation & Observability")
-    st.caption(public_page.EVALS_SCOPE)
     if on_public_space():
-        render_public_evals()  # the release tests first, Phase 2 below and closed (A33)
+        st.markdown(f"## {public_page.RESULTS_TAB_LABEL}")
+        st.warning(EMERGENCY_NOTICE)
+        render_public_evals(public_page.VERSION, public_page.EVALS_SCOPE)  # one screen, the rest folded (S9)
+        st.caption(_disclaimer())
     else:
+        st.markdown("## Evaluation & Observability")
+        st.caption(public_page.EVALS_SCOPE)
         render_evals()
 
     if on_public_space() and not _legacy_diagnostics_unlocked():
@@ -1325,7 +1534,7 @@ def _render_clinical_app() -> None:
             ("Eval Dashboard", _render_eval_tab)]
     if on_public_space():
         # A33: a visitor gets the chat and the test results. System Health shows internals and usage figures; graph
-        # search was rejected (its result is in Test results); the report tab waits for PDF uploads (one switch).
+        # search was rejected (its result is in Evaluation & Reliability); the report tab waits for PDF uploads (one switch).
         public = {"Chat", "Eval Dashboard"} | ({"Patient Report"} if public_page.REPORT_TAB_ON_PUBLIC_PAGE else set())
         tabs = [(public_page.RESULTS_TAB_LABEL if label == "Eval Dashboard" else label, render)
                 for label, render in tabs if label in public]

@@ -6,12 +6,14 @@ Off a Space (the local build, where a model writes the answers) they are not sho
 from __future__ import annotations
 
 import importlib
+import re
 from pathlib import Path
 
 import pytest
 import requests
 from streamlit.testing.v1 import AppTest
 
+from app import public_page
 from mao.public_search import saved
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,21 +48,28 @@ def test_a_public_space_shows_every_saved_search_with_its_label_and_date(sent, m
     store = saved.load()
     assert store is not None
     at = _run()
-    labels = [e.label for e in at.expander]
-    for entry in store.searches:
-        assert saved.heading(store, entry) in labels
-    shown = "\n".join(str(m.value) for m in at.markdown)
+    # S9: one folded part with a list to choose from, in place of one part for each saved search.
+    assert [e.label for e in at.expander].count(public_page.SAVED_SEARCHES) == 1
+    assert at.selectbox(key="saved_search").options == [entry["question"] for entry in store.searches]
     from app.streamlit_app import _as_saved
 
     for entry in store.searches:
         # A33: shown with the saved heading in place of "Live from PubMed" and no unknown kind; the store is unchanged.
-        assert _as_saved(entry["response"]) in shown
+        assert _as_saved(entry["response"]) in (text := _opened(at, entry["question"]))
+        assert saved.heading(store, entry) in text and not re.search(r"(?<!\]\()https?://", text)
     assert sent == [], sent
+
+
+def _opened(at: AppTest, heading: str) -> str:
+    """The text of the saved searches when *heading* is chosen."""
+    at.selectbox(key="saved_search").set_value(heading).run()
+    assert not at.exception, [e.message for e in at.exception]
+    return next(_text_under(e) for e in at.expander if e.label == public_page.SAVED_SEARCHES)
 
 
 def test_the_saved_searches_are_not_shown_off_a_space(sent) -> None:
     labels = [e.label for e in _run().expander]
-    assert not any(label.startswith(saved.LABEL) for label in labels)
+    assert public_page.SAVED_SEARCHES not in labels
 
 
 def _expanders_inside_expanders(node, inside: bool = False) -> list[str]:
@@ -80,6 +89,9 @@ def test_no_expander_is_inside_another_on_a_public_space(sent, monkeypatch) -> N
     monkeypatch.setenv("SPACE_ID", "owner/space")
     at = _run()
     assert _expanders_inside_expanders(at._tree) == []
+    for option in at.selectbox(key="saved_search").options:
+        at.selectbox(key="saved_search").set_value(option).run()
+        assert _expanders_inside_expanders(at._tree) == [] and not at.exception
 
 
 def _text_under(node) -> str:
@@ -91,10 +103,9 @@ def test_each_saved_search_still_shows_its_whole_abstracts_under_their_labels(se
     monkeypatch.setenv("SPACE_ID", "owner/space")
     store = saved.load()
     at = _run()
-    panels = {e.label: _text_under(e) for e in at.expander}
     checked = 0
     for entry in store.searches:
-        text = panels[saved.heading(store, entry)]
+        text = _opened(at, entry["question"])
         studies = (entry.get("evidence_search") or {}).get("studies") or []
         for n, study in enumerate(studies, 1):
             if study.get("abstract"):

@@ -22,7 +22,7 @@ USE = ("Type a question in your own words and send it. Name the condition or the
 PRIVACY = ("There are no accounts. Your question, with the personal details the app recognises removed, is sent to PubMed "
            "and, turned into search terms, to the database that holds the library. Please do not enter personal or medical "
            "details. The full notice is on this page, under the privacy heading.\n\n" + EMERGENCY_LINE)
-REPORT = (f"You can report a problem at {ISSUES_URL}. Please do not include medical details; what you write there is "
+REPORT = (f"You can report a problem on [our GitHub page]({ISSUES_URL}). Please do not include medical details; what you write there is "
           "public.\n\n" + EMERGENCY_LINE)
 SOURCES = ("The demo searches PubMed, the database of medical studies of the US National Library of Medicine, and a small "
            "reviewed library. Each study is shown with its authors' own conclusion and a link to its record. No AI writes "
@@ -40,7 +40,7 @@ PRIVACY_GERMAN = ("Es gibt keine Konten. Ihre Frage geht ohne die persönlichen 
                   "in Suchbegriffe umgewandelt, an die Datenbank der Bibliothek. Bitte geben Sie keine persönlichen oder "
                   "medizinischen Angaben ein. Der ganze Hinweis steht auf dieser Seite unter „Privacy“ (auf Englisch).\n\n"
                   + EMERGENCY_LINE_GERMAN)
-REPORT_GERMAN = (f"Einen Fehler können Sie hier melden: {ISSUES_URL}. Bitte ohne medizinische Angaben; was Sie dort "
+REPORT_GERMAN = (f"Einen Fehler können Sie auf [unserer GitHub-Seite]({ISSUES_URL}) melden. Bitte ohne medizinische Angaben; was Sie dort "
                  "schreiben, ist öffentlich.\n\n" + EMERGENCY_LINE_GERMAN)
 SOURCES_GERMAN = ("Die Demo durchsucht PubMed, die Studiendatenbank der National Library of Medicine der USA, und eine "
                   "kleine geprüfte Bibliothek. Zu jeder Studie sehen Sie den Schluss ihrer Autorinnen und Autoren und "

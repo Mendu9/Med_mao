@@ -64,6 +64,16 @@ def with_notice(outcome: Outcome, text: str) -> str:
     return f"{outcome.notice}\n\n{text}" if outcome.notice else text
 
 
+def placed(outcome: Outcome, result: dict[str, Any]) -> str:
+    """The reply with its notice: above it, or below the numbers when a number was asked for (S9, 2026-12-26)."""
+    from mao.public_search.emergency_numbers import leads
+    from mao.public_search.emergency_numbers import with_notice as below_the_numbers
+
+    if outcome.notice and leads(result["response"]):
+        return below_the_numbers(result["response"], outcome.notice)
+    return with_notice(outcome, result["response"])
+
+
 async def first(query: str) -> Outcome:
     """The check of the new message, in a worker thread so that a long one holds up no other visitor."""
     return await asyncio.to_thread(check, query)
@@ -78,7 +88,7 @@ async def after_history(outcome: Outcome, turns: list[dict[str, str]]) -> tuple[
     """A stopped message goes no further on a later turn either, and the notice stays up after one. Only the turns
     the graph would see are read, in a worker thread."""
     kept, stopped_before = await asyncio.to_thread(without_stopped, turns)
-    return (NOTICE if stopped_before else outcome), kept  # type: ignore[return-value]
+    return (NOTICE if stopped_before and not outcome.notice else outcome), kept  # type: ignore[return-value]
 
 
 async def notice_first(outcome: Outcome, frames: AsyncIterator[str],

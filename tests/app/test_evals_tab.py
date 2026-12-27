@@ -114,7 +114,7 @@ def test_the_sections_import_only_the_bundle_reader():
     tree = ast.parse((ROOT / "app" / "dashboard" / "ui.py").read_text(encoding="utf-8"))
     imported = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)} | \
                {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
-    assert imported <= {"__future__", "inspect", "typing", "streamlit", "app.dashboard", "app.dashboard.model",
+    assert imported <= {"__future__", "contextlib", "inspect", "typing", "streamlit", "app.dashboard", "app.dashboard.model",
                         "streamlit.elements.lib.column_types"}
 
 

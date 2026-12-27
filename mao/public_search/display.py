@@ -42,6 +42,11 @@ SEARCHING = "Searching PubMed and ranking studies, this can take about 10 second
 BUSY = "Many people are searching right now. Please try again in a minute."
 #: A33, design point E: under one or two studies. A fixed line only; no threshold changes with it.
 FEW_STUDIES = ("Few close matches were found. Naming the condition, the treatment and the outcome may find more.")
+#: Search 1.3 (senior reviewer, 2026-12-26): first on the page when `own_symptom.told`.
+OWN_SYMPTOM = ("If this is about your own medicine or symptoms, please ask a doctor or pharmacist; do not change a medicine "
+               "because of these studies.")
+#: Search 1.3 (senior reviewer, 2026-12-26): over the studies of `related`.
+RELATED_HEADING = "Related studies that may not answer your question exactly"
 _PMID = re.compile(r"[1-9][0-9]{0,9}")
 #: Owner ruling, third run (2026-12-16): the treatment line at the top of a public result as well as the bottom.
 TREATMENT = "Do not start, stop or change any treatment because of it; ask a doctor or pharmacist."
@@ -153,7 +158,8 @@ def _study(n: int, study: Study, linked: bool = False) -> list[str]:
 
 
 def compose(studies: Sequence[Study], pubmed: str, passages: Sequence[Passage], library: str, *,
-            doses_hidden: bool = False, treatment_first: bool = False, linked: bool = False, searched: str = "") -> str:
+            doses_hidden: bool = False, treatment_first: bool = False, linked: bool = False, searched: str = "",
+            related: Sequence[Study] = ()) -> str:
     """The whole result. *pubmed* is one of SHOWN, EMPTY, UNAVAILABLE, TOO_LONG, BUSY_STATE; *library* one of the
     first four.
 
@@ -166,7 +172,7 @@ def compose(studies: Sequence[Study], pubmed: str, passages: Sequence[Passage], 
     blocks = [OPENING, searched] if searched else [OPENING]
     if treatment_first:
         blocks.append(TREATMENT)
-    if doses_hidden and (studies or passages):
+    if doses_hidden and (studies or passages or related):
         blocks.append(doses.NOTE)
     if pubmed == UNAVAILABLE:
         blocks.append(PUBMED_DOWN)
@@ -188,6 +194,9 @@ def compose(studies: Sequence[Study], pubmed: str, passages: Sequence[Passage], 
             blocks.extend(_study(n, study, linked))
         if linked and len(studies) <= 2:
             blocks.append(FEW_STUDIES)
+    if related:  # title, year, kind and link only; the page folds the conclusions
+        blocks.append(f"**{RELATED_HEADING}**")
+        blocks += [f"{study_title(n, s, linked=linked)}\n{study_line(s, linked=linked)}" for n, s in enumerate(related, len(studies) + 1)]
     if passages:
         blocks.append(f"**{LIBRARY_HEADING}**")
         for passage in passages:

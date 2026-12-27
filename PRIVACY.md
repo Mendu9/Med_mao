@@ -35,12 +35,12 @@ question leaves it, but it uses fixed rules and it will miss some.
 
 ## The Medical updates tab
 
-This tab lists new titles from the World Health Organization, the European Medicines Agency, the European Centre for
+This tab shows news, with short texts in the sources' own words, from the World Health Organization, the European Medicines Agency, the European Centre for
 Disease Prevention and Control and ClinicalTrials.gov. While somebody has the demo open, its server asks these sources
-for new titles about twice a day, with the same fixed requests for everyone. Nothing about you is sent to them: not your
+for news about twice a day, with the same fixed requests for everyone. Nothing about you is sent to them: not your
 question, not the filters you choose, not your network address. In the same way the server, not your browser, asks GitHub
-for one public file in which we keep older entries and earlier titles from the last three of these sources; that file holds
-nothing about visitors. The titles are not used in the search or its answers. If you open a link, your browser goes to that
+for one public file in which we keep older entries, earlier titles and earlier trial records from the last three of these
+sources; that file holds nothing about visitors. The news is not used in the search or its answers. If you open a link, your browser goes to that
 source's own website, and its privacy terms apply there.
 
 ## What is kept, and for how long

@@ -11,15 +11,17 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from collections.abc import Collection, Sequence
+from collections.abc import Callable, Collection, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as TooSlow
+from contextvars import ContextVar
 from dataclasses import asdict
 from typing import Any
 
+from mao.core import capacity
 from mao.core.context_pool import submit_in_context
-from mao.public_search import (ages, area, display, doses, emergency_numbers, german_area, help_replies, library,
-                               medicines, outcomes, populations, pubmed, rerank, rules, senses, spelling)
+from mao.public_search import (ages, area, display, doses, emergency_numbers, excerpts, german_area, help_replies, leaving, library,
+                               medicines, outcomes, own_symptom, populations, pubmed, related, rerank, rules, senses, spelling)
 from mao.rag import withheld
 from mao.rag.source_labels import source_label
 from mao.trust.egress.sinks import authorise_scholarly
@@ -31,8 +33,23 @@ AGENT = "evidence_search"
 QUERY_LIMIT = 300
 #: The second search may take this long, all its requests together; then the first result is shown.
 SECOND_SEARCH_SECONDS = 5.0
+#: The related studies (search 1.3) are looked for only when the answer has taken less than this so far: with their search's
+#: `SECOND_SEARCH_SECONDS` and the scoring the answer stays under 16 seconds.
+RELATED_BEFORE_SECONDS = 9.0
 #: Runs the second search, so that a request that hangs cannot hold the reply (its own time limits end it).
 _second_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="second-search")
+
+
+#: Told each step as it starts (S9): a key of STEPS, never anything of the question. The request's context carries it.
+on_step: ContextVar[Callable[[str], None] | None] = ContextVar("public_search_on_step", default=None)
+STEPS = ("pubmed", "library", "rank", "more")
+
+
+def _step(name: str) -> None:
+    leaving.stop_if_left()
+    tell = on_step.get()
+    if tell is not None:
+        tell(name)
 
 
 def _search_pubmed(query: str) -> list[pubmed.Study]:
@@ -57,7 +74,7 @@ def _pubmed_section(query: str) -> tuple[list[pubmed.Study], str]:
     return studies, display.SHOWN if studies else display.EMPTY
 
 
-def _admitted(studies: Sequence[pubmed.Study], named, asked, groups=()) -> list[pubmed.Study]:
+def _admitted(studies: Sequence[pubmed.Study], named, asked, groups=(), stage=frozenset()) -> list[pubmed.Study]:
     """The candidates that may be ranked, their doses hidden: every rule on a study, for either search."""
     studies = [s for s in studies if not outcomes.without_results(s)]  # search 1.2: a design paper answers nothing
     if named:
@@ -70,26 +87,43 @@ def _admitted(studies: Sequence[pubmed.Study], named, asked, groups=()) -> list[
                    and populations.age_admits(asked, s) and populations.severity_admits(asked, s)]
     if groups:  # safety fix 2, item 4
         studies = [s for s in studies if ages.admits(groups, s)]
+    if stage:  # search 1.3
+        studies = [s for s in studies if populations.stage_admits(stage, s.title)]
     # Owner ruling A14, layer 2: no dose amount is shown on the public demo, whatever the question.
     return [doses.hide_study(s) for s in studies]
 
 
-def _second_search(query: str, named, asked, groups=(), widened: set[str] | None = None) -> rerank.More:
+def _second_search(query: str, named, asked, groups=(), widened: set[str] | None = None, stage=frozenset(),
+                   seen: set[str] | None = None) -> rerank.More:
     """The second search (C2 rulings, 2026-12-24), under every rule of the first. One that fails, or is not back in
     `SECOND_SEARCH_SECONDS`, finds nothing."""
     def more(read: Collection[str]) -> list[pubmed.Study]:
+        _step("more")
         try:
             search = submit_in_context(_second_pool, pubmed.search_required, query, read,
                                        until=time.monotonic() + SECOND_SEARCH_SECONDS)
             found = search.result(SECOND_SEARCH_SECONDS)
             studies = [s for s in found if withheld.reason_for(s.pmid) is None]
+            if seen is not None:
+                seen.update(s.pmid for s in found)
             if widened is not None:
                 widened.update(getattr(found, "widened", ()))
         except (pubmed.PubMedUnavailable, withheld.WithheldListError, TooSlow) as exc:
             logger.warning("public search: the second search failed (%s)", type(exc).__name__)
             return []
-        return _admitted(studies, named, asked, groups)
+        return _admitted(studies, named, asked, groups, stage)
     return more
+
+
+def _related(query: str, seen: Collection[str], named, asked, groups, stage) -> list[pubmed.Study]:
+    """Up to three studies from deeper in the list, under every rule of the others; none when anything fails."""
+    try:
+        search = submit_in_context(_second_pool, pubmed.search_deeper, query, seen, until=time.monotonic() + SECOND_SEARCH_SECONDS)
+        found = [s for s in search.result(SECOND_SEARCH_SECONDS) if withheld.reason_for(s.pmid) is None and _in_area(rerank.text_of(s))]
+        return related.chosen(query, _admitted(found, named, asked, groups, stage))
+    except (pubmed.PubMedUnavailable, withheld.WithheldListError, TooSlow, rerank.RerankUnavailable) as exc:
+        logger.warning("public search: no related studies (%s)", type(exc).__name__)
+        return []
 
 
 def _library_section(query: str) -> tuple[list[library.Passage], str]:
@@ -105,7 +139,8 @@ def _study_record(study: pubmed.Study) -> dict[str, Any]:
             "types": list(study.shown_types), "link": study.link,
             "conclusions": [{"label": a, "text": b} for a, b in study.conclusions],
             # The whole abstract only where there is no labelled conclusion: the app shows it collapsed.
-            "abstract": [] if study.conclusions else [{"label": a, "text": b} for a, b in study.abstract]}
+            "abstract": [] if study.conclusions else [{"label": a, "text": b} for a, b in study.abstract],
+            "shown": excerpts.of(study)}
 
 
 def _fixed(agent: str, text: str) -> dict[str, Any]:
@@ -118,6 +153,11 @@ def refuses(query: str) -> str | None:
     """The refusal of a personal question, or None: read in *query* as typed, corrected, and with every unknown word
     that is close to a medicine's name read as one (ruling on C3, points 3 and c). Each reading can only add one."""
     return next((refusal for text in dict.fromkeys((query, spelling.correct(query))) if (refusal := rules.refusal(text))), None)
+
+
+def _in_area(text: str) -> bool:
+    """A related study is of the demo's area: "stent" or "attack" alone also finds others."""
+    return rules.in_scope(text) or area.names_one(area.medical(text))
 
 
 def in_scope(query: str) -> bool:
@@ -167,6 +207,7 @@ def answer(query: str) -> dict[str, Any]:
     fixed = fixed_reply(query)
     if fixed:
         return fixed
+    started = time.monotonic()
     typed = query
     query = _searched_text(typed) or typed
     # Search 1.2: the search and the scorer read the medical words for the question's everyday ones. Every rule on what
@@ -178,7 +219,9 @@ def answer(query: str) -> dict[str, Any]:
         # The identifier assertion reads the text as typed before a correction can hide a name in it; the corrected
         # text passes it again in `pubmed.search`, before anything is sent.
         authorise_scholarly(typed)
+    _step("pubmed")
     studies, pubmed_state = _pubmed_section(medical)
+    _step("library")
     passages, library_state = _library_section(query)
     # Owner ruling, third run (K05): a question naming a medicine shows only what concerns that medicine.
     named = medicines.named(query)
@@ -197,15 +240,20 @@ def answer(query: str) -> dict[str, Any]:
     if groups:
         passages = [p for p in passages if ages.admits_text(groups, p.text)]
         library_state = display.EMPTY if library_state == display.SHOWN and not passages else library_state
+    stage = populations.stage_asked(query)
     widened: set[str] = set()
-    second = None if getattr(studies, "complete", True) else _second_search(medical, named, asked, groups, widened)
-    studies = _admitted(studies, named, asked, groups)
+    seen = {s.pmid for s in studies}
+    more_to_find = not getattr(studies, "complete", True)
+    second = None if getattr(studies, "complete", True) else _second_search(medical, named, asked, groups, widened, stage, seen)
+    studies = _admitted(studies, named, asked, groups, stage)
     passages = [doses.hide_passage(p) for p in passages]
     # Owner rulings on the seventh run, point 1: the candidates left are scored against the whole question, on the
     # text that would be shown, and only those above the floor are shown, best first, at most five. A scorer that
     # cannot run shows nothing. (Owner ruling, 2026-12-23: a discussed study's second reading may score its abstract;
     # what is shown of it is unchanged.)
     try:
+        if studies:
+            _step("rank")
         asks = outcomes.asked(medical)
         studies = rerank.chosen(medical, studies, second, (lambda s: outcomes.named(asks, s)) if asks else None)
     except rerank.RerankBusy:  # owner rulings on the eighth run, point 4: a true busy message
@@ -214,13 +262,19 @@ def answer(query: str) -> dict[str, Any]:
         studies, pubmed_state = [], display.UNAVAILABLE
     pubmed_state = display.SHOWN if studies else pubmed_state  # (the second search may find what the first did not)
     pubmed_state = display.EMPTY if pubmed_state == display.SHOWN and not studies else pubmed_state
+    beside: list[pubmed.Study] = []
+    if more_to_find and len(studies) < rerank.FEW and pubmed_state in (display.SHOWN, display.EMPTY) \
+            and time.monotonic() - started < RELATED_BEFORE_SECONDS:
+        leaving.stop_if_left()
+        beside = _related(medical, seen, named, asked, groups, stage)
+    own = display.OWN_SYMPTOM + "\n\n" if own_symptom.told(typed) else ""
     return {
-        "response": display.compose(studies, pubmed_state, passages, library_state, doses_hidden=True,
-                                    treatment_first=True, linked=True,
+        "response": own + display.compose(studies, pubmed_state, passages, library_state, doses_hidden=True,
+                                    treatment_first=True, linked=True, related=beside,
                                     searched="\n\n".join(filter(None, (
                                         display.searched_line(query, typed) if query != typed else "",
                                         display.medical_line(replaced),
-                                        display.also_counted(asked) if studies or passages else "",
+                                        display.also_counted(asked) if studies or passages or beside else "",
                                         display.WIDENED if any(s.pmid in widened for s in studies) else "")))),
         "agent_used": AGENT,
         "intent": AGENT,
@@ -228,6 +282,7 @@ def answer(query: str) -> dict[str, Any]:
             "evidence_search": {
                 "pubmed": pubmed_state, "library": library_state,
                 "studies": [_study_record(s) for s in studies],
+                "related": [_study_record(s) for s in beside],
                 "passages": [asdict(p) for p in passages],
                 "closeness_floor": library.CLOSENESS_FLOOR,
                 "doses_hidden": True,
@@ -247,7 +302,9 @@ async def run(query: str, request_id: str) -> dict[str, Any]:
 
     try:
         # Through the one helper that carries this request's context into the worker (P3 privacy guard).
-        result = await asyncio.wrap_future(submit_in_context(get_executor(), answer, query))
+        work = submit_in_context(get_executor(), answer, query)
+        capacity.hold_until(work)  # a visitor who leaves does not end it at once
+        result = await asyncio.wrap_future(work)
     except EgressRefused:
         raise identifier_at_egress(_protection(), request_id) from None
     if _protection().refusals:

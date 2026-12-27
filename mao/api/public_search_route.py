@@ -7,15 +7,26 @@ NCBI (and to the library's own read-only index) and nowhere else. Only the local
 from __future__ import annotations
 
 import asyncio
+import contextlib
+import json
+import logging
+import threading
 import time
+from collections.abc import AsyncIterator
 from typing import Any
 
+from fastapi import HTTPException
 from fastapi.responses import StreamingResponse
 
 from mao.api import emergency, sse
 from mao.core.context_pool import submit_in_context
 from mao.monitoring.metrics import record_request
-from mao.public_search import respond, spelling
+from mao.public_search import leaving, respond, spelling
+
+
+logger = logging.getLogger(__name__)
+#: The page asks for the steps of a search with this header (S9). Without it the reply is what it always was.
+STEPS_HEADER = "x-mao-steps"
 
 
 async def _result(query: str, request_id: str, start: float) -> tuple[dict[str, Any], float]:
@@ -54,16 +65,66 @@ async def buffered(query: str, request_id: str, start: float, flagged: Any, reda
         return {**emergency.stopped(flagged, query), "request_id": request_id, "sources": [], "web_sources": [],
                 "redaction_notice": redaction}
     result, latency_ms = await _result(query, request_id, start)
-    return {"response": emergency.with_notice(flagged, result["response"]), "agent_used": result["agent_used"],
+    return {"response": emergency.placed(flagged, result), "agent_used": result["agent_used"],
             "intent": result["intent"], "metadata": result["metadata"], "request_id": request_id,
             "latency_ms": round(latency_ms, 1), "sources": [], "web_sources": [], "redaction_notice": redaction}
 
 
-async def streamed(query: str, request_id: str, start: float, flagged: Any, redaction: list) -> StreamingResponse:
-    """The `/chat/stream` response: the notice, the whole text in one frame, then the metadata frame."""
+async def _with_steps(request_id: str, start: float, flagged: Any, redaction: list,
+                      steps: asyncio.Queue[str], search: asyncio.Task, left: threading.Event) -> AsyncIterator[str]:
+    """Each step's key as it starts, then the reply. A refusal after the first frame can no longer change the status, so
+    it is a frame of its own, with the status and the detail the route would have answered."""
+    waiting: asyncio.Future[str] | None = None
+    try:
+        while not search.done() or not steps.empty():
+            waiting = asyncio.ensure_future(steps.get())
+            await asyncio.wait({waiting, search}, return_when=asyncio.FIRST_COMPLETED)
+            if waiting.done():
+                yield f"data: __step__:{waiting.result()}\n\n"
+            else:
+                waiting.cancel()
+        try:
+            result, _ = search.result()
+        except HTTPException as exc:
+            yield f"data: __refused__:{json.dumps({'status': exc.status_code, 'detail': exc.detail})}\n\n"
+        except Exception as exc:  # noqa: BLE001 - the type only: a message could echo the question
+            logger.error("public search failed request_id=%s: %s", request_id, type(exc).__name__)
+            yield sse.error_frame(exc, request_id, discard_partial=False)
+        else:
+            result["metadata"]["redaction_notice"] = redaction
+            yield sse.sse_encode(emergency.placed(flagged, result))
+            yield sse.meta_payload(result, result["agent_used"], sse.elapsed_ms(start))
+        yield sse.DONE
+    finally:
+        left.set()  # the search's thread cannot be cancelled: it stops at its next step, and keeps its ticket until then
+        if waiting is not None:
+            waiting.cancel()
+        search.cancel()
+        with contextlib.suppress(asyncio.CancelledError, Exception):
+            await search
+
+
+async def streamed(query: str, request_id: str, start: float, flagged: Any, redaction: list, *,
+                   steps: bool = False) -> StreamingResponse:
+    """The `/chat/stream` response: the notice and the whole text in one frame, then the metadata frame. With *steps*,
+    the steps of the search come first, as they start."""
     flagged = await _flagged(query, flagged)
     if flagged.message:
         return emergency.stopped_stream(flagged, query)
+    headers = {"Cache-Control": "no-cache", "X-Request-ID": request_id}
+    if steps:
+        queue: asyncio.Queue[str] = asyncio.Queue()
+        loop = asyncio.get_running_loop()
+        left = threading.Event()
+        sign = leaving.left.set(left)
+        token = respond.on_step.set(lambda name: loop.call_soon_threadsafe(queue.put_nowait, name))
+        try:  # created here, inside this request's context, which the task keeps
+            search = asyncio.create_task(_result(query, request_id, start))
+        finally:
+            respond.on_step.reset(token)
+            leaving.left.reset(sign)
+        return StreamingResponse(_with_steps(request_id, start, flagged, redaction, queue, search, left),
+                                 media_type="text/event-stream", headers=headers)
     result, _ = await _result(query, request_id, start)
     result["metadata"]["redaction_notice"] = redaction
 
@@ -71,5 +132,5 @@ async def streamed(query: str, request_id: str, start: float, flagged: Any, reda
         return sse.meta_payload(result, result["agent_used"], sse.elapsed_ms(start))
 
     return StreamingResponse(
-        emergency.notice_first(flagged, sse.whole_text_stream(text=result["response"], trailer=trailer)),
-        media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Request-ID": request_id})
+        sse.whole_text_stream(text=emergency.placed(flagged, result), trailer=trailer),
+        media_type="text/event-stream", headers=headers)

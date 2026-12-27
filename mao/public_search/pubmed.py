@@ -48,6 +48,8 @@ MAX_STUDIES = 5
 MAX_CANDIDATES = 40
 #: Discussed studies asked for besides (the second search).
 MAX_DISCUSSED = 20
+#: How deep the broad search is read for the related studies (search 1.3).
+DEEPER = 200
 #: PubMed's filter for a record on which a comment was published (its CommentIn links).
 _DISCUSSED = "hascommentin"
 #: Fewer new records than this from the second search's terms start its last, wider step.
@@ -282,6 +284,20 @@ def search_required(query: str, read: Collection[str], *, get: Getter | None = N
     found = Candidates(_fetch_studies(fetch, new + late))
     found.widened = frozenset(late)
     return found
+
+
+def search_deeper(query: str, read: Collection[str], *, get: Getter | None = None, until: float = float("inf")) -> Candidates:
+    """The studies among the first `DEEPER` of the broad search that are not in *read* (PMIDs), in Best Match order
+    (search 1.3: for a question with few results). Raises as `search` does. No request is sent after *until*."""
+    send = get or http_get
+
+    def fetch(url: str) -> bytes:
+        if time.monotonic() >= until:
+            raise PubMedUnavailable("late")
+        return send(url)
+
+    authorise_scholarly(query)
+    return Candidates(_fetch_studies(fetch, [p for p in _find(fetch, search_term(query), DEEPER) if p not in read]))
 
 
 def search(query: str, *, get: Getter | None = None) -> Candidates:

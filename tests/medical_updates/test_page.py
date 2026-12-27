@@ -57,7 +57,8 @@ def on(app: AppTest, monkeypatch: pytest.MonkeyPatch) -> AppTest:
     for feed in updates.FEEDS:
         _put(feed.key)
     _put("who_news", _item(1), _item(40, title="Old one"))
-    _put("ecdc_news", _item(2, title="Flu in Europe", source="ECDC", url="https://www.ecdc.europa.eu/en/a", topics=()))
+    _put("ecdc_news", _item(2, title="Flu in Europe", source="ECDC", url="https://www.ecdc.europa.eu/en/a",
+                            topics=("Vaccines",)))
     _put("trials", TRIAL, data_date=NOW - timedelta(days=4))
     return app
 
@@ -76,7 +77,7 @@ def _shown(at) -> str:
 
 def test_this_release_shows_the_tab_last_on_the_public_page_and_in_the_full_app(app: AppTest, monkeypatch: pytest.MonkeyPatch) -> None:
     assert page.ON is True
-    assert [t.label for t in app.run().tabs] == ["Chat", "Test results", page.LABEL]
+    assert [t.label for t in app.run().tabs] == ["Chat", "Evaluation & Reliability", page.LABEL]
     monkeypatch.delenv("SPACE_ID")
     assert app.run().tabs[-1].label == page.LABEL
 
@@ -97,16 +98,81 @@ def test_on_the_news_is_shown_with_source_kind_dates_and_link(on: AppTest) -> No
     assert "A stroke trial" not in shown
 
 
+def _everything(at: AppTest) -> AppTest:
+    return at.run().radio(key="updates_choice").set_value(page.EVERYTHING).run()
+
+
+def test_the_sources_own_words_are_marked_as_such_and_escaped(on: AppTest) -> None:
+    _put("who_news", _item(1, text="Three *cases* were found."), _item(2))
+    shown = _shown(on.run())
+    assert "In WHO's words: “Three \\*cases\\* were found\\.”" in shown and shown.count("In WHO's words") == 1
+
+
+def test_a_trial_says_purpose_people_results_and_only_a_proven_change(on: AppTest) -> None:
+    facts = {"text": "To test a drug.", "who": "all sexes, 18 Years or older", "sites": 4, "status": "Completed"}
+    was = updates.Was(NOW - timedelta(days=9), "Recruiting", 4, None)
+    _put("trials", replace(TRIAL, **facts, was=was), replace(TRIAL, id="NCT2", **facts), replace(TRIAL, id="NCT3", **facts, results=NOW.date(), was=was),
+         replace(TRIAL, id="NCT4", kind="New trial"))
+    shown = _shown(_list(on.run(), page.TRIALS))
+    assert shown.count("Compared with the record of 17 Dec 2026: Status: Recruiting, now Completed") == 2
+    assert shown.count("; Results posted") == 1 and shown.count(page.UPDATED) == 1 and shown.count(page.NEW_RECORD) == 1
+    assert shown.count("Completed · No results posted") == 2 and shown.count("Completed · Results posted 26 Dec 2026") == 1
+    assert "In the registry record's words: “To test a drug\\.”" in shown and "Who can take part: all sexes, 18 Years or older" in shown
+
+
+def test_notices_on_one_event_stand_under_one_entry_with_all_links(on: AppTest) -> None:
+    kind = {"kind": "Outbreak notice"}
+    _put("who_outbreaks", *(_item(n, id=f"d{n}", title="Ebola - Congo", url=f"https://www.who.int/d/{n}", **kind) for n in range(3, 8)))
+    _put("who_news", _item(1), _item(2, title="Ebola in Congo: aid arrives"))
+    at = on.run()
+    assert "5 more notices on this event" in [e.label for e in _list(at).expander]
+    assert all(f"https://www.who.int/d/{n})" in _shown(at) for n in range(3, 8)) and "Ebola in Congo" in _shown(at)
+
+
+def test_an_opinion_of_ema_is_not_shown_as_a_recommendation(on: AppTest) -> None:
+    kind = {"kind": "New medicine or opinion", "source": "EMA", "topics": ()}
+    _put("ema_new", *(_item(3, id=f"e{n}", title=f"EPAR: {n}, Status: Opinion", **kind) for n in range(3)))
+    assert _shown(on.run()).count(page.OPINION) == 2, "once for the entry, once for the folded ones"
+
+
+def test_the_line_on_the_choice_says_how_many_of_each_kind() -> None:
+    assert "up to 2 safety alerts, 4 outbreaks and 2 decisions on medicines" in page.HOW_CHOSEN
+
+
+def test_filters_in_use_are_said_outside_the_folded_box(on: AppTest) -> None:
+    at = _everything(on)
+    assert page.IN_USE not in _shown(at)
+    at = at.selectbox(key="updates_news_topic").set_value("Infections").run()
+    line = next(c.value for c in at.caption if c.value.startswith(page.IN_USE))
+    assert line == f"{page.IN_USE} Topic: Infections" and line not in [c.value for e in at.expander for c in e.caption]
+
+
+def test_with_nothing_relevant_the_page_says_where_the_rest_is(on: AppTest) -> None:
+    _put("who_news", _item(40))
+    _put("ecdc_news")
+    assert page.NOTHING_RELEVANT in _shown(on.run()) and "Title 40" in _shown(_everything(on))
+
+
 def test_trials_have_their_own_view_with_status_dates_and_countries(on: AppTest) -> None:
     shown = _shown(_list(on.run(), page.TRIALS))
     assert "A stroke trial" in shown and "Title 1" not in shown
-    assert ("ClinicalTrials.gov · Changed trial · Recruiting · Trial start 2025-07 · First posted 23 Dec 2026 · "
-            "Last changed 24 Dec 2026 · France, Germany, Italy and 2 more") in shown
+    assert "Recruiting · France, Germany, Italy and 2 more · Updated 24 Dec 2026" in shown
+    assert "[Registry record NCT1](https://clinicaltrials.gov/study/NCT1)" in shown and page.UPDATED in shown
+    folded = next(e for e in _list(on.run(), page.TRIALS).expander if e.label == page.MORE_FACTS)
+    assert "First posted 23 Dec 2026 · Trial start 2025-07 · France, Germany, Italy, Spain, Austria" in _shown(folded)
     assert "ClinicalTrials.gov processed this data on 22 Dec 2026" in shown
 
 
+def test_the_date_that_orders_the_list_stands_first(on: AppTest) -> None:
+    _put("who_news", _item(1, title="Newer"), _item(5, title="Older but changed today", changed=NOW))
+    at = _everything(on)
+    shown = _shown(_list(at))
+    assert shown.index("Newer") < shown.index("Older but changed today")
+    assert "Published 21 Dec 2026 · Last changed 26 Dec 2026" in shown
+
+
 def test_the_filters(on: AppTest) -> None:
-    at = on.run()
+    at = _everything(on)
     at = at.selectbox(key="updates_news_source").set_value("ECDC").run()
     assert "Flu in Europe" in _shown(at) and "Title 1" not in _shown(at)
     at = at.selectbox(key="updates_news_topic").set_value("Infections").run()
@@ -117,8 +183,19 @@ def test_the_filters(on: AppTest) -> None:
     assert "Old one" not in _shown(at) and "Title 1" in _shown(at)
 
 
-def test_the_country_filter_is_only_for_trials(on: AppTest) -> None:
+def test_medical_entries_come_first_and_everything_is_one_click_away(on: AppTest) -> None:
+    _put("ema_news", _item(3, title="Business hours", source="EMA", kind="News", topics=()))
     at = on.run()
+    assert at.radio(key="updates_choice").value == page.RELEVANT and page.HOW_CHOSEN in _shown(at)
+    assert "Flu in Europe" in _shown(at) and "Business hours" not in _shown(at)
+    assert not _list(at).selectbox, "a short list needs no filters"
+    at.radio(key="updates_choice").set_value(page.EVERYTHING).run()
+    assert "Flu in Europe" in _shown(at) and "Business hours" in _shown(at)
+    assert not _list(at, page.TRIALS).radio, "every trial is medical"
+
+
+def test_the_country_filter_is_only_for_trials(on: AppTest) -> None:
+    at = _everything(on)
     assert [s.label for s in _list(at).selectbox] == ["Source", "Topic", "Date"]
     assert [s.label for s in _list(at, page.TRIALS).selectbox] == ["Country", "Topic", "Date"]
     assert at.selectbox(key="updates_trials_country").options == [page.ALL, *sorted(TRIAL.countries)]
@@ -127,7 +204,7 @@ def test_the_country_filter_is_only_for_trials(on: AppTest) -> None:
 def test_long_lists_come_in_parts(on: AppTest) -> None:
     _put("who_news", *(_item(n, title=f"Entry number {n:03}") for n in range(1, 60)))
     _put("ecdc_news")
-    at = on.run()
+    at = _everything(on)
     assert _shown(at).count("Entry number") == page.PART
     assert _shown(at.button(key="updates_news_more").click().run()).count("Entry number") == 2 * page.PART
 
@@ -141,7 +218,7 @@ def _many(on: AppTest) -> None:
 
 def test_show_more_counts_for_one_list_and_starts_again_when_a_filter_of_that_list_changes(on: AppTest) -> None:
     _many(on)
-    at = on.run().button(key="updates_news_more").click().run()
+    at = _everything(on).button(key="updates_news_more").click().run()
     assert _shown(at).count("Entry number") == 2 * page.PART and _shown(at).count("Trial number") == page.PART
     at = at.selectbox(key="updates_trials_topic").set_value("Brain and nerves").run()
     assert _shown(at).count("Entry number") == 2 * page.PART
@@ -154,7 +231,7 @@ def test_filters_and_counts_outlive_a_run_that_ends_before_the_tab_is_drawn(on: 
     _many(on)
     script = ("import streamlit as st\nfrom app import medical_updates\n"
               "if not st.session_state.get('ends_early'):\n    medical_updates.render()\n")
-    at = AppTest.from_string(script, default_timeout=30).run()
+    at = _everything(AppTest.from_string(script, default_timeout=30))
     chosen = {"updates_news_source": "WHO", "updates_news_topic": "Cancer", "updates_news_since": "Last 12 months",
               "updates_trials_country": "France", "updates_trials_topic": "Brain and nerves", "updates_trials_since": "Last 90 days"}
     for key, value in chosen.items():
@@ -164,7 +241,7 @@ def test_filters_and_counts_outlive_a_run_that_ends_before_the_tab_is_drawn(on: 
     assert not at.run().selectbox
     at.session_state["ends_early"] = False
     at.run()
-    assert {key: at.selectbox(key=key).value for key in chosen} == chosen
+    assert {key: at.selectbox(key=key).value for key in chosen} == chosen and at.radio(key="updates_choice").value == page.EVERYTHING
     assert _shown(at).count("Entry number") == 2 * page.PART
 
 
@@ -180,14 +257,16 @@ HOSTILE = ("<script>alert(1)</script> ![x](https://evil.example/p.png) [a](https
 
 
 def test_hostile_text_is_escaped(on: AppTest) -> None:
-    _put("who_news", _item(1, title=HOSTILE))
-    line = next(m.value for m in on.run().markdown if "script" in m.value)
+    _put("who_news", _item(1, title=HOSTILE, text=HOSTILE))
+    line = next(m.value for m in on.run().markdown if "alert" in m.value)
     text = line[line.index("[") + 1:line.rindex("](https://www.who.int/")]
     for n, character in enumerate(text):
         if character in "<>![]()*`$:_|~#&":
             assert text[n - 1] == "\\", text[n - 3:n + 3]
     assert ":smile:" not in text.replace("\\", "")
-    assert not any(m.allow_html for m in on.run().markdown if "script" in m.value)
+    words = line[line.index("“") + 1:line.rindex("”")]
+    assert words == text, "a source's text is escaped as its title is"
+    assert not any(m.allow_html for m in on.run().markdown if "alert" in m.value)
 
 
 def test_notes_are_said(on: AppTest) -> None:
@@ -198,7 +277,7 @@ def test_notes_are_said(on: AppTest) -> None:
 def test_older_entries_are_in_the_same_list_and_the_date_filter(on: AppTest) -> None:
     ecdc = {"source": "ECDC", "url": "https://www.ecdc.europa.eu/en/b", "kind": "News"}
     _put(updates.HISTORY.key, _item(200, title="From June", **ecdc), _item(500, title="Long ago", **ecdc))
-    at = on.run()
+    at = _everything(on)
     assert "From June" in _shown(at) and "Long ago" in _shown(at) and page.OLDER in _shown(at)
     at = at.selectbox(key="updates_news_since").set_value("Last 12 months").run()
     assert "From June" in _shown(at) and "Long ago" not in _shown(at)

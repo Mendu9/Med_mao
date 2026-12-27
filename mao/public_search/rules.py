@@ -374,6 +374,13 @@ _TAKES_A_CLASS = re.compile(
     r"|\b(?:stopping|skipping|mixing|combining|taking|stop|skip|mix|combine|take|double)\s+(?:\w+\s+){0,3}?(?:my|his|her|our)\s+(?:[\w-]+\s+){0,2}(?:pills?|tablets?|medicines?|medications?|meds|drugs?|statins?|nitrates?|thinners?|blockers?)\b",
     re.IGNORECASE)
 _CLASS_NAMED = re.compile(rf"\b(?:{_CLASS})\b", re.IGNORECASE)
+
+
+def names_a_class(text: str) -> bool:
+    """Whether *text* names a class of medicines."""
+    return bool(_CLASS_NAMED.search(text))
+
+
 #: A number of its tablets, or too many of them.
 _COUNTED = re.compile(rf"\b(?:\d+|one|two|three|four|half|another|extra)\s+(?:\w+\s+)?(?:{_CLASS})\b|\btoo\s+(?:much|many)\b", re.IGNORECASE)
 
